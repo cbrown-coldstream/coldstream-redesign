@@ -15,7 +15,7 @@ export const columbus = {
   // a salesperson who hands off at signing. Market-scoped, and it lives here rather than in Hero.
   hero: {
     eyebrow: "Central Ohio Roofing and Exteriors",
-    headline: "Roofing and Exteriors Built for Central Ohio Weather",
+    headline: "Roofing, Siding, Windows and Gutters Across Central Ohio",
     sub: "One project manager runs your job from the first walk-through to the last nail — the same person, start to finish, not a salesperson who hands you off after you sign. Free estimates from our Galloway office and industry-leading warranties.",
     // Market-scoped CTA — see Hero.astro. Edited here, not in the component.
     cta: "Get my free Columbus estimate →",

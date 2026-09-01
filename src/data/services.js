@@ -126,8 +126,10 @@ export const SERVICE_CONTENT = {
     // carries a titleTag, so the H1 is free to be a hero and the <title> stays a keyword.
     h1: (m) => ({
       cincinnati: "Your trusted roofing company in Cincinnati",
-      columbus: "The roofing company Columbus homeowners trust",
-      "st-louis": "St. Louis's trusted roofing company",
+      // Columbus and St. Louis moved from trust slogans to offer statements (owner
+      // 2026-09-01: "move away from slogan… not including the cincinnati variants").
+      columbus: "Roof replacement, repair, and storm work across Columbus",
+      "st-louis": "Roof replacement, repair, and hail restoration in Greater St. Louis",
     }[m.slug] ?? `Roofing in ${m.name}`),
     // Market-dependent for the same reason the SERVICES blurb is: "residential and commercial" is
     // a service claim, and St. Louis was ruled to have no commercial roofing.
@@ -182,8 +184,8 @@ export const SERVICE_CONTENT = {
     // the old H1 carried still open the page: they lead the detail heading and intro.
     h1: (m) => ({
       cincinnati: "Your trusted siding company in Cincinnati",
-      columbus: "The siding company Columbus homeowners trust",
-      "st-louis": "St. Louis's trusted siding company",
+      columbus: "Siding replacement for Columbus subdivisions and historic streets",
+      "st-louis": "Siding for St. Louis gables, additions, and full ranches",
     }[m.slug] ?? `Siding in ${m.name}`),
     titleTag: (m) => `Siding Contractors in ${m.cityState} | Coldstream Exteriors`,
     // THE DETAIL SECTION, ALSO FROM THE BRIEF — heading and both paragraphs verbatim. The intro
@@ -301,8 +303,8 @@ export const SERVICE_CONTENT = {
     titleTag: (m) => `Replacement Windows in ${m.cityState} | Coldstream Exteriors`,
     h1: (m) => ({
       cincinnati: "Your trusted window company in Cincinnati",
-      columbus: "The window company Columbus homeowners trust",
-      "st-louis": "St. Louis's trusted window company",
+      columbus: "Replacement windows for Columbus homes",
+      "st-louis": "Window replacement across Greater St. Louis",
     }[m.slug] ?? `Replacement Windows in ${m.name}`),
     // Rewritten per market 2026-08-31 (audit continuation): heading, intro, sections, FAQ and
     // depth are each written from scratch per metro — no shared sentence between versions.
@@ -413,8 +415,8 @@ export const SERVICE_CONTENT = {
     titleTag: (m) => `Gutter Installation in ${m.cityState} | Coldstream Exteriors`,
     h1: (m) => ({
       cincinnati: "Your trusted gutter company in Cincinnati",
-      columbus: "The gutter company Columbus homeowners trust",
-      "st-louis": "St. Louis's trusted gutter company",
+      columbus: "Gutter installation, guards, and repair across Columbus",
+      "st-louis": "Seamless gutters and downspouts for Greater St. Louis",
     }[m.slug] ?? `Gutters in ${m.name}`),
     detailHeading: (m) => ({
       cincinnati: "Moving water off a hillside house",

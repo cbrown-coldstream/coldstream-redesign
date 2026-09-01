@@ -3640,3 +3640,18 @@ about. Zero similarity flags after all of it.
 **Deploys move to the main staging URL** (netlify --prod on the staging project) on owner
 instruction — no more per-round draft URLs. Production cutover remains the Rambow handoff;
 nothing in this round touches WordPress.
+
+## 76. Round 69 — non-Cincinnati heroes move from slogan to offer
+
+Owner (2026-09-01): "move away from slogan and just go with what we do/offer… not including
+the cincinnati variants." Rewritten: the national home H1 ("…experts" → the four trades plus
+the one-team point, superseding the 08-24/08-28 brief), the four national hub H1s (the
+"…who inspect before they quote" differentiator set → plain offer statements), /storm-damage/
+("documented before it is argued about" → "inspection, documentation, and repair"), the
+Columbus landing ("Built for Central Ohio Weather" → the trade list), and the eight
+Columbus/St. Louis hub H1s from round 66's trust slogans to per-market offer lines that
+lean on each hub's actual copy (subdivisions and historic streets; gables, additions and
+ranches). Cincinnati's "Your trusted…" set and its storm page are untouched, as instructed.
+The St. Louis landing and the national commercial hub were already offer statements and
+stand. Every affected page's <title> is written independently, so nothing moved in search
+titles; zero similarity flags.

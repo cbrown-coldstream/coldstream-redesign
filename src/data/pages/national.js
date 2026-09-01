@@ -48,7 +48,9 @@ export const national = {
     // read correctly stacked. NO SUB HERE: the brief requires it composed from claims.js values
     // with formatting at the point of display, so index.astro builds it and passes it down.
     eyebrow: "Storm damage or an aging roof — either way, start here",
-    headline: "Roofing, siding, window, and gutter experts",
+    // OFFER, NOT SLOGAN (owner 2026-09-01, superseding the 08-24/08-28 H1): "experts" was the
+    // slogan half; what remains is the offer, plus the one-team point that is a fact, not hype.
+    headline: "Roofing, siding, windows, and gutters — one local team for the whole exterior",
   },
 
   // 2 — TRUST BAND. Live: "Locally Owned & Operated | BBB A+ Accredited | Fully Insured".
