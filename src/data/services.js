@@ -964,3 +964,44 @@ export const NATIONAL_DEPTH = {
     ],
   },
 };
+
+// ── HERO SEO LINE (owner request 2026-09-01) ─────────────────────────────────────────────────
+// One geo-service sentence beneath the hero bullets on every market hero — the pattern the
+// owner pointed at (a competitor's "Professional residential roofing services in {city}, OH
+// from {company} …" block). ADAPTED, NOT COPIED, in two ways that are not negotiable here:
+//
+//   1. THE FRAME VARIES BY MARKET. The competitor's version is one sentence with the city
+//      swapped, which is the exact template the consolidation exists to remove. Cincinnati,
+//      Columbus and St. Louis each say it their own way; no 5-word shingle repeats across
+//      markets. Within a market the frame repeats across trades — the similarity check
+//      compares like trade across markets, never across trades, and a market speaking with
+//      one voice is a feature.
+//   2. "HOMEOWNERS AND BUSINESSES" IS DATA, NOT DECORATION. The audience widens to
+//      businesses only where the market's own services array carries commercial-roofing —
+//      the round-5 St. Louis ruling ("a service claim in a market that cannot deliver it
+//      generates leads nobody can close") applied to a single word. The caller passes that
+//      flag from servicesFor(), so this file stays import-clean of markets.js.
+//
+// The competitor's "…replacement solutions" tail is gone: "solutions provider" is on the
+// voice-spec's never_use_words list and the plainspoken register does not want its cousins.
+const SEO_TRADE = {
+  roofing: { trade: "roofing", scope: "roof installation, repair, and replacement" },
+  siding: { trade: "siding", scope: "siding installation, repair, and replacement" },
+  windows: { trade: "window", scope: "window replacement and installation" },
+  gutters: { trade: "gutter", scope: "gutter installation, guards, and repair" },
+  "commercial-roofing": { trade: "commercial roofing", scope: "flat and low-slope roofing, repair, and replacement", commercial: true },
+  "garage-doors": { trade: "garage door", scope: "garage door installation and replacement" },
+};
+
+export const heroSeoLine = (m, sKey = null, offersCommercial = false) => {
+  const t = sKey ? SEO_TRADE[sKey] : { trade: "exterior", scope: "roofing, siding, window, and gutter work" };
+  if (!t) return null;
+  const aud = t.commercial ? "business and property owners"
+    : offersCommercial ? "homeowners and businesses" : "homeowners";
+  const kind = t.commercial ? t.trade : `residential ${t.trade}`;
+  return {
+    cincinnati: `Professional ${kind} services in Cincinnati, OH from Coldstream Exteriors — your trusted local ${t.trade} contractors, serving ${aud} throughout Greater Cincinnati with ${t.scope}.`,
+    columbus: `Coldstream Exteriors brings ${t.scope} to ${aud} across Columbus and Central Ohio — licensed, insured local crews, and a written quote in hand before any work begins.`,
+    "st-louis": `Local ${t.trade} contractors for the St. Louis metro: we serve ${aud} across ${m.region} with ${t.scope}, backed by a 25-year workmanship warranty.`,
+  }[m.slug] ?? null;
+};

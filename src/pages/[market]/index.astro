@@ -29,7 +29,8 @@ import CTABand from "../../components/CTABand.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 
 import { businessNode } from "../../data/seo.js";
-import { MARKETS, businessId } from "../../data/markets.js";
+import { MARKETS, businessId, servicesFor } from "../../data/markets.js";
+import { heroSeoLine } from "../../data/services.js";
 import { TESTIMONIALS } from "../../data/claims.js";
 import { cincinnati } from "../../data/pages/cincinnati.js";
 import { columbus } from "../../data/pages/columbus.js";
@@ -74,7 +75,8 @@ const localBusiness = businessNode(market);
     <SiteHeader market={market} />
   </Fragment>
 
-  <Hero market={market} {...page.hero} />
+  <Hero market={market} {...page.hero}
+    seoLine={heroSeoLine(market, null, servicesFor(market).some((s) => s.key === "commercial-roofing"))} />
   <MarketNotice market={market} />
   <BadgeRow market={market} aboveTheFold={true} />
 

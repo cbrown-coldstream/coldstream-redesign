@@ -17,11 +17,11 @@ change to every page in it.
 | Pages | Lane | Template | Index | 301s in | Avg words |
 |---:|---|---|---|---:|---:|
 | 24 | Sub-service | `src/pages/[market]/[hub]/[sub].astro` | 24 / 0 noindex | 192 | 1395 |
-| 13 | Service hub | `src/pages/[market]/[service].astro` | 13 / 0 noindex | 132 | 1656 |
+| 13 | Service hub | `src/pages/[market]/[service].astro` | 13 / 0 noindex | 132 | 1685 |
 | 10 | Standalone | `src/pages/about-us.astro` | 3 / 7 noindex | 20 | 1332 |
 | 9 | National service | `src/pages/[service].astro` | 9 / 0 noindex | 0 | 1343 |
 | 4 | Location area | `src/pages/[market]/locations/[area].astro` | 4 / 0 noindex | 0 | 518 |
-| 3 | Market landing | `src/pages/[market]/index.astro` | 3 / 0 noindex | 32 | 1297 |
+| 3 | Market landing | `src/pages/[market]/index.astro` | 3 / 0 noindex | 32 | 1327 |
 | 3 | Market about | `src/pages/[market]/about.astro` | 3 / 0 noindex | 0 | 1146 |
 | 3 | Market convert | `src/pages/[market]/free-estimate.astro` | 3 / 0 noindex | 0 | 748 |
 | 3 | Gallery | `src/pages/[market]/gallery.astro` | 0 / 3 noindex | 0 | 570 |
@@ -62,73 +62,73 @@ change to every page in it.
 
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
-| `/cincinnati/` | Market landing | Roofing, Siding, Window & Gutter Services in Cincinnati | 1257 | 10 | index |
+| `/cincinnati/` | Market landing | Roofing, Siding, Window & Gutter Services in Cincinnati | 1287 | 10 | index |
 | `/cincinnati/about/` | Market about | The Coldstream Crew in Cincinnati | 1142 | — | index |
-| `/cincinnati/commercial-roofing/` | Service hub | Commercial Roofing in Cincinnati | 1051 | 3 | index |
+| `/cincinnati/commercial-roofing/` | Service hub | Commercial Roofing in Cincinnati | 1084 | 3 | index |
 | `/cincinnati/free-estimate/` | Market convert | Book a Free Inspection in Cincinnati | 743 | — | index |
 | `/cincinnati/gallery/` | Gallery | Roofs, Siding and Gutters We've Finished in Cincinnati | 562 | — | noindex |
-| `/cincinnati/gutters/` | Service hub | Your trusted gutter company in Cincinnati | 1613 | 21 | index |
+| `/cincinnati/gutters/` | Service hub | Your trusted gutter company in Cincinnati | 1642 | 21 | index |
 | `/cincinnati/locations/east/` | Location area | Roofing and Exteriors in Cincinnati East | 506 | — | index |
 | `/cincinnati/locations/west/` | Location area | Roofing and Exteriors in Cincinnati West | 490 | — | index |
 | `/cincinnati/reviews/` | Reviews | Cincinnati Homeowners, in Their Own Words | 830 | — | noindex |
-| `/cincinnati/roofing/` | Service hub | Your trusted roofing company in Cincinnati | 1932 | 14 | index |
+| `/cincinnati/roofing/` | Service hub | Your trusted roofing company in Cincinnati | 1961 | 14 | index |
 | `/cincinnati/roofing/flat-roofing/` | Sub-service | Flat Roofing in Cincinnati | 1275 | — | index |
 | `/cincinnati/roofing/insurance-storm-damage/` | Sub-service | Storm Damage and Insurance Claims in Cincinnati | 1338 | 20 | index |
 | `/cincinnati/roofing/roof-repair/` | Sub-service | Roof Repair in Cincinnati | 1439 | 15 | index |
 | `/cincinnati/roofing/roof-replacement/` | Sub-service | Roof Replacement in Cincinnati | 1443 | 3 | index |
 | `/cincinnati/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in Cincinnati | 1236 | — | index |
-| `/cincinnati/siding/` | Service hub | Your trusted siding company in Cincinnati | 1923 | 5 | index |
+| `/cincinnati/siding/` | Service hub | Your trusted siding company in Cincinnati | 1952 | 5 | index |
 | `/cincinnati/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in Cincinnati | 1603 | 8 | index |
 | `/cincinnati/siding/siding-replacement/` | Sub-service | Siding Replacement in Cincinnati | 1324 | 15 | index |
 | `/cincinnati/siding/vinyl-siding/` | Sub-service | Vinyl Siding in Cincinnati | 1576 | 3 | index |
-| `/cincinnati/windows/` | Service hub | Your trusted window company in Cincinnati | 1605 | 1 | index |
+| `/cincinnati/windows/` | Service hub | Your trusted window company in Cincinnati | 1633 | 1 | index |
 
 ### Columbus — 18 pages (16 indexable, 2 noindex)
 
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
-| `/columbus/` | Market landing | Roofing and Exteriors Built for Central Ohio Weather | 1272 | 11 | index |
+| `/columbus/` | Market landing | Roofing and Exteriors Built for Central Ohio Weather | 1303 | 11 | index |
 | `/columbus/about/` | Market about | The Coldstream Crew in Columbus | 1269 | — | index |
 | `/columbus/free-estimate/` | Market convert | Book a Free Inspection in Columbus | 722 | — | index |
 | `/columbus/gallery/` | Gallery | Roofs, Siding and Gutters We've Finished in Columbus | 547 | — | noindex |
-| `/columbus/gutters/` | Service hub | The gutter company Columbus homeowners trust | 1594 | 21 | index |
+| `/columbus/gutters/` | Service hub | The gutter company Columbus homeowners trust | 1624 | 21 | index |
 | `/columbus/locations/` | Locations index | Areas We Serve in Columbus | 667 | 4 | index |
 | `/columbus/reviews/` | Reviews | The Reviews Our Columbus Work Earns | 787 | — | noindex |
-| `/columbus/roofing/` | Service hub | The roofing company Columbus homeowners trust | 1850 | 17 | index |
+| `/columbus/roofing/` | Service hub | The roofing company Columbus homeowners trust | 1880 | 17 | index |
 | `/columbus/roofing/flat-roofing/` | Sub-service | Flat Roofing in Columbus | 1208 | — | index |
 | `/columbus/roofing/insurance-storm-damage/` | Sub-service | Storm Damage and Insurance Claims in Columbus | 1310 | 20 | index |
 | `/columbus/roofing/roof-repair/` | Sub-service | Roof Repair in Columbus | 1370 | 15 | index |
 | `/columbus/roofing/roof-replacement/` | Sub-service | Roof Replacement in Columbus | 1381 | 3 | index |
 | `/columbus/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in Columbus | 1207 | — | index |
-| `/columbus/siding/` | Service hub | The siding company Columbus homeowners trust | 1624 | 5 | index |
+| `/columbus/siding/` | Service hub | The siding company Columbus homeowners trust | 1654 | 5 | index |
 | `/columbus/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in Columbus | 1588 | 8 | index |
 | `/columbus/siding/siding-replacement/` | Sub-service | Siding Replacement in Columbus | 1272 | 15 | index |
 | `/columbus/siding/vinyl-siding/` | Sub-service | Vinyl Siding in Columbus | 1561 | 3 | index |
-| `/columbus/windows/` | Service hub | The window company Columbus homeowners trust | 1618 | 1 | index |
+| `/columbus/windows/` | Service hub | The window company Columbus homeowners trust | 1647 | 1 | index |
 
 ### St. Louis — 19 pages (17 indexable, 2 noindex)
 
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
-| `/st-louis/` | Market landing | Roofing, Siding and Exteriors Across Greater St. Louis | 1363 | 11 | index |
+| `/st-louis/` | Market landing | Roofing, Siding and Exteriors Across Greater St. Louis | 1391 | 11 | index |
 | `/st-louis/about/` | Market about | The Coldstream Crew in St. Louis | 1028 | — | index |
 | `/st-louis/free-estimate/` | Market convert | Book a Free Inspection in St. Louis | 778 | — | index |
 | `/st-louis/gallery/` | Gallery | Roofs, Siding and Gutters We've Finished in St. Louis | 600 | — | noindex |
-| `/st-louis/gutters/` | Service hub | St. Louis's trusted gutter company | 1604 | 21 | index |
+| `/st-louis/gutters/` | Service hub | St. Louis's trusted gutter company | 1631 | 21 | index |
 | `/st-louis/locations/north/` | Location area | Roofing and Exteriors in West County and North County | 536 | — | index |
 | `/st-louis/locations/south/` | Location area | Roofing and Exteriors in South County and South City | 540 | — | index |
 | `/st-louis/reviews/` | Reviews | What St. Louis Neighbors Tell Each Other | 810 | — | noindex |
-| `/st-louis/roofing/` | Service hub | St. Louis's trusted roofing company | 1880 | 17 | index |
+| `/st-louis/roofing/` | Service hub | St. Louis's trusted roofing company | 1907 | 17 | index |
 | `/st-louis/roofing/flat-roofing/` | Sub-service | Flat Roofing in St. Louis | 1280 | — | index |
 | `/st-louis/roofing/insurance-storm-damage/` | Sub-service | Storm Damage and Insurance Claims in St. Louis | 1365 | 20 | index |
 | `/st-louis/roofing/roof-repair/` | Sub-service | Roof Repair in St. Louis | 1418 | 15 | index |
 | `/st-louis/roofing/roof-replacement/` | Sub-service | Roof Replacement in St. Louis | 1440 | 3 | index |
 | `/st-louis/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in St. Louis | 1281 | — | index |
-| `/st-louis/siding/` | Service hub | St. Louis's trusted siding company | 1623 | 5 | index |
+| `/st-louis/siding/` | Service hub | St. Louis's trusted siding company | 1650 | 5 | index |
 | `/st-louis/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in St. Louis | 1590 | 8 | index |
 | `/st-louis/siding/siding-replacement/` | Sub-service | Siding Replacement in St. Louis | 1353 | 15 | index |
 | `/st-louis/siding/vinyl-siding/` | Sub-service | Vinyl Siding in St. Louis | 1621 | 3 | index |
-| `/st-louis/windows/` | Service hub | St. Louis's trusted window company | 1609 | 1 | index |
+| `/st-louis/windows/` | Service hub | St. Louis's trusted window company | 1635 | 1 | index |
 
 ## Section order per lane
 

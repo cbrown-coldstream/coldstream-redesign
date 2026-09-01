@@ -377,6 +377,9 @@ body.cs-nav-locked{overflow:hidden}
    ground it read as a warning, which is the thing the prototype fixed. */
 .hero h1 .last{color:var(--cs-web-hero-accent)}
 .hero .sub{font-size:1.12rem;color:var(--cs-web-hero-sub);max-width:42ch;margin-bottom:20px}
+/* The geo-service line under the bullets. Same color token as .sub — no new color enters the
+   hero, so the AA gate's measured numbers keep covering every word here. */
+.hero .hseo{font-size:.88rem;line-height:1.65;color:var(--cs-web-hero-sub);max-width:52ch;margin:14px 0 0}
 .hbul{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px}
 .hbul li{display:flex;align-items:center;gap:11px;font-weight:600;color:var(--cs-web-hero-bullet)}
 .hbul .ck{width:22px;height:22px;flex:none;border-radius:50%;background:var(--cs-ui-success);display:grid;place-items:center;color:var(--cs-paper);font-size:.78rem;font-weight:800}

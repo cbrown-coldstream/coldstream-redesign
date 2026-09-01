@@ -34,6 +34,10 @@ import { heroBullets, offerChip, CLAIMS } from "../data/claims.js";
 import { estimateHref } from "../data/markets.js";
 const {
   market, eyebrow, headline, sub, video,
+  // GEO-SERVICE LINE beneath the bullets (owner request 2026-09-01) — see heroSeoLine in
+  // data/services.js for what it says and the two rules it follows. Optional: national and
+  // conversion heroes pass nothing and render exactly as before.
+  seoLine = null,
   // MARKET-SCOPED CTA. The label lives in the market's own data object alongside its headline and
   // sub, so all three are edited in one place per market rather than through conditionals in here.
   // The default is the company-level wording the national hero keeps.
@@ -138,6 +142,9 @@ const last = words[words.length - 1];
           <li><span class="ck" aria-hidden="true">✓</span>{b}</li>
         ))}
       </ul>
+      {/* Same color token as .sub so it inherits the sub's measured AA on the hero ground —
+          the contrast gate's numbers cover this text because it introduces no new color. */}
+      {seoLine && <p class="hseo">{seoLine}</p>}
       <div class="cta-row">
         {/* The site's primary CTA pointed at /instant-roof-quote/ on every page. That page
             does not exist here and is not being built — there is no instant-quote vendor, and a

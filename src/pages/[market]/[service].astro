@@ -29,7 +29,7 @@ import SiteFooter from "../../components/SiteFooter.astro";
 
 import { MARKETS, servicesFor, providerRef, copyFor } from "../../data/markets.js";
 import { TESTIMONIALS } from "../../data/claims.js";
-import { SERVICE_CONTENT, SERVICE_META, MARKET_ROOFING_DEPTH, MARKET_HUB_DEPTH, localFor } from "../../data/services.js";
+import { SERVICE_CONTENT, SERVICE_META, MARKET_ROOFING_DEPTH, MARKET_HUB_DEPTH, localFor, heroSeoLine } from "../../data/services.js";
 import MarketDepth from "../../components/MarketDepth.astro";
 import PricingCalculator from "../../components/PricingCalculator.astro";
 import SectionNav from "../../components/SectionNav.astro";
@@ -132,6 +132,7 @@ const serviceSchema = {
     eyebrow={`${svc.label} in ${market.name}`}
     headline={h1}
     sub={local?.lead ?? lead}
+    seoLine={heroSeoLine(market, sKey, servicesFor(market).some((s) => s.key === "commercial-roofing"))}
   />
 
   <BadgeRow market={market} aboveTheFold={true} />

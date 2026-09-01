@@ -3596,3 +3596,14 @@ same owner; the material specifics it carried still lead the detail section. Tit
 nowhere: windows gained a titleTag freezing its existing title, the other three already had
 one. Commercial roofing and garage doors were left out — different audience, and "your
 trusted roofing company" on the commercial page would collide with the residential hub.
+
+## 74. Round 67 — a geo-service line under the hero bullets, three frames not one
+
+Owner (2026-09-01) pointed at a competitor's hero boilerplate ("Professional residential
+roofing services in {city}, OH from {company}…") and asked for something like it under the
+bullets on every market hero. Shipped as `heroSeoLine()` in services.js on all 15 market
+heroes (3 landings + 12 hubs): per-market frames rather than one city-swapped sentence,
+"homeowners and businesses" only where the services array carries commercial-roofing, and
+the competitor's "…solutions" tail dropped (never_use_words). The line reuses the .sub color
+token, so the hero AA gate's measured numbers cover it without re-derivation. National and
+conversion heroes unchanged — no market, no geo claim to make. Zero similarity flags after.
