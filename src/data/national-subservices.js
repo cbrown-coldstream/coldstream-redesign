@@ -68,7 +68,7 @@ export const NATIONAL_SUBSERVICES = {
       description: "Full tear-off roof replacement. Decking inspected, ventilation balanced, new flashing throughout, and industry-leading warranties.",
       h1: "Roof replacement, taken back to the boards",
       lead: "A full tear-off, a deck somebody actually looked at, and a written quote after a free inspection — not a price off a satellite image.",
-      intro: "A roof replacement is sold as shingles and delivered as everything underneath them. The covering is the part you can see and the smallest part of whether the job lasts: the decking it is nailed to, the ventilation moving air beneath it, and the flashing at every place the roof meets something else are what decide that. We quote a replacement after walking the roof, because two houses built the same year on the same street routinely need different work once the old layers come off.",
+      intro: "A roof replacement is sold as shingles and delivered as everything underneath them. The covering is the part you can see and the smallest part of whether the job lasts: the decking it is nailed to, the ventilation moving air beneath it, and the flashing at every place the roof meets something else are what decide that. We quote a replacement after a full on-site inspection, because two houses built the same year on the same street routinely need different work once the old layers come off.",
       sections: [
         { title: "Tear-off, not an overlay", body: "Laying a second layer over the first hides the decking, traps heat against the new shingles and shortens the life of what you just bought. We strip the roof to the boards so nothing is covered up unseen." },
         { title: "Decking, then everything else", body: "Soft or delaminated decking is replaced before anything goes over it. This is the one moment in twenty years the boards are visible, and covering a bad one costs far more the second time." },
@@ -131,7 +131,7 @@ export const NATIONAL_SUBSERVICES = {
         blocks: [
           { h: "Water travels before it drops",
             p: ["Water entering at a chimney can run down a rafter for several feet before it meets a nail, a seam or a light fitting and finally comes through the ceiling. The visible damage marks where it ran out of roof, not where it got in.",
-                "So we work from the inside out and the outside in: where the staining is, where the framing runs, and what is directly uphill of it on the roof. Patching the deck above a stain is the repair that gets redone."] },
+                "So we work from the inside out and the outside in: where the staining is, where the framing runs, and what sits directly uphill of it on that slope. Patching the deck above a stain is the repair that gets redone."] },
           { h: "Boots, valleys and sidewalls",
             p: ["Rubber plumbing-stack boots harden and split, usually well before the shingles around them are worn. They cost very little to replace, they are a common cause of a ceiling stain in an otherwise sound roof, and they are easy to miss from the ground.",
                 "Valleys and sidewalls are the other two. A valley that was never properly lined, or a sidewall where the step flashing was replaced with a bead of sealant, will leak in wind-driven rain and stay dry in a downpour — which is exactly the intermittent leak that is hardest to pin down."] },

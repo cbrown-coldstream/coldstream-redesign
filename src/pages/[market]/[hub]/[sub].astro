@@ -13,6 +13,7 @@
 //
 // The breadcrumb runs Home › Market › Hub › This page, so the hub above stays the stronger URL and
 // the sub-page sits under it rather than competing with it.
+import { heroSeoLine } from "../../../data/services.js";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import UtilityBar from "../../../components/UtilityBar.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
@@ -28,7 +29,7 @@ import Reviews from "../../../components/Reviews.astro";
 import OfferBand from "../../../components/OfferBand.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
 
-import { MARKETS, providerRef, serviceFor } from "../../../data/markets.js";
+import { MARKETS, providerRef, serviceFor, servicesFor } from "../../../data/markets.js";
 import { TESTIMONIALS, ALWAYS_TRUE } from "../../../data/claims.js";
 import ProjectShowcase from "../../../components/ProjectShowcase.astro";
 import { HARDIE_SHOWCASE } from "../../../data/projects.js";
@@ -103,6 +104,7 @@ const schema = {
     eyebrow={`${parent.label} in ${market.name} · ${svc.label}`}
     headline={h1}
     sub={lead}
+    seoLine={heroSeoLine(market, hub, servicesFor(market).some((s) => s.key === "commercial-roofing"))}
   />
 
   <BadgeRow market={market} aboveTheFold={true} />

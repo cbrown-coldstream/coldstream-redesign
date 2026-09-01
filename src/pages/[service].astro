@@ -40,7 +40,7 @@ import CTABand from "../components/CTABand.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { NATIONAL, MARKET_LIST, MARKETS, MARKET_VARIANTS, servicesFor, offers } from "../data/markets.js";
 import MarketVariantLinks from "../components/MarketVariantLinks.astro";
-import { SERVICE_CONTENT, NATIONAL_DEPTH } from "../data/services.js";
+import { SERVICE_CONTENT, NATIONAL_DEPTH, heroSeoLine } from "../data/services.js";
 import { PROCESS, PROCESS_INTRO } from "../data/process.js";
 import { orgRef } from "../data/seo.js";
 import { placeNode } from "../data/seo.js";
@@ -68,7 +68,7 @@ const LEAD = {
 
 const INTRO = {
   "commercial-roofing": "A commercial roof is a different job from a residential one in every way that matters: the deck, the drainage, the phasing and who has to sign it off. We survey it, write the scope so a board or an owner can read it, and schedule around the building staying occupied rather than around our own convenience.",
-  roofing: "Roofing is the core of the business and the reason most people call us first. The same crews work all three metros, the same industry-leading warranties cover the work in each, and every job starts with someone walking the roof rather than pricing it off a satellite image.",
+  roofing: "Roofing is the core of the business and the reason most people call us first. The same crews work all three metros, the same industry-leading warranties cover the work in each, and every job starts with a thorough on-site inspection rather than a price off a satellite image.",
   siding: "Siding is where most of the complaints in this trade come from, and almost none of them are about the material — they are about how it was fitted. We install Hardie and vinyl to the manufacturer's specification, and we take the old course off so the sheathing underneath gets looked at.",
   windows: "A window job is measured opening by opening, because the openings in a house that predates 1970 are not the same size as each other. We fit insert and full-frame replacements across all three metros, and we will tell you when a repair is the honest answer instead.",
   gutters: "Gutters are the smallest line on an exterior quote and the one that does the most damage when it fails, because everything it fails onto costs more than they did. We roll seamless lengths on site in all three metros and size them to the roof that is draining into them.",
@@ -177,6 +177,7 @@ const scrubIntro = PROCESS_INTRO[service] ?? {};
     eyebrow={`${svc.label} — all three metros`}
     headline={h1}
     sub={LEAD[service]}
+    seoLine={heroSeoLine(market, service, true)}
   />
 
   <BadgeRow market={market} aboveTheFold={true} />

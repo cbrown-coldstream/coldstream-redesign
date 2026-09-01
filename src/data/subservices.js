@@ -71,9 +71,9 @@ export const SUBSERVICES = {
         description: (m, c) => `Full tear-off roof replacement across ${m.region}. Decking checked, ventilation balanced, and industry-leading warranties. Free inspection.`,
       },
       h1: (m) => `Roof Replacement in ${m.name}`,
-      lead: (m) => `Full tear-off and replacement across ${m.region}, priced after someone has walked your roof — not from a satellite image.`,
+      lead: (m) => `Full tear-off and replacement across ${m.region}, priced after a real on-site inspection of your roof — not from a satellite image.`,
       intro: (m, c) =>
-        `A replacement starts with the decking, not the shingles. We strip the roof to the boards, replace anything soft, and only then talk about what goes back on. ${c.stock} That mix is why we quote after walking the roof: two houses on the same street can need very different work once the old layers come off.`,
+        `A replacement starts with the decking, not the shingles. We strip the roof to the boards, replace anything soft, and only then talk about what goes back on. ${c.stock} That mix is why we quote after inspecting the roof up close: two houses on the same street can need very different work once the old layers come off.`,
       sections: [
         { title: "Tear-off, not an overlay", body: "Laying new shingles over old hides the decking and traps heat, which shortens the life of what you just paid for. We take it back to the boards so we can see what we are working with." },
         { title: "Decking and ventilation", body: "Soft decking gets replaced before anything goes over it. Intake and exhaust ventilation get sized while the roof is open — it is the easiest moment to fix airflow and the most expensive one to skip." },
@@ -273,7 +273,7 @@ export const SUBSERVICES = {
       ],
       faq: (m, c) => [
         { q: "Should I file a claim?", a: "Not always. If the damage is wear rather than a storm event, a claim will not go anywhere and it goes on your record either way. We will give you our honest read first." },
-        { q: "Do you meet the adjuster?", a: "Where we can, yes. It is a much shorter conversation when the roofer and the adjuster are on the roof at the same time." },
+        { q: "Do you meet the adjuster?", a: "Where we can, yes. It is a much shorter conversation when the roofer and the adjuster are looking at the same damage at the same time." },
         { q: `What kind of storms hit ${m.name}?`, a: `Mostly ${c.stormLine}.` },
         ...commonFaq(m),
       ],
@@ -396,7 +396,7 @@ export const SUBSERVICES = {
               "Flat roofs fail at the perimeter in wind, and the flat terrain that gives Columbus subdivisions their long wind fetch makes edge securement the detail that matters most. Fastening schedules and edge details on our installs follow the wind rating the location actually needs, not a one-size default.",
             ]},
             { h: "From porch roofs to whole systems", p: [
-              "Central Ohio flat roof installation spans a wide range — a Clintonville porch, a German Village rear addition under historic-district rules, a Gahanna garage. The membrane choice follows the use: EPDM over living space for quiet and movement tolerance, TPO where sun exposure dominates, modified bitumen where the roof gets walked.",
+              "Central Ohio flat roof installation spans a wide range — a Clintonville porch, a German Village rear addition under historic-district rules, a Gahanna garage. The membrane choice follows the use: EPDM over living space for quiet and movement tolerance, TPO where sun exposure dominates, modified bitumen where the roof gets regular use.",
             ]},
           ],
         },
@@ -472,7 +472,7 @@ export const SUBSERVICES = {
           heading: "Straight-line wind, and what it leaves behind",
           blocks: [
             { h: "Damage in plain sight", p: [
-              "After a derecho-style front, the roofs that lost shingles get attention and the roofs that merely creased get forgotten — until they leak. A creased shingle keeps its place and loses its strength, and finding them takes someone on the roof, not binoculars from the lawn.",
+              "After a derecho-style front, the roofs that lost shingles get attention and the roofs that merely creased get forgotten — until they leak. A creased shingle keeps its place and loses its strength, and finding them takes a close-up inspection, not binoculars from the lawn.",
             ]},
             { h: "New subdivisions, no windbreaks", p: [
               "Dublin, Lewis Center and the newer rings sit on open former farmland where young landscaping breaks no wind at all. The same front that rattles an old Clintonville street tears at these roofs directly — which is why we check field fastening and not just the obvious ridge line on newer builds.",
@@ -499,8 +499,8 @@ export const SUBSERVICES = {
         },
       },
       faq: (m, c) => [
-        { q: "What does wind damage on a roof look like?", a: "Missing shingles are the obvious sign. The common ones are subtler: horizontal creases across tabs, shingles that lift by hand because the seal strip broke, and ridge caps sitting slightly proud. None of them show reliably from the ground — which is why the inspection is free and happens on the roof." },
-        { q: "How fast can you get out after high winds?", a: `Same day or next day for anything open to the weather across ${m.region} — emergency cover first, then the full inspection once the roof is safe to walk.` },
+        { q: "What does wind damage on a roof look like?", a: "Missing shingles are the obvious sign. The common ones are subtler: horizontal creases across tabs, shingles that lift by hand because the seal strip broke, and ridge caps sitting slightly proud. None of them show reliably from the ground — which is why the inspection is free and happens up close." },
+        { q: "How fast can you get out after high winds?", a: `Same day or next day for anything open to the weather across ${m.region} — emergency cover first, then the full inspection once the roof is safe to inspect.` },
         { q: "Is wind damage covered by insurance?", a: "Often, when it is widespread and documented. We photograph and write up everything we find slope by slope. Whether to claim is your call and the carrier's decision — we will tell you honestly when the damage is minor enough that a straight repair beats involving them." },
         { q: "Do you offer maintenance for high-wind areas?", a: `Yes — a pre-season check that reseals lifted tabs, re-secures ridge and edge courses, and flags aging shingles before ${c.stormLine} arrive. It is inexpensive and it is the single best predictor of a roof getting through storm season quietly.` },
       ],

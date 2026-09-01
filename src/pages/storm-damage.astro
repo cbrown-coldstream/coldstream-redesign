@@ -42,6 +42,7 @@ import CTABand from "../components/CTABand.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 
 import { NATIONAL, MARKET_LIST } from "../data/markets.js";
+import { heroSeoLine } from "../data/services.js";
 import { orgRef } from "../data/seo.js";
 import { placeNode } from "../data/seo.js";
 
@@ -78,7 +79,7 @@ const CLAIM = {
       p: ["A claim is decided on evidence. Every affected slope and elevation photographed, damage marked and measured, and a written scope that describes the work in the terms an adjuster reads — that is the part a contractor genuinely influences, and it is the part that is rushed when somebody is knocking doors after a storm.",
           "We do that inspection free and give you the documentation whether or not you file, and whether or not you use us for the repair."] },
     { h: "We talk to your adjuster directly",
-      p: ["Where we can, we meet them at the property. A roofer and an adjuster standing on the same roof is a much shorter conversation than one conducted through the homeowner, and it settles disagreements about scope while both parties can see what they are discussing.",
+      p: ["Where we can, we meet them at the property. A roofer and an adjuster reviewing the same damage together is a much shorter conversation than one conducted through the homeowner, and it settles disagreements about scope while both parties can see what they are discussing.",
           "You should not have to relay technical points between two people who both do this for a living."] },
     { h: "What we will not tell you",
       p: ["We will not tell you your claim will be approved, what it will pay, or how long the insurer will take. Those are not ours to decide and any contractor stating them confidently is guessing.",
@@ -99,7 +100,7 @@ const STEPS = [
 const FAQS = [
   { q: "How soon after a storm should I have it looked at?", a: "Sooner is better. Damage is easier to attribute to a specific storm while it is recent, and policies carry time limits on filing. The inspection is free, so an early look costs you nothing if it turns out to be nothing." },
   { q: "My roof looks fine from the ground. Is it worth checking?", a: "Usually yes, after significant hail. Bruising that removes the granule layer without cracking the shingle is invisible from below and is the most common storm damage we document." },
-  { q: "Do you meet the adjuster?", a: "Where we can, yes. It is a much shorter conversation when the roofer and the adjuster are on the roof at the same time." },
+  { q: "Do you meet the adjuster?", a: "Where we can, yes. It is a much shorter conversation when the roofer and the adjuster are looking at the same damage at the same time." },
   { q: "Will you tell me whether to file?", a: "We will give you our honest read of what we found first. If it looks like wear rather than a storm event, we will say so, because a claim that goes nowhere can still sit on your record." },
   { q: "Do you handle siding and gutters as well as the roof?", a: "Yes. One storm usually damages more than one part of a house, and it is one claim and one set of crews rather than several." },
   { q: "What if the house is open to the weather right now?", a: "Call your nearest office and say that. Covering it comes before the inspection, the paperwork and the quote." },
@@ -124,6 +125,7 @@ const FAQS = [
     eyebrow="Storm damage — all three metros"
     headline="Storm damage, documented before it is argued about"
     sub="Hail and wind damage inspected and photographed the way an adjuster needs it, then repaired — roofing, siding and gutters under one team."
+    seoLine={heroSeoLine(market, "roofing", true)}
   />
 
   <BadgeRow market={market} aboveTheFold={true} />

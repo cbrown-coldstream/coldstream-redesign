@@ -19,6 +19,7 @@
 // above stays the stronger URL. `npm run similarity` is the check that these did not drift into
 // being the market pages with the city removed; the market sub-service pairs are already reported
 // there and these join them.
+import { heroSeoLine } from "../../data/services.js";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import UtilityBar from "../../components/UtilityBar.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
@@ -91,6 +92,7 @@ const schema = {
     eyebrow={`${parent.label} · ${svc.label}`}
     headline={svc.h1}
     sub={svc.lead}
+    seoLine={heroSeoLine(market, hub, true)}
   />
 
   <BadgeRow market={market} aboveTheFold={true} />

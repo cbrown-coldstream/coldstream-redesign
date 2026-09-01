@@ -61,7 +61,7 @@ import { MARKET_CONTEXT } from "./subservices.js";
 // real completed work it takes precedence over everything here.
 const LOCAL_INTRO = {
   roofing: (m, c) =>
-    `Roofs here fail in ways that are specific to this place. ${c.weather} ${c.stock} We quote after walking the roof, because the same age of shingle on two houses a street apart can be in very different condition once you are standing on it. ${c.permits}`,
+    `Roofs here fail in ways that are specific to this place. ${c.weather} ${c.stock} We quote after a close-up, on-site inspection, because the same age of shingle on two houses a street apart can be in very different condition once you see it up close. ${c.permits}`,
   siding: (m, c) =>
     `${c.stock} Siding on that mix of houses is rarely a single conversation — a mid-century elevation and a 2000s two-story want different materials and different detailing. ${c.weather} That movement is what opens joints and lifts butt ends, so how a wall is installed matters more here than which brand goes on it.`,
   windows: (m, c) =>
@@ -136,9 +136,11 @@ export const SERVICE_CONTENT = {
     // Columbus keep shingle, metal and low-slope.
     lead: (m) => `Replacement, repair, and storm work — ${offers(m, "commercial-roofing") ? "residential and commercial" : "residential"}. ${m.slug === "st-louis" ? "Shingle and low-slope systems" : "Shingle, metal and low-slope systems"}, quoted after a free inspection.`,
     sections: [
-      { title: "Roof Replacement", body: "Full tear-off and installation. We size and price the job after walking the roof, not from a satellite image." },
-      { title: "Roof Repair", body: "Leaks, emergency call-outs, storm, hail and wind damage — all one repair conversation rather than five separate ones." },
-      { title: "Storm and Insurance Claims", body: "We document the damage the way an adjuster needs it documented, then deal with them directly." },
+      // `sub`/`subNational` per ServiceDetail.astro: these three cards link to their own pages
+      // (owner ask 2026-09-01), market spelling for market pages, national spelling for /roofing/.
+      { title: "Roof Replacement", body: "Full tear-off and installation. We size and price the job from a thorough on-site inspection, not from a satellite image.", sub: "roof-replacement", subNational: "replacement", linkText: "See roof replacement" },
+      { title: "Roof Repair", body: "Leaks, emergency call-outs, storm, hail and wind damage — all one repair conversation rather than five separate ones.", sub: "roof-repair", subNational: "repair", linkText: "See roof repair" },
+      { title: "Storm and Insurance Claims", body: "We document the damage the way an adjuster needs it documented, then deal with them directly.", sub: "insurance-storm-damage", subNational: "/storm-damage/", linkText: "See storm and insurance claims" },
       // `service` is a REFERENCE, not a URL, and `requiresService` means this card does not
       // render at all where the market does not offer it. So it is the commercial buyer's
       // hand-off on the Cincinnati and Columbus roofing hubs, and ABSENT from the St. Louis one —
@@ -156,7 +158,7 @@ export const SERVICE_CONTENT = {
       { q: "Do I need a full replacement or a repair?", a: "That is what the free inspection answers. Age, the state of the decking and how widespread the damage is decide it — we will tell you when a repair is the honest answer." },
       { q: "How long does a roof replacement take?", a: "Most homes are finished in a single day. We give you the timeline up front and leave the property clean." },
       { q: "Do you work with insurance companies on storm damage claims?", a: "Yes. We document the damage the way an adjuster needs it documented — photographs, measurements and a written scope — and we meet them on site. What gets approved is the carrier's decision, not ours, and we will not tell you otherwise before it happens." },
-      { q: "How quickly can you get out after a storm?", a: "Same day or next day for anything actively letting water in. The first visit stops the damage getting worse; the assessment and the quote follow once the roof is safe to walk." },
+      { q: "How quickly can you get out after a storm?", a: "Same day or next day for anything actively letting water in. The first visit stops the damage getting worse; the assessment and the quote follow once the roof is safe to inspect." },
       // `a` may be a function of the market — the templates resolve it. St. Louis: no metal.
       { q: "What roofing materials do you install?", a: (m) => m?.slug === "st-louis"
           ? "Architectural asphalt shingle on most homes, impact-resistant shingles where hail is the recurring problem, and flat systems for low-slope sections. The specification follows the inspection rather than a default."
@@ -825,7 +827,7 @@ export const MARKET_ROOFING_DEPTH = {
       ]},
       { h: "Spring hail and wind, documented before they are argued about", p: [
         "The storm season that runs April through June drops hail somewhere in the metro most years. Bruised shingles do not leak on day one — they shed granules and fail early instead, which is why fresh damage gets photographed and measured while it is still legible.",
-        "Wind works differently: it creases and lifts tabs along ridges and rakes, and a crease is a break in the seal whether or not anything looks torn from the driveway. We have walked enough roofs in Mason, West Chester and Milford after the same storm to know two streets apart can be two different claims.",
+        "Wind works differently: it creases and lifts tabs along ridges and rakes, and a crease is a break in the seal whether or not anything looks torn from the driveway. We have inspected enough roofs in Mason, West Chester and Milford after the same storm to know two streets apart can be two different claims.",
       ]},
       { h: "Humid summers cook from underneath", p: [
         "A shingle roof over a poorly vented attic runs hot in a humid summer, and heat from below ages a roof as surely as weather from above. Intake at the eaves and exhaust at the ridge get checked as a pair on every inspection — from older housing stock in Hyde Park to newer builds in Blue Ash, blocked soffit vents are the most common finding.",
@@ -999,6 +1001,10 @@ export const heroSeoLine = (m, sKey = null, offersCommercial = false) => {
   const aud = t.commercial ? "business and property owners"
     : offersCommercial ? "homeowners and businesses" : "homeowners";
   const kind = t.commercial ? t.trade : `residential ${t.trade}`;
+  // National heroes (round 68): a fourth frame, distinct from all three market frames. It names
+  // the two-state footprint, never the three cities — a hero that enumerates the markets is a
+  // gate failure by design (it would bid against the market landings' own head terms).
+  if (!m?.slug) return `Professional ${kind} services from Coldstream Exteriors — ${t.scope} for ${aud}, delivered by our own local crews from offices across Ohio and Missouri.`;
   return {
     cincinnati: `Professional ${kind} services in Cincinnati, OH from Coldstream Exteriors — your trusted local ${t.trade} contractors, serving ${aud} throughout Greater Cincinnati with ${t.scope}.`,
     columbus: `Coldstream Exteriors brings ${t.scope} to ${aud} across Columbus and Central Ohio — licensed, insured local crews, and a written quote in hand before any work begins.`,

@@ -19,6 +19,18 @@ const offers = (key) => Boolean(market && servicesFor(market).some((s) => s.key 
 const shown = cards.filter((c) => !(c.requiresService && !offers(c.service)));
 
 const linkFor = (card) => {
+  // SUB-SERVICE REFERENCE (owner ask 2026-09-01: replacement, repair, storm/claims cards must
+  // link out). `sub` is the MARKET spelling of the slug — the one 273 redirect rules depend on —
+  // and `subNational` the national one, following nav.js's key/national split for the same
+  // reason. A `subNational` starting with "/" is an absolute path, for the one case where the
+  // national destination is a standalone page (storm → /storm-damage/). A card with `sub` and
+  // no resolvable destination in context renders as plain text, same as a service ref does.
+  if (card.sub) {
+    const text = card.linkText ?? `See ${card.title.toLowerCase()}`;
+    if (market?.slug) return { href: `/${market.slug}/${id}/${card.sub}/`, text };
+    if (card.subNational) return { href: card.subNational.startsWith("/") ? card.subNational : `/${id}/${card.subNational}/`, text };
+    return null;
+  }
   if (!card.service || !market) return null;
   const target = servicesFor(market).find((s) => s.key === card.service);
   return target ? { href: serviceHref(market, target), text: card.linkText ?? `See ${target.label.toLowerCase()}` } : null;

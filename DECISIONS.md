@@ -3607,3 +3607,36 @@ heroes (3 landings + 12 hubs): per-market frames rather than one city-swapped se
 the competitor's "…solutions" tail dropped (never_use_words). The line reuses the .sub color
 token, so the hero AA gate's measured numbers cover it without re-derivation. National and
 conversion heroes unchanged — no market, no geo claim to make. Zero similarity flags after.
+
+## 75. Round 68 — roof-walking language removed site-wide; hub cards link out; SEO line on every service hero
+
+Three owner instructions (2026-09-01), one round:
+
+**Roof-walking is gone.** 30 phrasings rewritten across services.js, subservices.js,
+national-subservices.js, national.js, process.js, TeamPhoto.astro and eight page templates —
+"walking the roof", "safe to walk", "get on the roof", "standing on the same roof", "climbs
+up", the "On the roof" scrub eyebrow, all of it. Replacement language is inspection language
+("a thorough on-site inspection", "up close"); the satellite-image contrasts stay because the
+point survives the rewrite. Ground-level walking survives on purpose — walking the property,
+elevations, discharge paths, and end-of-job walkthroughs are not roof-walking. The final
+check is an exhaustive regex over every built HTML file: zero matches. Two fixture/comment
+hits ignored (never ship).
+
+**The roofing hub cards link out.** ServiceDetail grew a `sub`/`subNational` reference
+(market spelling vs national spelling, same split nav.js documents), and the Roof
+Replacement, Roof Repair, and Storm and Insurance Claims cards now link to their pages in
+both market and national contexts (storm's national destination is /storm-damage/).
+Commercial/Multi-Family already linked via its service ref; nav and footer already covered
+every other path. Windows has no sub-pages by design — every windows mention already routes
+to the hub, verified by the dead-link gate.
+
+**The hero SEO line reaches every service hero.** A fourth, national frame joins the three
+market frames — it names the Ohio-and-Missouri footprint and never the three cities (the
+no-market-enumeration gate exists precisely there). Now on: home, the national service hubs,
+/storm-damage/, and every sub-service page in both scopes. Deliberately not on: about,
+reviews, gallery, free-estimate, blog, locations — heroes with no trade to make a geo claim
+about. Zero similarity flags after all of it.
+
+**Deploys move to the main staging URL** (netlify --prod on the staging project) on owner
+instruction — no more per-round draft URLs. Production cutover remains the Rambow handoff;
+nothing in this round touches WordPress.

@@ -21,8 +21,8 @@ const { market, heading, body } = Astro.props;
 const title = heading ?? `The ${market.name} crew`;
 const copy =
   body ??
-  `The people who quote your job are the people who do it, and the project manager who walks your ` +
-  `roof on day one is the one you call afterwards. Photo of the ${market.office.city} team coming.`;
+  `The people who quote your job are the people who do it, and the project manager who inspects ` +
+  `your roof on day one is the one you call afterwards. Photo of the ${market.office.city} team coming.`;
 ---
 <section class="teamphoto" aria-labelledby={`team-${market.slug}-h`}>
   <div class="wrap">

@@ -18,6 +18,7 @@
 // same HTML. Personalisation is the visible router below plus an optional client-side geo
 // nudge, neither of which changes what is indexed.
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { heroSeoLine } from "../data/services.js";
 import UtilityBar from "../components/UtilityBar.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import Hero from "../components/Hero.astro";
@@ -113,7 +114,8 @@ const org = organizationNode();
   <Hero
     market={market}
     media={{ poster: "/video/hero-ground-poster.jpg", mp4: "/video/hero-placeholder.mp4", webm: "/video/hero-placeholder.webm" }}
-    video={video} videoModal={true} {...page.hero} sub={heroSub} bullets={heroTrust} />
+    video={video} videoModal={true} {...page.hero} sub={heroSub} bullets={heroTrust}
+    seoLine={heroSeoLine(market, null, true)} />
   <MarketNotice market={market} />
 
   {/* TRUST BAND. page.trust existed in national.js since round 7 and nothing ever rendered it, so

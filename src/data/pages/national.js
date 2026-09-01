@@ -68,7 +68,7 @@ export const national = {
     eyebrow: "Whole-home exterior specialists",
     heading: "Show up, do the work properly, stand behind it",
     body: [
-      "Coldstream Exteriors works across Ohio, Kentucky and Missouri on roofing, siding, windows and gutters. Each market has its own office and its own crew, so the person who walks your roof and writes your quote is on the job when the work happens. Nothing is handed to a subcontractor.",
+      "Coldstream Exteriors works across Ohio, Kentucky and Missouri on roofing, siding, windows and gutters. Each market has its own office and its own crew, so the person who inspects your roof and writes your quote is on the job when the work happens. Nothing is handed to a subcontractor.",
       "Every inspection and every written quote is free and carries no obligation. If a repair is the honest answer rather than a replacement, we will say so — it is a shorter conversation than the one after a replacement you did not need.",
     ],
   },
@@ -104,9 +104,9 @@ export const national = {
     heading: "From your call to a finished job",
     steps: [
       { title: "You call or send the form", body: "A person in your market's office picks up. Tell us what is going on and we will book a time that suits you." },
-      { title: "Someone walks it properly", body: "On the roof or along the elevation, usually within about a day. Photographs of what we find, explained in plain terms." },
+      { title: "Someone inspects it properly", body: "Roof or elevation, up close, usually within about a day. Photographs of what we find, explained in plain terms." },
       { title: "A written quote", body: "Scope, materials and the number, in writing. Free, no obligation, and yours to keep whatever you decide." },
-      { title: "Our crew does the work", body: "The same crew, to the timeline agreed up front. We walk it with you at the end and take the debris and the nails with us." },
+      { title: "Our crew does the work", body: "The same crew, to the timeline agreed up front. We review the finished job with you at the end and take the debris and the nails with us." },
     ],
   },
 
@@ -124,7 +124,7 @@ export const national = {
     heading: "Three local companies, not one national brand",
     body: [
       "Coldstream Exteriors runs as three local businesses, each with its own office, its own team and its own phone number. When you call, you get someone who works in your market and knows what the weather does to houses there.",
-      "We do not subcontract. The person who walks your roof and writes your quote is on the job when the work happens, and is the person you call afterwards if anything is not right.",
+      "We do not subcontract. The person who inspects your roof and writes your quote is on the job when the work happens, and is the person you call afterwards if anything is not right.",
     ],
     points: [
       "Locally owned and operated in each market",
@@ -145,9 +145,9 @@ export const national = {
   roofing: {
     eyebrow: "Roofing",
     heading: "Not sure what your roof needs?",
-    intro: "Most people call us because of a stain on a ceiling or a storm that took shingles off. We come out, get on the roof, and tell you whether it is a repair or a replacement — free, and in writing.",
+    intro: "Most people call us because of a stain on a ceiling or a storm that took shingles off. We come out, inspect it up close, and tell you whether it is a repair or a replacement — free, and in writing.",
     cards: [
-      { title: "Roof Replacement", body: "Full tear-off and installation, sized and priced after someone has walked the roof rather than looked at a satellite image." },
+      { title: "Roof Replacement", body: "Full tear-off and installation, sized and priced after a real inspection rather than a look at a satellite image." },
       { title: "Roof Repair", body: "Leaks, emergency call-outs, storm, hail and wind damage — one repair conversation rather than five separate ones." },
       { title: "Storm and Insurance Claims", body: "We document the damage the way an adjuster needs it documented, then deal with them directly." },
       { title: "Commercial and Multi-Family", body: "Flat, TPO, EPDM and coatings for apartment blocks, HOA properties and commercial buildings." },

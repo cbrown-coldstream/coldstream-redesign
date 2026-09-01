@@ -67,9 +67,9 @@ export const PROCESS = {
 // "How gutters actually goes on" is what that produces, and grammar is not worth a helper.
 export const PROCESS_INTRO = {
   roofing: {
-    eyebrow: "On the roof",
+    eyebrow: "The build",
     heading: "How a roof actually goes on.",
-    intro: "Most people never watch their own roof get replaced. Here is what the crew is doing up there, in the order it happens.",
+    intro: "Most people never watch their own roof get replaced. Here is what the crew is doing, in the order it happens.",
   },
   siding: {
     eyebrow: "On the wall",
