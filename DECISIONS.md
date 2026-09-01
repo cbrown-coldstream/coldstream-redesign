@@ -3558,3 +3558,16 @@ bytes, schema `@graph` and FAQPage byte-identical, similarity worst siding pair 
 19.4% (Columbus/St. Louis — Cincinnati in no flagged pair), all tap targets ≥ 44px measured
 in headless Chrome, no horizontal overflow at 390px, pilot markup appears on exactly one
 page in dist/. All 31 gates green.
+
+## 71. Round 64 — the lead form reverses to one step, five fields
+
+Owner instruction (2026-09-01): "simplify form to name email phone location and service
+across all pages." This REVERSES §round-62-era phase 5's two-step form after one day live on
+staging — written down as a reversal, per the house rule. Gone: the step split and its Next
+button, the optional details textarea, and the ZIP + street-address pair, which fold into a
+single required Location field ("City or ZIP" — enough to route a lead to the right office;
+the exact address belongs to the inspection call). The hidden per-market field stays: it is
+plumbing for the per-market Contractors Cloud endpoints, not a sixth visible field. The form
+renders identically everywhere it appears (hero embeds and both free-estimate pages — one
+component, so "across all pages" was already structural). The CC endpoint script is
+unchanged; the step script left with the steps.

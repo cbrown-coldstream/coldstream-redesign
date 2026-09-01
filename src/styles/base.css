@@ -1326,10 +1326,5 @@ a.rbm-name:hover{color:var(--cs-primary-deep);text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.mprompt{animation:none}}
 .igfeed{background:var(--cs-paper);padding:46px 0;text-align:center;border-top:1px solid var(--cs-line)}
 .igfeed-pending{max-width:560px;margin:14px auto 0;border:2px dashed var(--cs-line);border-radius:13px;padding:20px 24px;color:var(--cs-text-muted)}
-.lead .lstep{border:0;padding:0;margin:0;display:grid;gap:12px}
-.lead .lstep + .lstep{margin-top:6px}
-.lead .lstep-t{font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight-strong);
-  font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--cs-primary-deep);padding:0 0 2px}
-.lead .opt{font-weight:400;color:var(--cs-text-muted);font-size:.82em}
-.lead textarea{font-family:var(--cs-web-body);font-size:1rem;padding:11px 13px;border:1.5px solid var(--cs-ui-field-border);border-radius:9px;width:100%;resize:vertical}
-.lead .lnext{width:100%}
+/* .lstep / .lead textarea / .lnext removed 2026-09-01 with the two-step form — the lead form
+   is one step of five fields again; see EstimateForm.astro for the reversal note. */

@@ -1,15 +1,19 @@
 ---
-// The lead form — TWO STEPS since 2026-08-31 (Rambow audit phase 5): step one is the project
-// (service + details), step two is the person (name, EMAIL REQUIRED, phone, address). Committing
-// to the easy answer first is what lifts completion; the harder personal fields come second.
+// The lead form — ONE STEP of five fields since 2026-09-01: name, email, phone, location,
+// service. THIS REVERSES THE TWO-STEP FORM of 2026-08-31 (Rambow audit phase 5), on the
+// owner's instruction — "simplify form to name email phone location and service across all
+// pages". What left with the second step: the optional details textarea, the ZIP + street
+// address pair (folded into one Location field), the Next button and its script. The
+// completion-lift argument for project-first ordering is recorded in git history if the
+// two-step ever comes back; the counter-argument that won is that five fields on one screen
+// IS the low-friction form, and a step indicator on five fields is ceremony.
 //
-// PROGRESSIVE, NOT DEPENDENT: with JavaScript off both steps render stacked and the form submits
-// exactly as before. With JS, step two hides until "Next".
-//
-// CONTRACTORS CLOUD: three accounts, ONE PER MARKET, endpoints in data/leads.js — null today, so
-// submission falls through to the static /thank-you/ flow unchanged. When the endpoints land,
-// the inline script posts to THIS market's endpoint only; endpoints are never shared across
-// markets (the brief is explicit). The hidden market field travels either way.
+// CONTRACTORS CLOUD: three accounts, ONE PER MARKET, endpoints in data/leads.js — null today,
+// so submission falls through to the static /thank-you/ flow unchanged. When the endpoints
+// land, the inline script posts to THIS market's endpoint only; endpoints are never shared
+// across markets (the brief is explicit). The hidden market field travels either way — it is
+// data plumbing, not one of the five fields: on a market page the site already knows the
+// market, and Location asks the finer question a dispatcher actually needs answered.
 import { CC_ENDPOINTS } from "../data/leads.js";
 const { offer, market = null } = Astro.props;
 const id = "f" + Math.random().toString(36).slice(2, 7);
@@ -21,63 +25,45 @@ const endpoint = market?.slug ? CC_ENDPOINTS[market.slug] ?? null : null;
     <h2>Get Your Free Estimate</h2>
     <p>60 seconds · no obligation · same-day callback</p>
   </div>
-  <form method="post" action="/thank-you/" data-lead2 data-endpoint={endpoint}>
+  <form method="post" action="/thank-you/" data-lead data-endpoint={endpoint}>
     <input type="hidden" name="market" value={market?.slug ?? ""} />
-    <fieldset class="lstep" data-step="1">
-      <legend class="lstep-t">1 · Your project</legend>
+    <div>
+      <label for={`nm-${id}`}>Name</label>
+      <input id={`nm-${id}`} name="name" type="text" autocomplete="name" placeholder="Your name" required />
+    </div>
+    <div>
+      <label for={`em-${id}`}>Email</label>
+      <input id={`em-${id}`} name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
+    </div>
+    <div class="row2">
       <div>
-        <label for={`sv-${id}`}>What do you need?</label>
-        <select id={`sv-${id}`} name="service">
-          <option>Roof replacement</option><option>Roof repair</option>
-          <option>Siding</option><option>Windows</option><option>Gutters</option>
-          <option>Storm / insurance claim</option>
-        </select>
-      </div>
-      <div>
-        <label for={`dt-${id}`}>Anything we should know? <span class="opt">(optional)</span></label>
-        <textarea id={`dt-${id}`} name="details" rows="2" placeholder="Leak over the kitchen, hail last week…"></textarea>
-      </div>
-      <button class="btn lnext" type="button" data-lead-next hidden>Next →</button>
-    </fieldset>
-    <fieldset class="lstep" data-step="2">
-      <legend class="lstep-t">2 · Where to send the quote</legend>
-      <div>
-        <label for={`nm-${id}`}>Name</label>
-        <input id={`nm-${id}`} name="name" type="text" autocomplete="name" placeholder="Your name" required />
+        <label for={`ph-${id}`}>Phone</label>
+        <input id={`ph-${id}`} name="phone" type="tel" autocomplete="tel" placeholder="(___) ___-____" required />
       </div>
       <div>
-        <label for={`em-${id}`}>Email</label>
-        <input id={`em-${id}`} name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
+        {/* One field where ZIP + street address were. City or ZIP is enough to route a lead
+            to the right office; the exact address belongs to the inspection call, not the form. */}
+        <label for={`lc-${id}`}>Location</label>
+        <input id={`lc-${id}`} name="location" type="text" autocomplete="address-level2" placeholder="City or ZIP" required />
       </div>
-      <div class="row2">
-        <div>
-          <label for={`ph-${id}`}>Phone</label>
-          <input id={`ph-${id}`} name="phone" type="tel" autocomplete="tel" placeholder="(___) ___-____" required />
-        </div>
-        <div>
-          <label for={`zp-${id}`}>ZIP</label>
-          <input id={`zp-${id}`} name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="ZIP" required />
-        </div>
-      </div>
-      <div>
-        <label for={`ad-${id}`}>Street address <span class="opt">(optional)</span></label>
-        <input id={`ad-${id}`} name="address" type="text" autocomplete="street-address" placeholder="123 Main St" />
-      </div>
-      <button class="btn" type="submit">Get My Free Estimate →</button>
-    </fieldset>
+    </div>
+    <div>
+      <label for={`sv-${id}`}>Service</label>
+      <select id={`sv-${id}`} name="service">
+        <option>Roof replacement</option><option>Roof repair</option>
+        <option>Siding</option><option>Windows</option><option>Gutters</option>
+        <option>Storm / insurance claim</option>
+      </select>
+    </div>
+    <button class="btn" type="submit">Get My Free Estimate →</button>
     <div class="fine"><b aria-hidden="true">✓</b> Your info is safe. We never sell your data.</div>
   </form>
 </div>
 <script is:inline>
   (function () {
-    document.querySelectorAll("[data-lead2]").forEach(function (f) {
-      var s1 = f.querySelector('[data-step="1"]'), s2 = f.querySelector('[data-step="2"]');
-      var next = f.querySelector("[data-lead-next]");
-      if (!s1 || !s2 || !next) return;
-      next.hidden = false; s2.hidden = true;
-      next.addEventListener("click", function () { s2.hidden = false; next.hidden = true; s2.querySelector("input").focus(); });
-      // Contractors Cloud: only when this market's endpoint is configured. Errors fall back to
-      // the normal form navigation so a lead is never dropped on a failed fetch.
+    // Contractors Cloud: only when this market's endpoint is configured. Errors fall back to
+    // the normal form navigation so a lead is never dropped on a failed fetch.
+    document.querySelectorAll("[data-lead]").forEach(function (f) {
       var ep = f.dataset.endpoint;
       if (ep) f.addEventListener("submit", function (e) {
         e.preventDefault();
