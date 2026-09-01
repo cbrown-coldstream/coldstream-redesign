@@ -140,6 +140,15 @@ export const BADGES = [
     source: "supplied artwork, 2026-08-14 — restored from git 2026-08-19",
   },
   {
+    // ⚠ ARTWORK IS ONE TIER BEHIND THE COPY (2026-09-01). The owner confirmed the current
+    // James Hardie tier is ELITE PREFERRED and the site copy now says so everywhere — but this
+    // supplied 2026-08-14 artwork still reads "Alliance Elite Contractor", and the alt below
+    // DESCRIBES THE IMAGE, so it stays with the artwork, not the copy (an alt that contradicts
+    // its own picture helps nobody). An AI-generated "Elite Preferred" plaque was offered and
+    // declined — same rule as the Owens Corning note above: a certification badge is the
+    // manufacturer's artwork or it is nothing. TO CLOSE THIS OUT: download the official Elite
+    // Preferred badge from the Contractor Alliance portal, replace both files, update alt and
+    // source here, and delete this warning.
     key: "james-hardie",
     alt: "James Hardie Alliance Elite Contractor",
     file: "/badges/james-hardie-elite.webp",

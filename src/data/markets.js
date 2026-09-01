@@ -175,7 +175,7 @@ export const MARKETS = {
     //
     // NOT THE SAME SET AS THE NATIONAL STRIP, deliberately. Malarkey is this market's roofing
     // line and appears nowhere else; James Hardie, Norandex and WinCore are not in this list.
-    // Note that James Hardie stays in this market's `credentials` above — an Alliance Elite
+    // Note that James Hardie stays in this market's `credentials` above — an Elite Preferred
     // CERTIFICATION and a product line we stock are different claims, and only the second one
     // is what this strip is about.
     partners: ["malarkey", "provia", "royal", "owens-corning", "certainteed", "gaf"],    // commercial-roofing REMOVED 2026-08-25 — owner brief: "Commercial and multi are Cincinnati

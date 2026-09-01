@@ -252,7 +252,7 @@ export const SERVICE_CONTENT = {
       },
     },
     sections: [
-      { title: "James Hardie Fiber Cement", body: "The premium option: holds paint far longer than vinyl and stands up to impact. We are an Alliance Elite contractor." },
+      { title: "James Hardie Fiber Cement", body: "The premium option: holds paint far longer than vinyl and stands up to impact. We are an Elite Preferred contractor." },
       { title: "Vinyl Siding", body: "The value option, and a good one when it is installed properly. Most siding complaints trace back to installation, not material." },
       { title: "Siding Repair", body: "Storm damage, rot at the base course, and the sections nobody notices until they are replacing more than they needed to." },
       { title: "Soffit and Fascia", body: "Usually done alongside siding or gutters — it is where water gets in when it is neglected." },

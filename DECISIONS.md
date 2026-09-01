@@ -3571,3 +3571,15 @@ plumbing for the per-market Contractors Cloud endpoints, not a sixth visible fie
 renders identically everywhere it appears (hero embeds and both free-estimate pages — one
 component, so "across all pages" was already structural). The CC endpoint script is
 unchanged; the step script left with the steps.
+
+## 72. Round 65 — the James Hardie tier is Elite Preferred; the artwork is now the laggard
+
+Owner confirmation (2026-09-01): the current Contractor Alliance tier is ELITE PREFERRED.
+Eight copy mentions of "Alliance Elite" updated across services.js, subservices.js and a
+markets.js comment. TWO THINGS DELIBERATELY NOT DONE: (1) an AI-generated "Elite Preferred"
+plaque was offered twice and declined twice — a certification badge is the manufacturer's
+artwork or it is nothing, the same rule that settled the GAF tier; (2) the supplied
+2026-08-14 badge artwork still reads "Alliance Elite", so its alt text stays with the image
+it describes. The badge files are now the one place on the site a tier lags the truth —
+flagged in badges.js with the close-out path: official Elite Preferred artwork from the JH
+portal, then alt + source follow it.

@@ -611,22 +611,22 @@ export const SUBSERVICES = {
       seo: {
         title: (m) => `James Hardie Siding in ${m.cityState}`,
         description: (m) => ({
-          cincinnati: "Hardie fiber cement for Cincinnati's older streets — Alliance Elite installation, profiles that suit pre-war facades. Free inspection: (513) 258-0450.",
+          cincinnati: "Hardie fiber cement for Cincinnati's older streets — Elite Preferred installation, profiles that suit pre-war facades. Free inspection: (513) 258-0450.",
           columbus: "James Hardie siding installed to spec in Columbus — ColorPlus for open-sun subdivisions, board-approved profiles for historic blocks. Free quote.",
           "st-louis": "Fiber cement built for St. Louis heat swings — James Hardie installed with the clearances the warranty demands. Free inspection: (314) 380-8111.",
         }[m.slug]),
       },
       h1: (m) => `James Hardie Fiber Cement Siding in ${m.name}`,
       lead: (m) => ({
-        cincinnati: "The cladding that suits Cincinnati's older housing best, fitted by an Alliance Elite crew.",
+        cincinnati: "The cladding that suits Cincinnati's older housing best, fitted by an Elite Preferred crew.",
         columbus: "Factory-finished fiber cement, installed to Hardie's own specification across central Ohio.",
         "st-louis": "The most dimensionally stable siding you can put on a house that lives through St. Louis summers.",
       }[m.slug]),
       intro: (m, c) => ({
         cincinnati:
-          "Fiber cement earned its place in Cincinnati the honest way: on the older east-side streets where wood clapboard finally gave out and vinyl never looked right. Hardie board carries the deeper profiles and crisp shadow lines a Hyde Park or Wyoming facade wants, holds paint through the valley's freeze-thaw winters, and shrugs off the hail that comes through most springs. We install it as a James Hardie Alliance Elite contractor — the training tier built around the installation details the warranty actually depends on.",
+          "Fiber cement earned its place in Cincinnati the honest way: on the older east-side streets where wood clapboard finally gave out and vinyl never looked right. Hardie board carries the deeper profiles and crisp shadow lines a Hyde Park or Wyoming facade wants, holds paint through the valley's freeze-thaw winters, and shrugs off the hail that comes through most springs. We install it as a James Hardie Elite Preferred contractor — the training tier built around the installation details the warranty actually depends on.",
         columbus:
-          "Two very different Columbus houses keep choosing the same siding. In the newer subdivisions, homeowners replacing failed builder vinyl step up to Hardie for the ColorPlus finish that holds in full open-lot sun. On the historic blocks, review boards approve fiber cement because its profiles read as original from the sidewalk. Both are right, for different reasons — and both depend entirely on installation done to Hardie's specification, which is where our Alliance Elite training earns its keep.",
+          "Two very different Columbus houses keep choosing the same siding. In the newer subdivisions, homeowners replacing failed builder vinyl step up to Hardie for the ColorPlus finish that holds in full open-lot sun. On the historic blocks, review boards approve fiber cement because its profiles read as original from the sidewalk. Both are right, for different reasons — and both depend entirely on installation done to Hardie's specification, which is where our Elite Preferred training earns its keep.",
         "st-louis":
           "Ask what breaks siding in St. Louis and the answer is movement: the swing from August heat to January freeze works every panel, joint and fastener on a wall, year after year. Fiber cement moves less than anything else we hang, which is why it is our first recommendation here more often than in either Ohio market. James Hardie board, installed with the clearances and gaps the manufacturer specifies, is the closest thing to a set-and-forget wall this climate allows.",
       }[m.slug]),
@@ -635,7 +635,7 @@ export const SUBSERVICES = {
           { title: "Profiles for pre-war facades", body: "Deeper laps, wider trim, real shadow lines — the vocabulary a 1920s elevation expects, in a board that will not rot at the base course." },
           { title: "Paint that survives the valley", body: "ColorPlus factory finish holds through humid summers and freeze-thaw winters far longer than site paint on wood ever did here." },
           { title: "Hail takes the test", body: "Spring hail that cracks aged vinyl bounces off fiber cement. On the east side's exposed hilltops, that difference shows up within a few seasons." },
-          { title: "Alliance Elite installation", body: "Fastening, clearances and joint detail per Hardie's spec — the difference between the 30-year wall and the warranty claim." },
+          { title: "Elite Preferred installation", body: "Fastening, clearances and joint detail per Hardie's spec — the difference between the 30-year wall and the warranty claim." },
         ],
         columbus: [
           { title: "ColorPlus against open sun", body: "Subdivision lots with no shade fade site-applied finishes fast. Factory-baked ColorPlus is the answer built for exactly that exposure." },
@@ -654,7 +654,7 @@ export const SUBSERVICES = {
         cincinnati: [
           { q: "Is Hardie worth the premium over vinyl on an older Cincinnati house?", a: "On the pre-war stock, usually yes — the profiles suit the architecture, the board takes the canopy's falling limbs and the spring hail, and repainting cycles run decades apart. On a simple newer elevation the calculus tightens, and we will say so." },
           { q: "Can you match the original wood look on my street?", a: "Closely. Hardie's smooth and cedarmill laps come in widths that sit correctly on older facades, and the trim system reproduces most period details in a board that will not rot. Bring a photo; we will point at the matching profile." },
-          { q: "How does fiber cement handle Cincinnati winters?", a: "It is the winter that makes the case: the board does not become brittle in cold, and with correct clearances it cannot wick meltwater — which is what splits badly installed fiber cement. Installation quality is the whole story, which is why the Alliance Elite training exists." },
+          { q: "How does fiber cement handle Cincinnati winters?", a: "It is the winter that makes the case: the board does not become brittle in cold, and with correct clearances it cannot wick meltwater — which is what splits badly installed fiber cement. Installation quality is the whole story, which is why the Elite Preferred training exists." },
           { q: "ColorPlus or painted on site?", a: "ColorPlus for longevity and consistency; site paint when you need a color the factory palette lacks or an exact match to something existing. We quote both with the honest maintenance difference attached." },
           { q: "What does a Hardie re-side cost here?", a: "More than vinyl up front, less over the decades — the crossover math depends on the house. The written quote after a free inspection itemizes board, trim, and any sheathing repair the tear-off reveals." },
           { q: "Who actually installs it?", a: "Our own trained crews under one project manager from the Milford office — the person who quotes the wall runs the wall." },
