@@ -1,0 +1,97 @@
+---
+// ON-PAGE SECTION NAV — the Cincinnati siding interaction pilot (Bryan's audit readout,
+// 2026-09-01: "walls of text with nowhere for the eye to land"; /cincinnati/siding/ is
+// 46,713 impressions at 23 clicks, so it goes first and alone until the approach is reviewed).
+//
+// WHAT IT IS. A sticky row of anchor links to the page's own sections, with a scroll-spy
+// highlight. Without JS it is exactly what it looks like: a list of same-page links, which
+// work in every browser ever shipped. The script only adds the highlight — it never builds,
+// hides, or moves content, so a script failure costs nothing but the highlight.
+//
+// STICKY MATH. header.site is sticky at top:0 and condenses to a 60px row past 120px of
+// scroll (see base.css "STICKY CONDENSE"). By the time this nav can reach the top of the
+// viewport — it sits below a full hero — the header is always condensed, so top:60px tucks
+// this row exactly under it. scroll-padding-top (below, is:global) keeps anchor jumps from
+// landing content underneath the two pinned rows; the skill data calls unpadded sticky navs
+// out by name, and it is the classic bug of this pattern.
+//
+// THE HIGHLIGHT IS NOT MOTION. Scroll-spy is a color/border change, so it is NOT gated on
+// prefers-reduced-motion — reduced-motion users still deserve to know where they are.
+// Smooth scrolling itself is already handled globally: base.css sets scroll-behavior:smooth
+// and reverts to auto under reduced motion.
+const { items = [] } = Astro.props;
+---
+<nav class="secnav" aria-label="On this page" data-secnav>
+  <div class="wrap">
+    <ul class="secnav-list">
+      {items.map((i) => (
+        <li><a href={i.href}>{i.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<style is:global>
+  /* Only pages that render this component ship this rule. 60px condensed header + 54px nav
+     row + breathing room, so an anchor jump lands the heading below both pinned rows. */
+  html { scroll-padding-top: 128px; }
+</style>
+
+<style>
+  .secnav{position:sticky;top:60px;z-index:40;background:var(--cs-paper);
+    border-bottom:1px solid var(--cs-line)}
+  .secnav .wrap{padding:0 22px}
+  .secnav-list{list-style:none;margin:0;padding:0;display:flex;gap:2px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .secnav-list::-webkit-scrollbar{display:none}
+  /* 54px row: comfortably past the 44px tap floor, and the whole link is the target. */
+  .secnav-list a{display:flex;align-items:center;min-height:54px;padding:0 14px;
+    white-space:nowrap;text-decoration:none;color:var(--cs-text-muted);
+    font-size:.92rem;font-weight:600;letter-spacing:.01em;
+    border-bottom:3px solid transparent;touch-action:manipulation;
+    transition:color .18s ease-out,border-color .18s ease-out}
+  .secnav-list a:hover{color:var(--cs-primary)}
+  /* aria-current carries the scroll-spy state, so the style and the AT announcement can
+     never disagree — there is no separate .active class to drift. */
+  .secnav-list a[aria-current="location"]{color:var(--cs-primary-deep, var(--cs-primary));
+    border-bottom-color:var(--cs-accent)}
+  @media (prefers-reduced-motion:reduce){.secnav-list a{transition:none}}
+</style>
+
+<script is:inline>
+  // Scroll-spy. Additive only — see the component comment. Mirrors the BaseLayout reveal
+  // script's stance: feature-detect and walk away, never leave the page half-armed.
+  (function () {
+    var nav = document.querySelector("[data-secnav]");
+    if (!nav || !("IntersectionObserver" in window)) return;
+    var links = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var list = nav.querySelector(".secnav-list");
+    var byTarget = new Map();
+    var targets = [];
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute("href").slice(1));
+      if (el) { byTarget.set(el, a); targets.push(el); }
+    });
+    var current = null;
+    function activate(link) {
+      if (!link || link === current) return;
+      if (current) current.removeAttribute("aria-current");
+      link.setAttribute("aria-current", "location");
+      current = link;
+      // Keep the active chip in view when the row scrolls horizontally on a phone.
+      // behavior "auto" (instant) on purpose: this fires on every section change and an
+      // animated nudge there would be exactly the ambient motion the site avoids.
+      if (list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: link.parentNode.offsetLeft - 22, behavior: "auto" });
+      }
+    }
+    // The band is a slice of the upper viewport: a section owns the highlight while it
+    // crosses 25–35% from the top, which tracks what the reader is actually reading.
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) activate(byTarget.get(e.target));
+      });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+    targets.forEach(function (t) { io.observe(t); });
+  })();
+</script>

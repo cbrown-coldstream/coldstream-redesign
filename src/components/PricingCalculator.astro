@@ -7,11 +7,13 @@
 // visually), and the moment the config lands the same component becomes the working calculator.
 // Output is ALWAYS a range, never a fixed number — the brief is explicit.
 import { PRICING } from "../data/leads.js";
-const { service, market, showRoofleCta = false } = Astro.props;
+// `id` is an anchor for pages that carry an on-page section nav (the Cincinnati siding
+// interaction pilot); undefined renders no attribute, so every other page is byte-identical.
+const { service, market, showRoofleCta = false, id = undefined } = Astro.props;
 const cfg = PRICING?.services?.[service] ?? null;
 const quoteHref = `/instant-roof-quote/${market?.slug ? `?market=${market.slug}` : ""}`;
 ---
-<section class="pcalc" aria-labelledby="pcalc-h">
+<section id={id} class="pcalc" aria-labelledby="pcalc-h">
   <div class="wrap">
     <div class="shead">
       <span class="eyebrow">Ballpark it</span>

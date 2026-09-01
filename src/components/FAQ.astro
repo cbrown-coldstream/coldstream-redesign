@@ -6,7 +6,9 @@ import { SITE } from "../data/seo.js";
 //
 // On-page text and the FAQPage schema are generated from the SAME array, because Google
 // requires them to match and hand-maintaining two copies is how they drift apart.
-const { eyebrow = "Good to know", heading = "Common questions", items = [] } = Astro.props;
+// `id` is an anchor for pages that carry an on-page section nav; undefined renders nothing.
+// It is an attribute on the section only — the FAQPage schema below does not read it.
+const { eyebrow = "Good to know", heading = "Common questions", items = [], id = undefined } = Astro.props;
 
 // THE FAQ NODE JOINS THE PAGE'S GRAPH, it does not float beside it.
 //
@@ -29,7 +31,7 @@ const schema = {
   })),
 };
 ---
-<section>
+<section id={id}>
   <div class="wrap">
     <div class="shead" data-reveal><span class="eyebrow">{eyebrow}</span><h2>{heading}</h2></div>
     {/* Reuses the existing stagger from base.css — the rows arrive 70ms apart as the section comes

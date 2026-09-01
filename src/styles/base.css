@@ -1134,6 +1134,13 @@ a.rbm-name:hover{color:var(--cs-primary-deep);text-decoration:underline}
    a paragraph running the full width of a phone is the thing that makes copy feel like a wall. */
 .mdepth{background:var(--cs-paper)}
 .mdepth-blocks{display:grid;grid-template-columns:1fr 1fr;gap:30px 44px;margin-top:34px}
+/* DISCLOSURE VARIANT (Cincinnati siding pilot) — the blocks as .q accordions, single column at
+   the FAQ's reading width. The h3 stays a real heading for the document outline but wears the
+   summary's type, because inside a summary it is a control label, not a display heading. */
+.mdepth-disc{max-width:840px;margin:34px auto 0}
+.mdepth-q>summary h3{font:inherit;color:inherit;margin:0}
+.mdepth-q .a p{padding:0 20px 14px;margin:0;color:var(--cs-text-muted);font-size:.98rem;line-height:1.7;max-width:62ch}
+.mdepth-q .a p:last-child{padding-bottom:18px}
 .mdepth-block h3{font-size:1.16rem;font-weight:var(--cs-web-display-weight-strong);margin:0 0 9px}
 .mdepth-block p{margin:0 0 12px;font-size:1rem;line-height:1.72;color:var(--cs-text-muted);max-width:62ch}
 .mdepth-block p:last-child{margin-bottom:0}

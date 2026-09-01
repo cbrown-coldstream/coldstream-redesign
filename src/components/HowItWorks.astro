@@ -7,9 +7,10 @@
 //
 // The steps are the live site's own process, rewritten. Nothing here is a claim — it is a
 // description of what happens, which is the one kind of persuasion that needs no source.
-const { eyebrow = "How it works", heading, steps = [] } = Astro.props;
+// `id` is an anchor for pages that carry an on-page section nav; undefined renders nothing.
+const { eyebrow = "How it works", heading, steps = [], id = undefined } = Astro.props;
 ---
-<section class="how reveal">
+<section id={id} class="how reveal">
   <div class="wrap">
     <div class="shead">
       <span class="eyebrow">{eyebrow}</span>

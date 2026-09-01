@@ -1,0 +1,103 @@
+---
+// MATERIAL TOGGLE — the Cincinnati siding interaction pilot (Bryan's audit readout,
+// 2026-09-01). The Hardie-vs-vinyl decision is the decision on a siding page, and it was
+// two cards in a grid a reader had to cross-compare unaided. This renders the SAME two
+// cards (lifted out of ServiceDetail's card set in the template — the copy moves, it is
+// not duplicated) as a tabbed toggle.
+//
+// PROGRESSIVE, IN THE ARM-THEN-HIDE STYLE THE REVEAL SYSTEM ESTABLISHED (base.css, round
+// on data-reveal): the no-JS document is complete — both panels visible, stacked, each
+// under its own h3, and the tab row carries `hidden`. The script REMOVES hidden from the
+// tabs, ADDS the tab/tabpanel ARIA, and collapses the inactive panel. So with JS off or
+// broken, a crawler and a reader both get every word; nothing on this page is ever
+// JS-injected. All ARIA is script-applied for the same reason — tab roles pointing at a
+// hidden tablist would be a lie in the no-JS document.
+//
+// KEYBOARD, PER THE APG TABS PATTERN: arrow keys move between tabs with automatic
+// activation (the panels are static text — nothing loads, so activation is free), Home/End
+// jump, roving tabindex keeps one tab stop for the row. Tap targets clear 44px.
+const { id, eyebrow, heading, panels = [] } = Astro.props;
+---
+<section id={id} class="mist">
+  <div class="wrap" style="max-width:840px">
+    <div class="shead">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2>{heading}</h2>
+    </div>
+    <div class="mtog" data-mtog>
+      <div class="mtog-tabs" hidden>
+        {panels.map((p, i) => (
+          <button class="mtog-tab" id={`${id}-tab-${i}`} type="button" data-panel={`${id}-panel-${i}`}>{p.tabLabel}</button>
+        ))}
+      </div>
+      {panels.map((p, i) => (
+        <div class="mtog-panel" id={`${id}-panel-${i}`}>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+          {p.href && <a class="mtog-link" href={p.href}>{p.linkText} →</a>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .mtog-tabs{display:flex;gap:8px;border-bottom:1px solid var(--cs-line);margin-bottom:0}
+  .mtog-tab{appearance:none;background:none;border:0;border-bottom:3px solid transparent;
+    min-height:48px;padding:10px 16px;cursor:pointer;touch-action:manipulation;
+    font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight);
+    font-size:1rem;color:var(--cs-text-muted);
+    transition:color .18s ease-out,border-color .18s ease-out}
+  .mtog-tab:hover{color:var(--cs-primary)}
+  .mtog-tab[aria-selected="true"]{color:var(--cs-text);border-bottom-color:var(--cs-accent)}
+  .mtog-panel{background:var(--cs-paper);border:1px solid var(--cs-line);border-top:0;
+    border-radius:0 0 11px 11px;padding:22px 24px}
+  /* No-JS: both panels stack; the first keeps the square top that meets the (hidden) tab
+     row, the rest get their corners and a separating gap back. */
+  .mtog-panel + .mtog-panel{margin-top:14px;border-top:1px solid var(--cs-line);border-radius:11px}
+  .mtog-panel h3{margin:0 0 8px;font-size:1.12rem}
+  .mtog-panel p{margin:0;color:var(--cs-text-muted);line-height:1.7;max-width:62ch}
+  .mtog-link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;
+    font-weight:600;color:var(--cs-primary);text-decoration:none}
+  .mtog-link:hover{text-decoration:underline}
+  @media (prefers-reduced-motion:reduce){.mtog-tab{transition:none}}
+</style>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector("[data-mtog]");
+    if (!root) return;
+    var tabrow = root.querySelector(".mtog-tabs");
+    var tabs = [].slice.call(root.querySelectorAll(".mtog-tab"));
+    var panels = [].slice.call(root.querySelectorAll(".mtog-panel"));
+    if (tabs.length < 2 || tabs.length !== panels.length) return;
+
+    tabrow.setAttribute("role", "tablist");
+    function select(idx, focus) {
+      tabs.forEach(function (t, i) {
+        var on = i === idx;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+      });
+      if (focus) tabs[idx].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.setAttribute("role", "tab");
+      t.setAttribute("aria-controls", t.dataset.panel);
+      panels[i].setAttribute("role", "tabpanel");
+      panels[i].setAttribute("aria-labelledby", t.id);
+      t.addEventListener("click", function () { select(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var to = null;
+        if (e.key === "ArrowRight") to = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") to = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") to = 0;
+        else if (e.key === "End") to = tabs.length - 1;
+        if (to !== null) { e.preventDefault(); select(to, true); }
+      });
+    });
+    tabrow.hidden = false;
+    select(0, false);
+  })();
+</script>

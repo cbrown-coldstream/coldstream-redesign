@@ -3514,3 +3514,47 @@ session shell lost PATH mid-loop — the committed script uses absolute binary p
 
 75 pages verified — 31 checks green: 58 inventory pages + 16 named beyond it, plus 404. The blog block is the only `PENDING` in the 301 map,
 which is what §6 allows.
+
+## 70. Round 63 — interaction pilot on /cincinnati/siding/, one page by design
+
+Bryan's audit read the pages as walls of text with nowhere for the eye to land, and
+/cincinnati/siding/ is the sharpest case: 46,713 impressions, 23 clicks, position 37.3 — the
+most-seen page and the least-clicked. Its copy was just rewritten (§ rounds 59–62 continuation),
+so this round changed presentation only. **One page, gated by a two-condition flag in
+`[market]/[service].astro` (`mSlug === "cincinnati" && sKey === "siding"`); roll-out, if
+approved, is widening that condition, not new code.** Guidance came from the installed
+ui-ux-pro-max skill (`--domain ux`, per the CLAUDE.md scope rules); it recommended nothing
+about color, type or spacing, so nothing brand-adjacent was taken from it.
+
+What was added, and the shape of each:
+
+- **On-page section nav** (`SectionNav.astro`): sticky row of six same-page anchors under the
+  condensed header, scroll-spy highlight via IntersectionObserver carried on `aria-current`
+  so styling and AT state cannot drift. Without JS it is a row of anchor links, which is to
+  say: it still works. `scroll-padding-top` ships with the component so anchor jumps clear
+  the two pinned rows.
+- **Depth blocks as disclosure** (`MarketDepth.astro`, new `disclosure` prop): the five
+  "What Cincinnati walls ask of their siding" blocks render as native `<details>` in the
+  FAQ's existing `.q` idiom — one disclosure language site-wide, not two. First block ships
+  open. Native details for the reasons FAQ.astro already documents; every word stays in the
+  initial HTML.
+- **Hardie-vs-vinyl as tabs** (`MaterialToggle.astro`): the two material cards LEAVE
+  ServiceDetail's grid and become the toggle's panels — copy moved, never duplicated. The
+  no-JS document is complete (both panels stacked, tab row `hidden`); the script removes
+  `hidden`, applies all tab ARIA, and collapses the inactive panel. APG keyboard pattern,
+  automatic activation.
+- **FAQ**: already a native-details accordion with schema generated from the same array —
+  nothing to add. Verified byte-identical FAQPage JSON before and after.
+
+**Deliberately not added:** the audit sketch suggested hover-to-reveal cards for the
+"what's behind old siding" material. That material lives in the depth blocks, which the same
+sketch routes to accordions — a second reveal mechanism on the same content is interaction
+for its own sake, and hover-primary UI fails touch users on the page's majority device. The
+disclosure accordion IS the reveal treatment. Skipped, on the sketch's own "if it reads fine
+as prose, leave it" rule.
+
+Measured: 1,848 → 1,887 visible words (chrome labels only; floor is 1,500), 59,345 → 67,690
+bytes, schema `@graph` and FAQPage byte-identical, similarity worst siding pair unchanged at
+19.4% (Columbus/St. Louis — Cincinnati in no flagged pair), all tap targets ≥ 44px measured
+in headless Chrome, no horizontal overflow at 390px, pilot markup appears on exactly one
+page in dist/. All 31 gates green.

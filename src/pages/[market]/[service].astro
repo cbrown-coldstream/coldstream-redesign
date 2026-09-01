@@ -32,6 +32,8 @@ import { TESTIMONIALS } from "../../data/claims.js";
 import { SERVICE_CONTENT, SERVICE_META, MARKET_ROOFING_DEPTH, MARKET_HUB_DEPTH, localFor } from "../../data/services.js";
 import MarketDepth from "../../components/MarketDepth.astro";
 import PricingCalculator from "../../components/PricingCalculator.astro";
+import SectionNav from "../../components/SectionNav.astro";
+import MaterialToggle from "../../components/MaterialToggle.astro";
 import { MARKET_CONTEXT } from "../../data/subservices.js";
 import { SUBSERVICES } from "../../data/subservices.js";
 import { PROCESS, PROCESS_INTRO } from "../../data/process.js";
@@ -56,6 +58,20 @@ const ctx = MARKET_CONTEXT[mSlug];
 const subs = Object.entries(SUBSERVICES[sKey] ?? {});
 const h1 = svc.h1(market);
 const lead = copyFor(svc.lead, market);
+
+// ── INTERACTION PILOT: CINCINNATI SIDING ONLY (Bryan's audit readout, 2026-09-01) ─────────
+// The page with the worst impressions-to-clicks ratio on the site (46,713 impressions, 23
+// clicks) gets the interaction pass first, and ALONE — the flag stays a two-condition check
+// until the approach is reviewed, then roll-out is widening this condition, not new code.
+// What it changes: an on-page section nav, the depth blocks as disclosure accordions, and
+// the two material cards lifted into a tabbed comparison. Every word stays in the initial
+// HTML; every element works with JS disabled. No copy is added or changed by this flag.
+const interactive = mSlug === "cincinnati" && sKey === "siding";
+// The first two Cincinnati siding cards ARE the material comparison (Hardie, then vinyl —
+// see services.js `local.cincinnati.sections`, order is load-bearing here). They move into
+// MaterialToggle; the remaining cards stay in ServiceDetail's grid. Copy moves, never forks.
+const materialCards = interactive ? local.sections.slice(0, 2) : null;
+const detailCards = interactive ? local.sections.slice(2) : (local?.sections ?? svc.sections);
 
 // THE FOOTAGE IS THE GATE, NOT THE SERVICE LIST. A trade appears here only once there is a real
 // clip of that trade; windows, garage doors and commercial have none, so they get no section
@@ -120,14 +136,43 @@ const serviceSchema = {
 
   <BadgeRow market={market} aboveTheFold={true} />
 
+  {/* Pilot: the landing points on a 1,800-word page. Six anchors, not a table of contents —
+      the sub-nav is for orientation, and past six items it becomes a second thing to read. */}
+  {interactive && (
+    <SectionNav items={[
+      { href: `#${sKey}`, label: "What we do" },
+      { href: "#materials", label: "Hardie vs vinyl" },
+      { href: "#walls", label: "Cincinnati walls" },
+      { href: "#cost", label: "What it costs" },
+      { href: "#process", label: "How a job runs" },
+      { href: "#faq", label: "Questions" },
+    ]} />
+  )}
+
   <ServiceDetail
     id={sKey}
     market={market}
     eyebrow={`What we do`}
     heading={svc.detailHeading?.(market) ?? `${svc.label} services in ${market.name}`}
     intro={svc.detailIntro?.(market) ?? local?.intro}
-    cards={local?.sections ?? svc.sections}
+    cards={detailCards}
   />
+
+  {/* Pilot: the two material cards, re-homed as a comparison. The tab labels and the section
+      heading are the only new visible words on the page. */}
+  {materialCards && (
+    <MaterialToggle
+      id="materials"
+      eyebrow="The material choice"
+      heading="Hardie or vinyl, weighed honestly"
+      panels={[
+        { tabLabel: "James Hardie fiber cement", title: materialCards[0].title, body: materialCards[0].body,
+          href: `/${market.slug}/${sKey}/james-hardie-siding/`, linkText: "Go deeper on James Hardie" },
+        { tabLabel: "Vinyl", title: materialCards[1].title, body: materialCards[1].body,
+          href: `/${market.slug}/${sKey}/vinyl-siding/`, linkText: "Go deeper on vinyl siding" },
+      ]}
+    />
+  )}
 
   {/* THE INSPECTION SECTION, LOCALIZED (owner brief 2026-08-27) — same headings as the national
       roofing page, but each market's copy is its own weather: freeze-thaw for the Ohio Valley,
@@ -138,12 +183,16 @@ const serviceSchema = {
       windows and gutters each carry a market-specific material argument, written from scratch
       per metro so no two markets share a sentence. Roofing keeps its own block above — those
       pages are the audit's quality bar and are deliberately untouched. */}
-  {MARKET_HUB_DEPTH[sKey] && <MarketDepth market={market} depth={MARKET_HUB_DEPTH[sKey][mSlug]} />}
+  {MARKET_HUB_DEPTH[sKey] && (
+    <MarketDepth market={market} depth={MARKET_HUB_DEPTH[sKey][mSlug]}
+      disclosure={interactive} anchor={interactive ? "walls" : undefined} />
+  )}
 
   {/* PRICING CALCULATOR (audit phase 5) — labeled pending card until the owner's multipliers
       land in data/leads.js; roofing adds the instant-quote CTA alongside, per the brief. */}
   {["roofing", "siding", "windows", "gutters"].includes(sKey) && (
-    <PricingCalculator service={sKey} market={market} showRoofleCta={sKey === "roofing"} />
+    <PricingCalculator service={sKey} market={market} showRoofleCta={sKey === "roofing"}
+      id={interactive ? "cost" : undefined} />
   )}
 
   {/* After the detail cards and well below the fold. It says what the words above just described,
@@ -206,6 +255,7 @@ const serviceSchema = {
       eyebrow="What happens next"
       heading={`How a ${svc.label.toLowerCase()} job runs`}
       steps={svc.process}
+      id={interactive ? "process" : undefined}
     />
   )}
 
@@ -223,7 +273,7 @@ const serviceSchema = {
   {/* Same rhythm as the market landing: proof, then the offer band, then the questions. */}
   <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />
   <OfferBand />
-  <FAQ items={(local?.replaceFaq ? local.faq : [...(local?.faq ?? []), ...svc.faq]).map((f) => ({ ...f, a: typeof f.a === "function" ? f.a(market) : f.a }))} />
+  <FAQ id={interactive ? "faq" : undefined} items={(local?.replaceFaq ? local.faq : [...(local?.faq ?? []), ...svc.faq]).map((f) => ({ ...f, a: typeof f.a === "function" ? f.a(market) : f.a }))} />
   <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body="Tell us what you need — we'll take a look and give you an honest number." />
 
   <Fragment slot="chrome-bottom">

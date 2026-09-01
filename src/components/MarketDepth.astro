@@ -29,25 +29,47 @@
 //
 // CLAIMS: nothing here asserts a timeframe, a price, a warranty beyond the approved 25-year
 // workmanship one, a rating or a certification. See claims.js for why.
-const { market, depth } = Astro.props;
+// `disclosure` — the Cincinnati siding interaction pilot (Bryan's audit readout, 2026-09-01).
+// The blocks render as native <details>/<summary> accordions instead of a two-column wall:
+// the same idiom (and the same base.css `.q` styling) as the FAQ, because two disclosure
+// mechanisms on one site is one too many. Native details, NOT a JS accordion, for the same
+// reasons FAQ.astro documents: works with JS off, keyboard-operable for free, reports its own
+// expanded state to assistive tech — and every word stays in the initial HTML, which is the
+// crawler constraint this static site lives by. The first block ships open so the section
+// never reads as an empty list of headlines.
+//
+// `anchor` gives the section an id for on-page section navs; undefined renders no attribute,
+// so pages outside the pilot are byte-identical.
+const { market, depth, disclosure = false, anchor = undefined } = Astro.props;
 const show = depth?.blocks?.length > 0;
 ---
 {show && (
-  <section class="mdepth" aria-labelledby={`mdepth-${market.slug ?? "national"}`}>
+  <section id={anchor} class="mdepth" aria-labelledby={`mdepth-${market.slug ?? "national"}`}>
     <div class="wrap">
       <div class="shead">
         <span class="eyebrow">{depth.eyebrow ?? `Working on ${market.region} homes`}</span>
         <h2 id={`mdepth-${market.slug ?? "national"}`}>{depth.heading}</h2>
         {depth.intro && <p>{depth.intro}</p>}
       </div>
-      <div class="mdepth-blocks" data-reveal="stagger">
-        {depth.blocks.map((b) => (
-          <article class="mdepth-block">
-            <h3>{b.h}</h3>
-            {b.p.map((para) => <p>{para}</p>)}
-          </article>
-        ))}
-      </div>
+      {disclosure ? (
+        <div class="mdepth-disc" data-reveal="stagger">
+          {depth.blocks.map((b, i) => (
+            <details class="q mdepth-q" open={i === 0}>
+              <summary><h3>{b.h}</h3><span class="pm" aria-hidden="true">+</span></summary>
+              <div class="a">{b.p.map((para) => <p>{para}</p>)}</div>
+            </details>
+          ))}
+        </div>
+      ) : (
+        <div class="mdepth-blocks" data-reveal="stagger">
+          {depth.blocks.map((b) => (
+            <article class="mdepth-block">
+              <h3>{b.h}</h3>
+              {b.p.map((para) => <p>{para}</p>)}
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 )}
