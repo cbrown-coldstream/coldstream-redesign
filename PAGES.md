@@ -73,7 +73,7 @@ change to every page in it.
 | `/cincinnati/reviews/` | Reviews | Cincinnati Homeowners, in Their Own Words | 830 | — | noindex |
 | `/cincinnati/roofing/` | Service hub | Your trusted roofing company in Cincinnati | 1976 | 14 | index |
 | `/cincinnati/roofing/flat-roofing/` | Sub-service | Flat Roofing in Cincinnati | 1306 | — | index |
-| `/cincinnati/roofing/insurance-storm-damage/` | Sub-service | Storm Damage and Insurance Claims in Cincinnati | 1371 | 20 | index |
+| `/cincinnati/roofing/insurance-storm-damage/` | Sub-service | Your trusted storm damage and insurance claims partner in Cincinnati | 1374 | 20 | index |
 | `/cincinnati/roofing/roof-repair/` | Sub-service | Roof Repair in Cincinnati | 1470 | 15 | index |
 | `/cincinnati/roofing/roof-replacement/` | Sub-service | Roof Replacement in Cincinnati | 1476 | 3 | index |
 | `/cincinnati/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in Cincinnati | 1266 | — | index |

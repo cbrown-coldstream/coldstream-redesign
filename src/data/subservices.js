@@ -261,7 +261,13 @@ export const SUBSERVICES = {
         title: (m) => `Storm Damage Repair in ${m.cityState}`,
         description: (m) => `Hail and wind damage across ${m.region}, documented the way an adjuster needs it and repaired start to finish. Free inspection. Call ${m.phone}.`,
       },
-      h1: (m) => `Storm Damage and Insurance Claims in ${m.name}`,
+      // Cincinnati H1 set verbatim by the owner (2026-09-01); the title is independent (seo.title
+      // above), so the H1 change moves no <title>. Columbus and St. Louis keep the descriptive
+      // form until the owner words theirs — a copy of Cincinnati's with the city swapped is the
+      // one thing this file must never grow.
+      h1: (m) => m.slug === "cincinnati"
+        ? "Your trusted storm damage and insurance claims partner in Cincinnati"
+        : `Storm Damage and Insurance Claims in ${m.name}`,
       lead: (m) => `Hail and wind damage documented the way an adjuster needs it documented, then handled with them directly.`,
       intro: (m, c) =>
         `Storm damage is often not visible from the ground, and that is the problem with it. Hail bruising takes the granules off a shingle without breaking it, so the roof looks fine from the driveway while its life has been cut short. ${c.weather} We inspect, photograph and document what we find, then deal with your adjuster directly so you are not the one relaying messages between two parties who both do this for a living.`,
