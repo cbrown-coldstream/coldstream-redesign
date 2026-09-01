@@ -26,7 +26,7 @@ change to every page in it.
 | 3 | Market convert | `src/pages/[market]/free-estimate.astro` | 3 / 0 noindex | 0 | 748 |
 | 3 | Gallery | `src/pages/[market]/gallery.astro` | 0 / 3 noindex | 0 | 570 |
 | 3 | Reviews | `src/pages/[market]/reviews.astro` | 0 / 3 noindex | 0 | 809 |
-| 1 | National home | `src/pages/index.astro` | 1 / 0 noindex | 0 | 1950 |
+| 1 | National home | `src/pages/index.astro` | 1 / 0 noindex | 0 | 1956 |
 | 1 | Locations index | `src/pages/[market]/locations/index.astro` | 1 / 0 noindex | 4 | 667 |
 | 1 | Service areas | `src/pages/service-areas.astro` | 1 / 0 noindex | 0 | 733 |
 
@@ -36,7 +36,7 @@ change to every page in it.
 
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
-| `/` | National home | Roofing, siding, window, and gutter experts | 1950 | — | index |
+| `/` | National home | Roofing, siding, window, and gutter experts | 1956 | — | index |
 | `/about-us/` | Standalone | Three metros. Our own crew in each. | 1489 | — | index |
 | `/blog/` | Standalone | Straight Answers About Your Home's Exterior | 416 | — | noindex |
 | `/financing/` | Standalone | Paying for the work over time | 813 | — | noindex |
