@@ -3583,3 +3583,16 @@ artwork or it is nothing, the same rule that settled the GAF tier; (2) the suppl
 it describes. The badge files are now the one place on the site a tier lags the truth —
 flagged in badges.js with the close-out path: official Elite Preferred artwork from the JH
 portal, then alt + source follow it.
+
+## 73. Round 66 — hub hero H1s make the trust claim, in three phrasings on purpose
+
+Owner (2026-09-01): the hub heroes read too vague — "Roofing in Cincinnati" said where but
+never who. All four trades' hub H1s now carry the trust claim, with THE FRAME VARIED BY
+MARKET (Cincinnati "Your trusted…", Columbus "…Columbus homeowners trust", St. Louis
+"St. Louis's trusted…") because one sentence with the city swapped is the template this
+rebuild exists to remove — no 5-word shingle repeats across the set, and the flagged
+similarity pairs all held or improved. Siding's 2026-08-27 owner H1 is superseded by the
+same owner; the material specifics it carried still lead the detail section. Titles moved
+nowhere: windows gained a titleTag freezing its existing title, the other three already had
+one. Commercial roofing and garage doors were left out — different audience, and "your
+trusted roofing company" on the commercial page would collide with the residential hub.

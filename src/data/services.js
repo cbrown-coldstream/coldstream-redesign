@@ -118,7 +118,17 @@ export const SERVICE_CONTENT = {
     // Phase 3 (Rambow audit): "roofing contractors {city}" is the primary query; the bare
     // "Roofing in {city}" title undersold it. H1 unchanged — the page reads fine as it is.
     titleTag: (m) => `Roofing Contractors in ${m.cityState} | Coldstream Exteriors`,
-    h1: (m) => `Roofing in ${m.name}`,
+    // HUB H1s REWRITTEN 2026-09-01 (owner: the hero read too vague — "Roofing in Cincinnati"
+    // said where but never who). Every hub H1 now makes the trust claim, but THE FRAME VARIES
+    // BY MARKET on purpose: one sentence with the city swapped across three markets is the
+    // exact template the consolidation exists to remove, so each market says it its own way
+    // and no 5-word shingle repeats across the set. Titles did not move — every service
+    // carries a titleTag, so the H1 is free to be a hero and the <title> stays a keyword.
+    h1: (m) => ({
+      cincinnati: "Your trusted roofing company in Cincinnati",
+      columbus: "The roofing company Columbus homeowners trust",
+      "st-louis": "St. Louis's trusted roofing company",
+    }[m.slug] ?? `Roofing in ${m.name}`),
     // Market-dependent for the same reason the SERVICES blurb is: "residential and commercial" is
     // a service claim, and St. Louis was ruled to have no commercial roofing.
     // MATERIALS ARE A MARKET FACT (owner brief 2026-08-27): St. Louis runs shingle and low-slope
@@ -164,7 +174,15 @@ export const SERVICE_CONTENT = {
     // HERO SET BY THE OWNER BRIEF (2026-08-27): "Fiber cement and vinyl siding throughout
     // Greater {City}". The h1 no longer fits the derived title (h1 + cityState + brand runs past
     // 60), so `titleTag` overrides it — the template prefers titleTag when a service carries one.
-    h1: (m) => `Fiber cement and vinyl siding throughout Greater ${m.name}`,
+    // H1 SUPERSEDED 2026-09-01, same owner who set it 2026-08-27 ("Fiber cement and vinyl
+    // siding throughout Greater {City}") — the trust-forward hub H1 pass reached siding too.
+    // Market-varied frame, not a city swap; see the roofing h1 note. The material specifics
+    // the old H1 carried still open the page: they lead the detail heading and intro.
+    h1: (m) => ({
+      cincinnati: "Your trusted siding company in Cincinnati",
+      columbus: "The siding company Columbus homeowners trust",
+      "st-louis": "St. Louis's trusted siding company",
+    }[m.slug] ?? `Siding in ${m.name}`),
     titleTag: (m) => `Siding Contractors in ${m.cityState} | Coldstream Exteriors`,
     // THE DETAIL SECTION, ALSO FROM THE BRIEF — heading and both paragraphs verbatim. The intro
     // is an array: ServiceDetail renders one <p> per entry.
@@ -276,7 +294,14 @@ export const SERVICE_CONTENT = {
   },
   windows: {
     label: "Windows",
-    h1: (m) => `Replacement Windows in ${m.name}`,
+    // titleTag added 2026-09-01 alongside the H1 rewrite: windows was the one hub whose title
+    // derived from its H1, so this freezes the title at exactly what it already was.
+    titleTag: (m) => `Replacement Windows in ${m.cityState} | Coldstream Exteriors`,
+    h1: (m) => ({
+      cincinnati: "Your trusted window company in Cincinnati",
+      columbus: "The window company Columbus homeowners trust",
+      "st-louis": "St. Louis's trusted window company",
+    }[m.slug] ?? `Replacement Windows in ${m.name}`),
     // Rewritten per market 2026-08-31 (audit continuation): heading, intro, sections, FAQ and
     // depth are each written from scratch per metro — no shared sentence between versions.
     detailHeading: (m) => ({
@@ -384,7 +409,11 @@ export const SERVICE_CONTENT = {
   gutters: {
     label: "Gutters",
     titleTag: (m) => `Gutter Installation in ${m.cityState} | Coldstream Exteriors`,
-    h1: (m) => `Gutters in ${m.name}`,
+    h1: (m) => ({
+      cincinnati: "Your trusted gutter company in Cincinnati",
+      columbus: "The gutter company Columbus homeowners trust",
+      "st-louis": "St. Louis's trusted gutter company",
+    }[m.slug] ?? `Gutters in ${m.name}`),
     detailHeading: (m) => ({
       cincinnati: "Moving water off a hillside house",
       columbus: "Gutters that keep pace with a flat-lot downpour",
