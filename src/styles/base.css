@@ -130,6 +130,39 @@ img{max-width:100%;display:block}
 .util select.is-chosen{border-color:var(--cs-accent)}
 .util select option{color:var(--cs-text)}
 
+/* ── UNCHOSEN GETS THE ATTENTION, CHOSEN GETS THE CALM (2026-09-01) ─────────────────────────
+   The ask: make "Select Your Location" more noticeable. The discipline: attention is only
+   OWED while the site does not know where the visitor is — the moment a market is chosen the
+   pill goes quiet, so the emphasis can afford to be strong without becoming wallpaper.
+
+   Three layers, in escalating order of motion, all scoped to :not(.is-chosen):
+   1. STANDING (static, and the whole treatment under reduced motion): accent border and a
+      warmed text color. MEASURED, NOT BORROWED: the 86% accent-black mix .band .btn uses is
+      3.55:1 on paper — it fails AA for text this size (a pre-existing issue on that button,
+      recorded here, not fixed here). This pill uses the 62% mix, which measures 6.14:1 on
+      paper. NOT a filled orange pill: the header's
+      "Get Free Estimate" is the accent button, and two orange buttons in the same viewport
+      would split the site's one primary action.
+   2. ARRIVAL (finite): three soft accent halo pulses over ~4s, starting after the page has
+      settled. Three and done — the skill data and common sense agree that infinite attention
+      animation stops being attention and starts being noise. Under prefers-reduced-motion the
+      global animation kill removes this and layer 1 carries the job alone.
+   3. INVITE (hover): the map pin hops once. background-position animates the pin only — the
+      chevron's position is restated so it stays put. Decoration on a pointer affordance;
+      touch users already have layers 1 and 2. */
+.util select:not(.is-chosen){
+  border-color:var(--cs-accent);
+  color:color-mix(in srgb, var(--cs-accent) 62%, black);
+  animation:mkt-halo 1.35s ease-out 3;animation-delay:.8s}
+.util select:not(.is-chosen):hover{animation:mkt-pin-hop .45s ease-out 1;border-color:var(--cs-accent)}
+@keyframes mkt-halo{
+  0%,100%{box-shadow:0 1px 4px rgba(0,0,0,.18),0 0 0 0 color-mix(in srgb, var(--cs-accent) 55%, transparent)}
+  45%{box-shadow:0 1px 4px rgba(0,0,0,.18),0 0 0 9px color-mix(in srgb, var(--cs-accent) 0%, transparent)}}
+@keyframes mkt-pin-hop{
+  0%,100%{background-position:right 10px center,left 9px center}
+  40%{background-position:right 10px center,left 9px top 4px}
+  70%{background-position:right 10px center,left 9px top 9px}}
+
 /* THE PHONE IS THE ACTION ON THIS BAR. It was an <a> already but read as a statement of fact —
    no glyph, no hover, no focus ring, target under 44px. The label in front of it ("Call", or the
    market name once one is chosen) is what turns a number into an instruction. */
