@@ -12,7 +12,10 @@
 // their claims in data, not here.
 const { id, eyebrow = "Our work", heading, intro = null, items = [], pending = 0 } = Astro.props;
 const src = (p, ext) => `/photos/${p.dir}/${p.base}.${ext}`;
-const show = items.length > 0 && Boolean(id);
+// items OR pending: a section of only labeled pending cards is a legitimate state (owner ask
+// 2026-09-02, national roofing) — the §59/§60 rule is placeholders are labeled or absent, and
+// this is the labeled kind. It rotates like the real thing so the layout is reviewable.
+const show = (items.length > 0 || pending > 0) && Boolean(id);
 const speed = Math.max(30, (items.length + pending) * 9);
 ---
 {show && (

@@ -14,7 +14,7 @@ export const stLouis = {
   hero: {
     eyebrow: "Greater St. Louis Roofing and Exteriors",
     headline: "Roofing, Siding and Exteriors Across Greater St. Louis",
-    sub: "One project manager runs your job from the first walk-through to the last nail — the same person, start to finish, not a salesperson who hands you off after you sign. Free estimates from our Geyer Road office and industry-leading warranties.",
+    sub: "One project manager runs your job from the first inspection to the last nail — the same person, start to finish, not a salesperson who hands you off after you sign. Free estimates from our Geyer Road office and industry-leading warranties.",
     // Market-scoped CTA — see Hero.astro. Edited here, not in the component.
     cta: "Get my free St. Louis estimate →",
   },

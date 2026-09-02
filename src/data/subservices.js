@@ -744,7 +744,7 @@ export const SUBSERVICES = {
             ]},
             { h: "The honest ledger", p: [
               "The premium is real: heavier board, slower installation, silica-controlled cutting, trim system priced like the durable good it is. The return is a wall whose maintenance calendar has almost nothing on it. On a house you intend to keep, that ledger usually closes; on a flip, it rarely does — and we will tell you which quote you are holding.",
-              "The terms around the premium stay the same as every Coldstream job: free inspection, a written itemized quote, and no payments until the wall is finished and walked with you.",
+              "The terms around the premium stay the same as every Coldstream job: free inspection, a written itemized quote, and no payments until the wall is finished and reviewed with you.",
             ]},
           ],
         },

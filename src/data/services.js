@@ -154,7 +154,7 @@ export const SERVICE_CONTENT = {
       { title: "Free inspection", body: "A thorough inspection — we photograph what we find and check the decking, flashing and ventilation — not a satellite image of it." },
       { title: "Written scope and quote", body: "Materials, tear-off, ventilation and the number, in writing before anything is ordered." },
       { title: "Tear-off and installation", body: "Our own crew, on the day we said. Most homes are stripped and re-covered inside one day." },
-      { title: "Clean-up and walkthrough", body: "A magnet run over the whole property for nails, a walk of the job with you, and nothing due until it is finished." },
+      { title: "Clean-up and final review", body: "A magnet run over the whole property for nails, a review of the finished job with you, and nothing due until it is done." },
     ],
     faq: [
       { q: "Do I need a full replacement or a repair?", a: "That is what the free inspection answers. Age, the state of the decking and how widespread the damage is decide it — we will tell you when a repair is the honest answer." },
@@ -891,12 +891,13 @@ export const NATIONAL_DEPTH = {
         "What is under the old shingles cannot be known from the ground or a satellite photo. Soft decking found on tear-off gets replaced before anything new goes down — which is why the quote is written after a thorough inspection, and why it holds unless the scope itself changes.",
       ]},
       { h: "Repair or replace — how the call actually gets made", p: [
-        "Three things decide it: the age of the shingles, the state of the decking, and how widespread the damage is. A ten-year-old roof with one lifted valley is a repair; a twenty-year-old roof leaking in three places is a replacement being paid for in installments.",
-        "The inspection settles it, and we will say when a repair is the honest answer — a roof with years left in it should get them.",
+        "Three things decide it: how old the shingles are, what shape the decking is in, and how much of the roof is affected.",
+        "The short version: damage in one or two spots on a newer roof is a repair. Damage in many places on an older roof is a replacement — patching it at that point is just paying for a new roof in installments. Roughly: three trouble spots, repair it; ten, replace it.",
+        "The free inspection settles it either way, and we will say when a repair is the honest answer — a roof with years left in it should get them.",
       ]},
       { h: "What a replacement includes", p: [
         "Full tear-off to the deck — never an overlay, which hides the decking and voids most shingle warranties. Then ice-and-water membrane at the eaves and valleys, synthetic underlayment, new flashing throughout, ridge ventilation, and the shingle system installed as the manufacturer specifies.",
-        "Cleanup is part of the job: magnet runs for nails, and a walk of the finished work with you before the crew leaves.",
+        "Cleanup is part of the job: magnet runs for nails, and a review of the finished work with you before the crew leaves.",
       ]},
       { h: "How the job runs", p: [
         "A project manager carries out a thorough inspection and writes the quote. Materials arrive ahead of the crew, most homes are finished in a single day, and weather moves the schedule rather than the standard — we tell you when it does.",

@@ -55,6 +55,10 @@ const endpoint = market?.slug ? CC_ENDPOINTS[market.slug] ?? null : null;
         <option>Storm / insurance claim</option>
       </select>
     </div>
+    <div>
+      <label for={`dt-${id}`}>Anything additional <span class="opt">(optional)</span></label>
+      <textarea id={`dt-${id}`} name="details" rows="2" placeholder="Leak over the kitchen, hail last week…"></textarea>
+    </div>
     <button class="btn" type="submit">Get My Free Estimate →</button>
     <div class="fine"><b aria-hidden="true">✓</b> Your info is safe. We never sell your data.</div>
   </form>

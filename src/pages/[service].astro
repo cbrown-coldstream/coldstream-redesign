@@ -126,7 +126,7 @@ const ROOFING_SERVICES = [
 const h1 = {
   roofing: "Roof replacement, repair, and storm restoration",
   siding: "James Hardie fiber cement and vinyl siding installation",
-  windows: "Full-frame and insert window replacement",
+  windows: "Your local trusted window replacement company",
   gutters: "Seamless gutter installation, guards, and repair",
   "commercial-roofing": "Commercial and multi-family roofing",
 }[service];
@@ -192,8 +192,23 @@ const scrubIntro = PROCESS_INTRO[service] ?? {};
     heading={`What a ${svc.label.toLowerCase()} job covers`}
     headingTpl={service === "siding" ? "What a full siding replacement does for a {City} home" : null}
     intro={INTRO[service]}
-    cards={svc.sections}
+    cards={service === "roofing" ? [] : svc.sections}
   />
+
+  {/* The roofing cards left on owner instruction (2026-09-02) — replacement/repair/storm/
+      commercial remain linked from the nav dropdown and every market hub. In their place: the
+      rotating strip, pending-only until consented roofing photos exist (projects.js has none —
+      the labeled-placeholder rule, not an oversight). Swap `pending` for real items when the
+      Contractors Cloud consent pull lands. */}
+  {service === "roofing" && (
+    <ProjectShowcase
+      id="roofing-homes"
+      heading="Roofs we've replaced"
+      intro="Real Coldstream projects — photos arriving from completed jobs, never stock."
+      items={[]}
+      pending={4}
+    />
+  )}
 
 
   {/* Roofing only: the ported live-service grid. Same degrade rules as the What We Do cards —

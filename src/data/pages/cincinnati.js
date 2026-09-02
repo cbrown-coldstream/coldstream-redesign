@@ -37,7 +37,7 @@ export const cincinnati = {
   hero: {
     eyebrow: "Cincinnati's Trusted Roofing Contractors",
     headline: "Roofing, Siding, Window & Gutter Services in Cincinnati",
-    sub: "One project manager runs your job from the first walk-through to the last nail — the same person, start to finish, not a salesperson who hands you off after you sign. Free estimates, honest pricing, and industry-leading warranties.",
+    sub: "One project manager runs your job from the first inspection to the last nail — the same person, start to finish, not a salesperson who hands you off after you sign. Free estimates, honest pricing, and industry-leading warranties.",
     // Market-scoped CTA — see Hero.astro. Edited here, not in the component.
     cta: "Get my free Cincinnati estimate →",
   },

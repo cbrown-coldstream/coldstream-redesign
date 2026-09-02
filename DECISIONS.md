@@ -3684,3 +3684,27 @@ Preferred" is the retired program's name. The site now carries the owner's instr
 badge and copy consistently; whether that tier is the current one is a question only the
 owner's portal or JH rep can answer, and the badges.js comment records exactly what flips if
 the answer is Alliance Elite.
+
+## 79. Round 72 — form details field returns, roofing cards give way to the pending strip, hero subs grow
+
+Five owner asks (2026-09-02), one round:
+· **"Anything additional (optional)"** — the free-text field returns to the lead form on all
+  74 pages, after Service. The field is back; the two-step form is not (§71 stands).
+· **National /roofing/: cards out, rotating strip in.** The four "What a roofing job covers"
+  cards (replacement / repair / storm / commercial) are removed; the nav dropdown and every
+  market hub still link all four destinations, so nothing orphaned. In their place:
+  ProjectShowcase in pending-only mode — the component now renders with zero real items,
+  because a labeled rotating placeholder is the §59/§60 rule made visible, and it swaps to
+  real photos the day the Contractors Cloud consent pull lands.
+· **National windows H1** — "Your local trusted window replacement company", owner's wording,
+  superseding round 69's offer line for that one page.
+· **Hero sub text 1.12rem → 1.26rem** (with the hseo line to .98rem); size only, same color
+  token, so the hero AA measurements keep holding.
+· **Repair-or-replace rewritten for clarity** with the owner's rule of thumb made concrete:
+  "Roughly: three trouble spots, repair it; ten, replace it" — framed as roughly, because a
+  hard threshold nobody inspects by would be a promise the inspection exists to replace.
+· **The walking sweep went further on re-instruction**: every "walkthrough"/"walk-through"
+  and "walk of the finished work/job" is now inspection/review language too, including the
+  three market landing subs and the reviews-page FAQs. Exhaustive regex over built HTML: zero
+  matches. Survivors, deliberately: "walk you through the options" (figurative), "walk the
+  property"/"walk of every elevation" (ground), "costs climbing" (figurative).
