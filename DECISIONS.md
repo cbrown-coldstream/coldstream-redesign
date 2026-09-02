@@ -3655,3 +3655,15 @@ ranches). Cincinnati's "Your trusted…" set and its storm page are untouched, a
 The St. Louis landing and the national commercial hub were already offer statements and
 stand. Every affected page's <title> is written independently, so nothing moved in search
 titles; zero similarity flags.
+
+## 77. Round 70 — the James Hardie badge slot carries the current logo, and no tier
+
+Owner (2026-09-02): replace the gold "Elite Preferred" plaque image globally with the current
+James Hardie logo. The plaque was never on the site — it was AI-generated and declined three
+times (§72) — so "globally" resolves to the one place JH tier artwork shipped: the badge row's
+2026-08-14 "Alliance Elite" badge, which §72 had flagged as a tier behind the confirmed Elite
+Preferred. It is replaced by the current green-roundel corporate logo (same sourced asset as
+the partner strip), alt "James Hardie", asserting partnership and no tier at all — asserting
+less was the only honest option on the table. The old badge files stay unreferenced in
+/badges/; the official Elite Preferred badge from the Contractor Alliance portal takes this
+slot back the day it arrives.

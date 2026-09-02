@@ -140,22 +140,23 @@ export const BADGES = [
     source: "supplied artwork, 2026-08-14 — restored from git 2026-08-19",
   },
   {
-    // ⚠ ARTWORK IS ONE TIER BEHIND THE COPY (2026-09-01). The owner confirmed the current
-    // James Hardie tier is ELITE PREFERRED and the site copy now says so everywhere — but this
-    // supplied 2026-08-14 artwork still reads "Alliance Elite Contractor", and the alt below
-    // DESCRIBES THE IMAGE, so it stays with the artwork, not the copy (an alt that contradicts
-    // its own picture helps nobody). An AI-generated "Elite Preferred" plaque was offered and
-    // declined — same rule as the Owens Corning note above: a certification badge is the
-    // manufacturer's artwork or it is nothing. TO CLOSE THIS OUT: download the official Elite
-    // Preferred badge from the Contractor Alliance portal, replace both files, update alt and
-    // source here, and delete this warning.
+    // THE CURRENT CORPORATE LOGO, NOT A TIER BADGE (owner instruction 2026-09-02: "replace
+    // this image globally with the james hardie current logo"). The 2026-08-14 supplied
+    // "Alliance Elite" badge was a tier behind the confirmed ELITE PREFERRED tier (§72), and
+    // the offered replacement plaque was AI-generated and declined three times — so the badge
+    // slot now carries the plain current logo, which asserts partnership and no tier at all.
+    // Asserting less was the only honest option available. Same asset as the partner strip
+    // (pulled from the live site, where it is the current green-roundel mark). The old badge
+    // files stay in /badges/ unreferenced — genuine supplied artwork is not deleted. WHEN the
+    // official Elite Preferred badge arrives from the Contractor Alliance portal, it replaces
+    // this file pair and the alt gains the tier back.
     key: "james-hardie",
-    alt: "James Hardie Alliance Elite Contractor",
-    file: "/badges/james-hardie-elite.webp",
-    fallback: "/badges/james-hardie-elite.png",
-    w: 592, h: 488,
+    alt: "James Hardie",
+    file: "/badges/james-hardie-logo.webp",
+    fallback: "/badges/james-hardie-logo.png",
+    w: 768, h: 147,
     href: null,
-    source: "supplied artwork, 2026-08-14 — png and webp now match, see header",
+    source: "https://coldstreamexteriors.com/wp-content/uploads/2025/11/hardie-1-768x147-6917138b6fe77-1.webp — same origin as partners.js",
   },
   {
     key: "gaf",
