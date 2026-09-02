@@ -154,10 +154,14 @@ export const BADGES = [
     // slot and the site copy reverts with it. One question to the JH rep settles it.
     key: "james-hardie",
     alt: "James Hardie Elite Preferred Contractor Alliance",
-    file: "/badges/james-hardie-elite-preferred.png",
+    // .jpg, not .png: the artwork is an opaque rectangular plate, and the first copy (an 8-bit
+    // paletted 2021 WordPress upload) dithered the gold gradient into visible grain. This is the
+    // same official artwork from a clean 16-bit source, re-encoded q90 — 62KB against the clean
+    // source's 680KB, with no dither. Owner called the grain (2026-09-02); this is the fix.
+    file: "/badges/james-hardie-elite-preferred.jpg",
     w: 600, h: 235,
     href: null,
-    source: "https://m-mcorp.com/wp-content/uploads/2021/04/elite-preferred-2-1.png — official legacy-program badge as displayed by an Elite Preferred member; verified against the AI copy it was imitating",
+    source: "https://dabella.us/wp-content/uploads/2023/10/elite-preferred.png — official badge as displayed by an Elite Preferred member (clean encode); same artwork first sourced from m-mcorp.com",
   },
   {
     key: "gaf",
