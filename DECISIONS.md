@@ -3667,3 +3667,20 @@ the partner strip), alt "James Hardie", asserting partnership and no tier at all
 less was the only honest option on the table. The old badge files stay unreferenced in
 /badges/; the official Elite Preferred badge from the Contractor Alliance portal takes this
 slot back the day it arrives.
+
+## 78. Round 71 — the genuine Elite Preferred badge ships, and the tier question reopens
+
+Owner (2026-09-02): find the James Hardie Elite Preferred badge online and use it. Found and
+shipped: the official gold "ELITE PREFERRED™ / CONTRACTOR ALLIANCE" badge — real James Hardie
+artwork from the program era, sourced from an Elite Preferred member's site, and visibly the
+image the four-times-declined AI plaque was recreating. It replaces round 70's plain-logo
+stopgap in the badge row.
+
+FOUND WHILE SOURCING IT, and this reopens §72: jameshardie.com/alliance today runs tiers
+Select / Preferred / ELITE, and JH's current Elite badge (fetched from their own CDN) is
+pixel-identical to the "Alliance Elite" shield Coldstream supplied on 2026-08-14. So the
+supplied badge was never outdated — it is the CURRENT program's top-tier badge, and "Elite
+Preferred" is the retired program's name. The site now carries the owner's instructed tier in
+badge and copy consistently; whether that tier is the current one is a question only the
+owner's portal or JH rep can answer, and the badges.js comment records exactly what flips if
+the answer is Alliance Elite.

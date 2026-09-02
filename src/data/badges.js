@@ -140,23 +140,24 @@ export const BADGES = [
     source: "supplied artwork, 2026-08-14 — restored from git 2026-08-19",
   },
   {
-    // THE CURRENT CORPORATE LOGO, NOT A TIER BADGE (owner instruction 2026-09-02: "replace
-    // this image globally with the james hardie current logo"). The 2026-08-14 supplied
-    // "Alliance Elite" badge was a tier behind the confirmed ELITE PREFERRED tier (§72), and
-    // the offered replacement plaque was AI-generated and declined three times — so the badge
-    // slot now carries the plain current logo, which asserts partnership and no tier at all.
-    // Asserting less was the only honest option available. Same asset as the partner strip
-    // (pulled from the live site, where it is the current green-roundel mark). The old badge
-    // files stay in /badges/ unreferenced — genuine supplied artwork is not deleted. WHEN the
-    // official Elite Preferred badge arrives from the Contractor Alliance portal, it replaces
-    // this file pair and the alt gains the tier back.
+    // THE OFFICIAL ELITE PREFERRED BADGE (owner instruction 2026-09-02: find it and use it).
+    // GENUINE James Hardie artwork — gold plate, "ELITE PREFERRED™ / CONTRACTOR ALLIANCE" —
+    // from the Contractor Alliance program era; the AI-generated recreation offered four times
+    // was declined for good and this is the real thing it was imitating.
+    //
+    // ⚠ KNOWN TIER-NAMING CONFLICT, RECORDED THE DAY IT WAS FOUND. jameshardie.com/alliance
+    // (fetched 2026-09-02) runs tiers Select / Preferred / ELITE, and its current Elite badge
+    // is pixel-identical to the "Alliance Elite" shield Coldstream itself supplied 2026-08-14
+    // (still in /badges/, unreferenced). "Elite Preferred" is the RETIRED program's top tier.
+    // The owner holds an Elite Preferred certificate and instructed this badge; if the current
+    // portal shows the Alliance Elite shield instead, the supplied artwork goes back in this
+    // slot and the site copy reverts with it. One question to the JH rep settles it.
     key: "james-hardie",
-    alt: "James Hardie",
-    file: "/badges/james-hardie-logo.webp",
-    fallback: "/badges/james-hardie-logo.png",
-    w: 768, h: 147,
+    alt: "James Hardie Elite Preferred Contractor Alliance",
+    file: "/badges/james-hardie-elite-preferred.png",
+    w: 600, h: 235,
     href: null,
-    source: "https://coldstreamexteriors.com/wp-content/uploads/2025/11/hardie-1-768x147-6917138b6fe77-1.webp — same origin as partners.js",
+    source: "https://m-mcorp.com/wp-content/uploads/2021/04/elite-preferred-2-1.png — official legacy-program badge as displayed by an Elite Preferred member; verified against the AI copy it was imitating",
   },
   {
     key: "gaf",
