@@ -1,6 +1,6 @@
 # Coldstream Exteriors — static site handoff
 
-Build of 2026-08-11. **160 pages · 464 redirect rules.**
+Build of 2026-09-09. **160 pages · 464 redirect rules.**
 
 This is a complete static site: plain HTML with a real heading structure, no client
 framework, no server runtime, no build step on your side. It is designed to be served by
@@ -10,7 +10,7 @@ the existing host exactly as it is.
 
 | File | What it is |
 |---|---|
-| `coldstream-site-2026-08-11.zip` | The site. Unzip to the web root. Directory-per-URL, so `/cincinnati/` is `cincinnati/index.html`. |
+| `coldstream-site-2026-09-09.zip` | The site. Unzip to the web root. Directory-per-URL, so `/cincinnati/` is `cincinnati/index.html`. |
 | `htaccess.txt` | The 301 map as an Apache fragment. **Read the placement note at the top of the file.** |
 | `MANIFEST.md` | This file. |
 

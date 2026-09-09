@@ -109,7 +109,6 @@ Company-wide number: (844) 426-8222
 - [https://coldstreamexteriors.com/cincinnati/locations/ross/](https://coldstreamexteriors.com/cincinnati/locations/ross/) — locations · ross in Cincinnati.
 - [https://coldstreamexteriors.com/cincinnati/locations/silverton/](https://coldstreamexteriors.com/cincinnati/locations/silverton/) — locations · silverton in Cincinnati.
 - [https://coldstreamexteriors.com/cincinnati/locations/west-chester/](https://coldstreamexteriors.com/cincinnati/locations/west-chester/) — locations · west chester in Cincinnati.
-- [https://coldstreamexteriors.com/cincinnati/gallery/](https://coldstreamexteriors.com/cincinnati/gallery/) — gallery in Cincinnati.
 
 ### Columbus
 - [https://coldstreamexteriors.com/columbus/](https://coldstreamexteriors.com/columbus/) — Columbus — every trade, the local office and the towns covered.
@@ -154,8 +153,6 @@ Company-wide number: (844) 426-8222
 - [https://coldstreamexteriors.com/columbus/locations/westerville/](https://coldstreamexteriors.com/columbus/locations/westerville/) — locations · westerville in Columbus.
 - [https://coldstreamexteriors.com/columbus/locations/whitehall/](https://coldstreamexteriors.com/columbus/locations/whitehall/) — locations · whitehall in Columbus.
 - [https://coldstreamexteriors.com/columbus/locations/worthington/](https://coldstreamexteriors.com/columbus/locations/worthington/) — locations · worthington in Columbus.
-- [https://coldstreamexteriors.com/columbus/gallery/](https://coldstreamexteriors.com/columbus/gallery/) — gallery in Columbus.
-- [https://coldstreamexteriors.com/columbus/reviews/](https://coldstreamexteriors.com/columbus/reviews/) — reviews in Columbus.
 
 ### St. Louis
 - [https://coldstreamexteriors.com/st-louis/](https://coldstreamexteriors.com/st-louis/) — St. Louis — every trade, the local office and the towns covered.
@@ -202,7 +199,6 @@ Company-wide number: (844) 426-8222
 - [https://coldstreamexteriors.com/st-louis/locations/town-and-country/](https://coldstreamexteriors.com/st-louis/locations/town-and-country/) — locations · town and country in St. Louis.
 - [https://coldstreamexteriors.com/st-louis/locations/valley-park/](https://coldstreamexteriors.com/st-louis/locations/valley-park/) — locations · valley park in St. Louis.
 - [https://coldstreamexteriors.com/st-louis/locations/webster-groves/](https://coldstreamexteriors.com/st-louis/locations/webster-groves/) — locations · webster groves in St. Louis.
-- [https://coldstreamexteriors.com/st-louis/gallery/](https://coldstreamexteriors.com/st-louis/gallery/) — gallery in St. Louis.
 
 ## Notes for anyone quoting this site
 
@@ -213,5 +209,5 @@ Company-wide number: (844) 426-8222
 - The gallery and review pages are intentionally empty pending verified photographs and
   reviews. An empty page here means no data, not a failed fetch.
 
-Last content change: 2026-09-02T17:23:30-04:00
+Last content change: 2026-09-09T14:48:14-04:00
 Sitemap: https://coldstreamexteriors.com/sitemap.xml

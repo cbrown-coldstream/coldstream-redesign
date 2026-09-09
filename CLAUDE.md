@@ -26,6 +26,11 @@ which is what stops GPTBot, ClaudeBot and PerplexityBot READING it. The header a
 enough; see DECISIONS §50. Neither is a lock — for genuine privacy the answer is Netlify password
 protection. Production is the existing WordPress host — see "The handoff" below.
 
+**⚠ DEPLOYING TO STAGING: `COLDSTREAM_FIXTURES=0 npm run build && npm run verify && netlify deploy
+--prod --no-build --dir=dist`.** The Netlify site carries `COLDSTREAM_FIXTURES` as a site env var,
+and a deploy WITHOUT `--no-build` runs the build with that env and ships fake reviews. It happened
+twice on 2026-09-09 before it was caught; see DECISIONS §85.
+
 ## The one rule that explains most of the others
 
 **A page that cannot say something only it could say should not be a page — it should be a section

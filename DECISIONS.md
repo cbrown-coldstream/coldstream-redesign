@@ -3991,3 +3991,18 @@ all while null), one qualifier sentence, and the Roofr card — still the free-e
 note for the same reason; the "What we do" eyebrow left the home page's service grid. The
 calculators on siding, windows, gutters and James Hardie pages are unchanged. §82's owner
 fill-in list is unchanged too: the ranges still publish the day `priceRanges` is filled.
+
+## 85. Round 78 — the staging site was deploying fixtures, and why
+
+**Found 2026-09-09, on the way to packaging the handoff:** `npm run handoff` refused because 43
+pages in `dist/` carried FIXTURE content — minutes after a clean, verified build. The cause:
+the Netlify site `coldstream-exteriors-staging` carries `COLDSTREAM_FIXTURES` as a site
+environment variable (set so reviewers see the sample records), and `netlify deploy --prod
+--dir=dist` runs the toml build command with the site's env before uploading. So every CLI
+deploy rebuilt `dist/` WITH fixtures and shipped them — the two deploys earlier today, and
+almost certainly the 2026-09-02 fixture build that round 74 found on disk.
+
+**The rule from here:** build locally with `COLDSTREAM_FIXTURES=0`, run `npm run verify`, then
+`netlify deploy --prod --no-build --dir=dist`. Never let the CLI build. Recorded in memory and
+in CLAUDE.md. The live site was redeployed clean the same hour; `handoff/` was rebuilt from the
+clean dist with `HANDOFF_DATE=2026-09-09`, so the zip name finally matches its contents.
