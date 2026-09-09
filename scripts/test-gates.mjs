@@ -107,7 +107,9 @@ build(false);
 for (const p of ALWAYS) check(page(p), `${p}/ still built without fixtures`);
 for (const [p, needle, why] of EXPECT_CONTENT) check(!html(p).includes(needle), `${p}/ back to its empty state`);
 check(html("cincinnati/gallery").includes("Photographs are on their way"), "empty gallery renders its honest empty state");
-check(html("cincinnati/reviews").includes("reviews live on Google"), "empty reviews page says so rather than inventing one");
+// The needle followed the copy: the 2026-08-31 rewrite ("live where we cannot edit them — on
+// Google") left this test looking for the old phrase, and it had been failing quietly since.
+check(html("cincinnati/reviews").includes("live where we cannot edit them"), "empty reviews page says so rather than inventing one");
 
 // Nothing synthetic may survive in the output that would actually be deployed.
 const walk = (dir) => readdirSync(dir).flatMap((f) => {

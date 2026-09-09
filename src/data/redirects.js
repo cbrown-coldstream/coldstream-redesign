@@ -36,6 +36,8 @@
  * cheapest fix in the plan." Everything on the left is a real slug from the audit; everything on
  * the right is a page that exists in this build.
  */
+import { roofrLive } from "./roofr.js";
+
 export const SLUG_MAP = {
   // Roofing. THREE OF THESE NOW LAND ON THEIR OWN PAGE rather than folding into the hub —
   // build order round 6 restored roof-replacement, roof-repair and insurance-storm-damage as
@@ -123,8 +125,12 @@ export const UTILITY = {
   // PER-MARKET free-estimate pages now EXIST, so only the root-level duplicates fold. The
   // generator skips a market-scoped rule wherever that market has the page — see build-redirects.
   "free-estimate": "/free-estimate/",
-  "instant-roof-quote": "/free-estimate/",
-  "instant-quote": "/free-estimate/",
+  // INSTANT-QUOTE TARGET FOLLOWS data/roofr.js (Rambow SEO review, 2026-09-09). Blocked: the
+  // four live URLs fold into /free-estimate/ exactly as before. Live: build-redirects sends the
+  // root URL to /instant-roof-quote/ and each market's URL there with ?market= preselected — the
+  // gates would otherwise refuse a 301 into a page that is noindex for want of its widget.
+  "instant-roof-quote": roofrLive() ? "/instant-roof-quote/" : "/free-estimate/",
+  "instant-quote": roofrLive() ? "/instant-roof-quote/" : "/free-estimate/",
   "thank-you": "/thank-you/",
   "thanks": "/thank-you/",
 };
@@ -200,9 +206,9 @@ export const KILL = [
  * The generator refuses to emit a rule whose target is not in here — a 301 to a 404 is worse
  * than the 404 it replaced, because it hides the mistake.
  */
-export const validTargets = (markets, servicesFor, subservices = {}, locations = {}) => {
+export const validTargets = (markets, servicesFor, subservices = {}, locations = {}, towns = {}) => {
   const t = new Set(["/", "/free-estimate/", "/thank-you/", "/about-us/", "/financing/",
-                     "/blog/", "/privacy-policy/", "/terms/"]);
+                     "/blog/", "/privacy-policy/", "/terms/", "/instant-roof-quote/"]);
   for (const [slug, m] of Object.entries(markets)) {
     t.add(`/${slug}/`);
     t.add(`/${slug}/about/`);
@@ -216,6 +222,23 @@ export const validTargets = (markets, servicesFor, subservices = {}, locations =
     const loc = locations[slug] ?? {};
     if (loc.metro) t.add(`/${slug}/locations/`);
     for (const key of Object.keys(loc.areas ?? {})) t.add(`/${slug}/locations/${key}/`);
+    // Town pages (2026-09-09, DECISIONS §81) — a page per served town.
+    for (const town of towns[slug] ?? []) t.add(`/${slug}/locations/${town.slug}/`);
   }
   return t;
+};
+
+/**
+ * OLD NEIGHBOURHOOD SLUGS THAT ARE NOT THE TOWN'S OWN SLUG. The live site named some towns two
+ * ways (/mason/ and /mason-township/); both should land on the one town page. Anything not
+ * listed here and not a served town keeps the market-landing catch-all, because a page that does
+ * not exist cannot be a target.
+ */
+export const TOWN_ALIASES = {
+  cincinnati: {
+    "mason-township": "mason",
+    "west-chester-township": "west-chester",
+  },
+  columbus: {},
+  "st-louis": {},
 };

@@ -1,81 +1,152 @@
 ---
-// TEMPLATE 4 — LOCATION. One file, every location in every market.
+// TEMPLATE 4 — LOCATION. One file, every location in every market: the AREA pages (east/west,
+// south/north) and, since 2026-09-09, a TOWN page for every served town.
 //
-// TWO RULINGS SHAPE THIS FILE, AND BOTH ARE LOAD-BEARING.
+// ONE ROUTE, TWO SHAPES. Astro cannot carry [area].astro and [town].astro at the same level —
+// two dynamic segments in one directory collide — so this file serves both and branches on what
+// the slug matches. An area slug comes from data/locations.js; a town slug from data/towns/. A
+// slug that matches neither is not a page, because getStaticPaths never emits it.
+//
+// THREE RULINGS SHAPE THIS FILE, AND ALL ARE LOAD-BEARING.
 //
 // 1. NO ADDRESS, NO LocalBusiness. Coldstream has three physical addresses, one per market, and
 //    they live on the market landing pages. This page shows the market office it is served FROM
 //    — "Served from our Milford office" — and its schema is a Service whose provider is an @id
 //    reference to that market's single LocalBusiness node. No PostalAddress is emitted here at
-//    all, so this template is structurally incapable of inventing NAP.
+//    all, so this template is structurally incapable of inventing NAP. verify-build checks it.
 //
 // 2. THE JOB GATE IS LIFTED (build order, round 6). Every defined area is a page, whether or not
 //    job photos exist for it yet. Where there are none, the recent-work section renders an honest
-//    empty state — it does not fabricate work, and it does not silently omit the section either,
-//    because the section is the reason the page exists and its absence should be visible. The
-//    build names every area still waiting on photos, on every run.
-//
+//    empty state — it does not fabricate work, and it does not silently omit the section either.
 //    What has NOT changed is the consent rule: `showableJobs` still requires an explicit
 //    publishable flag and a consent record, so lifting the page gate cannot publish a job whose
-//    box was never ticked.
+//    box was never ticked. Town pages inherit exactly this: a job filed to the town renders here
+//    the day it passes the gate, and nothing renders before.
+//
+// 3. TOWN PAGES ARE THE OWNER'S OVERRIDE OF THE ONE RULE (2026-09-09, DECISIONS §81). The
+//    consolidation removed 100+ templated neighbourhood pages; the owner, having seen a
+//    single-market competitor run 66 of them, decided every served town gets its own indexable
+//    page ahead of the job pull. What keeps these from being the old site again is in
+//    data/towns/index.js: per-town copy that says what only that town could say, no claims riding
+//    on it, and `confirmed: false` until a GM signs the draft off. This template adds nothing to
+//    that copy — no templated paragraph with the town name dropped in.
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import UtilityBar from "../../../components/UtilityBar.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import Hero from "../../../components/Hero.astro";
 import ServicesGrid from "../../../components/ServicesGrid.astro";
+import MarketDepth from "../../../components/MarketDepth.astro";
+import ServiceAreaMap from "../../../components/ServiceAreaMap.astro";
 import FAQ from "../../../components/FAQ.astro";
 import CTABand from "../../../components/CTABand.astro";
 import BadgeRow from "../../../components/BadgeRow.astro";
 import Reviews from "../../../components/Reviews.astro";
 import OfferBand from "../../../components/OfferBand.astro";
-import WhyTrust from "../../../components/WhyTrust.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
 
 import { MARKETS, providerRef } from "../../../data/markets.js";
 import { TESTIMONIALS } from "../../../data/claims.js";
-import { LOCATIONS, showableJobs } from "../../../data/locations.js";
+import { LOCATIONS, showableJobs, allMarketJobs, areaForTown } from "../../../data/locations.js";
+import { TOWNS_BY_MARKET, townBySlug, townHref } from "../../../data/towns/index.js";
 import { placeNode } from "../../../data/seo.js";
 
 export async function getStaticPaths() {
   const { publishedLocations } = await import("../../../data/locations.js");
-  return publishedLocations().map(({ market, key }) => ({ params: { market, area: key } }));
+  const { allTowns } = await import("../../../data/towns/index.js");
+  return [
+    ...publishedLocations().map(({ market, key }) => ({ params: { market, area: key } })),
+    ...allTowns().map(({ market, town }) => ({ params: { market, area: town.slug } })),
+  ];
 }
 
 const { market: mSlug, area } = Astro.params;
 const market = MARKETS[mSlug];
-const loc = LOCATIONS[mSlug].areas[area];
 const office = market.office;
-const jobs = showableJobs(loc.jobs);
+const servedFrom = `Served from our ${office.city} office.`;
+const town = townBySlug(mSlug, area);
+const loc = town ? null : LOCATIONS[mSlug].areas[area];
+const canonical = `/${mSlug}/locations/${area}/`;
+
+// ── AREA PAGE VALUES ─────────────────────────────────────────────────────────────────────────
+const areaJobs = loc ? showableJobs(loc.jobs) : [];
+
+// ── TOWN PAGE VALUES ─────────────────────────────────────────────────────────────────────────
+// Jobs filed to this town, from anywhere in the market's pool — the same consent gate as above.
+const townJobs = town ? showableJobs(allMarketJobs(mSlug).filter((j) => j.town === town.name)) : [];
+// The area this town sits in, if the market has a split and the town is assigned to one.
+const parentArea = town ? areaForTown(mSlug, town.name) : null;
+const parentHref = parentArea === null ? null : `/${mSlug}/locations/${parentArea}${parentArea ? "/" : ""}`;
+const parentName = parentArea ? LOCATIONS[mSlug].areas[parentArea]?.name : (parentArea === "" ? LOCATIONS[mSlug].metro?.name : null);
+// Neighbouring towns: the rest of the same area where there is one, otherwise the rest of the
+// market. Capped so the block is a set of next steps, not a second copy of the served-areas list.
+const siblings = (parentArea ? LOCATIONS[mSlug].areas[parentArea].towns : market.servedAreas)
+  .filter((t) => t !== town?.name)
+  .map((t) => ({ name: t, href: townHref(mSlug, t) }))
+  .filter((t) => t.href)
+  .slice(0, 8);
+
+// TITLE INSIDE 60 CHARACTERS, MEASURED. The first form that fits wins; the gate in verify-build
+// measures the decoded title, so the fallbacks exist for the long names (Short North Arts
+// District, Town and Country) rather than for style.
+const fit = (candidates, max) => candidates.find((c) => c.length <= max) ?? candidates.at(-1);
+const townTitle = town && fit([
+  `Roofers in ${town.name}, ${town.state} | Coldstream Exteriors`,
+  `Roofing in ${town.name} | Coldstream Exteriors`,
+  `${town.name} Roofing | Coldstream`,
+], 60);
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// The hook is a phrase, capitalised here because it opens a sentence — many begin with a proper
+// noun already, and a dash-joined lowercase/uppercase mix read as a typo in the first build.
+const townDescription = town && fit([
+  `Roofing, siding, windows and gutters in ${town.name}, ${town.state}. ${cap(town.hook)}. Free inspection: ${market.phone}.`,
+  `Roofing and exteriors in ${town.name}, ${town.state}. ${cap(town.hook)}. Free inspection: ${market.phone}.`,
+  `${town.name}, ${town.state}. ${cap(town.hook)}. Free inspection from Coldstream Exteriors: ${market.phone}.`,
+], 160);
 
 // Service, not LocalBusiness. areaServed carries the towns; the provider is a reference to the
 // market's business node by @id. Nothing on this page asserts a place of business.
-const schema = {
+const schema = town ? {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: `Roofing and exteriors in ${town.name}`,
+  serviceType: "Roofing, siding, windows and gutters",
+  url: `https://coldstreamexteriors.com${canonical}`,
+  provider: providerRef(market),
+  areaServed: [placeNode(town.name)],
+} : {
   "@context": "https://schema.org",
   "@type": "Service",
   name: `Roofing and exteriors in ${loc.name}`,
   serviceType: "Roofing, siding, windows and gutters",
-  url: `https://coldstreamexteriors.com/${mSlug}/locations/${area}/`,
+  url: `https://coldstreamexteriors.com${canonical}`,
   provider: providerRef(market),
   areaServed: loc.towns.map(placeNode),
 };
 
-const servedFrom = `Served from our ${office.city} office.`;
+const breadcrumbs = town ? [
+  { name: "Home", href: "/" },
+  { name: market.name, href: `/${mSlug}/` },
+  ...(parentHref && parentName ? [{ name: parentName, href: parentHref }] : []),
+  { name: town.name, href: canonical },
+] : [
+  { name: "Home", href: "/" },
+  { name: market.name, href: `/${mSlug}/` },
+  { name: loc.name, href: canonical },
+];
+
+const kindLabel = town && ({
+  city: "City", village: "Village", township: "Township", neighborhood: "Neighborhood",
+  district: "District", community: "Community", CDP: "Community",
+}[town.kind] ?? "Community");
 ---
 <BaseLayout
-  {/* "& Exteriors" dropped: loc.name can be long ("West County and North County") and the
-      pair pushed past 70 characters, where Google stops showing the end of the title. */}
-  title={`${loc.name} Roofing | Coldstream Exteriors`}
-  {/* Phase 3 (Rambow audit): the blurb is on-page copy, not a search snippet — 81–91 chars
-      with no reason to click. The meta description gets its own line with the towns AND the
-      offer, and the blurb stays what the page shows. */}
-  description={loc.description ?? loc.blurb}
-  canonical={`/${mSlug}/locations/${area}/`}
+  {/* Area: "& Exteriors" dropped — loc.name can be long ("West County and North County") and the
+      pair pushed past 70 characters. Town: measured against 60 above. */}
+  title={town ? townTitle : `${loc.name} Roofing | Coldstream Exteriors`}
+  description={town ? townDescription : (loc.description ?? loc.blurb)}
+  canonical={canonical}
   market={market}
-  breadcrumbs={[
-    { name: "Home", href: "/" },
-    { name: market.name, href: `/${mSlug}/` },
-    { name: loc.name, href: `/${mSlug}/locations/${area}/` },
-  ]}
+  breadcrumbs={breadcrumbs}
   schema={[schema]}
 >
   <Fragment slot="chrome-top">
@@ -83,65 +154,177 @@ const servedFrom = `Served from our ${office.city} office.`;
     <SiteHeader market={market} />
   </Fragment>
 
-  <Hero
-    market={market}
-    eyebrow={`${market.name} · ${loc.name}`}
-    headline={`Roofing and Exteriors in ${loc.name}`}
-    sub={loc.blurb}
-    bullets={["Free, no-obligation inspection", servedFrom, "Licensed and insured"]}
-  />
+  {town ? (
+    <Hero
+      market={market}
+      eyebrow={`${market.name} · ${town.name}`}
+      headline={`Roofing and exteriors in ${town.name}`}
+      sub={`${cap(town.hook)}. ${servedFrom}`}
+      bullets={["Free, no-obligation inspection", "25-year workmanship warranty", "Licensed and insured"]}
+    />
+  ) : (
+    <Hero
+      market={market}
+      eyebrow={`${market.name} · ${loc.name}`}
+      headline={`Roofing and Exteriors in ${loc.name}`}
+      sub={loc.blurb}
+      bullets={["Free, no-obligation inspection", servedFrom, "Licensed and insured"]}
+    />
+  )}
 
   <BadgeRow market={market} aboveTheFold={true} />
 
-  {/* THE REASON THIS PAGE EXISTS. Real completed work in this sub-area, with the detail that
-      makes it ours — not a stock photo with a town name written under it. */}
-  <section>
-    <div class="wrap">
-      <div class="shead">
-        <span class="eyebrow">Recent work</span>
-        <h2>Work we've finished in {loc.name}</h2>
-        <p>{servedFrom}</p>
-      </div>
-      {!jobs.length && (
-        <p class="empty-state">
-          We have finished plenty of work across {loc.name} — the photographs for this page are
-          still being pulled together from our job records. In the meantime, call {market.phone}
-          and we will talk you through what we have done nearby.
-        </p>
-      )}
-      <div class="jobs">
-        {jobs.map((j) => (
-          <figure class="job">
-            <img src={j.photos[0].src} alt={j.photos[0].alt} width={j.photos[0].w} height={j.photos[0].h}
-                 loading="lazy" decoding="async" />
-            <figcaption>
-              <strong>{j.town} · {j.service}</strong>
-              <span>{j.detail}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
-  </section>
+  {town && (
+    <>
+      {/* THE TOWN COPY. Written per town in data/towns/{market}.js — the whole reason this page
+          can exist. The eyebrow states the place's standing and county from data, so a reader
+          knows which permit authority and which side of town they are reading about. */}
+      <section id="about">
+        <div class="wrap" style="max-width:780px">
+          <div class="shead">
+            <span class="eyebrow">{kindLabel} · {town.county}</span>
+            <h2>{town.name} homes, and what they ask of a roof</h2>
+          </div>
+          {town.intro.map((p) => <p class="town-p">{p}</p>)}
+          {!town.confirmed && (
+            <p class="town-draft" data-needs="town-copy-confirmation">
+              Local detail on this page is written from what we know of {town.name} and is being
+              checked by our {market.name} office. If we have something wrong about your street,
+              tell us when you call.
+            </p>
+          )}
+        </div>
+      </section>
 
-  <section class="mist">
-    <div class="wrap">
-      <div class="shead"><span class="eyebrow">Where we work</span><h2>Towns we cover from here</h2></div>
-      <nav class="areas" aria-label={`Towns served in ${loc.name}`}>
-        {loc.towns.map((t) => <span class="area-text">{t}</span>)}
-      </nav>
-    </div>
-  </section>
+      {/* What the inspection looks for HERE — the town's own watch-list, in the same block idiom
+          the market roofing hubs use, so the site has one way of saying "this is what we check". */}
+      <MarketDepth market={market} depth={{
+        eyebrow: "What the inspection looks for",
+        heading: `What we watch for on ${town.name} roofs`,
+        blocks: town.watch.map((w) => ({ h: w.h, p: [w.p] })),
+      }} />
 
-  <ServicesGrid market={market} heading="What we do here" intro="The same crews and the same warranty across every service." />
+      {/* Real completed work in this town, when there is any that passed the consent gate. */}
+      <section class="mist">
+        <div class="wrap">
+          <div class="shead">
+            <span class="eyebrow">Recent work</span>
+            <h2>Work we've finished in {town.name}</h2>
+            <p>{servedFrom}</p>
+          </div>
+          {!townJobs.length && (
+            <p class="empty-state">
+              Photographs of our {town.name} jobs are being pulled together from our job records,
+              with each homeowner's permission, and will appear here. Until then, call {market.phone}
+              and we will tell you what we have done nearby.
+            </p>
+          )}
+          <div class="jobs">
+            {townJobs.map((j) => (
+              <figure class="job">
+                <img src={j.photos[0].src} alt={j.photos[0].alt} width={j.photos[0].w} height={j.photos[0].h}
+                     loading="lazy" decoding="async" />
+                <figcaption>
+                  <strong>{j.town} · {j.service}</strong>
+                  <span>{j.detail}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ServicesGrid market={market} heading={`What we do in ${town.name}`} intro="The same crews and the same 25-year workmanship warranty across every service." />
+
+      {/* Where this town sits in the market, and the towns around it. The links are the point:
+          a crawler reaches every town page from its neighbours, not only from the market list. */}
+      <section class="mist" id="nearby">
+        <div class="wrap">
+          <div class="shead">
+            <span class="eyebrow">Where we work</span>
+            <h2>Around {town.name}</h2>
+            <p>
+              {town.name} is served from our <a href={`/${mSlug}/`}>{market.name}</a> office in {office.city}.
+              {" "}Don't see your street? Call <a href={market.telHref}>{market.phone}</a> — the list is where we work most, not a boundary.
+            </p>
+          </div>
+          {siblings.length > 0 && (
+            <nav class="areas" aria-label={`Towns near ${town.name}`}>
+              {siblings.map((s) => <a href={s.href}>{s.name}</a>)}
+            </nav>
+          )}
+        </div>
+        <div class="wrap sa-map">
+          <ServiceAreaMap market={market} height={280} />
+        </div>
+      </section>
+    </>
+  )}
+
+  {loc && (
+    <>
+      {/* THE REASON THE AREA PAGE EXISTS. Real completed work in this sub-area, with the detail
+          that makes it ours — not a stock photo with a town name written under it. */}
+      <section>
+        <div class="wrap">
+          <div class="shead">
+            <span class="eyebrow">Recent work</span>
+            <h2>Work we've finished in {loc.name}</h2>
+            <p>{servedFrom}</p>
+          </div>
+          {!areaJobs.length && (
+            <p class="empty-state">
+              We have finished plenty of work across {loc.name} — the photographs for this page are
+              still being pulled together from our job records. In the meantime, call {market.phone}
+              and we will talk you through what we have done nearby.
+            </p>
+          )}
+          <div class="jobs">
+            {areaJobs.map((j) => (
+              <figure class="job">
+                <img src={j.photos[0].src} alt={j.photos[0].alt} width={j.photos[0].w} height={j.photos[0].h}
+                     loading="lazy" decoding="async" />
+                <figcaption>
+                  <strong>{j.town} · {j.service}</strong>
+                  <span>{j.detail}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Every town in the area links to its own page now — this is the area's index. */}
+      <section class="mist">
+        <div class="wrap">
+          <div class="shead"><span class="eyebrow">Where we work</span><h2>Towns we cover from here</h2></div>
+          <nav class="areas" aria-label={`Towns served in ${loc.name}`}>
+            {loc.towns.map((t) => {
+              const href = townHref(mSlug, t);
+              return href ? <a href={href}>{t}</a> : <span class="area-text">{t}</span>;
+            })}
+          </nav>
+        </div>
+      </section>
+
+      <ServicesGrid market={market} heading="What we do here" intro="The same crews and the same warranty across every service." />
+    </>
+  )}
 
   {/* Same rhythm as the market landing: proof, then the offer band, then the questions. */}
   <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />
   <OfferBand />
-  <FAQ items={[
-    { q: `Do you cover my street in ${loc.name}?`, a: `Almost certainly — the towns above are the ones we work in most. ${servedFrom} If you are not sure, call and ask; it takes a minute.` },
-    { q: "Is there a call-out charge for an estimate?", a: "No. Inspections and quotes are free and carry no obligation." },
-  ]} />
+  {town ? (
+    <FAQ items={[
+      ...town.faq,
+      { q: "Is there a call-out charge for an estimate?", a: "No. Inspections and quotes are free and carry no obligation, and nothing is due until the work is complete." },
+    ]} />
+  ) : (
+    <FAQ items={[
+      { q: `Do you cover my street in ${loc.name}?`, a: `Almost certainly — the towns above are the ones we work in most. ${servedFrom} If you are not sure, call and ask; it takes a minute.` },
+      { q: "Is there a call-out charge for an estimate?", a: "No. Inspections and quotes are free and carry no obligation." },
+    ]} />
+  )}
   <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body="Tell us what you need — we'll take a look and give you an honest number." />
 
   <Fragment slot="chrome-bottom">
@@ -157,4 +340,9 @@ const servedFrom = `Served from our ${office.city} office.`;
   .job figcaption strong{font-size:.92rem}
   .job figcaption span{color:var(--cs-text-muted);font-size:.95rem;line-height:1.5}
   .empty-state{max-width:640px;color:var(--cs-text-muted);font-size:1rem;line-height:1.7;border-left:3px solid var(--cs-line);padding-left:18px}
+  .town-p{color:var(--cs-text-muted);font-size:1.04rem;line-height:1.7;max-width:70ch}
+  /* The draft notice is visible on purpose — placeholders are labelled, never silent (§59). */
+  .town-draft{max-width:70ch;font-size:.9rem;line-height:1.6;color:var(--cs-text-muted);border-left:3px dashed var(--cs-line);padding-left:14px;margin-top:18px}
+  #nearby .shead p a{color:var(--cs-primary-deep)}
+  .sa-map{margin-top:22px}
 </style>

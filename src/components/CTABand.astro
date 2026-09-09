@@ -1,14 +1,24 @@
 ---
+// THE CLOSING CTA BAND. `quoteCta` (Rambow SEO review, 2026-09-09) adds the range → quote
+// hand-off beside the estimate button on the roofing pages; its wording and target follow
+// data/roofr.js, so this band cannot promise an instant quote the config cannot deliver.
 import { estimateHref } from "../data/markets.js";
-const { market, heading, body } = Astro.props;
+import RoofrCta from "./RoofrCta.astro";
+const { market, heading, body, quoteCta = false } = Astro.props;
 ---
 <section class="mist">
   <div class="wrap" style="text-align:center;max-width:660px">
     <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">{heading}</h2>
     <p style="color:var(--cs-text-muted);font-size:1.06rem;margin:12px 0 24px">{body}</p>
-    <a class="btn btn-orange" href={estimateHref(market)} style="font-size:1.12rem;padding:16px 32px">Get My Free Estimate →</a>
+    <div class="ctab-row">
+      <a class="btn btn-orange" href={estimateHref(market)} style="font-size:1.12rem;padding:16px 32px">Get My Free Estimate →</a>
+      {quoteCta && <RoofrCta market={market} variant="button" />}
+    </div>
     <div style="margin-top:14px">
       <a href={market.telHref} style="font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight-strong);color:var(--cs-text);text-decoration:none">or call {market.phone}</a>
     </div>
   </div>
 </section>
+<style>
+  .ctab-row{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+</style>

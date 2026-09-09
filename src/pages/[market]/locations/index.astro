@@ -27,6 +27,8 @@ import { TESTIMONIALS } from "../../../data/claims.js";
 import { LOCATIONS, marketJobs } from "../../../data/locations.js";
 import { MARKET_CONTEXT } from "../../../data/subservices.js";
 import { servedPlaces } from "../../../data/seo.js";
+// Every town links to its own page (2026-09-09, DECISIONS §81); this page is the index of them.
+import { townHref } from "../../../data/towns/index.js";
 
 export async function getStaticPaths() {
   const { metroLocations } = await import("../../../data/locations.js");
@@ -104,7 +106,10 @@ const servedFrom = `Served from our ${office.city} office.`;
         <p>{servedFrom} If your street is not on this list, call {market.phone} and ask — the list is where we work most, not a boundary.</p>
       </div>
       <nav class="areas" aria-label={`Towns served across ${market.name}`}>
-        {market.servedAreas.map((t) => <span class="area-text">{t}</span>)}
+        {market.servedAreas.map((t) => {
+          const href = townHref(mSlug, t);
+          return href ? <a href={href}>{t}</a> : <span class="area-text">{t}</span>;
+        })}
       </nav>
     </div>
   </section>

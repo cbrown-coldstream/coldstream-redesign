@@ -32,13 +32,16 @@
  * Same bar as the service and location pages: build it, keep it out of the index, and name it
  * on every build so the gap cannot rot into a shipped assumption.
  */
+import { roofrLive } from "../roofr.js";
+
 export const GLOBAL_PENDING = [
-  {
+  // Leaves this list the moment data/roofr.js carries the embed — the page then indexes itself.
+  ...(roofrLive() ? [] : [{
     path: "/instant-roof-quote/",
     needs:
-      "the Roofful embed. Page and ?market= routing are built; until the widget is in the repo " +
-      "every instant-quote CTA points at /free-estimate/ and the live URLs keep their 301s there.",
-  },
+      "the Roofr embed (data/roofr.js). Page and ?market= routing are built; until the widget is " +
+      "in the repo every quote CTA points at the free-estimate flow and the live URLs keep their 301s there.",
+  }]),
   {
     path: "/financing/",
     needs:

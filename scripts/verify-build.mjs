@@ -98,7 +98,12 @@ badTel.length ? fail("tel: links to a number that is not one of the four real on
 
 // 5. Unsourced claims must not reach the HTML.
 const BANNED_CLAIMS = ["4.8", "$99", "$1,000", "$0 down", "BBB A+", "25+ years", "0%-interest",
-                       "Sarah M.", "Dave R.", "Priya K.", "Marcus T.", "Joanne K."];
+                       "Sarah M.", "Dave R.", "Priya K.", "Marcus T.", "Joanne K.",
+                       // The live WordPress site's roofing price ranges — nobody sourced them, and
+                       // the Rambow SEO review (2026-09-09) named them as exactly what the claims
+                       // gate exists to stop. A published range comes from claims.js priceRanges,
+                       // filled from closed jobs per market, or it does not render.
+                       "$8,500", "$18,000", "$12,000", "$15,000"];
 
 // ── A RATING THE BUILD ACTUALLY PULLED IS NOT AN UNSOURCED CLAIM ─────────────────────────────
 //

@@ -34,6 +34,9 @@
  */
 
 import { SURFACES } from "./contracts.js";
+// Town pages (2026-09-09): a served town links to its own page before it links to an area page.
+// towns/index.js imports nothing from here, so this cannot cycle.
+import { townHref } from "./towns/index.js";
 
 export const LOCATIONS = {
   cincinnati: {
@@ -56,14 +59,18 @@ export const LOCATIONS = {
       "Cold Spring": "Northern Kentucky — across the river, south. Fits neither east nor west.",
     },
     areas: {
+      // Anderson Township, Hyde Park, Mt. Lookout and Oakley joined servedAreas on 2026-08-31
+      // (Rambow audit phase 4) but were never filed to an area, and the build has reported them
+      // as assignment errors on every run since. Filed east 2026-09-09 — all four are east-side
+      // Cincinnati — so the town pages (data/towns/) can name their parent area. GM call as ever.
       east: {
         name: "Cincinnati East",
         blurb: "The east side and Clermont County — Milford, Loveland, Batavia, Amelia and the river towns.",
         description: "Roofing, siding and gutters on Cincinnati's east side and Clermont County — Milford, Loveland, Batavia and the river towns. Free inspection: (513) 258-0450.",
         towns: [
-          "Amberley Village", "Amelia", "Batavia", "Bethel", "Blue Ash", "Goshen", "Indian Hill",
-          "Kenwood", "Landen", "Loveland", "Madeira", "Maineville", "Mason", "Milford",
-          "Montgomery", "Pleasant Ridge", "Silverton",
+          "Amberley Village", "Amelia", "Anderson Township", "Batavia", "Bethel", "Blue Ash", "Goshen",
+          "Hyde Park", "Indian Hill", "Kenwood", "Landen", "Loveland", "Madeira", "Maineville", "Mason",
+          "Milford", "Montgomery", "Mt. Lookout", "Oakley", "Pleasant Ridge", "Silverton",
         ],
         jobs: [],
       },
@@ -267,9 +274,10 @@ export const areaForTown = (marketSlug, town) => {
   return m.metro ? "" : null;
 };
 
-/** Towns rendering as plain text in a market — no page to point at, for whatever reason. */
+/** Towns rendering as plain text in a market — no page to point at, for whatever reason.
+ *  Since 2026-09-09 a town's own page (data/towns/) counts first; the area page is the fallback. */
 export const unlinkedAreas = (market) =>
-  (market.servedAreas ?? []).filter((t) => !areaForTown(market.slug, t));
+  (market.servedAreas ?? []).filter((t) => !townHref(market.slug, t) && areaForTown(market.slug, t) === null);
 
 /** Markets whose town→area assignment is still an unconfirmed draft. */
 export const TOWNS_UNCONFIRMED = Object.entries(LOCATIONS)

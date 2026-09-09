@@ -35,6 +35,7 @@ import { HARDIE_SHOWCASE } from "../../data/projects.js";
 import PartnerStrip from "../../components/PartnerStrip.astro";
 import FAQ from "../../components/FAQ.astro";
 import CTABand from "../../components/CTABand.astro";
+import ServiceCalculator from "../../components/ServiceCalculator.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 
 import { NATIONAL, MARKET_LIST, offers, serviceFor } from "../../data/markets.js";
@@ -93,6 +94,7 @@ const schema = {
     headline={svc.h1}
     sub={svc.lead}
     seoLine={heroSeoLine(market, hub, true)}
+    quoteCta={hub === "roofing"}
   />
 
   <BadgeRow market={market} aboveTheFold={true} />
@@ -166,12 +168,19 @@ const schema = {
     intro="We install products with real manufacturer warranties and training behind the installation, because a warranty is only as good as the crew that fits the material."
   />
 
+  {/* James Hardie prices apart from vinyl, so its page carries its own calculator (rates in
+      data/pricing-factors.js `hardie`, null until supplied). Rambow SEO review, 2026-09-09. */}
+  {sub === "james-hardie-siding" && (
+    <ServiceCalculator service="hardie" market={market} heading="What James Hardie siding usually costs" />
+  )}
+
   <FAQ items={svc.faq} />
 
   <CTABand
     market={market}
     heading="Ready for a free, no-pressure estimate?"
     body={`Tell us what you need and we will take a look. Call ${market.phone} or send the form.`}
+    quoteCta={hub === "roofing"}
   />
 
   <Fragment slot="chrome-bottom">

@@ -7,6 +7,9 @@ import { INDEXABLE, NOINDEXED } from "./src/data/sitemap.js";
 import {
   LOCATIONS, AWAITING_JOBS, GALLERY_PENDING, TOWNS_UNCONFIRMED, assignmentIssues, unlinkedAreas,
 } from "./src/data/locations.js";
+import { TOWNS_UNCONFIRMED as TOWN_COPY_UNCONFIRMED, townIssues } from "./src/data/towns/index.js";
+import { ROOFR_PENDING } from "./src/data/roofr.js";
+import { PRICING_FACTORS_PENDING } from "./src/data/pricing-factors.js";
 
 // Build-time completeness warnings.
 //
@@ -39,6 +42,18 @@ const completeness = {
         if (m.review) console.warn(`    · ${slug}: ${m.review}`);
         for (const [town, why] of Object.entries(m.unassigned))
           console.warn(`    · ${slug}: "${town}" UNASSIGNED — ${why}`);
+      }
+      // TOWN PAGES (2026-09-09, DECISIONS §81): written copy per served town, indexable by owner
+      // decision, each entry a GM-review draft until `confirmed: true`. Named on every build so
+      // the draft cannot rot into a fact.
+      if (TOWN_COPY_UNCONFIRMED.length) {
+        console.warn(`  ⚠ ${TOWN_COPY_UNCONFIRMED.length} town pages carry WRITTEN copy awaiting GM confirmation (indexable by owner decision):`);
+        console.warn(`    ${TOWN_COPY_UNCONFIRMED.join(", ")}`);
+      }
+      const townBad = townIssues(MARKETS);
+      if (townBad.length) {
+        console.warn(`  ⚠ ${townBad.length} TOWN PAGE DATA ERRORS — these are bugs, not pending data:`);
+        for (const b of townBad) console.warn(`    · ${b}`);
       }
       // A town that is served but neither assigned nor explicitly flagged is how a town silently
       // vanishes from the plan. This should always be empty.
@@ -92,6 +107,14 @@ const completeness = {
       if (CLAIMS_PENDING.length) {
         console.warn(`  ⚠ ${CLAIMS_PENDING.length} UNSOURCED CLAIMS are gated off the site entirely:`);
         for (const [k, needs] of CLAIMS_PENDING) console.warn(`    · ${k} — ${needs}`);
+      }
+      // THE PRICING LAYER (Rambow SEO review, 2026-09-09): the Roofr embed, the calculator rates
+      // and the published ranges (in CLAIMS_PENDING above) are each null until supplied. Named
+      // here so one build log is the owner's fill-in list.
+      for (const [k, needs] of ROOFR_PENDING) console.warn(`  ⚠ ROOFR BLOCKED — ${k}: ${needs}`);
+      if (PRICING_FACTORS_PENDING.length) {
+        console.warn(`  ⚠ ${PRICING_FACTORS_PENDING.length} calculator rate sets are null — calculators render their pending card:`);
+        for (const [k, needs] of PRICING_FACTORS_PENDING) console.warn(`    · ${k} — ${needs}`);
       }
       const ix = INDEXABLE(), nx = NOINDEXED();
       console.warn(`\n  → ${ix.length} pages indexable, ${nx.length} noindex. sitemap.xml lists the ${ix.length}:`);

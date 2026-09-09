@@ -12,9 +12,10 @@ repeated — 100+ neighbourhood pages that were one skeleton with synonyms swapp
 free-estimate pages, four thank-you pages, six window pages saying the same thing with the noun
 changed. Thin duplicate pages compete with each other and none of them wins.
 
-This repo is the consolidation: **67 pages** carrying the same copy, with **273 redirect rules**
-pointing every retired URL at whichever page absorbed it. Astro, static output, no client
-framework, no server runtime. See `PAGES.md` for the full inventory.
+This repo is the consolidation: **160 pages (146 indexable)** carrying the same copy, with
+**464 redirect rules** pointing every retired URL at whichever page absorbed it. Astro, static
+output, no client framework, no server runtime. See `PAGES.md` for the full inventory. 81 of those
+pages are the town pages added 2026-09-09 on the owner's override — see the rule below.
 
 **It is not deployed to production yet.** Staging is
 https://coldstream-exteriors-staging.netlify.app, and **nothing on it is in any search index**.
@@ -31,8 +32,15 @@ protection. Production is the existing WordPress host — see "The handoff" belo
 on a page that can.**
 
 Every structural decision follows from that. Sub-services became sections. Neighbourhood pages
-became a list on a market page. Location pages only exist where there is real completed work
-behind them. When you are tempted to add a page, that is the test.
+became a list on a market page. When you are tempted to add a page, that is the test.
+
+**The one standing exception, by owner decision (2026-09-09, DECISIONS §81): every served town
+has its own indexable page at `/{market}/locations/{town}/`.** The case against was put twice and
+the owner overrode it to compete with a single-market competitor's 66 town pages. What keeps them
+off the old site's path: each page runs on copy written for that town alone (`src/data/towns/`,
+no shared sentence, `npm run similarity` measures it), no claim rides on them, no address or
+LocalBusiness is emitted, and every entry is `confirmed: false` until a GM signs the local detail
+off. The build names all 81 on every run. Do not add a town without an entry; do not template one.
 
 ## Non-negotiables
 
@@ -63,8 +71,11 @@ These are enforced by `npm run verify`, which fails the build. Do not work aroun
 ## Architecture
 
 ```
-src/data/          the content. Markets, services, sub-services, locations, claims, partners.
+src/data/          the content. Markets, services, sub-services, locations, towns, claims, partners.
                    seo.js owns the site-wide search signals; generated/ is written by scripts.
+                   roofr.js is the instant-quote switch (BLOCKED — no embed in the repo);
+                   pricing-factors.js holds calculator rates, claims.js priceRanges the published
+                   ranges — every one null until the owner supplies it. See DECISIONS §82.
 src/pages/         13 templates. Three markets are data, not three sites.
 src/components/    shared sections. Hero, badge row, FAQ, CTA band, partner carousel…
 src/styles/        tokens.css + ui-tokens.css are GENERATED (npm run tokens). base.css is not.
@@ -89,7 +100,8 @@ npm run build        # tokens + redirects + og card + icons + lastmod + llms.txt
                      #   postbuild writes pagemap, /handoff/ and PAGES.md
 npm run verify       # THE GATES. Run after every build. Green or it is not done.
 npm run test:gates   # proves the gates fail when they should
-npm run inventory    # 58 planned pages vs what built; extras must be named
+npm run inventory    # 143 planned pages (62 + 81 towns) vs what built; extras must be named
+npm run similarity   # cross-market and town-vs-town body overlap; reporting, not a gate
 npm run contracts    # data-shape checks for the Contractors Cloud / GBP pulls
 npm run live:pull    # re-read the live WordPress copy into src/data/live-copy/
 npm run brand:publish # push brand/ out to coldstream-os (this repo owns it)
@@ -101,13 +113,21 @@ npm run llms         # regenerate public/llms.txt from markets/claims/sitemap
 
 ## What is done, and what is not
 
-**Done:** all 73 pages build and pass all gates. **The technical SEO and AI-readability layer
+**Done:** all 160 pages build and pass all gates. **The technical SEO and AI-readability layer
 is finished** — rounds 41–46, DECISIONS §42–§52. What remains on that front is content and business
 inputs, not engineering. Copy consolidated from the live site. Design
 language matched to the prototype. Real partner logos on a rotating strip. National service pages
 and `/service-areas/` with a Google map. The handoff site at `/handoff/`.
 
 **Not done, in rough priority order:**
+0. **The pricing layer is built and empty (DECISIONS §82).** Twelve `priceRanges` cells, five
+   `pricing-factors` rate sets and the Roofr `embed` are null; the build prints the list. Ranges
+   come from closed jobs per market in Contractors Cloud, never the live site's figures (now on
+   the banned list). Roofr is blocked until the vendor supplies the embed.
+0. **GM confirmation of the 81 town pages.** Every entry in `src/data/towns/*.js` is drafted
+   from general local knowledge and carries `confirmed: false`; the page shows a visible "being
+   checked by our office" note until it is flipped. Each writer's own list of what to check first
+   is in DECISIONS §81. Indexable meanwhile, by the owner's decision.
 1. **Copy port — the conversion pages are what is left.** `/about-us/` was BUILT AND INDEXED
    2026-08-26: the three owners' profiles ported verbatim from the live site (team.js), values and
    the Hover note added, noindex lifted. `src/data/live-copy/` holds

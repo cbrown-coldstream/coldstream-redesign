@@ -1,0 +1,68 @@
+---
+// PRICING SECTION — roofing. CUT TO THE HAND-OFF (owner, 2026-09-09: "we don't need all of
+// this… just need the roofr quote tool").
+//
+// The first version (DECISIONS §82) carried an intro line, a "range pending" notice, a
+// what-moves-the-number paragraph, six hover-reveal driver cards, a cross-links paragraph, the
+// calculator and the Roofr card. The owner cut everything but the tool. What remains:
+//
+//   · the heading,
+//   · the published range — ONLY when sourced in claims.js priceRanges; null renders nothing at
+//     all here now, not even a pending line, on the owner's instruction,
+//   · one qualifier sentence,
+//   · the Roofr hand-off card (RoofrCta), whose wording and target follow data/roofr.js —
+//     "written quote" to the estimate flow while the embed is absent, "instant quote" once it
+//     lands. See roofr.js for why the embed is blocked.
+//
+// The calculator (ServiceCalculator) stays on the siding, windows, gutters and James Hardie
+// pages; on the roofing pages the Roofr tool IS the calculator.
+import { priceRange } from "../data/claims.js";
+import { MARKET_LIST } from "../data/markets.js";
+import RoofrCta from "./RoofrCta.astro";
+
+const { market, id = "cost" } = Astro.props;
+const slug = market?.slug ?? null;
+const local = slug ? priceRange("roofing", slug) : null;
+const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+const nationalRows = slug ? [] : MARKET_LIST.map((m) => ({ m, r: priceRange("roofing", m.slug) })).filter((x) => x.r);
+---
+<section id={id} class="prc" aria-labelledby="prc-h">
+  <div class="wrap">
+    <div class="shead" data-reveal>
+      <span class="eyebrow">What it costs</span>
+      <h2 id="prc-h">{slug ? `What a roof replacement costs in ${market.name}` : "What a roof replacement costs"}</h2>
+    </div>
+
+    {slug && local && (
+      <div class="prc-range" data-reveal>
+        <p class="prc-range-line">
+          Most roof replacements in {market.name} land between <strong>{money(local.low)}</strong> and <strong>{money(local.high)}</strong>
+          {local.unit === "sqft" ? " per square foot of roof" : ""}.
+          {" "}<RoofrCta market={market} variant="inline" />
+        </p>
+        <p class="prc-basis">{local.basis}{local.approvedBy ? ` · approved by ${local.approvedBy}${local.date ? `, ${local.date}` : ""}` : ""}.</p>
+      </div>
+    )}
+    {!slug && nationalRows.length > 0 && (
+      <div class="prc-range" data-reveal>
+        <table class="prc-table">
+          <caption>Typical roof replacement ranges, by office.</caption>
+          <thead><tr><th scope="col">Metro</th><th scope="col">Typical range</th><th scope="col">Basis</th></tr></thead>
+          <tbody>
+            {nationalRows.map(({ m, r }) => (
+              <tr><th scope="row"><a href={`/${m.slug}/roofing/#cost`}>{m.name}</a></th><td>{money(r.low)}–{money(r.high)}{r.unit === "sqft" ? " / sq ft" : ""}</td><td>{r.basis}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+
+    <RoofrCta market={market} variant="card" />
+
+    <p class="prc-qualifier">
+      The actual price depends on your roof — pitch, layers, decking and the material you choose.
+      The written number after a free inspection holds unless the scope changes, and nothing is
+      due until the job is finished.
+    </p>
+  </div>
+</section>

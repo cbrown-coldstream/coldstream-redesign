@@ -30,6 +30,7 @@ import FAQ from "../components/FAQ.astro";
 import CTABand from "../components/CTABand.astro";
 import WhatWeDo from "../components/WhatWeDo.astro";
 import ProvenProcess from "../components/ProvenProcess.astro";
+import PricingTeaser from "../components/PricingTeaser.astro";
 import WhyTrust from "../components/WhyTrust.astro";
 import Reviews from "../components/Reviews.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -155,6 +156,11 @@ const org = organizationNode();
       src/data/offers.js, unrendered, so a confirmed promotion is a data edit away. "Cinch" is
       unconfirmed and slotted, not hardcoded — see ProvenProcess.astro. */}
   <ProvenProcess market={market} />
+
+  {/* PRICING TEASER (Rambow SEO review, 2026-09-09, §5): the home page's body copy links into
+      each market roofing hub's pricing section with descriptive anchor text — the page with the
+      most link equity was linking to the hubs from the nav alone. Heading names no market. */}
+  <PricingTeaser market={market} />
 
   {/* THE #locations BLOCK WAS HERE AND IS GONE. It asked the same question MarketChooser asks
       directly under the badge row — "which of the three is near me" — and answering it twice on one

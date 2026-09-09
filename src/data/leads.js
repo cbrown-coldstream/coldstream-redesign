@@ -33,17 +33,15 @@ export const CC_ENDPOINTS = {
 //     },
 //   }
 // While null the calculator renders a labeled "awaiting rates" card and no number anywhere.
-export const PRICING = null;
+//
+// MOVED 2026-09-09 → data/pricing-factors.js (Rambow SEO review): one calculator for every trade,
+// so the rates for siding, James Hardie, windows and gutters live beside roofing's in a module
+// of their own. Nothing reads PRICING here any more; the shape above is kept as the record of
+// what was asked for on 2026-08-31.
 
 // INSTAGRAM — the embed markup or handle config for the homepage feed. While null the section
 // renders a labeled placeholder, never a fake feed.
 export const INSTAGRAM = null;
 
-// ZIP PREFIXES per market, for the service-area checker. These are the standard three-digit
-// ZIP prefixes of the metro areas the town lists already claim — no coverage promise is made
-// from a prefix alone; the component's wording is "looks like our area", never "we cover you".
-export const ZIP_PREFIXES = {
-  cincinnati: ["450", "451", "452", "410", "411"],   // SW Ohio + Northern Kentucky river towns
-  columbus: ["430", "431", "432"],                   // central Ohio
-  "st-louis": ["630", "631", "633"],                 // St. Louis city/county + St. Charles
-};
+// ZIP_PREFIXES and the service-area ZIP checker were REMOVED 2026-09-09 (owner: "remove zip
+// code check finder everywhere"). The estimate form's own ZIP field still routes a lead.

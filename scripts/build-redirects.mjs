@@ -19,13 +19,15 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { MARKETS, servicesFor } from "../src/data/markets.js";
-import { SLUG_MAP, UNDECIDED, UTILITY, EXACT, KILL, validTargets } from "../src/data/redirects.js";
+import { SLUG_MAP, UNDECIDED, UTILITY, EXACT, KILL, TOWN_ALIASES, validTargets } from "../src/data/redirects.js";
 import { SUBSERVICES } from "../src/data/subservices.js";
 import { LOCATIONS } from "../src/data/locations.js";
+import { TOWNS_BY_MARKET } from "../src/data/towns/index.js";
+import { roofrLive } from "../src/data/roofr.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
-const TARGETS = validTargets(MARKETS, servicesFor, SUBSERVICES, LOCATIONS);
+const TARGETS = validTargets(MARKETS, servicesFor, SUBSERVICES, LOCATIONS, TOWNS_BY_MARKET);
 
 /** [from, to, status] */
 const rules = [];
@@ -34,7 +36,8 @@ const add = (from, to, status = 301) => {
   // because the surviving canonical shares its slug with the duplicates it absorbs.
   if (from === to) return;
   const plain = to.replace(/:\w+/g, "");
-  if (status !== 410 && !to.includes(":") && !TARGETS.has(to)) {
+  // A target may carry a query string (the Roofr page takes ?market=); the page is the path.
+  if (status !== 410 && !to.includes(":") && !TARGETS.has(to.split("?")[0])) {
     console.error(`  ✗ rule target does not exist: ${from} -> ${to}`);
     process.exitCode = 1;
   }
@@ -55,6 +58,9 @@ for (const [slug, to] of Object.entries(UTILITY)) {
   add(`/${slug}/`, to);
   for (const m of Object.keys(MARKETS)) {
     if (TARGETS.has(`/${m}/${slug}/`)) continue;
+    // The market's instant-quote URL preselects that office on the Roofr page — only once the
+    // page is live; blocked, it folds to the estimate flow like the rest.
+    if (/instant/.test(slug) && roofrLive()) { add(`/${m}/${slug}/`, `${to}?market=${m}`); continue; }
     add(`/${m}/${slug}/`, to);
   }
   // WordPress numbers its duplicates: /free-estimate-2/, /thank-you-3/ …
@@ -76,6 +82,12 @@ for (const [m, market] of Object.entries(MARKETS)) {
     if (!TARGETS.has(target)) continue;        // service this market does not offer
     add(`/${m}/service-area/:hood/${s}/`, target);
   }
+  // THE BARE HOOD PAGE LANDS ON ITS TOWN PAGE (2026-09-09, DECISIONS §81). The live site had 118
+  // /{market}/service-area/{hood}/ pages; where the hood is a served town it now has a page of
+  // its own again, and the 301 hands the old URL's history to it instead of to the market
+  // landing. One segment, exact slug, so it cannot swallow the per-service rules above it.
+  for (const town of TOWNS_BY_MARKET[m] ?? []) add(`/${m}/service-area/${town.slug}/`, `/${m}/locations/${town.slug}/`);
+  for (const [alias, slug] of Object.entries(TOWN_ALIASES[m] ?? {})) add(`/${m}/service-area/${alias}/`, `/${m}/locations/${slug}/`);
   add(`/${m}/service-area/*`, `/${m}/`);      // catch-all, after the service-specific rules
 }
 

@@ -1,0 +1,92 @@
+---
+// THE LOCAL ROOFING BRIEF — replaces the "What we do · Roofing services in {City}" block on the
+// market roofing hubs (owner, 2026-09-09: "the text alignment is ugly — replace with a more
+// creative container or element").
+//
+// WHAT WAS WRONG. ServiceDetail centres a 90-word paragraph under a centred heading inside a
+// 660px column, then drops four bordered cards under it. On the roofing hubs the paragraph is
+// the market's weather, housing and permit facts run together, which read as a wall.
+//
+// WHAT THIS IS. The same facts, split back into the three things they are — the weather, the
+// houses, the permits — as a left-aligned brief in a navy panel, beside the service tiles as
+// hover-reveal cards in the site's one reveal idiom (.drv, base.css; the same rules as What We
+// Do: :hover and :focus-within, static on hover:none, no motion under reduced-motion). Nothing
+// is centred. The eyebrow "What we do" is gone; the panel's own heading carries the city.
+//
+// COPY IS THE SAME COPY. `MARKET_CONTEXT` sentences and `SERVICE_CONTENT.roofing.sections` cards
+// — nothing new is written here, so the three hubs stay as distinct from each other as they
+// were, and the pricing section's local paragraph below is not duplicated.
+import { MARKET_CONTEXT } from "../data/subservices.js";
+import { servicesFor, serviceHref } from "../data/markets.js";
+
+const { market, cards = [], id = "roofing" } = Astro.props;
+const ctx = MARKET_CONTEXT[market.slug];
+const offers = (key) => servicesFor(market).some((s) => s.key === key);
+const shown = cards.filter((c) => !(c.requiresService && !offers(c.service)));
+const linkFor = (c) => {
+  if (c.sub) return { href: `/${market.slug}/${id}/${c.sub}/`, text: c.linkText ?? `See ${c.title.toLowerCase()}` };
+  if (!c.service) return null;
+  const t = servicesFor(market).find((s) => s.key === c.service);
+  return t ? { href: serviceHref(market, t), text: c.linkText ?? `See ${t.label.toLowerCase()}` } : null;
+};
+const rows = [
+  { k: "The weather", v: ctx.weather },
+  { k: "The houses", v: ctx.stock },
+  { k: "The permits", v: ctx.permits },
+];
+---
+<section id={id} class="lrb" aria-labelledby="lrb-h">
+  <div class="wrap lrb-grid">
+    <div class="lrb-panel">
+      <span class="eyebrow lrb-eyebrow">Roofing in {market.name}</span>
+      <h2 id="lrb-h">Roofs here fail in ways that are specific to this place</h2>
+      <dl class="lrb-rows">
+        {rows.map((r) => (
+          <div class="lrb-row">
+            <dt>{r.k}</dt>
+            <dd>{r.v}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="lrb-foot">
+        We quote after a close-up, on-site inspection, because the same age of shingle on two
+        houses a street apart can be in very different condition once you see it up close.
+      </p>
+    </div>
+
+    <div class="lrb-tiles" data-reveal="stagger">
+      {shown.map((c) => {
+        const link = linkFor(c);
+        return (
+          <article class="drv lrb-tile" tabindex="0">
+            <div class="drv-face"><h3>{c.title}</h3><p>{c.body}</p></div>
+            <div class="drv-over">
+              <p>{c.body}</p>
+              {link && <a class="lrb-link" href={link.href}>{link.text} <span aria-hidden="true">→</span></a>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+<style>
+  .lrb{padding:60px 0}
+  .lrb-grid{display:grid;grid-template-columns:minmax(300px,5fr) minmax(280px,6fr);gap:26px;align-items:start}
+  .lrb-panel{background:var(--cs-web-hero-ground, var(--cs-primary-deep));color:var(--cs-paper);border-radius:16px;padding:32px 30px}
+  .lrb-eyebrow{color:var(--cs-web-hero-accent, #8fc0ea)}
+  .lrb-panel h2{color:var(--cs-paper);font-size:clamp(1.45rem,2.4vw,1.95rem);margin:8px 0 18px;text-align:left}
+  .lrb-rows{margin:0;display:grid;gap:14px}
+  .lrb-row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding-top:14px;border-top:1px solid color-mix(in srgb, var(--cs-paper) 18%, transparent)}
+  .lrb-row dt{font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight-strong);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cs-web-hero-accent, #8fc0ea)}
+  .lrb-row dd{margin:0;font-size:.96rem;line-height:1.62;color:var(--cs-web-hero-sub, #d6e6f5)}
+  .lrb-foot{margin:18px 0 0;font-size:.92rem;line-height:1.6;color:var(--cs-web-hero-sub, #d6e6f5)}
+  .lrb-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .lrb-tile{min-height:170px}
+  .lrb-tile .drv-face h3{margin:0 0 6px;font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight-strong);font-size:1.06rem}
+  .lrb-tile .drv-over{flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}
+  .lrb-link{font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight-strong);font-size:.9rem;color:var(--cs-web-hero-accent, #8fc0ea);text-decoration:none}
+  .lrb-link:hover,.lrb-link:focus-visible{text-decoration:underline}
+  @media (max-width:820px){.lrb-grid{grid-template-columns:1fr}.lrb-row{grid-template-columns:1fr;gap:4px}}
+  @media (hover:none){.lrb-tile .drv-over p{display:none}}
+</style>

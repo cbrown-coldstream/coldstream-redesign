@@ -1312,10 +1312,6 @@ a.rbm-name:hover{color:var(--cs-primary-deep);text-decoration:underline}
 .pcalc-pending{max-width:560px;margin:0 auto;border:2px dashed var(--cs-line);border-radius:13px;padding:22px 26px;text-align:center;color:var(--cs-text-muted)}
 .pcalc-tag{display:inline-block;font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight-strong);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;border:1px dashed var(--cs-steel);border-radius:999px;padding:4px 12px;margin-bottom:8px}
 .pcalc-cta{text-align:center;margin:22px 0 0}
-.zipcheck{max-width:520px;margin:26px auto 0;background:var(--cs-paper);border:1px solid var(--cs-line);border-radius:13px;padding:20px 22px}
-.zipcheck-row{display:flex;gap:10px;margin-top:10px}
-.zipcheck-row input{flex:1;font-size:1rem;padding:11px 13px;border:1.5px solid var(--cs-line);border-radius:9px;min-width:0}
-.zipcheck-out{margin:10px 0 0;font-size:.95rem;min-height:1.4em}
 .mprompt{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:70;
   display:flex;align-items:center;gap:14px;background:var(--cs-web-hero-ground);color:#fff;
   border-radius:999px;padding:10px 18px 10px 22px;box-shadow:0 14px 40px rgba(4,12,22,.4);
@@ -1337,3 +1333,67 @@ a.rbm-name:hover{color:var(--cs-primary-deep);text-decoration:underline}
 .lead .opt{font-weight:400;color:var(--cs-text-muted);font-size:.82em}
 .lead textarea{font-family:var(--cs-web-body);font-size:1rem;padding:11px 13px;border:1.5px solid var(--cs-ui-field-border);border-radius:9px;width:100%;resize:vertical}
 .lead textarea:focus{outline:none;border-color:var(--cs-ui-field-border-focus);box-shadow:0 0 0 3px color-mix(in srgb, var(--cs-primary) 16%, transparent)}
+
+/* ── PRICING LAYER (Rambow SEO review, 2026-09-09) ─────────────────────────────────────────────
+   The range → quote hand-off, the cost-driver hover-reveal grid, the calculator's slider and
+   fallback table. Colours, type and spacing are tokens; no new token was needed. The .drv grid
+   follows WhatWeDo.astro's rules exactly — :hover and :focus-within, static on hover:none, no
+   motion under reduced-motion — so the site has one hover-reveal idiom, not two. */
+.btn-ghost{background:transparent;border:2px solid color-mix(in srgb, var(--cs-paper) 70%, transparent);color:var(--cs-paper);box-shadow:none}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:color-mix(in srgb, var(--cs-paper) 14%, transparent);border-color:var(--cs-paper);color:var(--cs-paper);box-shadow:none}
+.qcta-inline a{color:var(--cs-primary-deep);font-weight:600}
+.qcta-card{max-width:560px;margin:26px auto 0;text-align:center;background:var(--cs-paper);border:1px solid var(--cs-line);border-left:4px solid var(--cs-accent);border-radius:12px;padding:20px 22px}
+.qcta-card p{margin:0 0 12px;font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight-strong);font-size:1.08rem;color:var(--cs-text)}
+.qcta-card small{display:block;margin-top:10px;color:var(--cs-text-muted);font-size:.86rem}
+
+.prc{background:var(--cs-paper);padding:64px 0}
+.prc-range{max-width:760px;margin:0 auto 34px;background:var(--cs-mist);border-radius:14px;padding:22px 26px}
+.prc-range-line{margin:0;font-size:1.12rem;line-height:1.65;color:var(--cs-text)}
+.prc-range-line strong{font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight-strong);color:var(--cs-primary-deep)}
+.prc-basis{margin:10px 0 0;font-size:.88rem;color:var(--cs-text-muted)}
+.prc-table{width:100%;border-collapse:collapse;font-size:.96rem}
+.prc-table caption{text-align:left;color:var(--cs-text-muted);font-size:.88rem;padding-bottom:8px}
+.prc-table th,.prc-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--cs-line)}
+.prc-pending{max-width:760px;margin:0 auto 34px;border:2px dashed var(--cs-line);border-radius:13px;padding:18px 22px;color:var(--cs-text-muted);line-height:1.65}
+.prc-pending .pcalc-tag{margin-right:8px}
+.prc-h3{text-align:center;font-size:clamp(1.3rem,2.2vw,1.7rem);margin:0 0 10px}
+.prc-movers{max-width:70ch;margin:0 auto 26px;color:var(--cs-text-muted);font-size:1.02rem;line-height:1.7}
+.prc-cross{max-width:70ch;margin:26px auto 0;color:var(--cs-text-muted);font-size:.98rem;line-height:1.7}
+.prc-cross a{color:var(--cs-primary-deep);font-weight:600}
+.prc-qualifier{max-width:70ch;margin:30px auto 0;text-align:center;color:var(--cs-text-muted);font-size:.95rem;line-height:1.7;border-top:1px solid var(--cs-line);padding-top:18px}
+
+.drv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;max-width:980px;margin:0 auto}
+.drv{position:relative;min-height:150px;border:1px solid var(--cs-line);border-radius:14px;background:var(--cs-paper);overflow:hidden;cursor:default}
+.drv-face{padding:20px 20px 18px}
+.drv-face h4{margin:0 0 6px;font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight-strong);font-size:1.02rem;color:var(--cs-text)}
+.drv-face p{margin:0;color:var(--cs-text-muted);font-size:.92rem}
+.drv-over{position:absolute;inset:0;padding:18px 20px;background:var(--cs-web-hero-ground, var(--cs-primary-deep));color:var(--cs-paper);opacity:0;transition:opacity .18s ease-out;display:flex;align-items:center}
+.drv-over p{margin:0;font-size:.9rem;line-height:1.55;color:#e8f1fa}
+.drv:hover .drv-over,.drv:focus-within .drv-over,.drv:focus-visible .drv-over{opacity:1}
+.drv:focus-visible{outline:3px solid var(--cs-ui-focus);outline-offset:2px}
+@media (hover:none){
+  .drv{min-height:0}
+  .drv-over{position:static;opacity:1;background:var(--cs-mist);color:var(--cs-text)}
+  .drv-over p{color:var(--cs-text-muted)}
+}
+@media (prefers-reduced-motion:reduce){.drv-over{transition:none}}
+
+.pcalc-embedded{background:transparent;padding:34px 0 0}
+.pcalc-size{display:grid;gap:8px}
+.pcalc-size label{font-weight:600}
+.pcalc-size-row{display:grid;grid-template-columns:1fr 110px auto;align-items:center;gap:12px}
+.pcalc-size-row input[type=number]{font-size:1rem;padding:9px 11px;border:1.5px solid var(--cs-ui-field-border, var(--cs-line));border-radius:9px;width:100%}
+.pcalc-unit{font-size:.9rem;color:var(--cs-text-muted)}
+.pcalc-form input[type=range]{width:100%;accent-color:var(--cs-primary);height:32px;margin:0}
+.pcalc-tiers{border:0;padding:0;margin:0;display:flex;gap:10px;flex-wrap:wrap}
+.pcalc-tiers legend{font-weight:600;padding:0;margin-bottom:8px}
+.pcalc-tier{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--cs-line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.pcalc-tier:has(input:checked){border-color:var(--cs-primary);background:color-mix(in srgb, var(--cs-primary) 8%, transparent)}
+.pcalc-tier:has(input:focus-visible){outline:3px solid var(--cs-ui-focus);outline-offset:2px}
+.pcalc-tier input{margin:0}
+.pcalc-table-wrap{overflow-x:auto}
+.pcalc-table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px}
+.pcalc-table caption{text-align:left;color:var(--cs-text-muted);font-size:.86rem;padding-bottom:6px}
+.pcalc-table th,.pcalc-table td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--cs-line);white-space:nowrap}
+.pcalc-table thead th{font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight-strong);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--cs-text-muted)}
+@media (max-width:600px){.pcalc-size-row{grid-template-columns:1fr 90px}.pcalc-unit{grid-column:1/-1}}

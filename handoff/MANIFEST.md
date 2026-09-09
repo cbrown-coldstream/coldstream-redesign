@@ -1,6 +1,6 @@
 # Coldstream Exteriors — static site handoff
 
-Build of 2026-08-11. **69 pages · 273 redirect rules.**
+Build of 2026-08-11. **160 pages · 464 redirect rules.**
 
 This is a complete static site: plain HTML with a real heading structure, no client
 framework, no server runtime, no build step on your side. It is designed to be served by
@@ -42,7 +42,7 @@ loses the ranking value exactly as a 404 does while looking handled.
 
 ## What is indexable, and what is not
 
-**55 of 69 pages are indexable.** That is intentional and is not a
+**146 of 160 pages are indexable.** That is intentional and is not a
 broken build. Everything else carries `<meta name="robots" content="noindex">` because the
 content it needs has not been sourced yet, and a thin page that ranks is worse than a page
 that waits. The sitemap lists only the indexable set, so the two never contradict.
@@ -51,12 +51,18 @@ Indexable today:
 
 - `/`
 - `/free-estimate/`
+- `/about-us/`
 - `/service-areas/`
 - `/roofing/`
 - `/siding/`
 - `/windows/`
 - `/gutters/`
-- `/commercial-roofing/`
+- `/roofing/replacement/`
+- `/roofing/repair/`
+- `/siding/vinyl-siding/`
+- `/siding/james-hardie-siding/`
+- `/siding/stone-veneer/`
+- `/storm-damage/`
 - `/cincinnati/`
 - `/cincinnati/about/`
 - `/cincinnati/free-estimate/`
@@ -64,6 +70,8 @@ Indexable today:
 - `/cincinnati/roofing/roof-replacement/`
 - `/cincinnati/roofing/roof-repair/`
 - `/cincinnati/roofing/insurance-storm-damage/`
+- `/cincinnati/roofing/flat-roofing/`
+- `/cincinnati/roofing/wind-damage/`
 - `/cincinnati/siding/`
 - `/cincinnati/siding/siding-replacement/`
 - `/cincinnati/siding/james-hardie-siding/`
@@ -78,13 +86,14 @@ Indexable today:
 - `/columbus/roofing/roof-replacement/`
 - `/columbus/roofing/roof-repair/`
 - `/columbus/roofing/insurance-storm-damage/`
+- `/columbus/roofing/flat-roofing/`
+- `/columbus/roofing/wind-damage/`
 - `/columbus/siding/`
 - `/columbus/siding/siding-replacement/`
 - `/columbus/siding/james-hardie-siding/`
 - `/columbus/siding/vinyl-siding/`
 - `/columbus/windows/`
 - `/columbus/gutters/`
-- `/columbus/commercial-roofing/`
 - `/st-louis/`
 - `/st-louis/about/`
 - `/st-louis/free-estimate/`
@@ -92,18 +101,100 @@ Indexable today:
 - `/st-louis/roofing/roof-replacement/`
 - `/st-louis/roofing/roof-repair/`
 - `/st-louis/roofing/insurance-storm-damage/`
+- `/st-louis/roofing/flat-roofing/`
+- `/st-louis/roofing/wind-damage/`
 - `/st-louis/siding/`
 - `/st-louis/siding/siding-replacement/`
 - `/st-louis/siding/james-hardie-siding/`
 - `/st-louis/siding/vinyl-siding/`
 - `/st-louis/windows/`
 - `/st-louis/gutters/`
-- `/st-louis/commercial-roofing/`
 - `/cincinnati/locations/east/`
 - `/cincinnati/locations/west/`
 - `/st-louis/locations/south/`
 - `/st-louis/locations/north/`
 - `/columbus/locations/`
+- `/cincinnati/locations/amberley-village/`
+- `/cincinnati/locations/amelia/`
+- `/cincinnati/locations/anderson-township/`
+- `/cincinnati/locations/batavia/`
+- `/cincinnati/locations/bethel/`
+- `/cincinnati/locations/blue-ash/`
+- `/cincinnati/locations/cleves/`
+- `/cincinnati/locations/cold-spring/`
+- `/cincinnati/locations/colerain/`
+- `/cincinnati/locations/fairfield/`
+- `/cincinnati/locations/goshen/`
+- `/cincinnati/locations/hyde-park/`
+- `/cincinnati/locations/hamilton/`
+- `/cincinnati/locations/indian-hill/`
+- `/cincinnati/locations/kenwood/`
+- `/cincinnati/locations/landen/`
+- `/cincinnati/locations/loveland/`
+- `/cincinnati/locations/madeira/`
+- `/cincinnati/locations/maineville/`
+- `/cincinnati/locations/mason/`
+- `/cincinnati/locations/milford/`
+- `/cincinnati/locations/montgomery/`
+- `/cincinnati/locations/mt-lookout/`
+- `/cincinnati/locations/oakley/`
+- `/cincinnati/locations/pleasant-ridge/`
+- `/cincinnati/locations/ross/`
+- `/cincinnati/locations/silverton/`
+- `/cincinnati/locations/west-chester/`
+- `/columbus/locations/bexley/`
+- `/columbus/locations/blacklick-estates/`
+- `/columbus/locations/clintonville/`
+- `/columbus/locations/dublin/`
+- `/columbus/locations/eastmoor/`
+- `/columbus/locations/easton/`
+- `/columbus/locations/gahanna/`
+- `/columbus/locations/galena/`
+- `/columbus/locations/galloway/`
+- `/columbus/locations/german-village/`
+- `/columbus/locations/grandview-heights/`
+- `/columbus/locations/grove-city/`
+- `/columbus/locations/groveport/`
+- `/columbus/locations/hilliard/`
+- `/columbus/locations/lewis-center/`
+- `/columbus/locations/lockbourne/`
+- `/columbus/locations/marysville/`
+- `/columbus/locations/new-albany/`
+- `/columbus/locations/obetz/`
+- `/columbus/locations/polaris/`
+- `/columbus/locations/short-north-arts-district/`
+- `/columbus/locations/upper-arlington/`
+- `/columbus/locations/valleyview/`
+- `/columbus/locations/westerville/`
+- `/columbus/locations/whitehall/`
+- `/columbus/locations/worthington/`
+- `/st-louis/locations/affton/`
+- `/st-louis/locations/arnold/`
+- `/st-louis/locations/berkeley/`
+- `/st-louis/locations/chesterfield/`
+- `/st-louis/locations/clayton/`
+- `/st-louis/locations/concord/`
+- `/st-louis/locations/crestwood/`
+- `/st-louis/locations/creve-coeur/`
+- `/st-louis/locations/des-peres/`
+- `/st-louis/locations/ellisville/`
+- `/st-louis/locations/fenton/`
+- `/st-louis/locations/green-park/`
+- `/st-louis/locations/house-springs/`
+- `/st-louis/locations/kirkwood/`
+- `/st-louis/locations/lemay/`
+- `/st-louis/locations/maplewood/`
+- `/st-louis/locations/maryland-heights/`
+- `/st-louis/locations/mehlville/`
+- `/st-louis/locations/murphy/`
+- `/st-louis/locations/oakville/`
+- `/st-louis/locations/richmond-heights/`
+- `/st-louis/locations/sunset-hills/`
+- `/st-louis/locations/the-hill/`
+- `/st-louis/locations/tower-grove/`
+- `/st-louis/locations/town-and-country/`
+- `/st-louis/locations/valley-park/`
+- `/st-louis/locations/webster-groves/`
 
 Noindex today (14) — grouped by what each is waiting on:
 
@@ -111,7 +202,7 @@ Noindex today (14) — grouped by what each is waiting on:
 - **no job photos yet** — 3 page(s): `/cincinnati/gallery/`, `/columbus/gallery/`, `/st-louis/gallery/`
 - **no sourced reviews yet** — 3 page(s): `/cincinnati/reviews/`, `/columbus/reviews/`, `/st-louis/reviews/`
 - **index built, no posts migrated yet** — 1 page(s): `/blog/`
-- **founding year, ownership, crew size, markets-served history — every company-story fact. The page ships with only what is verifiable today.** — 1 page(s): `/about-us/`
+- **the Roofr embed (data/roofr.js). Page and ?market= routing are built; until the widget is in the repo every quote CTA points at the free-estimate flow and the live URLs keep their 301s there.** — 1 page(s): `/instant-roof-quote/`
 - **lender, advertised monthly payment, APR, term and approval criteria. Advertising a specific monthly payment triggers Regulation Z disclosure requirements.** — 1 page(s): `/financing/`
 - **the real data practices — analytics, call tracking, CRM, ad pixels, SMS/TCPA consent, retention — then counsel review. Sections with no sourced answer are marked in the page.** — 1 page(s): `/privacy-policy/`
 - **counsel review of the warranty, payment and dispute terms before this indexes.** — 1 page(s): `/terms/`
@@ -145,16 +236,26 @@ Three things, and the first is the one blocking a claim we cannot currently make
 
 ## Known gaps in this build
 
-10 factual claims are gated off the site entirely until someone sources them —
+20 factual claims are gated off the site entirely until someone sources them —
 the promotion, the financing figures, the BBB accreditation, the years-in-business number
 and all customer testimonials. They are absent from the HTML rather than approximated:
 
 - `offer` — the $1,000-off promotion — confirm it is running, and its end date
+- `priceRanges.roofing.cincinnati` — low/high from closed jobs in Contractors Cloud, with basis and approval
+- `priceRanges.roofing.columbus` — low/high from closed jobs in Contractors Cloud, with basis and approval
+- `priceRanges.roofing.st-louis` — low/high from closed jobs in Contractors Cloud, with basis and approval
+- `priceRanges.siding.cincinnati` — low/high from closed jobs in Contractors Cloud, with basis and approval
+- `priceRanges.siding.columbus` — low/high from closed jobs in Contractors Cloud, with basis and approval
+- `priceRanges.siding.st-louis` — low/high from closed jobs in Contractors Cloud, with basis and approval
+- `priceRanges.windows.cincinnati` — low/high from closed jobs in Contractors Cloud, with basis and approval
+- `priceRanges.windows.columbus` — low/high from closed jobs in Contractors Cloud, with basis and approval
+- `priceRanges.windows.st-louis` — low/high from closed jobs in Contractors Cloud, with basis and approval
+- `priceRanges.gutters.cincinnati` — low/high from closed jobs in Contractors Cloud, with basis and approval
+- `priceRanges.gutters.columbus` — low/high from closed jobs in Contractors Cloud, with basis and approval
+- `priceRanges.gutters.st-louis` — low/high from closed jobs in Contractors Cloud, with basis and approval
 - `financing` — lender, advertised monthly payment, APR and terms (Reg Z)
-- `paymentTerms` — "no payment until complete" — confirm it is policy
 - `experience` — founding year, for the "25+ years" claim
-- `customersServed` — homes served, for the "3,000+ customers" figure
-- `bbb` — accreditation status, rating and profile URL
+- `hours` — opening hours, for the three offices — drives "Open now" in local results
 - `testimonials.national` — real, attributable reviews from the GBP listing
 - `testimonials.cincinnati` — real, attributable reviews from the GBP listing
 - `testimonials.columbus` — real, attributable reviews from the GBP listing

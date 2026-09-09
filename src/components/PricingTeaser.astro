@@ -1,0 +1,51 @@
+---
+// HOME-PAGE PRICING TEASER — the body-copy links into the market roofing pages.
+//
+// The Rambow SEO review (2026-09-09, §5): the home page carries the most link equity and linked
+// into the market roofing hubs only from the nav. This is a paragraph of body copy that links
+// into each hub's pricing section with descriptive anchor text, and hands off to the quote flow.
+//
+// THE HEADING NAMES NO MARKET. verify-build fails any heading or hero block that enumerates the
+// metros (the national pages must not compete with the hubs on a city term); the city names are
+// in the prose, as links, which is exactly where a crawler wants them.
+//
+// Numbers render only where a market's range is sourced (data/claims.js priceRanges). With all
+// three null — today — the section is the links and the hand-off, and says the ranges are coming.
+import { MARKET_LIST } from "../data/markets.js";
+import { priceRange } from "../data/claims.js";
+import RoofrCta from "./RoofrCta.astro";
+const { market } = Astro.props;
+const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+const rows = MARKET_LIST.map((m) => ({ m, r: priceRange("roofing", m.slug) }));
+const sourced = rows.filter((x) => x.r);
+---
+<section class="ptease" aria-labelledby="ptease-h">
+  <div class="wrap" style="max-width:820px">
+    <div class="shead" data-reveal>
+      <span class="eyebrow">What it costs</span>
+      <h2 id="ptease-h">A roof price you can see before anyone visits</h2>
+    </div>
+    <p class="ptease-p">
+      See what a roof replacement costs in
+      {rows.map(({ m }, i) => (
+        <>{i === rows.length - 1 ? " or " : i ? ", " : " "}<a href={`/${m.slug}/roofing/#cost`}>{m.name}</a></>
+      ))}, and get your own number from there.
+    </p>
+    {sourced.length > 0 && (
+      <ul class="ptease-list">
+        {sourced.map(({ m, r }) => (
+          <li><a href={`/${m.slug}/roofing/#cost`}>{m.name}</a>: typically {money(r.low)}–{money(r.high)}{r.unit === "sqft" ? " per sq ft" : ""}</li>
+        ))}
+      </ul>
+    )}
+    <p class="ptease-cta"><RoofrCta market={market} variant="button" /></p>
+  </div>
+</section>
+<style>
+  .ptease{background:var(--cs-paper)}
+  .ptease-p{color:var(--cs-text-muted);font-size:1.06rem;line-height:1.75;max-width:70ch;margin:0 auto}
+  .ptease-p a{color:var(--cs-primary-deep);font-weight:600}
+  .ptease-list{max-width:70ch;margin:16px auto 0;padding-left:20px;color:var(--cs-text);line-height:1.7}
+  .ptease-note{max-width:70ch;margin:14px auto 0;font-size:.9rem;color:var(--cs-text-muted)}
+  .ptease-cta{text-align:center;margin:22px 0 0}
+</style>

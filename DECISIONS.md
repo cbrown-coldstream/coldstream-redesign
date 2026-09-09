@@ -3708,3 +3708,286 @@ Five owner asks (2026-09-02), one round:
   three market landing subs and the reviews-page FAQs. Exhaustive regex over built HTML: zero
   matches. Survivors, deliberately: "walk you through the options" (figurative), "walk the
   property"/"walk of every elevation" (ground), "costs climbing" (figurative).
+
+## 80. Round 73 — the name question, answered against the field that actually ranks
+
+The owner asked (2026-09-01, re-asked 2026-09-03 with a wider brief) whether the company name
+should gain "roofing, gutters and windows" to rank better, comparing against Mr. Roof, SWORD and
+the rest of the local field. `NAME-ANALYSIS.md` is rewritten; it is the full argument. No page,
+datum or gate changed this round.
+
+### The correction
+
+The 2026-09-01 version of the analysis said nobody at the top of these markets ranks under an
+appended keyword string. **SWORD does.** Their registered name is SouthWest Ohio Roof Defense and
+their Google, BBB, schema and footer name is "SWORD Roofing - Cincinnati Roofing & Siding Company"
+— brand, city, two trades. Written down as a reversal because the earlier claim was checkable and
+was not checked. The recommendation survives it: SWORD's string works because it is one profile in
+one city, set before the 2026 enforcement, and made consistent across every citation. Coldstream
+has three pins in three metros, and an edit to an established profile is what the 2026 wave keys on.
+
+### The finding
+
+Roughly 45 ranking names across the three metros. About 30 carry one trade word ("Roofing"), six
+carry "Exteriors" — the word we already have — four carry two trades as a real name, four carry
+none at all (Feazel, Bone Dry across states: reviews and age compensate), one is SWORD's appended
+form, and **zero** are a three-trade chain. Mr. Roof, the closest analogue (multi-market, same
+four trades), keeps all four trades out of the name and in the title tag, H1 and nav — the pattern
+this repo already runs.
+
+Whitespark 2026 ranks keywords in the GBP title the #3 local-pack factor (223, behind category 227
+and proximity 225, ahead of review count 170). Sterling Sky's test shows the effect is fast and
+fully reversible — rented, and Google is the landlord. The mechanism is branded-search ambiguity,
+so it pays on exact-match head terms, which means "roofing", not "gutters" or "windows".
+
+### The decision
+
+This is the input for "Deferred 01" in the Local Search Roadmap artifact (2026-08-28), which
+found the Coldstream Power category collision at the Milford address and held the name question
+to the Week 12 gate. Keep "Coldstream Exteriors" through the cutover. The only variant with a real payoff and a
+compliant path is a **registered trade name with one added word** ("Coldstream Roofing &
+Exteriors"), applied to signage, paperwork and every citation with the three GBPs edited last —
+a brand decision with real cost, taken after the migration settles, not an SEO edit. Appending
+the trades on Google alone is rejected outright; so is a three-trade legal name, which omits
+siding under the Elite Preferred badge.
+
+### Found on the way, and larger than the question
+
+- **Both BBB profiles state "Business Started: 8/1/2011".** A record-class source for the founding
+  year, which had three marketing-class answers. `claims.js` `experience` stays null until the owner
+  confirms; if 2011 holds, "25+ years" overstates by ten.
+- **Columbus has its own accredited BBB record** (Galloway, since 2025-01-08, alternate spelling
+  "Cold Stream Exteriors"). `seo.js` `sameAs` lists only Milford. Not changed this round; it belongs
+  on the Columbus market node and is queued.
+- **Solar is answered.** Coldstream Solar, LLC (BBB Milford, est. 2017) trades as coldstreampower.com
+  and describes itself as the solar division of Coldstream Exteriors. The listings were describing
+  the family. Nothing for this site to add.
+- The three GBP name strings were not read this round — the Place IDs are in claims.js, the names on
+  the pins are assumed to be the plain brand and should be confirmed off the dashboard.
+
+---
+
+## 81. Round 74 — the owner overrides the one rule: a page for every served town
+
+**The ask, in order.** The owner asked for an audit of the market roofing pages against
+swordroof.com/services/roofing/ (`ROOFING-DEPTH-AUDIT.md`, 2026-09-08: the page exists, is not at
+the competitor's depth, and the fix is copy-tuning plus the blocked data pulls, not a new page).
+Then whether to build service pages like SWORD's (no — the structure is already the same, page for
+page). Then whether to mimic their 66 clickable neighbourhood pages. **The case against was put
+twice and is on record:** the old Coldstream site had 100+ of exactly these, the audit found them
+ranking for nothing, SWORD's town pages are the same skeleton with the town swapped (Blue Ash: ~3,500
+words, 18 mentions, no street, no local job, placeholder images), and their ranking is carried by
+436 reviews and BBB tenure, not by those pages. **The owner overrode it, 2026-09-09:** "let's
+override and rebuild with each neighborhood being accessible … to be the authority in that area."
+Three decisions were then put to the owner and taken: the 81 served towns (not the 118 old hoods),
+`/{market}/locations/{town}/`, and written per-town copy, indexed now, flagged for GM review.
+
+### What was built
+
+- **81 town pages**, 28 Cincinnati · 26 Columbus · 27 St. Louis, one per `servedAreas` entry,
+  from `src/data/towns/{market}.js`, served by the same `[area].astro` route as the area pages
+  (Astro cannot host two dynamic segments at one level; the file branches on the slug).
+- **Per-town copy, ~38,000 words across the three files**, written per town by three parallel
+  writers to one schema: `hook` (meta description phrase), 2–4 intro paragraphs at 200–300 words,
+  2–3 "what we watch for" items, 3 town-specific FAQs, county, kind, state. Rules the writers were
+  held to: nothing true of another town, no sentence reused, only the always-true claims, no
+  years/ratings/prices/tiers, no invented streets, jobs, dates or drive times. Linted for slug
+  agreement, lengths, banned words and shared sentences; `npm run similarity` now scores every
+  town against every other in its market — worst pairs 25–28%, against the 80% flag.
+- **Page anatomy:** hero with the hook · the written intro under "{Town} homes, and what they ask
+  of a roof" · the watch-list in the MarketDepth idiom · the recent-work section, wired to jobs
+  filed to that town through the same consent gate as the area pages, honest empty state until
+  then · the services grid (four hub links) · "Around {Town}" with the market landing, the parent
+  area page and up to eight neighbouring town pages · the market map · reviews slot · offer band ·
+  FAQ with FAQPage schema · CTA band. Service schema with `areaServed` the one town and `provider`
+  the market's `@id`; no address, no LocalBusiness. Titles measured inside 60 with fallbacks for
+  the long names; descriptions inside 160.
+- **Routing:** served-area chips on the market landings, `/service-areas/`, the Columbus
+  locations index and the area pages all link to the town page first; the area page is the
+  fallback. Every town page is linked from at least three others (the gate says so).
+- **Redirects:** 83 new rules — the 81 old `/{market}/service-area/{town}/` URLs plus two aliases
+  (`mason-township`, `west-chester-township`) now 301 to the town page instead of the market
+  landing. 464 rules total; every live URL still matched or decided.
+- **Reporting:** the build names all 81 as WRITTEN copy awaiting GM confirmation; `townIssues`
+  fails loudly on a served town with no entry or a slug that disagrees with `slugify`;
+  `npm run inventory` counts them as planned pages (143 planned + 16 named extras = 159);
+  pagemap, PAGES.md and the handoff site label them "Location town".
+- **Visible draft notice.** Each unconfirmed page carries a short "being checked by our office"
+  line under the intro — placeholders are labelled, never silent (§59).
+
+### Numbers
+
+```
+                        before    after
+pages                     73       160
+indexable                 65       146
+redirect rules           392*      464     * lines in _redirects incl. comments; 273 rules
+town pages                 0        81
+```
+
+### Found on the way
+
+- **`dist/` on disk was a fixtures build.** 17 Columbus pages carried "FIXTURE — Not A Real
+  Reviewer" cards; it would have failed verify and must never have been handed off. Rebuilt clean.
+- **Four Cincinnati towns were assignment errors on every build** since 2026-08-31 (Anderson
+  Township, Hyde Park, Mt. Lookout, Oakley: served, never filed to an area). Filed east, all four
+  being east-side Cincinnati, so their town pages can name a parent. GM call as ever.
+- **Loveland spans three counties**; its entry says so in the county field and the eyebrow.
+- **`npm run test:gates` had one stale check.** The reviews-page needle still read "reviews live
+  on Google" after the 2026-08-31 rewrite changed the copy to "live where we cannot edit them —
+  on Google"; the test had been failing since. Needle updated to the current copy; the page's
+  behaviour was never wrong.
+
+### What the GMs should check first (from the writers' own notes)
+
+Cincinnati: permit offices for Cold Spring (Campbell County) and West Chester; the Goshen 2022
+tornado reference (real event, undated beyond "summer of 2022"); Amelia's 2019 dissolution.
+Columbus: no formal review body asserted for Clintonville, Grandview Heights, Gahanna, Groveport or
+Marysville; village-vs-county permit desk left open for Lockbourne, Valleyview, Galena, Obetz.
+St. Louis: Green Park permit authority; the Berkeley airport-window programme reference; the
+Sunset Hills 2010 tornado reference; "we do not install slate" on Richmond Heights; Crestwood mall
+site and Fenton's Gravois Bluffs descriptions.
+
+### Deliberately not done
+
+- Not the 118 old hoods. Northern Kentucky beyond Cold Spring, Dayton, Lancaster, St. Charles and
+  Wentzville have no served-area entry and no crew evidence; their old URLs keep the market 301.
+- No LocalBusiness per town, no per-town phone, no per-town address. The three-address rule holds.
+- No change to the roofing hubs. The audit's copy-tuning list stands as the next round.
+- Nothing deployed. Netlify is off-limits this session (credits); everything here is local.
+
+---
+
+## 82. Round 75 — Roofr instant quote and pricing transparency (Rambow SEO review)
+
+**The strategy, as briefed:** almost no roofing site publishes pricing, so a real range is an
+underserved query; but a range is a weak conversion tool, so publish the range to earn the
+visibility and hand off to Roofr for the number. On service pages, not only a blog.
+
+### Roofr: BLOCKED, built against a stub
+
+Nothing from Roofr is in the repo — no script, iframe URL, API key or account id — in `src/`,
+`.env.example` or `netlify.toml` (checked 2026-09-09). So, per the brief's own instruction:
+
+- `src/data/roofr.js` is the one switch. `ROOFR.embed` is null; `quoteHref()` therefore returns
+  the free-estimate flow and `quoteLabel()` reads "Get a written roof quote". Fill `embed` with the
+  script or iframe shape documented there and every CTA on the site switches to "instant quote",
+  `/instant-roof-quote/` leaves noindex and enters the sitemap, and build-redirects repoints
+  `/{market}/instant-roof-quote/` at it with `?market=` preselected. **Proven on the dev server
+  with a fake embed, then reverted.**
+- `RoofrCta.astro` is the hand-off in three shapes (hero secondary button, inline sentence in the
+  pricing prose, card under the calculator). `RoofrEmbed.astro` is the mount; `RooffulTab.astro`
+  (the right-edge tab) is unchanged and still inert.
+- The per-market live URLs KEEP their 301 to `/free-estimate/` while blocked. The gate that
+  refuses a 301 into a noindex-for-want-of-content page is the reason, and it is right.
+- **Lead destination, confirmed:** the estimate form posts `method=post action=/thank-you/`
+  (static). The three Contractors Cloud endpoints in `data/leads.js` are null and their company
+  mapping is unresolved. Roofr leads would land in Roofr's own dashboard; there is no shared
+  destination to wire to until CC_ENDPOINTS exist.
+- **Financing in the widget:** unknown until the widget is seen. `ROOFR.financingInWidget` is
+  the flag; true means stop.
+
+### Pricing sections — roofing
+
+`PricingSection.astro` on `/roofing/` and the three market roofing hubs, at `#cost`, after the
+depth copy. In order: the published range (sourced only), what moves the number (a per-market
+paragraph plus six hover-reveal driver cards — pitch and height, square footage, layers, material,
+decking, access — built on the What We Do idiom as `.drv` in base.css), the prose cross-links
+(vinyl siding, James Hardie siding, replacement windows, seamless gutters → the matching pages),
+the embedded roofing calculator, the Roofr card, and the qualifier.
+
+- `CLAIMS.priceRanges` in `claims.js`: roofing, siding, windows, gutters × three markets, **all
+  twelve null**. `priceRange(service, market)` is the only way a range renders. Null renders no
+  number; a labelled "Range pending" line renders instead (§59, placeholders over absence — a
+  deliberate reading of the brief's "does not render on null": the NUMBER does not render, the
+  section's drivers and calculator shell do, because they are not claims and they carry the
+  section's search value until the figures land).
+- The live site's `$8,500`, `$18,000`, `$12,000` and `$15,000` are on verify-build's banned list.
+- No financing figure anywhere in the section. "No payments until completion" is the
+  owner-approved payment term and the only money-adjacent line.
+
+### Calculators — the other trades
+
+`ServiceCalculator.astro` replaces `PricingCalculator.astro`: one component, rates from
+`src/data/pricing-factors.js` — roofing, siding, **hardie**, windows, gutters, **all five null**.
+Slider plus synced number field, tier radios, a live `role="status"` read-out, and a
+server-rendered range table for four sizes × every tier that is always in the DOM (the no-JS
+fallback and the citation). Output is always a range; every read-out ends in the inspection CTA
+(roofing: the Roofr card). Sits on the siding, windows and gutters hubs (market and national) and
+on both James Hardie pages. Focus rings from the global `:focus-visible` rule; no new token.
+
+### Placement of the hand-off
+
+Hero secondary CTA and final CTA band on every roofing-family page: the four roofing hubs, all
+roofing sub-services (market and national) and `/storm-damage/`. Inline in the pricing prose.
+`Hero` and `CTABand` gained a `quoteCta` prop; nothing hard-codes the wording.
+
+### Home page
+
+`PricingTeaser.astro` after the Proven Process: body copy linking into each market roofing hub's
+`#cost` with descriptive anchor text, the per-office range rows when sourced, and the hand-off.
+The heading names no market (the gate), the prose does.
+
+### Numbers
+
+```
+                          before   after
+words, /cincinnati/roofing/  1,757   2,319   (target was 1,500–2,000; the section is ~560 words)
+quote CTAs on a roofing hub      1       3   (hero · pricing card · CTA band), all → estimate flow
+null price ranges                —      12
+null calculator rate sets        —       5
+redirect rules                 464     464   (repoint rules appear only when Roofr goes live)
+```
+
+### The owner's fill-in list, in one place
+
+Every build prints it. `claims.js` → `priceRanges.{roofing,siding,windows,gutters}.{cincinnati,
+columbus,st-louis}` (12). `pricing-factors.js` → `roofing, siding, hardie, windows, gutters` (5).
+`roofr.js` → `embed` (1). `leads.js` → `CC_ENDPOINTS` ×3 (unchanged, still unresolved).
+
+### Deliberately not done
+
+- No range was carried over, estimated, or averaged from anywhere. Twelve nulls.
+- No financing copy. No slider that outputs a single figure.
+- The word target was exceeded on the roofing hubs by ~300 words rather than cutting existing
+  depth copy to make room; flagged for the next copy pass.
+- Nothing deployed; nothing committed.
+
+---
+
+## 83. Round 76 — five owner edits
+
+Owner instructions, 2026-09-09, applied verbatim:
+
+- **National roofing hero H1** → "Your local trusted roof replacement company", the trust frame
+  the national windows page already uses. Title tag unchanged.
+- **"What we do · Roofing services in {City}" is gone from the market roofing hubs** ("the text
+  alignment is ugly"). `LocalRoofingBrief.astro` replaces it: the same `MARKET_CONTEXT` sentences
+  as a left-aligned weather / houses / permits brief in a navy panel, beside the same service
+  cards as hover-reveal tiles in the `.drv` idiom. No new copy. Siding, windows and gutters hubs
+  keep `ServiceDetail` — their intros are written prose, not a fact list.
+- **"What we do" eyebrow removed on the national service pages** (`ServiceDetail` eyebrow is now
+  optional). Applied to all five national pages, not only roofing, so the set matches.
+- **East/west groupings removed from the served-areas lists** on the market landings, the market
+  hubs and `/service-areas/`, in every market (south/north went with them for St. Louis). One
+  alphabetical list per market. The area PAGES still exist — they are inventory pages, redirect
+  targets and the town pages' parents — and are reached by breadcrumb; the "It sits in our
+  Cincinnati East coverage" sentence on the town pages is gone. If the pages themselves should
+  go, that is a separate decision with redirects attached.
+- **The ZIP checker is removed everywhere.** `ZipCheck.astro`, `ZIP_PREFIXES`, its styles and its
+  one placement on `/service-areas/`. The estimate form's ZIP field is untouched.
+
+Build and `npm run verify` green. **Deploy: production is not reachable from this repo** — see
+CLAUDE.md "The handoff". `npm run handoff` rebuilt the package; nothing was pushed anywhere.
+
+## 84. Round 77 — the pricing section cut to the hand-off
+
+Owner, 2026-09-09, on the national roofing page's pricing section: "we don't need all of this…
+just need the roofr quote tool." Removed from `PricingSection.astro`: the intro line, the "range
+pending" notice, the what-moves-the-number paragraph, the six driver cards, the cross-links
+paragraph and the embedded calculator. Kept: the heading, the sourced range (renders nothing at
+all while null), one qualifier sentence, and the Roofr card — still the free-estimate flow until
+`data/roofr.js` carries the embed. The home teaser lost its two-sentence preamble and its pending
+note for the same reason; the "What we do" eyebrow left the home page's service grid. The
+calculators on siding, windows, gutters and James Hardie pages are unchanged. §82's owner
+fill-in list is unchanged too: the ranges still publish the day `priceRanges` is filled.

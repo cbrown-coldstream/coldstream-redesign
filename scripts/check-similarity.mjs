@@ -26,6 +26,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { TOWNS_BY_MARKET } from "../src/data/towns/index.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = resolve(root, "dist");
@@ -71,6 +72,15 @@ for (const [hub, subs] of Object.entries({
   for (const sub of subs) {
     sets.push({ label: `sub-service · ${hub}/${sub}`, paths: MARKETS.map((m) => `/${m}/${hub}/${sub}/`) });
   }
+}
+
+// TOWN PAGES (2026-09-09, DECISIONS §81). The old site died of exactly this page type, so every
+// town is scored against every other town in its market — the worst pair is what gets printed.
+// Cross-market town pairs are not compared: two towns in different metros sharing a sentence
+// would be a chrome or template problem, and the in-market pair already catches that.
+for (const m of MARKETS) {
+  const towns = TOWNS_BY_MARKET[m] ?? [];
+  if (towns.length > 1) sets.push({ label: `town pages · ${m}`, paths: towns.map((t) => `/${m}/locations/${t.slug}/`) });
 }
 
 console.log(`\n  CROSS-MARKET SIMILARITY — 5-word shingles, chrome stripped, flagging above ${Math.round(THRESHOLD * 100)}%\n`);

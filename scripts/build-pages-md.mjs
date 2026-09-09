@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join, relative } from "node:path";
 import { MARKETS } from "../src/data/markets.js";
+import { LOCATIONS } from "../src/data/locations.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = resolve(root, "dist");
@@ -36,7 +37,9 @@ const lane = (url) => {
     if (p.length === 1) return ["Market landing", "src/pages/[market]/index.astro"];
     if (p[1] === "locations") return p.length === 2
       ? ["Locations index", "src/pages/[market]/locations/index.astro"]
-      : ["Location area", "src/pages/[market]/locations/[area].astro"];
+      : p[2] in (LOCATIONS[p[0]]?.areas ?? {})
+        ? ["Location area", "src/pages/[market]/locations/[area].astro"]
+        : ["Location town", "src/pages/[market]/locations/[area].astro"];
     if (p[1] === "about") return ["Market about", "src/pages/[market]/about.astro"];
     if (p[1] === "free-estimate") return ["Market convert", "src/pages/[market]/free-estimate.astro"];
     if (p[1] === "gallery") return ["Gallery", "src/pages/[market]/gallery.astro"];

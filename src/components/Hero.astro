@@ -49,7 +49,12 @@ const {
   // decorative and often not loaded at all (mobile, reduced motion, slow connection); this is the
   // deliberate one — a viewer chooses to watch it, with sound and controls.
   videoModal = false,
+  // SECONDARY QUOTE CTA (Rambow SEO review, 2026-09-09) — every roofing page's hero carries the
+  // range → quote hand-off beside the estimate button. What it promises follows data/roofr.js:
+  // "written quote" while the embed is absent, "instant quote" once it lands. Opt-in per page.
+  quoteCta = false,
 } = Astro.props;
+import RoofrCta from "./RoofrCta.astro";
 // ── THE MEDIA GATE, AND THE CONTRAST NUMBERS THAT DEPEND ON IT ───────────────────────────────
 //
 // VIDEO NEEDS A POSTER *AND* A SOURCE. Neither half alone renders anything — same rule as
@@ -150,6 +155,7 @@ const last = words[words.length - 1];
             does not exist here and is not being built — there is no instant-quote vendor, and a
             button promising an instant quote that cannot give one is a broken promise. */}
         <a class="btn btn-orange" href={estimateHref(market)}>{cta}</a>
+        {quoteCta && <RoofrCta market={market} variant="button" ghost={true} />}
         {videoModal && video && (
           <button type="button" class="playbtn" id="heroPlay" aria-haspopup="dialog">
             <span class="playbtn-ic" aria-hidden="true">▶</span>

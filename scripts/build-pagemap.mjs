@@ -21,6 +21,7 @@ import { MARKETS, servicesFor } from "../src/data/markets.js";
 import { SERVICE_CONTENT } from "../src/data/services.js";
 import { SUBSERVICES } from "../src/data/subservices.js";
 import { LOCATIONS, marketJobs } from "../src/data/locations.js";
+import { TOWNS_BY_MARKET } from "../src/data/towns/index.js";
 import { TESTIMONIALS } from "../src/data/claims.js";
 import { GLOBAL_PENDING } from "../src/data/pages/global.js";
 
@@ -113,6 +114,13 @@ for (const [slug, m] of Object.entries(MARKETS)) {
       what: `${area.name} — ${area.towns.length} towns.`, tpl: "src/pages/[market]/locations/[area].astro", kind: "location",
       needs: proof ? null : "Job photos for this sub-area. Renders an honest empty state until then.",
       towns: area.towns,
+    }));
+  }
+  // Town pages (2026-09-09, DECISIONS §81): one per served town, written copy, GM-review draft.
+  for (const town of TOWNS_BY_MARKET[slug] ?? []) {
+    rows.push(page(`/${slug}/locations/${town.slug}/`, {
+      what: `${town.name} — ${town.kind}, ${town.county}. ${town.hook}.`, tpl: "src/pages/[market]/locations/[area].astro", kind: "location",
+      needs: town.confirmed ? null : "GM confirmation of the written town copy (housing, county, terrain). Indexable meanwhile by owner decision.",
     }));
   }
 

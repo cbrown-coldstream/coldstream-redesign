@@ -8,6 +8,8 @@
 import { MARKETS, MARKET_LIST, NATIONAL, servicesFor, offers } from "./markets.js";
 import { SERVICE_CONTENT } from "./services.js";
 import { publishedLocations, marketsWithGallery, marketsWithPhotos, metroLocations } from "./locations.js";
+import { allTowns } from "./towns/index.js";
+import { roofrLive } from "./roofr.js";
 import { marketsWithReviews, marketsWithSourcedReviews } from "./claims.js";
 import { SUBSERVICES } from "./subservices.js";
 import { nationalSubservicePaths } from "./national-subservices.js";
@@ -77,6 +79,12 @@ export const urls = () => {
   for (const { market } of metroLocations()) {
     out.push({ path: `/${market}/locations/`, index: true, priority: "0.7" });
   }
+  // TOWN PAGES ARE INDEXABLE BY DECISION (owner, 2026-09-09, DECISIONS §81) — written per-town
+  // copy, flagged for GM confirmation, ahead of the job pull. Below the area pages in priority:
+  // a town page is one town's answer, an area page is the index of them.
+  for (const { market, town } of allTowns()) {
+    out.push({ path: `/${market}/locations/${town.slug}/`, index: true, priority: "0.6" });
+  }
   // Gallery and reviews are BUILT for every market and indexable only once they have something on
   // them. An empty gallery or a reviews page with no reviews has nothing for a crawler.
   const withPhotos = new Set(marketsWithPhotos());
@@ -90,6 +98,9 @@ export const urls = () => {
                why: withReviews.has(market) ? null : "no sourced reviews yet" });
   }
   out.push({ path: "/blog/", index: false, why: "index built, no posts migrated yet" });
+  // The Roofr page indexes itself the day the embed lands (data/roofr.js); until then it is in
+  // GLOBAL_PENDING below, noindex, and every quote CTA points at the estimate flow instead.
+  if (roofrLive()) out.push({ path: "/instant-roof-quote/", index: true, priority: "0.7" });
 
   for (const g of GLOBAL_PENDING) out.push({ path: g.path, index: false, why: g.needs });
   for (const p of ALWAYS_NOINDEX) out.push({ path: p, index: false, why: "never indexed by design" });

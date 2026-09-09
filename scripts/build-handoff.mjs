@@ -16,6 +16,7 @@ import { dirname, resolve, join, relative } from "node:path";
 import { MARKETS, servicesFor } from "../src/data/markets.js";
 import { SERVICE_CONTENT } from "../src/data/services.js";
 import { SUBSERVICES } from "../src/data/subservices.js";
+import { LOCATIONS } from "../src/data/locations.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = resolve(root, "dist");
@@ -70,6 +71,7 @@ const TEMPLATES = {
   sub: { file: "src/pages/[market]/[hub]/[sub].astro", name: "Sub-service", wp: "page-subservice.php", one: "Nested under a hub (18)." },
   locations: { file: "src/pages/[market]/locations/index.astro", name: "Locations index", wp: "page-locations.php", one: "Metro markets only." },
   area: { file: "src/pages/[market]/locations/[area].astro", name: "Location area", wp: "page-location-area.php", one: "Sub-areas of a split market." },
+  town: { file: "src/pages/[market]/locations/[area].astro", name: "Location town", wp: "page-location-town.php", one: "One per served town (81). Same file as the area page; branches on the slug." },
   about: { file: "src/pages/[market]/about.astro", name: "Market about", wp: "page-market-about.php", one: "One per market." },
   convert: { file: "src/pages/[market]/free-estimate.astro", name: "Conversion", wp: "page-estimate.php", one: "National and per market." },
   proof: { file: "src/pages/[market]/reviews.astro", name: "Proof page", wp: "page-proof.php", one: "Reviews and gallery, per market." },
@@ -82,7 +84,7 @@ const classify = (url) => {
   const isMarket = Object.keys(MARKETS).includes(p[0]);
   if (!isMarket) return p[0] === "free-estimate" ? "convert" : "editorial";
   if (p.length === 1) return "landing";
-  if (p[1] === "locations") return p.length === 2 ? "locations" : "area";
+  if (p[1] === "locations") return p.length === 2 ? "locations" : (p[2] in (LOCATIONS[p[0]]?.areas ?? {}) ? "area" : "town");
   if (p[1] === "about") return "about";
   if (p[1] === "free-estimate") return "convert";
   if (p[1] === "reviews" || p[1] === "gallery") return "proof";

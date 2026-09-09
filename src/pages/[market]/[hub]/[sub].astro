@@ -24,6 +24,7 @@ import WhyTrust from "../../../components/WhyTrust.astro";
 import ServedAreas from "../../../components/ServedAreas.astro";
 import FAQ from "../../../components/FAQ.astro";
 import CTABand from "../../../components/CTABand.astro";
+import ServiceCalculator from "../../../components/ServiceCalculator.astro";
 import BadgeRow from "../../../components/BadgeRow.astro";
 import Reviews from "../../../components/Reviews.astro";
 import OfferBand from "../../../components/OfferBand.astro";
@@ -105,6 +106,7 @@ const schema = {
     headline={h1}
     sub={lead}
     seoLine={heroSeoLine(market, hub, servicesFor(market).some((s) => s.key === "commercial-roofing"))}
+    quoteCta={hub === "roofing"}
   />
 
   <BadgeRow market={market} aboveTheFold={true} />
@@ -191,8 +193,12 @@ const schema = {
   {/* Same rhythm as the market landing: proof, then the offer band, then the questions. */}
   <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />
   <OfferBand />
+  {/* James Hardie prices apart from vinyl — its own calculator, rates null until supplied. */}
+  {sub === "james-hardie-siding" && (
+    <ServiceCalculator service="hardie" market={market} heading={`What James Hardie siding usually costs in ${market.name}`} />
+  )}
   <FAQ items={svc.faq(market, ctx)} />
-  <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body={`Tell us what you need and we will take a look. Call ${market.phone} or send the form.`} />
+  <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body={`Tell us what you need and we will take a look. Call ${market.phone} or send the form.`} quoteCta={hub === "roofing"} />
 
   <Fragment slot="chrome-bottom">
     <SiteFooter market={market} />

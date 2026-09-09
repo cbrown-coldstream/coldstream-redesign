@@ -36,31 +36,19 @@ import ServiceAreaMap from "./ServiceAreaMap.astro";
 // returns a slug only when that area has a page that actually built — which now requires real
 // job proof behind it — so this component cannot emit a link to a page that does not exist.
 import { areaForTown, LOCATIONS } from "../data/locations.js";
+// TOWN PAGES FIRST (2026-09-09, DECISIONS §81): every served town has its own page now, so a chip
+// links to the town and the area page is the fallback for a town with no entry. townHref is null
+// for a town with no page — never a guessed URL.
+import { townHref } from "../data/towns/index.js";
 const { market, eyebrow = "Where we work", heading, intro } = Astro.props;
 const towns = market.servedAreas ?? [];
 
-// Group by the market's own area definitions. A town in no area still appears — it drops into a
-// final group rather than disappearing, because the list naming every town is the whole point.
-const defs = LOCATIONS[market.slug]?.areas ?? {};
-const grouped = [];
-const placed = new Set();
-for (const def of Object.values(defs)) {
-  const inThis = towns.filter((t) => (def.towns ?? []).includes(t));
-  if (!inThis.length) continue;
-  inThis.forEach((t) => placed.add(t));
-  grouped.push({ name: def.name, blurb: def.blurb ?? null, towns: inThis });
-}
-const rest = towns.filter((t) => !placed.has(t));
-if (rest.length) {
-  // Named honestly rather than "Other": for Columbus this IS the whole market, and calling the
-  // only group "other" would read as an afterthought covering 26 towns.
-  const metro = LOCATIONS[market.slug]?.metro;
-  grouped.push({
-    name: grouped.length === 0 ? (metro?.name ?? `Across ${market.region}`) : "Also serving",
-    blurb: grouped.length === 0 ? (metro?.blurb ?? null) : null,
-    towns: rest,
-  });
-}
+// ONE LIST, NO COMPASS GROUPS (owner, 2026-09-09: "remove east and west from service areas").
+// The east/west and south/north headings that split the chips are gone from every market; the
+// area pages still exist and are reached from the town pages and the breadcrumb, but the list a
+// homeowner scans is one alphabetical run under one blurb. The metro blurb (Columbus) is kept.
+const metro = LOCATIONS[market.slug]?.metro;
+const grouped = towns.length ? [{ name: null, blurb: metro?.blurb ?? null, towns }] : [];
 
 // Resolved here rather than in the template so the null-vs-"" rule is written once.
 //
@@ -68,6 +56,8 @@ if (rest.length) {
 // with nowhere to point. "" is FALSY, so it has to be tested against null — getting that wrong
 // silently unlinked all 26 Columbus towns. `href` is null when the town should be plain text.
 const chipFor = (town) => {
+  const own = townHref(market.slug, town);
+  if (own) return { town, href: own };
   const area = areaForTown(market.slug, town);
   return {
     town,
@@ -92,9 +82,9 @@ const chipFor = (town) => {
       <>
         {grouped.map((g) => (
           <div class="areas-group">
-            <h3>{g.name}</h3>
+            {g.name && <h3>{g.name}</h3>}
             {g.blurb && <p class="areas-blurb">{g.blurb}</p>}
-            <nav class="areas" aria-label={`${g.name} — areas served`}>
+            <nav class="areas" aria-label={`${market.name} — areas served`}>
               {g.towns.map((t) => chipFor(t)).map((c) => (
                 c.href ? <a href={c.href}>{c.town}</a> : <span class="area-text">{c.town}</span>
               ))}

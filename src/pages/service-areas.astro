@@ -23,7 +23,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import UtilityBar from "../components/UtilityBar.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import ServiceAreaMap from "../components/ServiceAreaMap.astro";
-import ZipCheck from "../components/ZipCheck.astro";
 import BadgeRow from "../components/BadgeRow.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import FAQ from "../components/FAQ.astro";
@@ -32,6 +31,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import { NATIONAL, MARKET_LIST, homeownerServicesFor, estimateHref } from "../data/markets.js";
 import { areaForTown } from "../data/locations.js";
 import { metroLocations, publishedLocations } from "../data/locations.js";
+import { townHref as townPage } from "../data/towns/index.js";
 import { placeNode } from "../data/seo.js";
 
 const market = NATIONAL;
@@ -50,7 +50,11 @@ const metros = new Set(metroLocations().map((l) => l.market));
 // has to be compared against null — getting that wrong silently unlinked all 26 Columbus towns
 // once already, which is why ServedAreas.astro carries the same warning. A second copy of this
 // logic is how the two pages start disagreeing.
+// TOWN PAGES FIRST (2026-09-09, DECISIONS §81): a town with its own page links there; the area
+// page remains the fallback for any town without an entry, and null still means plain text.
 const townHref = (marketSlug, town) => {
+  const own = townPage(marketSlug, town);
+  if (own) return own;
   const area = areaForTown(marketSlug, town);
   return area === null ? null : `/${marketSlug}/locations/${area}${area ? "/" : ""}`;
 };
@@ -89,7 +93,6 @@ const schema = {
         address with its own number — the people who quote your job are based in your metro, not
         routed to it.
       </p>
-      <ZipCheck />
       <ul class="sa-jump">
         {MARKET_LIST.map((m) => (
           <li><a href={`#${m.slug}`}>{m.name}<span>{m.servedAreas.length} communities</span></a></li>
@@ -143,12 +146,11 @@ const schema = {
           })}
         </ul>
 
-        {(metros.has(m.slug) || areaFor(m.slug).length > 0) && (
+        {/* East/west and south/north area links removed (owner, 2026-09-09). The metro index
+            link stays where a market has one. */}
+        {metros.has(m.slug) && (
           <p class="sa-more">
-            {metros.has(m.slug) && <a href={`/${m.slug}/locations/`}>See the {m.name} service area in detail →</a>}
-            {areaFor(m.slug).map((a) => (
-              <a href={`/${m.slug}/locations/${a.key}/`}>{a.area.name} <span aria-hidden="true">→</span></a>
-            ))}
+            <a href={`/${m.slug}/locations/`}>See the {m.name} service area in detail →</a>
           </p>
         )}
       </div>

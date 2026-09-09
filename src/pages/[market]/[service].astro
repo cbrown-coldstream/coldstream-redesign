@@ -31,7 +31,9 @@ import { MARKETS, servicesFor, providerRef, copyFor } from "../../data/markets.j
 import { TESTIMONIALS } from "../../data/claims.js";
 import { SERVICE_CONTENT, SERVICE_META, MARKET_ROOFING_DEPTH, MARKET_HUB_DEPTH, localFor, heroSeoLine } from "../../data/services.js";
 import MarketDepth from "../../components/MarketDepth.astro";
-import PricingCalculator from "../../components/PricingCalculator.astro";
+import PricingSection from "../../components/PricingSection.astro";
+import LocalRoofingBrief from "../../components/LocalRoofingBrief.astro";
+import ServiceCalculator from "../../components/ServiceCalculator.astro";
 import SectionNav from "../../components/SectionNav.astro";
 import MaterialToggle from "../../components/MaterialToggle.astro";
 import { MARKET_CONTEXT } from "../../data/subservices.js";
@@ -133,6 +135,7 @@ const serviceSchema = {
     headline={h1}
     sub={local?.lead ?? lead}
     seoLine={heroSeoLine(market, sKey, servicesFor(market).some((s) => s.key === "commercial-roofing"))}
+    quoteCta={sKey === "roofing"}
   />
 
   <BadgeRow market={market} aboveTheFold={true} />
@@ -150,14 +153,22 @@ const serviceSchema = {
     ]} />
   )}
 
-  <ServiceDetail
-    id={sKey}
-    market={market}
-    eyebrow={`What we do`}
-    heading={svc.detailHeading?.(market) ?? `${svc.label} services in ${market.name}`}
-    intro={svc.detailIntro?.(market) ?? local?.intro}
-    cards={detailCards}
-  />
+  {/* ROOFING HUBS: the centred "What we do · Roofing services in {City}" block is gone (owner,
+      2026-09-09, "the text alignment is ugly"). LocalRoofingBrief carries the same MARKET_CONTEXT
+      sentences and the same service cards as a left-aligned brief beside hover-reveal tiles.
+      The other hubs keep ServiceDetail — their intros are written prose, not a fact list. */}
+  {sKey === "roofing" ? (
+    <LocalRoofingBrief id={sKey} market={market} cards={detailCards} />
+  ) : (
+    <ServiceDetail
+      id={sKey}
+      market={market}
+      eyebrow={`What we do`}
+      heading={svc.detailHeading?.(market) ?? `${svc.label} services in ${market.name}`}
+      intro={svc.detailIntro?.(market) ?? local?.intro}
+      cards={detailCards}
+    />
+  )}
 
   {/* Pilot: the two material cards, re-homed as a comparison. The tab labels and the section
       heading are the only new visible words on the page. */}
@@ -189,11 +200,15 @@ const serviceSchema = {
       disclosure={interactive} anchor={interactive ? "walls" : undefined} />
   )}
 
-  {/* PRICING CALCULATOR (audit phase 5) — labeled pending card until the owner's multipliers
-      land in data/leads.js; roofing adds the instant-quote CTA alongside, per the brief. */}
-  {["roofing", "siding", "windows", "gutters"].includes(sKey) && (
-    <PricingCalculator service={sKey} market={market} showRoofleCta={sKey === "roofing"}
-      id={interactive ? "cost" : undefined} />
+  {/* PRICING (Rambow SEO review, 2026-09-09). Roofing gets the full section — the published
+      range when sourced, what drives the number, the calculator and the Roofr hand-off — at
+      #cost on every roofing hub so the home page can link straight into it. The other trades get
+      the calculator alone; every rate is null in data/pricing-factors.js until the owner fills
+      it, and the card says so rather than showing a number. */}
+  {sKey === "roofing" && <PricingSection market={market} id="cost" />}
+  {["siding", "windows", "gutters"].includes(sKey) && (
+    <ServiceCalculator service={sKey} market={market} id={interactive ? "cost" : undefined}
+      heading={`What ${svc.label.toLowerCase()} usually costs in ${market.name}`} />
   )}
 
   {/* After the detail cards and well below the fold. It says what the words above just described,
@@ -275,7 +290,7 @@ const serviceSchema = {
   <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />
   <OfferBand />
   <FAQ id={interactive ? "faq" : undefined} items={(local?.replaceFaq ? local.faq : [...(local?.faq ?? []), ...svc.faq]).map((f) => ({ ...f, a: typeof f.a === "function" ? f.a(market) : f.a }))} />
-  <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body="Tell us what you need — we'll take a look and give you an honest number." />
+  <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body="Tell us what you need — we'll take a look and give you an honest number." quoteCta={sKey === "roofing"} />
 
   <Fragment slot="chrome-bottom">
     <SiteFooter market={market} />

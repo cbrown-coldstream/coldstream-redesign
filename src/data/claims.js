@@ -56,6 +56,31 @@ export const CLAIMS = {
   paymentTerms: "No payments until completion",
 
   /**
+   * PUBLISHED PRICE RANGES, per service per market. The Rambow SEO review (2026-09-09): publish a
+   * real range to earn the search visibility, then hand off to Roofr for the number. A range is
+   * a price claim, so it lives here behind the same gate as everything else.
+   *
+   * ⚠ THE SOURCE IS CLOSED JOBS, PER MARKET, FROM CONTRACTORS CLOUD — not the live WordPress
+   * site's "$8,500–$18,000" or "$12,000–$15,000", which nobody sourced and which verify-build now
+   * refuses in built HTML. A national average is not a market's figure either: three offices,
+   * three ranges, each from its own invoices.
+   *
+   * Shape, per entry:
+   *   { low: 9000, high: 21000, unit: "job",          // or "sqft" for a per-square-foot range
+   *     basis: "Cincinnati closed roof replacements, Jan–Dec 2025, middle 80% of 212 jobs",
+   *     source: "Contractors Cloud report <id>", approvedBy: "Craig", date: "2026-__-__" }
+   *
+   * Null renders NO number. PricingSection.astro shows a labelled "range pending" line instead.
+   * No financing figure belongs in here or next to it (Regulation Z — see offers.js).
+   */
+  priceRanges: {
+    roofing: { cincinnati: null, columbus: null, "st-louis": null },   // ⚠ owner to supply, per market
+    siding:  { cincinnati: null, columbus: null, "st-louis": null },   // ⚠ owner to supply
+    windows: { cincinnati: null, columbus: null, "st-louis": null },   // ⚠ owner to supply
+    gutters: { cincinnati: null, columbus: null, "st-louis": null },   // ⚠ owner to supply
+  },
+
+  /**
    * Years in business, as a number. Nobody has sourced the founding year.
    *
    * ── ⚠ THREE SOURCES, THREE ANSWERS, FOUND 2026-08-24 ───────────────────────────────────────
@@ -483,9 +508,17 @@ export const cardAssurances = () => [
 /** The hero offer chip, or null. Hero already omits the chip when this is null. */
 export const offerChip = () => (CLAIMS.offer ? CLAIMS.offer.chip : null);
 
+/** A published range for one service in one market, or null. Only renders through this. */
+export const priceRange = (service, marketSlug) => CLAIMS.priceRanges?.[service]?.[marketSlug] ?? null;
+
+/** Every priceRanges cell still null — one line each so the owner can fill them in one pass. */
+export const PRICE_RANGES_PENDING = Object.entries(CLAIMS.priceRanges)
+  .flatMap(([svc, byMarket]) => Object.entries(byMarket).filter(([, v]) => !v).map(([m]) => [`priceRanges.${svc}.${m}`, "low/high from closed jobs in Contractors Cloud, with basis and approval"]));
+
 /** Everything still unsourced, named by the build on every run. */
 export const CLAIMS_PENDING = [
   !CLAIMS.offer && ["offer", "the $1,000-off promotion — confirm it is running, and its end date"],
+  ...PRICE_RANGES_PENDING,
   !CLAIMS.financing && ["financing", "lender, advertised monthly payment, APR and terms (Reg Z)"],
   // ✔ paymentTerms CLEARED 2026-08-25 — owner-approved via the update-round brief.
   !CLAIMS.experience && ["experience", "founding year, for the \"25+ years\" claim"],

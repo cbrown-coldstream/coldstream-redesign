@@ -39,7 +39,7 @@ const linkFor = (card) => {
 <section id={id}>
   <div class="wrap">
     <div class="shead">
-      <span class="eyebrow" set:html={eyebrow} />
+      {eyebrow && <span class="eyebrow" set:html={eyebrow} />}
       {/* headingTpl: the in-place market swap rewrites this h2 to the template with {City}
           filled when the utility-bar selector picks a market (MarketVariantLinks.astro). */}
       <h2 data-mkt-tpl={headingTpl}>{heading}</h2>

@@ -40,6 +40,8 @@ import CTABand from "../components/CTABand.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { NATIONAL, MARKET_LIST, MARKETS, MARKET_VARIANTS, servicesFor, offers } from "../data/markets.js";
 import MarketVariantLinks from "../components/MarketVariantLinks.astro";
+import PricingSection from "../components/PricingSection.astro";
+import ServiceCalculator from "../components/ServiceCalculator.astro";
 import { SERVICE_CONTENT, NATIONAL_DEPTH, heroSeoLine } from "../data/services.js";
 import { PROCESS, PROCESS_INTRO } from "../data/process.js";
 import { orgRef } from "../data/seo.js";
@@ -124,7 +126,8 @@ const ROOFING_SERVICES = [
 // ("…who inspect before they quote"); these lead with what the page actually sells.
 // Commercial was already an offer statement and is unchanged.
 const h1 = {
-  roofing: "Roof replacement, repair, and storm restoration",
+  // Owner, 2026-09-09: the trust frame the windows page already uses, applied to roofing.
+  roofing: "Your local trusted roof replacement company",
   siding: "James Hardie fiber cement and vinyl siding installation",
   windows: "Your local trusted window replacement company",
   gutters: "Seamless gutter installation, guards, and repair",
@@ -181,14 +184,16 @@ const scrubIntro = PROCESS_INTRO[service] ?? {};
     headline={h1}
     sub={LEAD[service]}
     seoLine={heroSeoLine(market, service, true)}
+    quoteCta={service === "roofing"}
   />
 
   <BadgeRow market={market} aboveTheFold={true} />
 
+  {/* No "What we do" eyebrow on the national pages (owner, 2026-09-09) — the heading is the title. */}
   <ServiceDetail
     id={service}
     market={market}
-    eyebrow="What we do"
+    eyebrow={null}
     heading={`What a ${svc.label.toLowerCase()} job covers`}
     headingTpl={service === "siding" ? "What a full siding replacement does for a {City} home" : null}
     intro={INTRO[service]}
@@ -243,6 +248,14 @@ const scrubIntro = PROCESS_INTRO[service] ?? {};
       (commercial-roofing, by design — a different buyer on a different search). */}
   <MarketDepth market={market} depth={NATIONAL_DEPTH[service]} />
 
+  {/* PRICING (Rambow SEO review, 2026-09-09). The national roofing page carries the section with
+      a per-office table where ranges are sourced — no city in a heading, the cities are rows —
+      and the Roofr hand-off. Siding, windows and gutters carry the calculator alone. */}
+  {service === "roofing" && <PricingSection market={market} id="cost" />}
+  {["siding", "windows", "gutters"].includes(service) && (
+    <ServiceCalculator service={service} market={market} heading={`What ${svc.label.toLowerCase()} usually costs`} />
+  )}
+
   {/* Below the fold, after the detail cards that describe the work and before the FAQ — the same
       position it holds in [market]/[service].astro. Never behind hero copy: verify-build's fixed
       13.6:1 and 7.1:1 hold only while no page passes media to Hero. See ProcessScrub.astro. */}
@@ -296,7 +309,7 @@ const scrubIntro = PROCESS_INTRO[service] ?? {};
 
   <FAQ items={svc.faq.map((f) => ({ ...f, a: typeof f.a === "function" ? f.a(market) : f.a }))} />
 
-  <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body="Tell us what you need — we'll take a look and give you an honest number." />
+  <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body="Tell us what you need — we'll take a look and give you an honest number." quoteCta={service === "roofing"} />
 
   <MarketVariantLinks />
 

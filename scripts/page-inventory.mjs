@@ -8,6 +8,10 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join, relative } from "node:path";
+// TOWN PAGES JOINED THE PLAN 2026-09-09 (owner override, DECISIONS §81): one page per served
+// town. They are planned pages, not extras, so they are derived from the same data the build
+// uses rather than transcribed here — the count follows markets.js servedAreas.
+import { allTowns } from "../src/data/towns/index.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = resolve(root, "dist");
@@ -43,6 +47,7 @@ for (const [m, locs] of Object.entries(LOCATIONS)) {
   for (const p of SIXTEEN) if (!NOT_IN_MARKET[m]?.has(p)) want.add(`/${m}/${p}`);
   for (const p of locs) want.add(`/${m}/${p}`);
 }
+for (const { market, town } of allTowns()) want.add(`/${market}/locations/${town.slug}/`);
 
 // Pages this build produces that are NOT in the inventory but are kept deliberately. Each one is
 // named here with its reason, so "extra" never means "unexplained".

@@ -1,0 +1,58 @@
+---
+// THE ROOFR MOUNT — the one place the vendor's code would run. Reads data/roofr.js and nothing
+// else, so the page that hosts it never has to know whether the embed exists.
+//
+// ⚠ STUB TODAY. ROOFR.embed is null (see data/roofr.js for what was checked and when), so this
+// renders a clearly-marked mount with the honest fallback: a free inspection and a written quote.
+// The ?market= preselection is still resolved client-side into data-market, so the day the embed
+// is configured the lead already routes to the right office.
+import { ROOFR, roofrLive } from "../data/roofr.js";
+import { MARKET_LIST } from "../data/markets.js";
+const e = ROOFR.embed;
+const src = e?.kind === "iframe" ? e.src : null;
+---
+<div id="roofr-mount" data-market="" data-needs={roofrLive() ? null : "roofr-embed"}>
+  {roofrLive() ? (
+    e.kind === "iframe" ? (
+      <iframe id="roofr-frame" src={src} title="Instant roof quote" height={e.height ?? 720} loading="lazy"
+              style="width:100%;border:0;border-radius:12px"></iframe>
+    ) : (
+      <div id="roofr-widget"></div>
+    )
+  ) : (
+    <div class="roofr-stub">
+      <span class="pcalc-tag">Instant quote tool pending</span>
+      <p>
+        A roof quote you can act on needs the thing no widget sees: what is under the last layer.
+        Book the free inspection and a project manager comes out for a thorough look —
+        same-day or next-day for anything letting water in.
+      </p>
+      <p><a class="btn btn-orange" href="/free-estimate/">Get my free estimate →</a></p>
+      <p class="roofr-offices">
+        Offices: {MARKET_LIST.map((m, i) => <span>{i > 0 && " · "}{m.cityState}</span>)}
+      </p>
+    </div>
+  )}
+</div>
+{roofrLive() && e.kind === "script" && (
+  <script is:inline src={e.src} {...(e.attrs ?? {})}></script>
+)}
+<script is:inline define:vars={{ param: ROOFR.marketParam, live: roofrLive(), kind: e?.kind ?? null }}>
+  (function () {
+    var ok = ["cincinnati", "columbus", "st-louis"];
+    var m = new URLSearchParams(location.search).get(param);
+    var mount = document.getElementById("roofr-mount");
+    if (ok.indexOf(m) !== -1) mount.dataset.market = m;
+    // Iframe embeds get the market appended so the vendor can route the lead; script embeds read
+    // data-market off the mount, per whatever attribute Roofr documents.
+    if (live && kind === "iframe" && mount.dataset.market) {
+      var f = document.getElementById("roofr-frame");
+      var u = new URL(f.src); u.searchParams.set(param, mount.dataset.market); f.src = u.toString();
+    }
+  })();
+</script>
+<style>
+  .roofr-stub{max-width:640px;border:2px dashed var(--cs-line);border-radius:13px;padding:22px 26px;color:var(--cs-text-muted);line-height:1.7}
+  .roofr-stub p{margin:10px 0 0}
+  .roofr-offices{font-size:.9rem}
+</style>

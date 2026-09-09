@@ -1,0 +1,140 @@
+---
+// SERVICE CALCULATOR — one component for every trade, built ahead of its rates.
+//
+// Replaces PricingCalculator.astro (Rambow audit phase 5, 2026-08-31) under the Rambow SEO review
+// of 2026-09-09: siding, James Hardie, windows and gutters each need a calculator of their own
+// because Roofr only covers roofing, so the roofing-only card became this.
+//
+// THE RULE IS STILL THE CLAIMS RULE. Rates live in data/pricing-factors.js and every entry is
+// null until the owner supplies it; a null entry renders a LABELLED pending card and no number
+// anywhere (placeholders are labelled, never silent — and never invented). Fill the entry and
+// the same markup becomes the working calculator.
+//
+// HOW IT WORKS WITH JAVASCRIPT OFF. The range table is rendered on the server for four sizes and
+// every tier, always in the DOM, so a crawler and a no-JS visitor get the same numbers a slider
+// user gets. The slider, the number field and the live read-out are an enhancement layered on
+// top: with JS the table stays (it is the citation), the read-out updates as the slider moves.
+//
+// OUTPUT IS ALWAYS A RANGE. low×size×tier to high×size×tier, rounded to the nearest hundred.
+// Never a single figure, and every read-out ends in the free-inspection CTA — the number that
+// matters is the written one.
+//
+// ACCESSIBILITY. Native <input type="range"> and <input type="number"> bound to one value, so
+// keyboard users get arrow-key control for free; the read-out is role="status" aria-live=polite;
+// focus rings come from base.css's global :focus-visible rule (--cs-ui-focus). Colours, type and
+// spacing are the --cs-web-* / --cs-ui-* tokens; no new token was needed.
+import { factorsFor } from "../data/pricing-factors.js";
+import { estimateHref } from "../data/markets.js";
+import RoofrCta from "./RoofrCta.astro";
+
+const {
+  service, market, id = undefined,
+  heading = "What does this usually cost?",
+  eyebrow = "Ballpark it",
+  // Roofing pages hand off to Roofr under the calculator; the other trades go to the inspection.
+  roofr = false,
+  // "embedded" drops the section chrome so PricingSection can host it inside its own section.
+  embedded = false,
+} = Astro.props;
+
+const cfg = factorsFor(service);
+const money = (n) => "$" + (Math.round(n / 100) * 100).toLocaleString("en-US");
+const sizes = cfg ? (cfg.sizes ?? [cfg.min, cfg.default, Math.round((cfg.default + cfg.max) / 2), cfg.max]) : [];
+const tiers = cfg ? Object.entries(cfg.tiers) : [];
+const range = (size, mult) => `${money(size * cfg.low * mult)}–${money(size * cfg.high * mult)}`;
+const unitWord = cfg ? ({ sqft: "sq ft", openings: "windows", linearFeet: "linear ft" }[cfg.unit] ?? cfg.unit) : "";
+const Tag = embedded ? "div" : "section";
+---
+<Tag id={id} class={embedded ? "pcalc pcalc-embedded" : "pcalc"} aria-labelledby={`pcalc-h-${service}`}>
+  <div class={embedded ? "" : "wrap"}>
+    <div class="shead">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 id={`pcalc-h-${service}`}>{heading}</h2>
+    </div>
+
+    {cfg ? (
+      <form class="pcalc-form" data-pcalc data-low={cfg.low} data-high={cfg.high}
+            data-tiers={JSON.stringify(cfg.tiers)} onsubmit="return false">
+        <div class="pcalc-size">
+          <label for={`pcalc-size-${service}`}>{cfg.unitLabel}</label>
+          <div class="pcalc-size-row">
+            <input type="range" id={`pcalc-size-${service}`} name="size" min={cfg.min} max={cfg.max}
+                   step={cfg.step} value={cfg.default} aria-describedby={`pcalc-out-${service}`} />
+            <input type="number" name="sizeNum" min={cfg.min} max={cfg.max} step={cfg.step}
+                   value={cfg.default} aria-label={`${cfg.unitLabel}, typed`} />
+            <span class="pcalc-unit">{unitWord}</span>
+          </div>
+        </div>
+        <fieldset class="pcalc-tiers">
+          <legend>{cfg.tierLabel ?? "Material tier"}</legend>
+          {tiers.map(([key], i) => (
+            <label class="pcalc-tier">
+              <input type="radio" name="tier" value={key} checked={i === 0} />
+              <span>{key.charAt(0).toUpperCase() + key.slice(1)}</span>
+            </label>
+          ))}
+        </fieldset>
+        <p class="pcalc-out" id={`pcalc-out-${service}`} role="status" aria-live="polite" data-pcalc-out>
+          Typically {range(cfg.default, tiers[0]?.[1] ?? 1)} for {cfg.default.toLocaleString("en-US")} {unitWord}.
+        </p>
+
+        {/* THE NO-JS FALLBACK, AND THE CITATION. Always rendered. */}
+        <div class="pcalc-table-wrap">
+          <table class="pcalc-table">
+            <caption>Typical ranges by size and tier. {cfg.basis ? `Based on ${cfg.basis}.` : ""}</caption>
+            <thead>
+              <tr><th scope="col">{cfg.unitLabel}</th>{tiers.map(([key]) => <th scope="col">{key.charAt(0).toUpperCase() + key.slice(1)}</th>)}</tr>
+            </thead>
+            <tbody>
+              {sizes.map((s) => (
+                <tr><th scope="row">{s.toLocaleString("en-US")} {unitWord}</th>{tiers.map(([, mult]) => <td>{range(s, mult)}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="pcalc-fine">A range, not a quote. The real number comes from a free inspection of the
+          actual roof, walls and openings, and it does not move unless the scope does.</p>
+      </form>
+    ) : (
+      <div class="pcalc-pending" data-needs={`pricing-factors-${service}`}>
+        <span class="pcalc-tag">Calculator pending rates</span>
+        <p>The project calculator lives here and switches on the moment the rate configuration
+          is supplied in <code>data/pricing-factors.js</code>. No estimated numbers are shown until
+          then, on purpose.</p>
+      </div>
+    )}
+
+    {roofr ? (
+      <RoofrCta market={market} variant="card" />
+    ) : (
+      <p class="pcalc-cta">
+        <a class="btn btn-orange" href={estimateHref(market)}>Book the free inspection →</a>
+      </p>
+    )}
+  </div>
+</Tag>
+{cfg && (
+  <script is:inline>
+    (function () {
+      document.querySelectorAll("[data-pcalc]").forEach(function (f) {
+        var out = f.querySelector("[data-pcalc-out]");
+        var tiers = JSON.parse(f.dataset.tiers);
+        var lo = parseFloat(f.dataset.low), hi = parseFloat(f.dataset.high);
+        var slider = f.querySelector('input[name="size"]'), num = f.querySelector('input[name="sizeNum"]');
+        var unit = f.querySelector(".pcalc-unit") ? f.querySelector(".pcalc-unit").textContent : "";
+        var money = function (n) { return "$" + (Math.round(n / 100) * 100).toLocaleString("en-US"); };
+        function tier() { var t = f.querySelector('input[name="tier"]:checked'); return t ? (tiers[t.value] || 1) : 1; }
+        function calc() {
+          var size = parseInt(slider.value, 10);
+          if (!size) return;
+          var m = tier();
+          out.textContent = "Typically " + money(size * lo * m) + "–" + money(size * hi * m) + " for " + size.toLocaleString("en-US") + " " + unit + ".";
+        }
+        slider.addEventListener("input", function () { num.value = slider.value; calc(); });
+        num.addEventListener("input", function () { var v = parseInt(num.value, 10); if (v >= slider.min && v <= slider.max) { slider.value = v; calc(); } });
+        f.addEventListener("change", calc);
+        calc();
+      });
+    })();
+  </script>
+)}
