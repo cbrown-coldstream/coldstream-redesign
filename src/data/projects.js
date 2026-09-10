@@ -36,6 +36,37 @@ export const HARDIE_SHOWCASE = [
     label: "James Hardie fiber cement", caption: "Rear elevation, same project — every side matters" },
 ];
 
+// ROOFING SHOWCASE — six completed roofs from Coldstream's own live-site gallery
+// (coldstreamexteriors.com/cincinnati/gallery/, pulled 2026-09-10; owner: "do the same for
+// Roofs we've replaced"). A third origin, so it gets its own rule: the gallery is Coldstream's
+// own published work, so no consent caveat applies the way it does to the CC pull — but the
+// gallery carries no job record, so captions claim the WORK and nothing else: no town, no
+// shingle brand, no date. Graded (exposure, warmth, contrast only) via Higgsfield gpt_image_2,
+// each checked against its original before use. Source filenames, for the record:
+//   roof-aerial-gables      imgi_13_2024-08-08-09-56-33-243     roof-skylight-closeup   imgi_16_33106a14…
+//   roof-aerial-hip         imgi_34_414902652-848349620627015    roof-aerial-ranch       imgi_40_IMG-9799-1
+//   roof-aerial-brick       imgi_43_IMG-0195-3                   roof-aerial-pool        imgi_45_414406501-848355447293099
+export const ROOFING_SHOWCASE = [
+  { base: "roof-aerial-gables-1024x576", dir: "projects", w: 1024, h: 576,
+    alt: "Aerial view of a completed architectural shingle roof over a multi-gable home",
+    label: "Roof replacement", caption: "Completed roof, multi-gable home — from our job gallery" },
+  { base: "roof-skylight-closeup-1024x768", dir: "projects", w: 1024, h: 768,
+    alt: "Close view of new architectural shingles around a skylight on a completed roof",
+    label: "Roof replacement", caption: "New shingles and flashing around a skylight" },
+  { base: "roof-aerial-hip-960x540", dir: "projects", w: 960, h: 540,
+    alt: "Aerial view of a completed pitched shingle roof over a low-slope rear section",
+    label: "Roof replacement", caption: "Pitched shingle roof over a low-slope rear section" },
+  { base: "roof-aerial-ranch-1024x768", dir: "projects", w: 1024, h: 768,
+    alt: "Aerial view of a completed roof on a single-story ranch home",
+    label: "Roof replacement", caption: "Single-story ranch, full replacement" },
+  { base: "roof-aerial-brick-1024x576", dir: "projects", w: 1024, h: 576,
+    alt: "Aerial view of a completed roof on a two-story brick home with dormers",
+    label: "Roof replacement", caption: "Two-story brick home with dormers" },
+  { base: "roof-aerial-pool-1024x768", dir: "projects", w: 1024, h: 768,
+    alt: "Aerial view of a completed roof on a large home with a backyard pool",
+    label: "Roof replacement", caption: "Large home, complex roofline, full replacement" },
+];
+
 export const SIDING_SHOWCASE = [
   ...HARDIE_SHOWCASE,
   { base: "Cincinnati-siding-1-1024x771", dir: "live", w: 1024, h: 771,

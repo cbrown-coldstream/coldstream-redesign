@@ -4026,3 +4026,14 @@ checked against its original on a side-by-side sheet before it replaced anything
 and detail held on all eight. Outputs written as jpg/webp/avif at card size by sharp. The
 originals of the four pre-existing files are overwritten in place (git has them).
 `WhatWeDo.astro` gained a `dir` fallback so a card can point at /photos/projects/.
+
+## 87. Round 80 — "Roofs we've replaced" filled from the gallery
+
+Owner, 2026-09-10: "do the same for this section — Roofs we've replaced." The national roofing
+page's showcase had run pending-only since 2026-09-02. Six completed roofs from Coldstream's own
+live-site gallery now fill it (`ROOFING_SHOWCASE`, projects.js, sources listed there): five
+aerials and one skylight close-up, chosen from the camera-timestamped and Facebook-numbered
+uploads and skipping anything the gallery labels as siding. Same grade as round 79 (Higgsfield,
+exposure/warmth/contrast only, each checked against its original). Captions claim the work and
+nothing else — no town, no brand, no date — because the gallery carries no job record. Intro
+line changed from "photos arriving from completed jobs" to "from our own job gallery".

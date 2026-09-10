@@ -20,7 +20,7 @@ change to every page in it.
 | 24 | Sub-service | `src/pages/[market]/[hub]/[sub].astro` | 24 / 0 noindex | 192 | 1411 |
 | 13 | Service hub | `src/pages/[market]/[service].astro` | 13 / 0 noindex | 132 | 1690 |
 | 10 | Standalone | `src/pages/about-us.astro` | 3 / 7 noindex | 20 | 1804 |
-| 9 | National service | `src/pages/[service].astro` | 9 / 0 noindex | 0 | 1413 |
+| 9 | National service | `src/pages/[service].astro` | 9 / 0 noindex | 0 | 1411 |
 | 4 | Location area | `src/pages/[market]/locations/[area].astro` | 4 / 0 noindex | 0 | 523 |
 | 3 | Market landing | `src/pages/[market]/index.astro` | 3 / 0 noindex | 32 | 1299 |
 | 3 | Market about | `src/pages/[market]/about.astro` | 3 / 0 noindex | 0 | 1120 |
@@ -45,7 +45,7 @@ change to every page in it.
 | `/gutters/` | National service | Seamless gutter installation, guards, and repair | 1110 | — | index |
 | `/instant-roof-quote/` | Standalone | Instant roof quote | 309 | — | noindex |
 | `/privacy-policy/` | Standalone | Privacy policy | 416 | — | noindex |
-| `/roofing/` | National service | Your local trusted roof replacement company | 1962 | — | index |
+| `/roofing/` | National service | Your local trusted roof replacement company | 1944 | — | index |
 | `/roofing/repair/` | National service | Roof repair, traced to where the water gets in | 1387 | — | index |
 | `/roofing/replacement/` | National service | Roof replacement, taken back to the boards | 1424 | — | index |
 | `/service-areas/` | Service areas | Roofing and exterior service areas | 706 | — | index |

@@ -31,7 +31,7 @@ import ServiceDetail from "../components/ServiceDetail.astro";
 import MarketDepth from "../components/MarketDepth.astro";
 import ProcessScrub from "../components/ProcessScrub.astro";
 import ProjectShowcase from "../components/ProjectShowcase.astro";
-import { SIDING_SHOWCASE } from "../data/projects.js";
+import { SIDING_SHOWCASE, ROOFING_SHOWCASE } from "../data/projects.js";
 import HowItWorks from "../components/HowItWorks.astro";
 import WhyTrust from "../components/WhyTrust.astro";
 import PartnerStrip from "../components/PartnerStrip.astro";
@@ -202,16 +202,15 @@ const scrubIntro = PROCESS_INTRO[service] ?? {};
 
   {/* The roofing cards left on owner instruction (2026-09-02) — replacement/repair/storm/
       commercial remain linked from the nav dropdown and every market hub. In their place: the
-      rotating strip, pending-only until consented roofing photos exist (projects.js has none —
-      the labeled-placeholder rule, not an oversight). Swap `pending` for real items when the
-      Contractors Cloud consent pull lands. */}
+      rotating strip. It ran pending-only until 2026-09-10, when the owner had it filled from
+      Coldstream's own live-site gallery (ROOFING_SHOWCASE in projects.js — sourcing there). */}
   {service === "roofing" && (
     <ProjectShowcase
       id="roofing-homes"
       heading="Roofs we've replaced"
-      intro="Real Coldstream projects — photos arriving from completed jobs, never stock."
-      items={[]}
-      pending={4}
+      intro="Real Coldstream projects from our own job gallery — never stock."
+      items={ROOFING_SHOWCASE}
+      pending={0}
     />
   )}
 
