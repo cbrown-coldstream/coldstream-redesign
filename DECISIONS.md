@@ -4006,3 +4006,23 @@ almost certainly the 2026-09-02 fixture build that round 74 found on disk.
 `netlify deploy --prod --no-build --dir=dist`. Never let the CLI build. Recorded in memory and
 in CLAUDE.md. The live site was redeployed clean the same hour; `handoff/` was rebuilt from the
 clean dist with `HANDOFF_DATE=2026-09-09`, so the zip name finally matches its contents.
+
+## 86. Round 79 — a real photo on every What We Do card, graded
+
+Owner, 2026-09-10: "make sure we have project photos in each card… use higgsfield mcp to enhance
+photos slightly. brighter warmer lil more contrast."
+
+**Photos.** Five of eight cards had none. Every one now carries a Coldstream photo, and none was
+generated: four come from the live site's own gallery and Cincinnati page (a window in a stone
+wall, a roof mid-replacement with underlayment down, a drone view of a flat commercial roof, a
+new gutter and fascia run), and James Hardie reuses the Columbus project photo already on the
+Hardie pages (its consent note in projects.js still stands). Source URLs are recorded per entry
+in `data/whatwedo.js`. The storm card shows a roof under replacement rather than storm damage
+itself — the gallery has no damage photo; swap it when one exists.
+
+**Grade.** All eight ran through Higgsfield (gpt_image_2, reference-image edit) with a
+retouch-only prompt: exposure, warmth and contrast, nothing added or removed. Each result was
+checked against its original on a side-by-side sheet before it replaced anything; composition
+and detail held on all eight. Outputs written as jpg/webp/avif at card size by sharp. The
+originals of the four pre-existing files are overwritten in place (git has them).
+`WhatWeDo.astro` gained a `dir` fallback so a card can point at /photos/projects/.

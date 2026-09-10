@@ -50,7 +50,14 @@ export const WHAT_WE_DO = [
       { label: "Roof repair", href: "/roofing/repair/" },
       { label: "Free inspection", href: "/free-estimate/" },
     ],
-    photo: null,
+    // Coldstream's own gallery photo (live site, /cincinnati/gallery/, imgi_18_IMG-4463): a roof
+    // mid-replacement, underlayment down. Pulled 2026-09-10; graded (exposure, warmth, contrast
+    // only) via Higgsfield gpt_image_2, checked side by side before it replaced anything.
+    photo: {
+      base: "roof-replacement-underlayment-1024x600",
+      w: 1024, h: 600,
+      alt: "Coldstream crew mid-way through a roof replacement, new underlayment down before the shingles",
+    },
   },
   {
     key: "siding",
@@ -79,7 +86,13 @@ export const WHAT_WE_DO = [
       { label: "All siding", href: "/siding/" },
       { label: "Vinyl alternative", href: "/siding/vinyl-siding/" },
     ],
-    photo: null,
+    // The Columbus James Hardie project already on the Hardie pages (data/projects.js, with its
+    // consent note). Same file, graded 2026-09-10 like the rest of the grid.
+    photo: {
+      base: "hardie-columbus-front-1400x1050", dir: "projects",
+      w: 1400, h: 1050,
+      alt: "Two-story Columbus-area home with new James Hardie fiber cement siding in slate blue",
+    },
   },
   {
     key: "vinyl-siding",
@@ -110,7 +123,13 @@ export const WHAT_WE_DO = [
       { label: "Free estimate", href: "/free-estimate/" },
       { label: "Where we work", href: "/service-areas/" },
     ],
-    photo: null,
+    // Coldstream's own gallery photo (live site, /cincinnati/gallery/, imgi_17_C6037B0F…): a new
+    // white replacement window set in a stone wall. Portrait; the card crops it centre.
+    photo: {
+      base: "window-stone-wall-768x1024",
+      w: 768, h: 1024,
+      alt: "New white replacement window installed in a stone-clad wall by Coldstream Exteriors",
+    },
   },
   {
     key: "gutters",
@@ -122,7 +141,13 @@ export const WHAT_WE_DO = [
       { label: "Free estimate", href: "/free-estimate/" },
       { label: "Storm damage", href: "/storm-damage/" },
     ],
-    photo: null,
+    // Coldstream's own photo (live site, /cincinnati/, Gutter-Installation.webp): a new seamless
+    // gutter and fascia run at the roof edge.
+    photo: {
+      base: "gutter-installation-1200x847",
+      w: 1200, h: 847,
+      alt: "New seamless gutter and fascia installed along a roof edge by Coldstream Exteriors",
+    },
   },
   {
     key: "commercial-roofing",
@@ -134,6 +159,12 @@ export const WHAT_WE_DO = [
     subs: [
       { label: "Free assessment", href: "/free-estimate/" },
     ],
-    photo: null,
+    // Coldstream's own gallery photo (live site, /cincinnati/gallery/, imgi_41_Commmercial-1): a
+    // drone view of a flat commercial roof.
+    photo: {
+      base: "commercial-flat-roof-aerial-1024x689",
+      w: 1024, h: 689,
+      alt: "Aerial view of a flat commercial roof completed by Coldstream Exteriors",
+    },
   },
 ];

@@ -20,7 +20,8 @@ import { WHAT_WE_DO } from "../data/whatwedo.js";
 import { MARKET_VARIANTS } from "../data/markets.js";
 import MarketVariantLinks from "./MarketVariantLinks.astro";
 
-const src = (p, ext) => `/photos/live/${p.base}.${ext}`;
+// `dir` lets a card reuse a photo from /photos/projects/ (the Hardie showcase) — default live/.
+const src = (p, ext) => `/photos/${p.dir ?? "live"}/${p.base}.${ext}`;
 ---
 <section class="wwd" aria-labelledby="wwd-h">
   <div class="wrap">
