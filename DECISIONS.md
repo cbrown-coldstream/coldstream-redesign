@@ -4037,3 +4037,14 @@ uploads and skipping anything the gallery labels as siding. Same grade as round 
 exposure/warmth/contrast only, each checked against its original). Captions claim the work and
 nothing else — no town, no brand, no date — because the gallery carries no job record. Intro
 line changed from "photos arriving from completed jobs" to "from our own job gallery".
+
+## 88. Round 81 — the last pending tiles, and the roofs strip on the market hubs
+
+Owner re-sent the "Roofs we've replaced" ask (2026-09-10). That strip was already live from
+round 80; what still showed a "Project photo pending" tile was the siding strip on the siding
+hubs, national and market. Two gallery photos the live site itself labels as siding jobs now
+fill it (`SIDING_SHOWCASE`, projects.js), same pull and grade as before; pending → 0. The James
+Hardie strips keep their two pending tiles — nothing in the gallery is verified as Hardie beyond
+the three COL2641 photos, and the caption rule (claim the work, not the product) holds. The six
+gallery roofs now also render on the three market roofing hubs, after the process scrub: one
+real set, captions with no town, so it cannot contradict the page it sits on.

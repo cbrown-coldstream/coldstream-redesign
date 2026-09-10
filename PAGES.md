@@ -18,9 +18,9 @@ change to every page in it.
 |---:|---|---|---|---:|---:|
 | 81 | Location town | `src/pages/[market]/locations/[area].astro` | 81 / 0 noindex | 83 | 1029 |
 | 24 | Sub-service | `src/pages/[market]/[hub]/[sub].astro` | 24 / 0 noindex | 192 | 1411 |
-| 13 | Service hub | `src/pages/[market]/[service].astro` | 13 / 0 noindex | 132 | 1690 |
+| 13 | Service hub | `src/pages/[market]/[service].astro` | 13 / 0 noindex | 132 | 1717 |
 | 10 | Standalone | `src/pages/about-us.astro` | 3 / 7 noindex | 20 | 1804 |
-| 9 | National service | `src/pages/[service].astro` | 9 / 0 noindex | 0 | 1411 |
+| 9 | National service | `src/pages/[service].astro` | 9 / 0 noindex | 0 | 1410 |
 | 4 | Location area | `src/pages/[market]/locations/[area].astro` | 4 / 0 noindex | 0 | 523 |
 | 3 | Market landing | `src/pages/[market]/index.astro` | 3 / 0 noindex | 32 | 1299 |
 | 3 | Market about | `src/pages/[market]/about.astro` | 3 / 0 noindex | 0 | 1120 |
@@ -49,7 +49,7 @@ change to every page in it.
 | `/roofing/repair/` | National service | Roof repair, traced to where the water gets in | 1387 | — | index |
 | `/roofing/replacement/` | National service | Roof replacement, taken back to the boards | 1424 | — | index |
 | `/service-areas/` | Service areas | Roofing and exterior service areas | 706 | — | index |
-| `/siding/` | National service | James Hardie fiber cement and vinyl siding installation | 1269 | — | index |
+| `/siding/` | National service | James Hardie fiber cement and vinyl siding installation | 1265 | — | index |
 | `/siding/james-hardie-siding/` | National service | James Hardie fiber cement siding | 1523 | — | index |
 | `/siding/stone-veneer/` | National service | Stone veneer, installed as a drained wall | 1513 | — | index |
 | `/siding/vinyl-siding/` | National service | Vinyl siding, installed so it can move | 1350 | — | index |
@@ -100,13 +100,13 @@ change to every page in it.
 | `/cincinnati/locations/west-chester/` | Location town | Roofing and exteriors in West Chester | 1059 | 2 | index |
 | `/cincinnati/locations/west/` | Location area | Roofing and Exteriors in Cincinnati West | 493 | — | index |
 | `/cincinnati/reviews/` | Reviews | Cincinnati Homeowners, in Their Own Words | 833 | — | noindex |
-| `/cincinnati/roofing/` | Service hub | Your trusted roofing company in Cincinnati | 2053 | 14 | index |
+| `/cincinnati/roofing/` | Service hub | Your trusted roofing company in Cincinnati | 2171 | 14 | index |
 | `/cincinnati/roofing/flat-roofing/` | Sub-service | Flat Roofing in Cincinnati | 1287 | — | index |
 | `/cincinnati/roofing/insurance-storm-damage/` | Sub-service | Your trusted storm damage and insurance claims partner in Cincinnati | 1355 | 20 | index |
 | `/cincinnati/roofing/roof-repair/` | Sub-service | Roof Repair in Cincinnati | 1451 | 15 | index |
 | `/cincinnati/roofing/roof-replacement/` | Sub-service | Roof Replacement in Cincinnati | 1457 | 3 | index |
 | `/cincinnati/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in Cincinnati | 1247 | — | index |
-| `/cincinnati/siding/` | Service hub | Your trusted siding company in Cincinnati | 1929 | 5 | index |
+| `/cincinnati/siding/` | Service hub | Your trusted siding company in Cincinnati | 1925 | 5 | index |
 | `/cincinnati/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in Cincinnati | 1646 | 8 | index |
 | `/cincinnati/siding/siding-replacement/` | Sub-service | Siding Replacement in Cincinnati | 1322 | 15 | index |
 | `/cincinnati/siding/vinyl-siding/` | Sub-service | Vinyl Siding in Cincinnati | 1574 | 3 | index |
@@ -149,13 +149,13 @@ change to every page in it.
 | `/columbus/locations/whitehall/` | Location town | Roofing and exteriors in Whitehall | 1018 | 1 | index |
 | `/columbus/locations/worthington/` | Location town | Roofing and exteriors in Worthington | 1026 | 1 | index |
 | `/columbus/reviews/` | Reviews | The Reviews Our Columbus Work Earns | 791 | — | noindex |
-| `/columbus/roofing/` | Service hub | Roof replacement, repair, and storm work across Columbus | 1993 | 17 | index |
+| `/columbus/roofing/` | Service hub | Roof replacement, repair, and storm work across Columbus | 2111 | 17 | index |
 | `/columbus/roofing/flat-roofing/` | Sub-service | Flat Roofing in Columbus | 1254 | — | index |
 | `/columbus/roofing/insurance-storm-damage/` | Sub-service | Storm Damage and Insurance Claims in Columbus | 1357 | 20 | index |
 | `/columbus/roofing/roof-repair/` | Sub-service | Roof Repair in Columbus | 1415 | 15 | index |
 | `/columbus/roofing/roof-replacement/` | Sub-service | Roof Replacement in Columbus | 1428 | 3 | index |
 | `/columbus/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in Columbus | 1250 | — | index |
-| `/columbus/siding/` | Service hub | Siding replacement for Columbus subdivisions and historic streets | 1665 | 5 | index |
+| `/columbus/siding/` | Service hub | Siding replacement for Columbus subdivisions and historic streets | 1661 | 5 | index |
 | `/columbus/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in Columbus | 1664 | 8 | index |
 | `/columbus/siding/siding-replacement/` | Sub-service | Siding Replacement in Columbus | 1303 | 15 | index |
 | `/columbus/siding/vinyl-siding/` | Sub-service | Vinyl Siding in Columbus | 1592 | 3 | index |
@@ -200,13 +200,13 @@ change to every page in it.
 | `/st-louis/locations/valley-park/` | Location town | Roofing and exteriors in Valley Park | 981 | 1 | index |
 | `/st-louis/locations/webster-groves/` | Location town | Roofing and exteriors in Webster Groves | 1013 | 1 | index |
 | `/st-louis/reviews/` | Reviews | What St. Louis Neighbors Tell Each Other | 814 | — | noindex |
-| `/st-louis/roofing/` | Service hub | Roof replacement, repair, and hail restoration in Greater St. Louis | 1970 | 17 | index |
+| `/st-louis/roofing/` | Service hub | Roof replacement, repair, and hail restoration in Greater St. Louis | 2088 | 17 | index |
 | `/st-louis/roofing/flat-roofing/` | Sub-service | Flat Roofing in St. Louis | 1268 | — | index |
 | `/st-louis/roofing/insurance-storm-damage/` | Sub-service | Storm Damage and Insurance Claims in St. Louis | 1355 | 20 | index |
 | `/st-louis/roofing/roof-repair/` | Sub-service | Roof Repair in St. Louis | 1406 | 15 | index |
 | `/st-louis/roofing/roof-replacement/` | Sub-service | Roof Replacement in St. Louis | 1430 | 3 | index |
 | `/st-louis/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in St. Louis | 1268 | — | index |
-| `/st-louis/siding/` | Service hub | Siding for St. Louis gables, additions, and full ranches | 1610 | 5 | index |
+| `/st-louis/siding/` | Service hub | Siding for St. Louis gables, additions, and full ranches | 1606 | 5 | index |
 | `/st-louis/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in St. Louis | 1610 | 8 | index |
 | `/st-louis/siding/siding-replacement/` | Sub-service | Siding Replacement in St. Louis | 1327 | 15 | index |
 | `/st-louis/siding/vinyl-siding/` | Sub-service | Vinyl Siding in St. Louis | 1595 | 3 | index |

@@ -75,4 +75,14 @@ export const SIDING_SHOWCASE = [
   { base: "415775438-848354917293152-631252259915544195-n-1", dir: "live", w: 900, h: 675,
     alt: "Blue two-story home with siding installed by Coldstream Exteriors",
     label: "Siding", caption: "Whole-home siding by our crew" },
+  // Two more from the live-site gallery (2026-09-10, same pull and grade as ROOFING_SHOWCASE).
+  // The gallery labels these "Siding-completed-job" and "Siding-work", so the caption may say
+  // siding; it does not say which product, because nothing verifies that.
+  //   siding-colonial-front   imgi_30_Siding-completed-job     siding-brick-two-story   imgi_32_Siding-work
+  { base: "siding-colonial-front-900x867", dir: "projects", w: 900, h: 867,
+    alt: "Two-story colonial home with new lap siding and white trim, completed by Coldstream Exteriors",
+    label: "Siding", caption: "Completed siding job, two-story colonial" },
+  { base: "siding-brick-two-story-900x677", dir: "projects", w: 900, h: 677,
+    alt: "Brick-and-siding two-story home with new siding on the upper walls by Coldstream Exteriors",
+    label: "Siding", caption: "New siding above brick, two-story home" },
 ];
