@@ -22,12 +22,12 @@ change to every page in it.
 | 10 | Standalone | `src/pages/about-us.astro` | 3 / 7 noindex | 20 | 1804 |
 | 9 | National service | `src/pages/[service].astro` | 9 / 0 noindex | 0 | 1410 |
 | 4 | Location area | `src/pages/[market]/locations/[area].astro` | 4 / 0 noindex | 0 | 523 |
-| 3 | Market landing | `src/pages/[market]/index.astro` | 3 / 0 noindex | 32 | 1299 |
+| 3 | Market landing | `src/pages/[market]/index.astro` | 3 / 0 noindex | 32 | 1297 |
 | 3 | Market about | `src/pages/[market]/about.astro` | 3 / 0 noindex | 0 | 1120 |
 | 3 | Market convert | `src/pages/[market]/free-estimate.astro` | 3 / 0 noindex | 0 | 721 |
 | 3 | Gallery | `src/pages/[market]/gallery.astro` | 0 / 3 noindex | 0 | 542 |
 | 3 | Reviews | `src/pages/[market]/reviews.astro` | 0 / 3 noindex | 0 | 813 |
-| 1 | National home | `src/pages/index.astro` | 1 / 0 noindex | 0 | 2034 |
+| 1 | National home | `src/pages/index.astro` | 1 / 0 noindex | 0 | 2159 |
 | 1 | Locations index | `src/pages/[market]/locations/index.astro` | 1 / 0 noindex | 4 | 670 |
 | 1 | Service areas | `src/pages/service-areas.astro` | 1 / 0 noindex | 0 | 706 |
 
@@ -37,7 +37,7 @@ change to every page in it.
 
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
-| `/` | National home | Roofing, siding, windows, and gutters — one local team for the whole exterior | 2034 | — | index |
+| `/` | National home | Roofing, siding, windows, and gutters — one local team for the whole exterior | 2159 | — | index |
 | `/about-us/` | Standalone | Three metros. Our own crew in each. | 1495 | — | index |
 | `/blog/` | Standalone | Straight Answers About Your Home's Exterior | 419 | — | noindex |
 | `/financing/` | Standalone | Paying for the work over time | 816 | — | noindex |
@@ -63,7 +63,7 @@ change to every page in it.
 
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
-| `/cincinnati/` | Market landing | Roofing, Siding, Window & Gutter Services in Cincinnati | 1256 | 10 | index |
+| `/cincinnati/` | Market landing | Roofing, Siding, Window & Gutter Services in Cincinnati | 1248 | 10 | index |
 | `/cincinnati/about/` | Market about | The Coldstream Crew in Cincinnati | 1112 | — | index |
 | `/cincinnati/commercial-roofing/` | Service hub | Commercial Roofing in Cincinnati | 1053 | 3 | index |
 | `/cincinnati/free-estimate/` | Market convert | Book a Free Inspection in Cincinnati | 713 | — | index |
@@ -372,16 +372,17 @@ these sections with this copy.
 1. Get Your Free Estimate
 2. Every trade on the outside of your home
 3. Why homeowners trust Coldstream
-4. The same four steps, every trade
-5. A roof price you can see before anyone visits
-6. Materials from manufacturers who stand behind them
-7. Proven. Trusted. Backed by Your Neighbors.
-8. Questions we get asked most
-9. Follow the work
-10. Book a free inspection
-11. Services
-12. Company
-13. Markets
+4. Three local companies, not one national brand
+5. The same four steps, every trade
+6. A roof price you can see before anyone visits
+7. Materials from manufacturers who stand behind them
+8. Proven. Trusted. Backed by Your Neighbors.
+9. Questions we get asked most
+10. Follow the work
+11. Book a free inspection
+12. Services
+13. Company
+14. Markets
 
 **Locations index** — e.g. `/columbus/locations/`
 

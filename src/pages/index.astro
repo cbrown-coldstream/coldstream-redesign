@@ -32,6 +32,8 @@ import WhatWeDo from "../components/WhatWeDo.astro";
 import ProvenProcess from "../components/ProvenProcess.astro";
 import PricingTeaser from "../components/PricingTeaser.astro";
 import WhyTrust from "../components/WhyTrust.astro";
+import TeamBand from "../components/TeamBand.astro";
+import { TEAM_PHOTOS } from "../data/team.js";
 import Reviews from "../components/Reviews.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 
@@ -146,6 +148,11 @@ const org = organizationNode();
       in the section competing with nothing. */}
   <WhyTrust eyebrow={null} heading={page.why.heading} cards={whyCards}
             reviews={TESTIMONIALS.national} marketSlug="national" />
+
+  {/* THE TEAM (owner, 2026-09-11): the crew photo beside the `who` copy that national.js has
+      carried unrendered since round 7. Sits after the trust cards — the claims, then the people
+      making them. See TeamBand.astro. */}
+  <TeamBand photo={TEAM_PHOTOS.cincinnati} />
 
   {/* THE REVIEWS SECTION MOVED DOWN from this slot on 2026-08-27 — it now sits where the sample
       marquee was, between the partner strip and the FAQ, because that is the section the owner

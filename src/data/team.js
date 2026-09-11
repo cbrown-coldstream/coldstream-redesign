@@ -34,3 +34,15 @@ export const TEAM = [
 ];
 
 export const teamFor = (slug) => TEAM.filter((t) => t.markets.includes(slug));
+
+
+// MARKET TEAM PHOTOS — one group photo per market, the crew that turns up (TeamPhoto.astro).
+// Cincinnati: DSC00018, the crew outside the Milford office, owner-supplied 2026-09-11, graded
+// like every photo on the site (exposure/warmth/contrast only). The same file is the home page's
+// team band. Columbus and St. Louis: null until theirs arrive — the slot renders its pending frame.
+export const TEAM_PHOTOS = {
+  cincinnati: { base: "cincinnati-team-milford-office-1600x1067", w: 1600, h: 1067,
+    alt: "The Coldstream Exteriors Cincinnati team standing together outside the Milford office" },
+  columbus: null,
+  "st-louis": null,
+};

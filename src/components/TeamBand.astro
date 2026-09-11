@@ -1,0 +1,61 @@
+---
+// THE TEAM BAND — the home page's "who we are", with the people in it.
+//
+// Owner, 2026-09-11: "grab the team pic photo … use it on the home page. find a way to
+// integrate nicely." The photo is the Cincinnati crew in front of the Milford office
+// (DSC00018, 7008×4672, supplied by the owner), graded like every other photo on the site
+// (Higgsfield, exposure/warmth/contrast only, checked against the original).
+//
+// WHY THIS SLOT. national.js has carried a `who` section since round 7 — "Three local companies,
+// not one national brand", four points, two paragraphs — and the home page never rendered it.
+// A photo of the actual team is the thing that copy was missing; the copy is the thing the photo
+// needs to mean something. So this is that section, finally, with the photograph as its left
+// half and the four points as its right. Nothing here is new copy.
+//
+// WHAT IT DOES NOT DO. No names, no headshots, no titles — the 2026-08-18 call declined an
+// individual roster (see TeamPhoto.astro) and this keeps to it. The caption names the office,
+// which is a fact from markets.js, and nothing else.
+import { national as page } from "../data/pages/national.js";
+import { MARKETS } from "../data/markets.js";
+const { photo } = Astro.props;
+const who = page.who;
+const cin = MARKETS.cincinnati;
+const src = (ext) => `/photos/team/${photo.base}.${ext}`;
+---
+<section class="teamband" aria-labelledby="teamband-h">
+  <div class="wrap teamband-grid">
+    <figure class="teamband-fig" data-reveal>
+      <picture>
+        <source type="image/avif" srcset={src("avif")} />
+        <source type="image/webp" srcset={src("webp")} />
+        <img src={src("jpg")} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy" decoding="async" />
+      </picture>
+      <figcaption>The {cin.name} team, outside our {cin.office.city} office</figcaption>
+    </figure>
+    <div class="teamband-copy" data-reveal>
+      <span class="eyebrow">{who.eyebrow}</span>
+      <h2 id="teamband-h">{who.heading}</h2>
+      {who.body.map((p) => <p>{p}</p>)}
+      <ul class="teamband-points">
+        {who.points.map((pt) => <li><span class="ck" aria-hidden="true">✓</span>{pt}</li>)}
+      </ul>
+      <a class="teamband-link" href="/about-us/">Meet the owners <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<style>
+  .teamband{background:var(--cs-paper);padding:64px 0}
+  .teamband-grid{display:grid;grid-template-columns:minmax(300px,7fr) minmax(280px,5fr);gap:40px;align-items:center}
+  .teamband-fig{margin:0;position:relative}
+  .teamband-fig picture,.teamband-fig img{display:block;width:100%;height:auto;border-radius:16px}
+  .teamband-fig img{box-shadow:0 22px 48px rgba(16,25,34,.22)}
+  .teamband-fig figcaption{position:absolute;left:14px;bottom:14px;background:color-mix(in srgb, var(--cs-primary-deep) 88%, transparent);color:var(--cs-paper);font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight-strong);font-size:.82rem;letter-spacing:.02em;padding:7px 12px;border-radius:999px}
+  .teamband-copy h2{font-size:clamp(1.6rem,2.8vw,2.2rem);margin:8px 0 14px;text-align:left}
+  .teamband-copy p{color:var(--cs-text-muted);font-size:1.02rem;line-height:1.7;margin:0 0 12px}
+  .teamband-points{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px}
+  .teamband-points li{display:flex;align-items:center;gap:11px;font-weight:600;color:var(--cs-text)}
+  .teamband-points .ck{width:22px;height:22px;flex:none;border-radius:50%;background:var(--cs-ui-success);display:grid;place-items:center;color:var(--cs-paper);font-size:.78rem;font-weight:800}
+  .teamband-link{font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight-strong);color:var(--cs-primary-deep);text-decoration:none}
+  .teamband-link:hover,.teamband-link:focus-visible{text-decoration:underline}
+  @media (max-width:860px){.teamband-grid{grid-template-columns:1fr;gap:26px}.teamband{padding:48px 0}}
+</style>

@@ -4048,3 +4048,18 @@ Hardie strips keep their two pending tiles — nothing in the gallery is verifie
 the three COL2641 photos, and the caption rule (claim the work, not the product) holds. The six
 gallery roofs now also render on the three market roofing hubs, after the process scrub: one
 real set, captions with no town, so it cannot contradict the page it sits on.
+
+## 89. Round 82 — the team photo, on the home page and the Cincinnati landing
+
+Owner, 2026-09-11: "grab the team pic photo in the cold-stream-folder and use it on the home
+page. find a way to integrate nicely." The photo is DSC00018 (7008×4672): the crew outside the
+Milford office, sign and suite number in frame. Graded like every photo on the site (Higgsfield,
+exposure/warmth/contrast only) and checked at face level against the original before use.
+
+**Where it went.** `TeamBand.astro` on the home page, after the trust cards: the photo as the
+left half, and as the right half the `who` copy national.js has carried unrendered since round 7
+("Three local companies, not one national brand", two paragraphs, four points) with a link to
+/about-us/. The copy was waiting for exactly this. No names, no roster — the 2026-08-18 call
+declined that and it stands. The same file fills the Cincinnati landing's `TeamPhoto` slot,
+which had been a labelled pending frame since 2026-08-18; Columbus and St. Louis keep theirs
+until their crews are photographed. `TEAM_PHOTOS` in data/team.js is the record.

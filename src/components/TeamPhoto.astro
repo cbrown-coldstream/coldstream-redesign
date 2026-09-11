@@ -16,7 +16,11 @@
 // NO INVENTED FACES. There is no stock photograph and no illustration standing in for a crew. A
 // placeholder that looks like a real team is worse than an empty frame, because nobody chases the
 // real asset for it — the same reasoning that took the watermark off the hero ground.
-const { market, heading, body } = Astro.props;
+// `photo` — a real team photograph for this market, { base, w, h, alt } under /photos/team/.
+// Cincinnati's arrived 2026-09-11 (the crew outside the Milford office, owner-supplied). The
+// other two markets keep the labelled pending frame until theirs do.
+const { market, heading, body, photo = null } = Astro.props;
+const src = (ext) => `/photos/team/${photo.base}.${ext}`;
 
 const title = heading ?? `The ${market.name} crew`;
 const copy =
@@ -30,7 +34,7 @@ const copy =
       <div>
         <span class="eyebrow">Who turns up</span>
         <h2 id={`team-${market.slug}-h`}>{title}</h2>
-        <p>{copy}</p>
+        <p>{photo ? copy.replace(/ Photo of the .* team coming\.$/, "") : copy}</p>
         <p class="teamphoto-office">
           {market.office.street}, {market.office.city}, {market.office.state} {market.office.zip}
           <a href={market.telHref}>{market.phone}</a>
@@ -39,11 +43,22 @@ const copy =
 
       {/* The placeholder frame. `role="img"` with a label so a screen reader is told what is
           missing rather than meeting an unexplained empty box. */}
-      <figure class="teamphoto-frame" data-needs={`team-photo-${market.slug}`}
-              role="img" aria-label={`Photograph of the ${market.name} team — not yet available`}>
-        <span class="teamphoto-mark">Photo pending</span>
-        <figcaption>{market.name} team · {market.office.city}</figcaption>
-      </figure>
+      {photo ? (
+        <figure class="teamphoto-real">
+          <picture>
+            <source type="image/avif" srcset={src("avif")} />
+            <source type="image/webp" srcset={src("webp")} />
+            <img src={src("jpg")} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy" decoding="async" />
+          </picture>
+          <figcaption>{market.name} team · {market.office.city}</figcaption>
+        </figure>
+      ) : (
+        <figure class="teamphoto-frame" data-needs={`team-photo-${market.slug}`}
+                role="img" aria-label={`Photograph of the ${market.name} team — not yet available`}>
+          <span class="teamphoto-mark">Photo pending</span>
+          <figcaption>{market.name} team · {market.office.city}</figcaption>
+        </figure>
+      )}
     </div>
   </div>
 </section>

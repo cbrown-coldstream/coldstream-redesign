@@ -20,6 +20,7 @@ import WhyTrust from "../../components/WhyTrust.astro";
 import ServiceDetail from "../../components/ServiceDetail.astro";
 import ServedAreas from "../../components/ServedAreas.astro";
 import TeamPhoto from "../../components/TeamPhoto.astro";
+import { TEAM_PHOTOS } from "../../data/team.js";
 import MarketDepth from "../../components/MarketDepth.astro";
 import PartnerStrip from "../../components/PartnerStrip.astro";
 import Reviews from "../../components/Reviews.astro";
@@ -102,7 +103,7 @@ const localBusiness = businessNode(market);
 
   {/* Team photo sits after the areas list and before reviews: the page has just said where we
       work, and this says who turns up. Placeholder — see TeamPhoto.astro. */}
-  <TeamPhoto market={market} />
+  <TeamPhoto market={market} photo={TEAM_PHOTOS[market.slug] ?? null} />
 
   {/* WHAT WE INSTALL — MARKET-SCOPED, AND IT RENDERS ONLY WHERE THE DATA EXISTS.
       Named per market in markets.js; a market with no `partners` array gets no section at all,
