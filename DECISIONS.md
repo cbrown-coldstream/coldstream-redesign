@@ -4063,3 +4063,7 @@ left half, and as the right half the `who` copy national.js has carried unrender
 declined that and it stands. The same file fills the Cincinnati landing's `TeamPhoto` slot,
 which had been a labelled pending frame since 2026-08-18; Columbus and St. Louis keep theirs
 until their crews are photographed. `TEAM_PHOTOS` in data/team.js is the record.
+
+**Same day, superseded:** the owner supplied their own graded version (`Team Pic/DSC00018 2.JPG`)
+and asked for that one. It replaced the Higgsfield grade as-is — no further adjustment — in both
+places. The owner's edit is the source of truth for this photo from here.

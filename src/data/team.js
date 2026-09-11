@@ -37,8 +37,8 @@ export const teamFor = (slug) => TEAM.filter((t) => t.markets.includes(slug));
 
 
 // MARKET TEAM PHOTOS — one group photo per market, the crew that turns up (TeamPhoto.astro).
-// Cincinnati: DSC00018, the crew outside the Milford office, owner-supplied 2026-09-11, graded
-// like every photo on the site (exposure/warmth/contrast only). The same file is the home page's
+// Cincinnati: DSC00018 2 (the owner's own graded version, supplied 2026-09-11 and used as-is),
+// the crew outside the Milford office. The same file is the home page's
 // team band. Columbus and St. Louis: null until theirs arrive — the slot renders its pending frame.
 export const TEAM_PHOTOS = {
   cincinnati: { base: "cincinnati-team-milford-office-1600x1067", w: 1600, h: 1067,
