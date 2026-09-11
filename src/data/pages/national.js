@@ -121,18 +121,15 @@ export const national = {
 
   // 8b — WHO WE ARE. Short and human. Everything about company age, size and customer counts is
   // gated, so this says the things that are true and verifiable instead.
+  // REWRITTEN 2026-09-11 (owner: "make it simple. remove the bullet points. make it warm but
+  // leave the reader with confidence — we care, competent"). Two short paragraphs, no list. The
+  // only claims are the three always-true ones; the warmth comes from the people, not adjectives.
   who: {
     eyebrow: "Who we are",
-    heading: "Three local companies, not one national brand",
+    heading: "Local crews who treat your house like it's their own",
     body: [
-      "Coldstream Exteriors runs as three local businesses, each with its own office, its own team and its own phone number. When you call, you get someone who works in your market and knows what the weather does to houses there.",
-      "We do not subcontract. The person who inspects your roof and writes your quote is on the job when the work happens, and is the person you call afterwards if anything is not right.",
-    ],
-    points: [
-      "Locally owned and operated in each market",
-      "One team for every exterior need",
-      "Licensed and insured in Ohio, Kentucky and Missouri",
-      "Industry-leading warranties behind the work",
+      "Coldstream is three local teams, in Cincinnati, Columbus and St. Louis, each with its own office, its own crews, and a phone that rings at a desk in your metro. The person who inspects your roof writes your quote, runs the job, and picks up when you call afterwards.",
+      "We are licensed and insured, every inspection is free with no obligation, and our workmanship is backed for 25 years. Mostly, though, we are the people in this photo, and we would like the work to make you glad you called.",
     ],
   },
 

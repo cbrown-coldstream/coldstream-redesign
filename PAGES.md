@@ -27,7 +27,7 @@ change to every page in it.
 | 3 | Market convert | `src/pages/[market]/free-estimate.astro` | 3 / 0 noindex | 0 | 721 |
 | 3 | Gallery | `src/pages/[market]/gallery.astro` | 0 / 3 noindex | 0 | 542 |
 | 3 | Reviews | `src/pages/[market]/reviews.astro` | 0 / 3 noindex | 0 | 813 |
-| 1 | National home | `src/pages/index.astro` | 1 / 0 noindex | 0 | 2159 |
+| 1 | National home | `src/pages/index.astro` | 1 / 0 noindex | 0 | 2148 |
 | 1 | Locations index | `src/pages/[market]/locations/index.astro` | 1 / 0 noindex | 4 | 670 |
 | 1 | Service areas | `src/pages/service-areas.astro` | 1 / 0 noindex | 0 | 706 |
 
@@ -37,7 +37,7 @@ change to every page in it.
 
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
-| `/` | National home | Roofing, siding, windows, and gutters — one local team for the whole exterior | 2159 | — | index |
+| `/` | National home | Roofing, siding, windows, and gutters — one local team for the whole exterior | 2148 | — | index |
 | `/about-us/` | Standalone | Three metros. Our own crew in each. | 1495 | — | index |
 | `/blog/` | Standalone | Straight Answers About Your Home's Exterior | 419 | — | noindex |
 | `/financing/` | Standalone | Paying for the work over time | 816 | — | noindex |
@@ -372,7 +372,7 @@ these sections with this copy.
 1. Get Your Free Estimate
 2. Every trade on the outside of your home
 3. Why homeowners trust Coldstream
-4. Three local companies, not one national brand
+4. Local crews who treat your house like it's their own
 5. The same four steps, every trade
 6. A roof price you can see before anyone visits
 7. Materials from manufacturers who stand behind them
