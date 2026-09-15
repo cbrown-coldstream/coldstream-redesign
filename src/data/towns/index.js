@@ -61,6 +61,39 @@ export const townHref = (market, name) => {
 export const TOWNS_UNCONFIRMED = allTowns().filter(({ town }) => !town.confirmed).map(({ market, town }) => `${market}/${town.slug}`);
 
 /**
+ * EVERY OFFERING, IN THE TOWN'S OWN WORDS (2026-09-15). The template has always carried the
+ * four-service grid, so every town page did technically mention siding, windows and gutters —
+ * in a card label, below the fold, in the same words on all 81 pages. The written copy, which is
+ * the only thing that makes a town page a page, was roof-led: 46 of the 81 entries never said
+ * "siding", "window" or "gutter" once in their intro, watch-list or FAQ. A homeowner in one of
+ * those towns looking for siding read a roofing page. This is the gate that keeps it fixed: each
+ * homeowner service the market offers must appear in the town's OWN copy, not only in the grid.
+ * The vocabulary per service is deliberately loose (a town that talks about fiber cement is
+ * talking about siding) — the point is that the town said it, not which word it used.
+ */
+const SERVICE_WORDS = {
+  roofing: /\broof|shingle/i,
+  siding: /siding|vinyl|hardie|fiber cement|clapboard|stucco/i,
+  windows: /window|glazing|sash/i,
+  gutters: /gutter|downspout/i,
+};
+const ownCopy = (t) => [...(t.intro ?? []), ...(t.watch ?? []).map((w) => `${w.h} ${w.p}`), ...(t.faq ?? []).map((q) => `${q.q} ${q.a}`)].join(" ");
+
+/** "market/slug: copy never mentions X" for every homeowner service a market offers that a town's copy omits. */
+export const townServiceGaps = (markets) => {
+  const out = [];
+  for (const [slug, m] of Object.entries(markets)) {
+    const offered = (m.services ?? []).filter((k) => SERVICE_WORDS[k]);
+    for (const t of TOWNS_BY_MARKET[slug] ?? []) {
+      const text = ownCopy(t);
+      const missing = offered.filter((k) => !SERVICE_WORDS[k].test(text));
+      if (missing.length) out.push(`${slug}/${t.slug}: copy never mentions ${missing.join(", ")}`);
+    }
+  }
+  return out;
+};
+
+/**
  * Integrity: every served town has an entry, every entry is a served town, and slugs match the one
  * slugify rule (so a redirect generated from the name lands on the page generated from the slug).
  */

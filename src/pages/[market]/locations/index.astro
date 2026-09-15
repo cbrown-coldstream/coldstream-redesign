@@ -22,7 +22,7 @@ import OfferBand from "../../../components/OfferBand.astro";
 import WhyTrust from "../../../components/WhyTrust.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
 
-import { MARKETS, providerRef } from "../../../data/markets.js";
+import { MARKETS, providerRef, homeownerServicesFor } from "../../../data/markets.js";
 import { TESTIMONIALS } from "../../../data/claims.js";
 import { LOCATIONS, marketJobs } from "../../../data/locations.js";
 import { MARKET_CONTEXT } from "../../../data/subservices.js";
@@ -53,6 +53,11 @@ const schema = {
 };
 
 const servedFrom = `Served from our ${office.city} office.`;
+// The services grid heading names every homeowner service from data — see [area].astro for why.
+const offerings = homeownerServicesFor(market).map((s) => s.label.toLowerCase());
+const offeringsList = offerings.length > 1
+  ? `${offerings.slice(0, -1).map((o, i) => (i === 0 ? o.charAt(0).toUpperCase() + o.slice(1) : o)).join(", ")} and ${offerings.at(-1)}`
+  : (offerings[0] ?? "Exteriors");
 ---
 <BaseLayout
   title={`Areas We Serve in ${market.name} | Coldstream Exteriors`}
@@ -134,7 +139,7 @@ const servedFrom = `Served from our ${office.city} office.`;
     </section>
   )}
 
-  <ServicesGrid market={market} heading="What we do here" intro="The same crews and the same warranty across every service." />
+  <ServicesGrid market={market} heading={`${offeringsList} across ${market.name}`} intro="The same crews and the same warranty across every service." />
 
   {/* Same rhythm as the market landing: proof, then the offer band, then the questions. */}
   <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />

@@ -15,6 +15,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join, relative, sep } from "node:path";
 import { MARKETS, NATIONAL_PHONE, MARKET_LIST } from "../src/data/markets.js";
+import { townServiceGaps } from "../src/data/towns/index.js";
 import { BLOG } from "../src/data/redirects.js";
 import { urls } from "../src/data/sitemap.js";
 import { CLAIMS } from "../src/data/claims.js";
@@ -86,6 +87,15 @@ const locWithAddress = locPages.filter((p) => p.html.includes('"PostalAddress"')
 locWithAddress.length
   ? fail("location pages emit a business address or a LocalBusiness node", locWithAddress.map((p) => p.url))
   : pass(`${locPages.length} location pages emit no address and no LocalBusiness`);
+
+// 3b. Every town page names every offering IN ITS OWN COPY. The services grid on the template
+//     lists them all on every page, which is why a grep of the HTML would always pass; the check
+//     is on the written entries in src/data/towns/, because a town whose copy only ever says
+//     "roof" is a roofing page whatever the grid below it says. See townServiceGaps for the words.
+const svcGaps = townServiceGaps(MARKETS);
+svcGaps.length
+  ? fail(`${svcGaps.length} town pages have written copy that never mentions a service the market offers`, svcGaps)
+  : pass("every town page's own copy names roofing, siding, windows and gutters");
 
 // 4. Phone numbers. Only the four real ones may appear in a tel: href.
 const realTel = new Set([NATIONAL_PHONE, ...MARKET_LIST.map((m) => m.phone)].map((p) => "tel:+1" + p.replace(/\D/g, "")));

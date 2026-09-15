@@ -4067,3 +4067,41 @@ until their crews are photographed. `TEAM_PHOTOS` in data/team.js is the record.
 **Same day, superseded:** the owner supplied their own graded version (`Team Pic/DSC00018 2.JPG`)
 and asked for that one. It replaced the Higgsfield grade as-is — no further adjustment — in both
 places. The owner's edit is the source of truth for this photo from here.
+
+## 90. Round 83 — every offering, on every location page, in the town's own words
+
+Owner question, 2026-09-15: "the location pages — do all of them only mention roofing?"
+
+**What was true.** Technically no: the four-service grid (roofing, siding, windows, gutters, from
+`homeownerServicesFor`) rendered on all 81 town pages, both area pages and the three locations
+indexes, and the description and `serviceType` listed all four. But a reader skimming headings
+saw "…what they ask of a roof", "What we watch for on {town} roofs" and a generic "What we do" —
+a roofing page with a grid under it. And the written copy, the only thing that makes a town page
+a page, was roof-led: **46 of the 81 entries never said "siding", "window" or "gutter" once** in
+their intro, watch-list or FAQ (54 gaps: 13 towns silent on siding, 19 on windows, 22 on
+gutters, some on two). A homeowner in Kirkwood looking for windows read a roofing page.
+
+**What changed.**
+- **Copy.** 54 gaps filled with one or two town-specific sentences each, appended to the
+  local-conditions paragraph of the entry (Cleves also gained a third watch block). Each sentence
+  is built from the housing era, terrain, canopy or exposure the entry already described; none is
+  shared across towns. Written across three markets in parallel, then eight more by hand after the
+  gate below proved stricter than the first audit ("panels" had counted as windows, "soffit boards"
+  as siding). `npm run similarity`: town-vs-town pairs still peak at 23–26%.
+- **Headings.** Town: "{town} homes, from the roof down" and "What we watch for on {town} homes".
+  The services grid on town, area and index pages now names the market's homeowner services from
+  data — "Roofing, siding, windows and gutters in Affton" — so a market that drops a service drops
+  it from the heading too.
+- **A gate.** `townServiceGaps` in `src/data/towns/index.js`; verify-build check 3b fails the
+  build when a town's own copy omits a service the market offers. The grid made an HTML grep
+  useless, so the check reads the data. Vocabulary is loose on purpose — fiber cement is siding.
+- One banned word ("hurry") caught by the voice gate in the new Maineville sentence, rewritten.
+
+**Deliberately not changed.** Titles stay "Roofers in {town}, {state} | Coldstream Exteriors":
+that is the query with the volume, the description and schema already carry all four services,
+and "Roofing, Siding & Windows in …" does not fit 60 characters for most towns. If the owner wants
+siding or windows in the title, that is a per-market keyword decision, not a copy fix. Every
+entry is still `confirmed: false`; the new sentences are drafts on the same GM-review list.
+
+Build and `npm run verify` green, 160 pages. `npm run test:gates` not run — it exercises the
+fixture gates, which this round does not touch. Nothing deployed.

@@ -44,7 +44,7 @@ import Reviews from "../../../components/Reviews.astro";
 import OfferBand from "../../../components/OfferBand.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
 
-import { MARKETS, providerRef } from "../../../data/markets.js";
+import { MARKETS, providerRef, homeownerServicesFor } from "../../../data/markets.js";
 import { TESTIMONIALS } from "../../../data/claims.js";
 import { LOCATIONS, showableJobs, allMarketJobs, areaForTown } from "../../../data/locations.js";
 import { TOWNS_BY_MARKET, townBySlug, townHref } from "../../../data/towns/index.js";
@@ -134,6 +134,16 @@ const breadcrumbs = town ? [
   { name: loc.name, href: canonical },
 ];
 
+// EVERY OFFERING, NAMED IN A HEADING (2026-09-15). The page opened "…what they ask of a roof",
+// the inspection block was "…on {town} roofs", and the four-service grid sat under a generic "What
+// we do" — so a reader skimming headings took the page for a roofing page, and a search engine
+// weighting headings did the same. The services grid heading now lists the market's homeowner
+// services by name, from data, so a market that drops one drops it here too.
+const offerings = homeownerServicesFor(market).map((s) => s.label.toLowerCase());
+const offeringsList = offerings.length > 1
+  ? `${offerings.slice(0, -1).map((o, i) => (i === 0 ? o.charAt(0).toUpperCase() + o.slice(1) : o)).join(", ")} and ${offerings.at(-1)}`
+  : (offerings[0] ?? "Exteriors");
+
 const kindLabel = town && ({
   city: "City", village: "Village", township: "Township", neighborhood: "Neighborhood",
   district: "District", community: "Community", CDP: "Community",
@@ -183,7 +193,7 @@ const kindLabel = town && ({
         <div class="wrap" style="max-width:780px">
           <div class="shead">
             <span class="eyebrow">{kindLabel} · {town.county}</span>
-            <h2>{town.name} homes, and what they ask of a roof</h2>
+            <h2>{town.name} homes, from the roof down</h2>
           </div>
           {town.intro.map((p) => <p class="town-p">{p}</p>)}
           {!town.confirmed && (
@@ -200,7 +210,7 @@ const kindLabel = town && ({
           the market roofing hubs use, so the site has one way of saying "this is what we check". */}
       <MarketDepth market={market} depth={{
         eyebrow: "What the inspection looks for",
-        heading: `What we watch for on ${town.name} roofs`,
+        heading: `What we watch for on ${town.name} homes`,
         blocks: town.watch.map((w) => ({ h: w.h, p: [w.p] })),
       }} />
 
@@ -234,7 +244,7 @@ const kindLabel = town && ({
         </div>
       </section>
 
-      <ServicesGrid market={market} heading={`What we do in ${town.name}`} intro="The same crews and the same 25-year workmanship warranty across every service." />
+      <ServicesGrid market={market} heading={`${offeringsList} in ${town.name}`} intro="The same crews and the same 25-year workmanship warranty across every service." />
 
       {/* Where this town sits in the market, and the towns around it. The links are the point:
           a crawler reaches every town page from its neighbours, not only from the market list. */}
@@ -307,7 +317,7 @@ const kindLabel = town && ({
         </div>
       </section>
 
-      <ServicesGrid market={market} heading="What we do here" intro="The same crews and the same warranty across every service." />
+      <ServicesGrid market={market} heading={`${offeringsList} in ${loc.name}`} intro="The same crews and the same warranty across every service." />
     </>
   )}
 
