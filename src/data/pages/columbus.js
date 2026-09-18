@@ -74,7 +74,7 @@ export const columbus = {
             "So the details we fuss over here are different from a hillside market. Starter course, nailing pattern and ridge attachment are where a Columbus roof is won or lost, and a roof that loses shingles in the first big blow usually lost them at the perimeter."] },
       { h: "A suburban ring built within about fifteen years",
         p: ["Dublin, Powell, Hilliard, New Albany, Westerville and Gahanna filled in largely between the early nineties and the mid two-thousands. That means an enormous number of houses in this market are hitting twenty-five to thirty years old at the same time — which is exactly when an original builder-grade roof stops being repairable.",
-            "It is why we do more full replacements and fewer patch jobs here than in the other markets. If your neighbors are all replacing roofs, that is not a coincidence and it is not a sales pitch — the street went up together."] },
+            "It is why a Columbus roof of that age is usually a replacement conversation rather than a repair. If your neighbors are all replacing roofs, that is not a coincidence and it is not a sales pitch — the street went up together."] },
       { h: "Ice damming on shallow pitches",
         p: ["A lot of that same building era used shallow pitches and generous overhangs. Snow sits on a shallow pitch instead of shedding, warm attic air melts it from underneath, the water runs to a cold eave and refreezes. The dam it forms pushes water back up under the shingles.",
             "The fix is rarely the roof surface. It is ventilation and ice-and-water protection at the eave, and if someone quotes you a Columbus ice dam without looking in the attic, they are guessing."] },

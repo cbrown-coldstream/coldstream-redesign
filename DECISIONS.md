@@ -4252,3 +4252,28 @@ keeps its superlative because questions were locked.
 
 Build and verify green, 160 pages; similarity no set above 80%. Deployed to staging under the
 Coldstream account.
+
+## 97. Round 90 — the two items §96 flagged, and nothing else
+
+Owner instruction, 2026-09-18: fix the Columbus comparative claim and the reviews template's
+typed office facts; do not touch anything else; then a READ-ONLY audit (reported, not applied).
+
+- **Columbus landing, roofing depth block.** "It is why we do more full replacements and fewer
+  patch jobs here than in the other markets." asserted a job-mix comparison across markets with
+  no data behind it (the Contractors Cloud pull has not landed). Now: "It is why a Columbus roof
+  of that age is usually a replacement conversation rather than a repair." — the paragraph's own
+  premise (a suburban ring built inside fifteen years, builder-grade roofs aging out together),
+  stated as advice about a Columbus roof, no market comparison, no new fact. Page word count
+  unchanged (1184).
+- **`[market]/reviews.astro`.** Nine string literals in the per-market copy typed the three
+  phone numbers and the office towns Milford and Galloway — exactly what markets.js exists to
+  prevent, and the tel: gate only checks hrefs. Those strings are template literals now reading
+  `market.phone` and `office.city`; the three built pages are byte-identical apart from the
+  per-build form ids. **One thing stays typed:** the St. Louis copy says "Geyer Road" (the
+  street), because markets.js records that office's city as "St. Louis" and the town pages call
+  it "our Sunset Hills office" — three names for one office. Which one it is called is the
+  owner's call and belongs in markets.js when made; nothing was invented to settle it here.
+
+Verified against a snapshot of the round-89 build: one page body changed (/columbus/), every
+title, description, h1 and h2 identical, the homepage and /roofing/ identical. Build and verify
+green. Deployed to staging under the Coldstream account.
