@@ -18,7 +18,7 @@ change to every page in it.
 |---:|---|---|---|---:|---:|
 | 81 | Location town | `src/pages/[market]/locations/[area].astro` | 81 / 0 noindex | 83 | 1056 |
 | 24 | Sub-service | `src/pages/[market]/[hub]/[sub].astro` | 24 / 0 noindex | 192 | 1411 |
-| 13 | Service hub | `src/pages/[market]/[service].astro` | 13 / 0 noindex | 132 | 1717 |
+| 13 | Service hub | `src/pages/[market]/[service].astro` | 13 / 0 noindex | 132 | 1716 |
 | 10 | Standalone | `src/pages/about-us.astro` | 3 / 7 noindex | 20 | 1804 |
 | 9 | National service | `src/pages/[service].astro` | 9 / 0 noindex | 0 | 1408 |
 | 4 | Location area | `src/pages/[market]/locations/[area].astro` | 4 / 0 noindex | 0 | 528 |
@@ -106,7 +106,7 @@ change to every page in it.
 | `/cincinnati/roofing/roof-repair/` | Sub-service | Roof Repair in Cincinnati | 1451 | 15 | index |
 | `/cincinnati/roofing/roof-replacement/` | Sub-service | Roof Replacement in Cincinnati | 1457 | 3 | index |
 | `/cincinnati/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in Cincinnati | 1247 | — | index |
-| `/cincinnati/siding/` | Service hub | Your trusted siding company in Cincinnati | 1925 | 5 | index |
+| `/cincinnati/siding/` | Service hub | Your trusted siding company in Cincinnati | 1921 | 5 | index |
 | `/cincinnati/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in Cincinnati | 1646 | 8 | index |
 | `/cincinnati/siding/siding-replacement/` | Sub-service | Siding Replacement in Cincinnati | 1322 | 15 | index |
 | `/cincinnati/siding/vinyl-siding/` | Sub-service | Vinyl Siding in Cincinnati | 1574 | 3 | index |
