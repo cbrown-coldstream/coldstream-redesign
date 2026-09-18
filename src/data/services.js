@@ -900,7 +900,7 @@ export const NATIONAL_DEPTH = {
         "Cleanup is part of the job: magnet runs for nails, and a review of the finished work with you before the crew leaves.",
       ]},
       { h: "How the job runs", p: [
-        "A project manager carries out a thorough inspection and writes the quote. Materials arrive ahead of the crew, most homes are finished in a single day, and weather moves the schedule rather than the standard — we tell you when it does.",
+        "A project manager carries out a thorough inspection and writes the quote. Materials arrive before the crew, most homes are finished in a single day, and every detail is managed from start to finish.",
       ]},
     ],
   },

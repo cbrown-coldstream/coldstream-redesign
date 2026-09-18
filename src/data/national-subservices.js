@@ -54,7 +54,7 @@
  */
 const commonFaq = () => [
   { q: "Is the inspection really free?", a: "Yes. The inspection and the written quote are free and carry no obligation, and nobody will lean on you afterwards." },
-  { q: "Who actually does the work?", a: "Coldstream crews in every market we run — and the person who quotes the job stays on the job from the first inspection to the final cleanup." },
+  { q: "Who actually does the work?", a: "Coldstream crews in every market we run — and the person who quotes the job runs it from the first inspection to the final cleanup." },
   { q: "What does the warranty cover?", a: "Industry-leading warranties on what we install, alongside whatever the manufacturer warrants on the material itself. Licensed and insured in every market we work in." },
 ];
 

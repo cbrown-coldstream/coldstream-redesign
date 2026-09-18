@@ -231,7 +231,7 @@ export const national = {
     intro: "The same eight questions come up on nearly every call. Here they are with straight answers.",
     items: [
       { q: "Are you licensed and insured?",
-        a: "Yes — fully licensed for the work we carry out in Ohio, Kentucky and Missouri, with liability cover and workers' compensation so both your property and our crew are covered. We are happy to send the certificates before you commit to anything." },
+        a: "Yes — fully licensed for the work we carry out in Ohio, Kentucky and Missouri, with liability coverage and workers' compensation so both your property and our crew are covered. We are happy to send the certificates before you commit to anything." },
       { q: "Do I have to pay anything upfront?",
         a: "There is no deposit to book an inspection and no charge for the quote. Payment terms for the work itself are set out in your written quote before anything starts, so there is nothing to discover later." },
       { q: "How long does a typical roof replacement take?",
@@ -243,9 +243,9 @@ export const national = {
       { q: "How quickly can you provide a free estimate?",
         a: "Usually within about 24 hours. Call (844) 426-8222 or send the form and we will book a time that suits you. Someone will walk the property, answer your questions and leave you with clear pricing in writing before any work is agreed." },
       { q: "What areas do you serve?",
-        a: "Greater Cincinnati and Northern Kentucky, Columbus and Central Ohio, and Greater St. Louis. Each market is locally owned and operated. If you are not sure whether your street is covered, call and ask — it takes a minute." },
+        a: "Greater Cincinnati and Northern Kentucky, Columbus and Central Ohio, and Greater St. Louis. Each market is locally owned and operated. If you are not sure whether your area is covered, call and ask — it takes a minute." },
       { q: "What makes Coldstream different from other contractors?",
-        a: "One project manager who stays on your job from quote to cleanup. Local ownership in each market rather than a national brand with a local number. And a written quote up front, with an honest answer when a repair beats a replacement." },
+        a: "One project manager who runs your job from quote to cleanup. Local ownership in each market rather than a national brand with a local number. And a written quote up front, with an honest answer when a repair beats a replacement." },
     ],
   },
 

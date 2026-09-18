@@ -4154,3 +4154,22 @@ warranties" is the approved positioning phrase from claims.js and stays. The roo
 "How the job runs" paragraph in services.js shares the "materials arrive ahead of the crew"
 phrasing but was not in the screenshot and is unchanged. Build and verify green; deployed to
 staging under the Coldstream account.
+
+## 94. Round 87 — three owner corrections to the national copy
+
+Owner instructions, 2026-09-18:
+
+- **"How the job runs" on the roofing pages** brought into line with process step 3: "Materials
+  arrive before the crew, most homes are finished in a single day, and every detail is managed
+  from start to finish." The single-day fact stays; the weather clause went with the card's.
+- **"liability cover" → "liability coverage"** in the national FAQ, and in the same sentence on
+  /about-us/ so the two do not disagree.
+- **"whether your street is covered" → "whether your area is covered"** in the service-areas FAQ.
+- **Project managers do not stay on site.** "One project manager who stays on your job from
+  quote to cleanup" → "who runs your job from quote to cleanup" in the national FAQ, and the
+  sub-service FAQ's "stays on the job from the first inspection to the final cleanup" → "runs it
+  from…" for the same reason. The utility bar's "One project manager on your job, start to
+  finish" makes no on-site claim and is unchanged. Code comments describing the differentiator
+  as "stays on the job" are comments, not copy, and were left.
+
+Build and verify green; deployed to staging under the Coldstream account.

@@ -20,14 +20,14 @@ change to every page in it.
 | 24 | Sub-service | `src/pages/[market]/[hub]/[sub].astro` | 24 / 0 noindex | 192 | 1411 |
 | 13 | Service hub | `src/pages/[market]/[service].astro` | 13 / 0 noindex | 132 | 1717 |
 | 10 | Standalone | `src/pages/about-us.astro` | 3 / 7 noindex | 20 | 1804 |
-| 9 | National service | `src/pages/[service].astro` | 9 / 0 noindex | 0 | 1410 |
+| 9 | National service | `src/pages/[service].astro` | 9 / 0 noindex | 0 | 1408 |
 | 4 | Location area | `src/pages/[market]/locations/[area].astro` | 4 / 0 noindex | 0 | 528 |
 | 3 | Market landing | `src/pages/[market]/index.astro` | 3 / 0 noindex | 32 | 1297 |
 | 3 | Market about | `src/pages/[market]/about.astro` | 3 / 0 noindex | 0 | 1120 |
 | 3 | Market convert | `src/pages/[market]/free-estimate.astro` | 3 / 0 noindex | 0 | 721 |
 | 3 | Gallery | `src/pages/[market]/gallery.astro` | 0 / 3 noindex | 0 | 542 |
 | 3 | Reviews | `src/pages/[market]/reviews.astro` | 0 / 3 noindex | 0 | 813 |
-| 1 | National home | `src/pages/index.astro` | 1 / 0 noindex | 0 | 2067 |
+| 1 | National home | `src/pages/index.astro` | 1 / 0 noindex | 0 | 2066 |
 | 1 | Locations index | `src/pages/[market]/locations/index.astro` | 1 / 0 noindex | 4 | 673 |
 | 1 | Service areas | `src/pages/service-areas.astro` | 1 / 0 noindex | 0 | 706 |
 
@@ -37,7 +37,7 @@ change to every page in it.
 
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
-| `/` | National home | Roofing, siding, windows, and gutters — one local team for the whole exterior | 2067 | — | index |
+| `/` | National home | Roofing, siding, windows, and gutters — one local team for the whole exterior | 2066 | — | index |
 | `/about-us/` | Standalone | Three metros. Our own crew in each. | 1495 | — | index |
 | `/blog/` | Standalone | Straight Answers About Your Home's Exterior | 419 | — | noindex |
 | `/financing/` | Standalone | Paying for the work over time | 816 | — | noindex |
@@ -45,14 +45,14 @@ change to every page in it.
 | `/gutters/` | National service | Seamless gutter installation, guards, and repair | 1110 | — | index |
 | `/instant-roof-quote/` | Standalone | Instant roof quote | 309 | — | noindex |
 | `/privacy-policy/` | Standalone | Privacy policy | 416 | — | noindex |
-| `/roofing/` | National service | Your local trusted roof replacement company | 1944 | — | index |
-| `/roofing/repair/` | National service | Roof repair, traced to where the water gets in | 1387 | — | index |
-| `/roofing/replacement/` | National service | Roof replacement, taken back to the boards | 1424 | — | index |
+| `/roofing/` | National service | Your local trusted roof replacement company | 1936 | — | index |
+| `/roofing/repair/` | National service | Roof repair, traced to where the water gets in | 1385 | — | index |
+| `/roofing/replacement/` | National service | Roof replacement, taken back to the boards | 1422 | — | index |
 | `/service-areas/` | Service areas | Roofing and exterior service areas | 706 | — | index |
 | `/siding/` | National service | James Hardie fiber cement and vinyl siding installation | 1265 | — | index |
-| `/siding/james-hardie-siding/` | National service | James Hardie fiber cement siding | 1523 | — | index |
-| `/siding/stone-veneer/` | National service | Stone veneer, installed as a drained wall | 1513 | — | index |
-| `/siding/vinyl-siding/` | National service | Vinyl siding, installed so it can move | 1350 | — | index |
+| `/siding/james-hardie-siding/` | National service | James Hardie fiber cement siding | 1521 | — | index |
+| `/siding/stone-veneer/` | National service | Stone veneer, installed as a drained wall | 1511 | — | index |
+| `/siding/vinyl-siding/` | National service | Vinyl siding, installed so it can move | 1348 | — | index |
 | `/sitemap/` | Standalone | Page review board | 11681 | — | noindex |
 | `/storm-damage/` | Standalone | Storm damage inspection, documentation, and repair | 1369 | — | index |
 | `/terms/` | Standalone | Terms of use | 371 | — | noindex |
