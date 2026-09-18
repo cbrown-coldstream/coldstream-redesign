@@ -1,5 +1,9 @@
 // WHAT WE DO — the homepage's eight service cards (owner brief 2026-08-24, §5).
 //
+// `benefit` is the card FRONT (name + one sentence over the photo). Owner-supplied copy, applied
+// verbatim 2026-09-18 — it replaced the shorter fragments written here in August. `body` is the
+// hover overlay and was not part of that edit.
+//
 // ORDER IS SPECIFIED AND LOAD-BEARING: James Hardie sits directly beside Siding, as requested.
 // Body copy is TWO TIGHT sentences per card (~25 words — trimmed 2026-08-25 after the longer
 // versions overflowed the hover overlay on screen), unique per card, written to rank on the
@@ -26,7 +30,7 @@ export const WHAT_WE_DO = [
   {
     key: "residential-roofing",
     label: "Roof Replacement and Repair",
-    benefit: "Replacement and repair, specified after a thorough inspection",
+    benefit: "Expert roof replacement and repairs designed to protect your home for years to come",
     body: "Architectural asphalt and impact-resistant roofs, replaced and repaired. Specified after a thorough inspection — never from a photo — and backed by industry-leading warranties.",
     href: "/roofing/",
     subs: [
@@ -43,7 +47,7 @@ export const WHAT_WE_DO = [
   {
     key: "storm-damage",
     label: "Storm Damage Restoration",
-    benefit: "Documented the way an adjuster needs it, then repaired",
+    benefit: "Complete storm damage restoration with thorough inspections, documentation, and quality repairs",
     body: "Hail and wind damage documented the way an insurance adjuster needs it, then repaired across roofing, siding and gutters. Active leaks get same-day or next-day attention.",
     href: "/storm-damage/",
     subs: [
@@ -62,7 +66,7 @@ export const WHAT_WE_DO = [
   {
     key: "siding",
     label: "Siding",
-    benefit: "Fiber cement and vinyl, over a wall that was actually inspected",
+    benefit: "Professional fiber cement and vinyl siding installation to improve your home’s look and protection",
     body: "Fiber cement and vinyl siding, fitted over a drainage plane that sheds water. The old cladding comes off, so the sheathing gets inspected before anything new goes on.",
     href: "/siding/",
     subs: [
@@ -79,7 +83,7 @@ export const WHAT_WE_DO = [
   {
     key: "james-hardie",
     label: "James Hardie Siding",
-    benefit: "Fiber cement, installed to Hardie's own specification",
+    benefit: "James Hardie siding expertly installed to manufacturer specifications for lasting performance",
     body: "James Hardie fiber cement siding installed to Hardie's own specification — clearances, flashed joints, sealed edges. Fire-resistant, impact-tough, and it holds its finish.",
     href: "/siding/james-hardie-siding/",
     subs: [
@@ -97,7 +101,7 @@ export const WHAT_WE_DO = [
   {
     key: "vinyl-siding",
     label: "Vinyl Siding",
-    benefit: "Hung so it can move with the weather, not against it",
+    benefit: "Quality vinyl siding installation that provides lasting protection and a clean, finished look",
     body: "Vinyl siding hung so it moves with the weather instead of buckling against it — the economical way to re-side a whole elevation, over an inspected water barrier.",
     href: "/siding/vinyl-siding/",
     subs: [
@@ -116,7 +120,7 @@ export const WHAT_WE_DO = [
   {
     key: "windows",
     label: "Replacement Windows",
-    benefit: "Measured opening by opening, never averaged from a plan",
+    benefit: "Replacement windows professionally measured and installed for a proper fit and improved efficiency",
     body: "Insert and full-frame replacement windows, measured opening by opening. Low-E glass and proper flashing decide the performance — we go through the label with you.",
     href: "/windows/",
     subs: [
@@ -134,7 +138,7 @@ export const WHAT_WE_DO = [
   {
     key: "gutters",
     label: "Seamless Gutters",
-    benefit: "Roll-formed on site, sized to the roof above them",
+    benefit: "Custom seamless gutters formed on site to provide reliable drainage and protect your home",
     body: "Seamless gutters roll-formed on site and sized to the roof draining into them, with downspouts where the water needs to go. Guards fitted to what your trees drop.",
     href: "/gutters/",
     subs: [
@@ -152,7 +156,7 @@ export const WHAT_WE_DO = [
   {
     key: "commercial-roofing",
     label: "Commercial Roofing",
-    benefit: "Flat and low-slope systems for buildings that work for a living",
+    benefit: "Commercial roofing solutions for flat and low-slope buildings, from repairs to full replacement",
     body: "TPO, EPDM and coating systems for flat and low-slope buildings — multi-family, HOA and commercial. Restoration where the membrane has life left, replacement where it does not.",
     // Straight into Cincinnati: the one market running commercial (owner, 2026-08-27).
     href: "/cincinnati/commercial-roofing/",

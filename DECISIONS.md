@@ -4105,3 +4105,17 @@ entry is still `confirmed: false`; the new sentences are drafts on the same GM-r
 
 Build and `npm run verify` green, 160 pages. `npm run test:gates` not run — it exercises the
 fixture gates, which this round does not touch. Nothing deployed.
+
+## 91. Round 84 — owner copy on the What We Do card fronts
+
+Owner instruction, 2026-09-18, with a screenshot of the home page's eight service cards: replace
+the one-line benefit on the FRONT of each card with the supplied sentence. Applied verbatim to
+`benefit` in `src/data/whatwedo.js` (terminal punctuation dropped to match the card face, which
+has never carried a full stop). The hover overlay (`body`) and the sub-links were not part of the
+instruction and are unchanged.
+
+The new lines run 13–15 words against the old 8–10, so the fronts were rendered and checked in
+headless Chrome at 1320px and 390px: three lines per card, all inside the gradient, no overflow
+on either width. Voice gate clean — "expert", "quality" and "professional" are not on the list.
+
+Build and `npm run verify` green. Not deployed.
