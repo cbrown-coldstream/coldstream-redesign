@@ -4119,3 +4119,21 @@ headless Chrome at 1320px and 390px: three lines per card, all inside the gradie
 on either width. Voice gate clean — "expert", "quality" and "professional" are not on the list.
 
 Build and `npm run verify` green. Not deployed.
+
+## 92. Round 85 — the six trust cards, rewritten in a measured register
+
+Owner instruction, 2026-09-18, with a screenshot of "Why homeowners trust Coldstream": "the text
+in each card is a little too informal. sounds weird. write better copy for all of these."
+
+The six bodies in `national.js` (`why.cards`) are rewritten. The August versions leaned on
+conversational asides ("a photo from orbit cannot see it", "two parties who do this for a
+living", "the record the rest of this list has to live up to"); each body now states its fact
+plainly. Titles are unchanged, including the two the component injects from claims.js. Every
+claim and every substantiation survives: the written quote before work, no deposit, payment on
+completion, adjuster-standard documentation, materials specified to pitch, exposure and climate,
+and the warranty body still carries the certification substantiation the superlative exception
+was granted on, now with the 25-year figure stated. The `match` arrays for review pairing are
+untouched.
+
+Rendered at 1320px: six cards, bodies of four to six lines, nothing clipped. Build and
+`npm run verify` green. Deployed to staging under the Coldstream account.
