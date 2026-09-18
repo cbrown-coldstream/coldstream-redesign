@@ -37,7 +37,7 @@ export const cincinnati = {
   hero: {
     eyebrow: "Cincinnati's Trusted Roofing Contractors",
     headline: "Roofing, Siding, Window & Gutter Services in Cincinnati",
-    sub: "One project manager runs your job from the first inspection to the last nail — the same person, start to finish, not a salesperson who hands you off after you sign. Free estimates, honest pricing, and industry-leading warranties.",
+    sub: "One project manager runs your job from the first inspection to the last nail — the same person throughout, not a salesperson who hands you off after you sign. Free estimates, honest pricing, and industry-leading warranties.",
     // Market-scoped CTA — see Hero.astro. Edited here, not in the component.
     cta: "Get my free Cincinnati estimate →",
   },
@@ -50,19 +50,19 @@ export const cincinnati = {
   why: {
     heading: "Straightforward from quote to cleanup",
     cards: [
-      { title: "Honest, upfront pricing", body: "A clear quote after a free inspection — no surprises, no pressure, no games on price." },
+      { title: "Honest, upfront pricing", body: "A clear quote after a free inspection, with no surprises and no pressure on price." },
       { title: "One project manager, start to finish", body: "The person who quotes the job runs the job, and is the person you call afterwards." },
-      { title: "Backed by industry-leading warranties", body: "Industry-leading warranties, fully insured, and one team for the whole exterior." },
+      { title: "Backed by industry-leading warranties", body: "Fully insured, with industry-leading warranties and one team for the whole exterior." },
     ],
   },
 
   roofing: {
     eyebrow: "Roofing in Cincinnati",
     heading: "Everything roofing, on one page",
-    intro: "Sections of the roofing page — not separate pages.",
+    intro: "Replacement, repair, storm claims and commercial work, all on one roofing page.",
     cards: [
       { title: "Roof Replacement", body: "Full tear-off and installation, sized and priced after a free inspection." },
-      { title: "Roof Repair", body: "Leaks, emergency, storm, hail and wind damage — all handled here as one repair section." },
+      { title: "Roof Repair", body: "Leaks, emergency calls, and storm, hail and wind damage, all handled as roof repair." },
       { title: "Storm and Insurance Claims", body: "We document the damage and work directly with your adjuster." },
       { title: "Commercial Roofing", body: "Flat, TPO, EPDM and coatings for multi-family and commercial buildings.", service: "commercial-roofing", requiresService: true },
     ],
@@ -105,7 +105,7 @@ export const cincinnati = {
             "On a hillside property we size the downspouts for the run and check where the water actually goes once it leaves them. A gutter that empties against a foundation on a slope is a basement problem waiting for the right storm."] },
       { h: "Pre-war brick and frame",
         p: ["A lot of the older stock here is brick with a slate or tile roof originally, replaced at some point with asphalt. Those roofs often have complicated rooflines, low-slope porch sections and original decking that has been patched more than once.",
-            "That matters for pricing honesty: we will not quote a tear-off on a house like that without getting up there, because what is under the last layer decides the job. A satellite measurement cannot see soft decking."] },
+            "That matters for an honest price: we will not quote a tear-off on a house like that without getting up there, because what is under the last layer decides the job. A satellite measurement cannot see soft decking."] },
       { h: "Butler County and Northern Kentucky",
         p: ["North through Fairfield, Hamilton and Ross the housing gets newer and the hail gets worse — that stretch takes more hail damage than the core city does, and it is where most of our insurance work comes from.",
             "Across the river, Cold Spring and the Northern Kentucky side are a different permitting picture again. We work both, and the estimate says which rules apply to your address."] },

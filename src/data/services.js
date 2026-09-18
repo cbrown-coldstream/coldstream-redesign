@@ -317,10 +317,10 @@ export const SERVICE_CONTENT = {
       cincinnati: [
         "Cincinnati's openings span a hundred years of construction habits. The double-hungs in a Hyde Park foursquare sit in true-dimension frames with weight pockets; a Madeira ranch carries mid-century units in openings that have settled a half inch since; the newer stock in Mason and West Chester holds builder-grade windows whose seals are failing right on schedule. One spec does not fit those three houses, which is why we measure every opening individually and quote the window each one actually needs.",
         "The valley's climate does the rest of the arguing: humid summers that find every leaky sash, and winters that turn single-pane and failed-seal units into condensation machines. Done right, replacement windows here pay you back twice — in comfort first, then on the bills.",
-        "Our window crews carry the same rules as every Coldstream trade: a free assessment before any number, a written per-opening quote that holds, and no payments until the work is complete. If a repair honestly beats a replacement on a given window — a reglaze, new balances, weatherstripping — that goes in the quote too, because selling you glass you did not need is a one-transaction business.",
+        "Our window crews carry the same rules as every Coldstream trade: a free assessment before any number, a written per-opening quote that holds, and no payments until the work is complete. If a repair honestly beats a replacement on a given window — a reglaze, new balances, weatherstripping — that goes in the quote too, because selling you glass you did not need is not how we keep customers.",
       ],
       columbus: [
-        "There is a particular call we get from Dublin, Hilliard and Westerville almost weekly: the glass has gone cloudy, three windows at once, in a house built in the nineties. That is seal failure, it is arriving street by street across the era's subdivisions, and once the insulated unit has lost its gas fill the window has quietly stopped doing its job — no matter how clean it looks from the yard.",
+        "There is a particular call we get from Dublin, Hilliard and Westerville almost weekly: the glass has gone cloudy, three windows at once, in a house built in the nineties. That is seal failure. It is arriving street by street across the era's subdivisions, and once the insulated unit has lost its gas fill the window has quietly stopped doing its job — no matter how clean it looks from the yard.",
         "Our Columbus window work is largely that story, plus the opposite one: older Clintonville and Beechwold homes where original frames deserve keeping and an insert unit does the work without touching the trim. Full-frame where the frame has failed, insert where it has not, and a straight answer about which yours is.",
         "Every Columbus window quote is built the same way: each opening measured and listed with its own line, the insert-versus-full-frame call explained per window rather than averaged, and the total written down before anything is ordered. Assessment is free, the number holds unless the scope changes, and nothing is due until the last window is installed and working.",
       ],
@@ -339,7 +339,7 @@ export const SERVICE_CONTENT = {
       { title: "In-home assessment", body: "Every opening measured individually, and the frames checked for damage and water intrusion before anything is quoted." },
       { title: "Product selection", body: "Style and glass package chosen against the house and what you want it to do — not one specification applied to every window in it." },
       { title: "Careful removal", body: "Old units out, and the wall around each opening checked for the hidden moisture or rot that only shows up once it is open." },
-      { title: "Precision installation", body: "Levelled, shimmed, flashed and sealed with low-expansion foam, then tested for operation before the crew moves to the next one." },
+      { title: "Precision installation", body: "Leveled, shimmed, flashed and sealed with low-expansion foam, then tested for operation before the crew moves to the next one." },
     ],
     local: {
       cincinnati: {
@@ -389,7 +389,7 @@ export const SERVICE_CONTENT = {
           { title: "Storm-season toughness", body: "Impact-rated and laminated options exist for exposed elevations. We tell you where they earn their premium and where ordinary insulated glass is plenty." },
         ],
         faq: [
-          { q: "What actually lowers a St. Louis summer electric bill — new windows or more insulation?", a: "Both matter, but west- and south-facing glass is often the biggest single heat gate in the house. Heat-rejecting low-E on those elevations is one of the few upgrades you can feel the week it goes in." },
+          { q: "What actually lowers a St. Louis summer electric bill — new windows or more insulation?", a: "Both matter, but west- and south-facing glass is often the largest single source of heat gain in the house. Heat-rejecting low-E on those elevations is one of the few upgrades you can feel the week it goes in." },
           { q: "Can you replace windows set in brick?", a: "Yes — masonry openings are routine here and change the anchoring, flashing and sealing approach rather than the window itself. It is a detail we plan for, not a surprise we hit." },
           { q: "Do new windows help with street and highway noise?", a: "Meaningfully, especially moving from single-pane or loose old units. Laminated glass options push the improvement further where noise is the actual complaint." },
           { q: "What happens if a storm is coming mid-project?", a: "No opening is left unglazed, ever — each window is removed and installed the same day, and we sequence the work so the house is closed every night of the job." },
@@ -435,7 +435,7 @@ export const SERVICE_CONTENT = {
         "A Columbus gutter quote from us reads like a drainage plan, because that is what it is: run lengths and sizes with the catchment math shown, downspout positions with where each one discharges, guard recommendations tied to your actual trees, and fascia condition noted before anything hangs on it. Free inspection first, written number after, no payments until the water is tested and moving.",
       ],
       "st-louis": [
-        "Two forces run gutter work in this metro: the mature oaks over South County and the inner ring, which load systems with a heavy autumn drop plus spring tassels, and the summer gully-washers that arrive faster than any residential gutter fashionably handles. A St. Louis system needs capacity for the cloudbursts and protection from the canopy — and on the long, low rooflines of Affton and Mehlville ranches, runs that hold their fall over forty feet.",
+        "Two forces run gutter work in this metro: the mature oaks over South County and the inner ring, which load systems with a heavy autumn drop plus spring tassels, and the summer gully-washers that arrive faster than a standard residential gutter can handle. A St. Louis system needs capacity for the cloudbursts and protection from the canopy — and on the long, low rooflines of Affton and Mehlville ranches, runs that hold their fall over forty feet.",
         "Every quote starts at the roof: area, pitch and where the water lands today. Seamless runs rolled in the driveway, oversized where the math says so, tested with a hose before we call it finished.",
         "St. Louis homeowners get the same terms as every Coldstream trade: the inspection costs nothing, the quote is written and itemized by run, guards are recommended by canopy rather than by commission, and payment waits until the system has been water-tested in front of you. If a repair genuinely solves it — one dropped hanger, one failed corner — that is what we will quote.",
       ],
@@ -537,7 +537,7 @@ export const SERVICE_CONTENT = {
     process: [
       { title: "Site survey", body: "Deck, drainage, penetrations and moisture, written up so it can go to an owner or a board without translation." },
       { title: "System recommendation", body: "TPO, EPDM, modified bitumen or a coating, specified against how the building is used and what the survey found." },
-      { title: "Scope and phasing", body: "Access, hours and staging agreed in writing before anyone mobilises — the part that decides whether the job disrupts the business." },
+      { title: "Scope and phasing", body: "Access, hours and staging agreed in writing before anyone mobilizes — the part that decides whether the job disrupts the business." },
       { title: "Installation and close-out", body: "Phased so buildings stay occupied, and handed over with warranty documentation and an inspection schedule." },
     ],
     faq: [
@@ -546,7 +546,7 @@ export const SERVICE_CONTENT = {
       { q: "Is a coating a real fix or a delay?", a: "It depends entirely on the deck and the amount of trapped moisture. A free inspection answers it, and we will say when a tear-off is the only thing that actually solves the problem." },
       { q: "How often should a commercial roof be inspected?", a: "Twice a year, spring and autumn, plus a check after any major storm. Most of what becomes a five-figure repair was a flashing detail somebody could have seen." },
       { q: "What are the signs it needs attention?", a: "Water still ponding forty-eight hours after rain, blistering or splitting in the membrane, stained ceiling tiles under the deck, loose flashing at the parapet, and heating or cooling costs climbing without another explanation." },
-      { q: "How long does a commercial replacement take?", a: "One to three weeks for most buildings, driven by size, the system going on and what the deck turns out to be like underneath. The schedule is set around your operating hours before anyone mobilises." },
+      { q: "How long does a commercial replacement take?", a: "One to three weeks for most buildings, driven by size, the system going on and what the deck turns out to be like underneath. The schedule is set around your operating hours before anyone mobilizes." },
     ],
     local: {},   // PENDING per market — see header
   },
@@ -614,10 +614,10 @@ export const MARKET_HUB_DEPTH = {
       heading: "Water management on terrain that has opinions",
       blocks: [
         { h: "The hill decides where water wants to go", p: [
-          "A gutter system on flat ground has one job; on a Price Hill or Mt. Adams slope it has two, because the ground itself is already steering water toward somebody's foundation — yours or the neighbor's downhill. Discharge planning on these lots is engineering, not accessorizing: which corner, how far the extension runs, whether a buried drain is the only honest answer.",
+          "A gutter system on flat ground has one job; on a Price Hill or Mt. Adams slope it has two, because the ground itself is already steering water toward somebody's foundation — yours or the neighbor's downhill. Discharge planning on these lots is part of the design, not an afterthought: which corner, how far the extension runs, whether a buried drain is the only honest answer.",
         ]},
         { h: "Canopy economics", p: [
-          "The tree cover east of the Mill Creek and through the river townships is the deciding variable in most of our gutter conversations. It fills open systems relentlessly, it shades fascia into softness, and it makes guards — a hard sell on an open lot — simply good arithmetic. We price the guard against the cleanings it retires and let the math talk.",
+          "The tree cover east of the Mill Creek and through the river townships is the deciding variable in most of our gutter conversations. It fills open systems relentlessly, it shades fascia into softness, and it makes guards — a hard sell on an open lot — simply good arithmetic. We price the guard against the cleanings it replaces and let the numbers decide.",
         ]},
         { h: "Freeze-thaw at the roof edge", p: [
           "Valley winters hover at the freezing line, which is the worst place for a gutter to live: meltwater by day, ice by night, weight cycling on every hanger. Systems here earn their lifespan through hanger quality and spacing more than through the metal itself — the run that survives February was specified in July.",
@@ -649,7 +649,7 @@ export const MARKET_HUB_DEPTH = {
         ]},
         { h: "Winter's short, sharp test", p: [
           "Central Ohio winters are milder than the gutter belt's worst, but the January thaw-freeze whiplash loads runs with ice exactly when the metal is most brittle. Hidden hangers at proper spacing and a correctly pitched run shed that test; the spike-and-ferrule systems still on many older houses fail it a little more each year.",
-          "If your gutters still hang on visible spikes, that alone dates the system past twenty-five years — and re-driving the spikes each spring is maintenance on borrowed time. Modern hidden-hanger replacement costs less than most homeowners guess, and it is the difference between owning gutters and renting them season to season.",
+          "If your gutters still hang on visible spikes, that alone dates the system past twenty-five years — and re-driving the spikes each spring is maintenance on borrowed time. Modern hidden-hanger replacement costs less than most homeowners expect, and it ends the seasonal re-driving for good.",
         ]},
       ],
     },
@@ -710,7 +710,7 @@ export const MARKET_HUB_DEPTH = {
           "An insulated glass unit is two panes, a spacer, a desiccant and a gas fill — and a finite seal holding it together. The units installed across Columbus's boom subdivisions came from the same era of manufacturing and have been aging in lockstep ever since. When the seal goes, moisture gets in, the fill gets out, and the fog you cannot wipe off is the visible symptom of an invisible efficiency loss that started years earlier.",
         ]},
         { h: "The builder-grade ceiling", p: [
-          "The original units in most of these houses were chosen by a spreadsheet, not a homeowner. Replacement is the one moment the ceiling lifts: better frames, better glass, better installation — for a house you already know you are keeping. Skipping that moment to install the same grade again is the only real mistake available.",
+          "The original units in most of these houses were chosen by a spreadsheet, not a homeowner. Replacement is the one moment the ceiling lifts: better frames, better glass, better installation — for a house you already know you are keeping. Installing the same builder grade again at that moment is the one mistake worth avoiding.",
         ]},
         { h: "Air-tightness on open ground", p: [
           "Central Ohio wind does not just push on walls; it finds every gap around every opening. Infiltration ratings — the spec nobody reads — matter more here than almost anywhere, and installation quality matters more than the rating. Level, shimmed, low-expansion foamed, and tested: the last hour of an install is where a window's winter performance is decided.",
@@ -723,7 +723,7 @@ export const MARKET_HUB_DEPTH = {
         ]},
         { h: "Batch pricing, because the problem arrives in batches", p: [
           "Since seal failure sweeps a street at a time, we quote Columbus window work with clean per-opening arithmetic that scales — doing eight now and four next spring should not cost more than twelve at once by accident. The itemized quote shows the count math so you can split the job across seasons deliberately.",
-          "One practical note from a decade of these streets: replace the weather-side elevations first. West and south walls age fastest in central Ohio exposure, so if the budget forces an order, that is the order — and your quote will already be sequenced that way when it arrives.",
+          "One practical note from working these streets: replace the weather-side elevations first. West and south walls age fastest in central Ohio exposure, so if the budget forces an order, that is the order — and your quote will already be sequenced that way when it arrives.",
         ]},
       ],
     },
@@ -785,7 +785,7 @@ export const MARKET_HUB_DEPTH = {
         "Between a July afternoon and a January night, this metro asks cladding to survive one of the widest working temperature ranges in the country. Vinyl grows and shrinks visibly across that span; fasteners back out of it a little more every cycle; caulk joints open. The spec answer is material chosen for stability, hung with engineered movement room — and honest advice about which products tolerate a western exposure here and which quietly do not.",
       ]},
       { h: "Ranches reward straight lines", p: [
-        "South County's mid-century stock — Affton, Mehlville, Oakville, out to Fenton — offers the opposite job: enormous, simple, single-story runs. Production efficiency makes these the best-value siding work in the metro, and the long sightlines punish any course that wanders. Our crews string and check these walls obsessively because on a ranch, straight IS the craftsmanship.",
+        "South County's mid-century stock — Affton, Mehlville, Oakville, out to Fenton — offers the opposite job: enormous, simple, single-story runs. Production efficiency makes these some of the most cost-effective siding work in the metro, and the long sightlines punish any course that wanders. Our crews string and check these walls carefully, because on a ranch, straight lines are the craftsmanship.",
       ]},
       { h: "After the storm, look at the walls", p: [
         "The same summer cells that drive our roofing work strafe siding on the windward side — cracked panels, punched-through hail hits on brittle older vinyl, creased aluminum on homes that still carry it. We photograph and write up wall damage with the same slope-by-slope discipline as roof damage, because carriers treat documented elevations very differently from a homeowner's guess.",

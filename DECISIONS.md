@@ -4197,3 +4197,58 @@ Owner instruction, 2026-09-18, for the national roof replacement page:
   this national page named metal; no St. Louis rule is affected, since the page is national.
 
 Rendered at 1320px. Build and verify green; deployed to staging under the Coldstream account.
+
+## 96. Round 89 — the editorial pass: body copy, everything except the homepage and /roofing/
+
+Owner brief, 2026-09-18: an editorial refinement of body copy site-wide — natural, professional,
+SEO preserved, headings and titles untouched, word counts held, homepage and the national roofing
+page read-only, and comparable market pages made genuinely different where they were city swaps.
+
+**How it ran.** The build before the pass was snapshotted; seven editors worked non-overlapping
+files in parallel (services.js market copy; subservices.js; the three market landings with
+locations.js and national-subservices.js; the supporting page templates; one per town file);
+then `scratchpad/compare.mjs` checked every page of the new build against the snapshot: title,
+meta description, h1 and every h2 identical, body word count within ±12%, and the two locked
+pages text-identical. Locked beyond the two pages, because they render on them: every component,
+process.js, claims.js, whatwedo.js, national.js, `[service].astro`, SERVICE_CONTENT.roofing and
+NATIONAL_DEPTH.roofing. roofing.replacement in national-subservices.js is the owner's own copy
+from round 88 and was not opened.
+
+**What changed, 18 files, ~270 lines.**
+- **City-swapped copy made per-market.** The three market landings shared the hero sub, the
+  three trust cards, the roofing intro, the repair card, the reviews intro, the single-day FAQ
+  and the CTA body with only the office name swapped; each now has its own construction with
+  the same facts. Four sub-service intros (roof replacement, roof repair, storm, siding
+  replacement) were one paragraph with a market sentence dropped in; each is now written per
+  market, Cincinnati kept as the base. Similarity: market landing pair 26.7% → 15.1%, storm
+  33.8% → 29.1%, repair 32.5% → 28.0%, replacement 32.2% → 28.3%.
+- **Alignment with rounds 86–87** where the old phrasings survived in data: "two parties who do
+  this for a living", "weather moves the schedule rather than the standard", "whether your
+  street is in", "nobody will lean on you".
+- **Informal asides made plain** across the hubs, sub-services, supporting pages and towns
+  ("a photo from orbit"-class lines, "cooked it", "a losing game", "engineering, not
+  accessorizing", "owning gutters and renting them"), two internal-reasoning lines that had
+  leaked into copy ("Sections of the roofing page — not separate pages"), comma splices and
+  run-ons split, one unsourced "from a decade of these streets" removed, five body uses of
+  "best" rewritten, and one comparative added on 2026-09-15 to Dublin's copy ("more often than
+  anywhere else in the city") reduced to what is known.
+- **American spelling throughout**: ~150 British forms (storey, colour, neighbour, aluminium,
+  kerb, programme, fitted, prioritised, finalised, recognise…) in body copy, and in seven
+  heading-level fields as spelling-only corrections. Three St. Louis town hooks feed the meta
+  description and changed by spelling alone (two-storeys → two-stories, neighbourhood →
+  neighborhood; lengths unchanged, gate green). "Kenwood Towne Centre" and "Union Centre" are
+  place names and stay.
+
+**Left alone, deliberately:** all Hardie and vinyl sub-service copy, every roofing depth block,
+the siding hubs (two of them the owner's 2026-08-27 paragraphs verbatim), locations.js (its
+rendered strings are hero subs and meta descriptions), about-us.astro, service-areas.astro,
+team.js, the legal pages, and 40 of 163 built pages, whose body text is byte-for-byte what it
+was. Pre-existing claims were preserved as found, including Columbus roofing's "more full
+replacements and fewer patch jobs here than in the other markets", which predates this pass.
+
+**Noted for later, not done:** `[market]/reviews.astro` types the three office numbers as
+literals rather than reading markets.js; the FAQ question "Which flat roof membrane is best?"
+keeps its superlative because questions were locked.
+
+Build and verify green, 160 pages; similarity no set above 80%. Deployed to staging under the
+Coldstream account.

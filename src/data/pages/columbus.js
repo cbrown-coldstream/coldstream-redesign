@@ -16,29 +16,29 @@ export const columbus = {
   hero: {
     eyebrow: "Central Ohio Roofing and Exteriors",
     headline: "Roofing, Siding, Windows and Gutters Across Central Ohio",
-    sub: "One project manager runs your job from the first inspection to the last nail — the same person, start to finish, not a salesperson who hands you off after you sign. Free estimates from our Galloway office and industry-leading warranties.",
+    sub: "From the first inspection to the last nail, one project manager runs your job — the same person the whole way through, never a salesperson who hands you off after you sign. Free estimates from our Galloway office, and industry-leading warranties.",
     // Market-scoped CTA — see Hero.astro. Edited here, not in the component.
     cta: "Get my free Columbus estimate →",
   },
   services: {
     heading: "One team for your whole exterior",
-    intro: "Roofing is the core. Siding, windows and gutters complete the home.",
+    intro: "Roofing comes first. Siding, windows and gutters finish the rest of the house.",
   },
   why: {
     heading: "Straightforward from quote to cleanup",
     cards: [
-      { title: "Honest, upfront pricing", body: "A clear quote after a free inspection — no surprises, no pressure, no games on price." },
-      { title: "One project manager, start to finish", body: "The person who quotes the job runs the job, and is the person you call afterwards." },
-      { title: "Backed by industry-leading warranties", body: "Industry-leading warranties, fully insured, and one team for the whole exterior." },
+      { title: "Honest, upfront pricing", body: "Every quote follows a free inspection and is written down before work begins, so there are no surprises later." },
+      { title: "One project manager, start to finish", body: "The person who writes your quote runs the job and is still the person you call afterward." },
+      { title: "Backed by industry-leading warranties", body: "Industry-leading warranties on the work, full insurance, and one crew across roofing, siding, windows and gutters." },
     ],
   },
   roofing: {
     eyebrow: "Roofing in Columbus",
     heading: "Everything roofing, on one page",
-    intro: "Sections of the roofing page — not separate pages.",
+    intro: "Everything from a full replacement to a storm claim, handled on one roofing page.",
     cards: [
-      { title: "Roof Replacement", body: "Full tear-off and installation, sized and priced after a free inspection." },
-      { title: "Roof Repair", body: "Leaks, emergency, storm, hail and wind damage — all handled here as one repair section." },
+      { title: "Roof Replacement", body: "A full tear-off and new installation, measured and priced after a free inspection." },
+      { title: "Roof Repair", body: "Leaks, emergency work, and hail or wind damage, handled as one repair service." },
       { title: "Storm and Insurance Claims", body: "Central Ohio takes a run of spring hail most years. We document the damage and work directly with your adjuster." },
       { title: "Commercial Roofing", body: "Flat, TPO, EPDM and coatings for multi-family and commercial buildings.", service: "commercial-roofing", requiresService: true },
     ],
@@ -49,17 +49,17 @@ export const columbus = {
   },
   reviews: {
     heading: "Proven. Trusted. Backed by Your Neighbors.",
-    intro: "Feedback from Columbus-area homeowners who trusted us with their roofing, siding and exterior projects.",
+    intro: "What homeowners around Columbus have said about their roofing, siding and exterior work with us.",
   },
   faq: [
-    { q: "How much does a new roof cost in Columbus?", a: "It depends on size, pitch and material. We carry out a thorough inspection, then give you an exact, no-obligation quote — not a number from a satellite image." },
+    { q: "How much does a new roof cost in Columbus?", a: "Size, pitch and material decide it. After a thorough inspection we give you an exact, no-obligation quote, rather than a number from a satellite image." },
     { q: "Do you handle hail claims in Central Ohio?", a: "Yes. Spring hail is the most common reason Columbus homeowners call us. We inspect, document the damage properly, and work directly with your adjuster." },
     { q: "Which areas around Columbus do you cover?", a: "From our Galloway office we cover the metro and the ring suburbs — Dublin, Westerville, Gahanna, Hilliard, Grove City, New Albany, Upper Arlington and Worthington among them. The full list is above." },
-    { q: "How long does a roof replacement take?", a: "Most homes are finished in a single day. We'll give you a clear timeline up front and leave the property clean." },
+    { q: "How long does a roof replacement take?", a: "Most homes are done in a single day. You get a clear timeline up front, and the property is left clean." },
   ],
   cta: {
     heading: "Ready for a free, no-pressure estimate?",
-    body: "Tell us what you need — we'll take a look and give you an honest number.",
+    body: "Tell us what is going on with the house and we will come out, take a look, and give you an honest number.",
   },
   // ── BODY COPY DEPTH (team call, 2026-08-18) ───────────────────────────────────────────────
   // Written from Columbus's own conditions: flat open ground, wind, and a suburban ring largely
@@ -74,7 +74,7 @@ export const columbus = {
             "So the details we fuss over here are different from a hillside market. Starter course, nailing pattern and ridge attachment are where a Columbus roof is won or lost, and a roof that loses shingles in the first big blow usually lost them at the perimeter."] },
       { h: "A suburban ring built within about fifteen years",
         p: ["Dublin, Powell, Hilliard, New Albany, Westerville and Gahanna filled in largely between the early nineties and the mid two-thousands. That means an enormous number of houses in this market are hitting twenty-five to thirty years old at the same time — which is exactly when an original builder-grade roof stops being repairable.",
-            "It is why we do more full replacements and fewer patch jobs here than in the other markets. If your neighbours are all replacing roofs, that is not a coincidence and it is not a sales pitch — the street went up together."] },
+            "It is why we do more full replacements and fewer patch jobs here than in the other markets. If your neighbors are all replacing roofs, that is not a coincidence and it is not a sales pitch — the street went up together."] },
       { h: "Ice damming on shallow pitches",
         p: ["A lot of that same building era used shallow pitches and generous overhangs. Snow sits on a shallow pitch instead of shedding, warm attic air melts it from underneath, the water runs to a cold eave and refreezes. The dam it forms pushes water back up under the shingles.",
             "The fix is rarely the roof surface. It is ventilation and ice-and-water protection at the eave, and if someone quotes you a Columbus ice dam without looking in the attic, they are guessing."] },

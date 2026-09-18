@@ -14,29 +14,29 @@ export const stLouis = {
   hero: {
     eyebrow: "Greater St. Louis Roofing and Exteriors",
     headline: "Roofing, Siding and Exteriors Across Greater St. Louis",
-    sub: "One project manager runs your job from the first inspection to the last nail — the same person, start to finish, not a salesperson who hands you off after you sign. Free estimates from our Geyer Road office and industry-leading warranties.",
+    sub: "Your job is run by one project manager, from the first inspection to the last nail — the same person throughout, not a salesperson who hands you off once you sign. Free estimates from our Geyer Road office and industry-leading warranties.",
     // Market-scoped CTA — see Hero.astro. Edited here, not in the component.
     cta: "Get my free St. Louis estimate →",
   },
   services: {
     heading: "One team for your whole exterior",
-    intro: "Roofing is the core. Siding, windows, gutters and garage doors complete the home.",
+    intro: "Roofing is where most jobs start. Siding, windows, gutters and garage doors round out the home.",
   },
   why: {
     heading: "Straightforward from quote to cleanup",
     cards: [
-      { title: "Honest, upfront pricing", body: "A clear quote after a free inspection — no surprises, no pressure, no games on price." },
-      { title: "One project manager, start to finish", body: "The person who quotes the job runs the job, and is the person you call afterwards." },
-      { title: "Backed by industry-leading warranties", body: "Industry-leading warranties, fully insured, and one team for the whole exterior." },
+      { title: "Honest, upfront pricing", body: "A free inspection first, then a clear written quote, with no pressure to sign." },
+      { title: "One project manager, start to finish", body: "One person quotes the job, runs it, and answers the phone when you call afterward." },
+      { title: "Backed by industry-leading warranties", body: "Industry-leading warranties, full insurance, and a single team for the whole exterior of the house." },
     ],
   },
   roofing: {
     eyebrow: "Roofing in St. Louis",
     heading: "Everything roofing, on one page",
-    intro: "Sections of the roofing page — not separate pages.",
+    intro: "Replacement, repair and storm claims, covered together on a single roofing page.",
     cards: [
-      { title: "Roof Replacement", body: "Full tear-off and installation, sized and priced after a free inspection." },
-      { title: "Roof Repair", body: "Leaks, emergency, storm, hail and wind damage — all handled here as one repair section." },
+      { title: "Roof Replacement", body: "Complete tear-off and installation, priced only after a free on-site inspection." },
+      { title: "Roof Repair", body: "Leak repair, emergency work, and storm, hail or wind damage, all covered here." },
       { title: "Storm and Insurance Claims", body: "Straight-line wind and hail come through most summers. We document the damage and work directly with your adjuster." },
       // RESTORED (build order, round 6). The Page System has /st-louis/commercial-roofing/, so the
       // market offers it again and this card links there.
@@ -56,17 +56,17 @@ export const stLouis = {
   },
   reviews: {
     heading: "Proven. Trusted. Backed by Your Neighbors.",
-    intro: "Feedback from St. Louis-area homeowners who trusted us with their roofing, siding and exterior projects.",
+    intro: "Feedback from homeowners across Greater St. Louis on the roofing, siding and exterior work we have done for them.",
   },
   faq: [
     { q: "How much does a new roof cost in St. Louis?", a: "It depends on size, pitch and material — and St. Louis has a lot of older housing stock with steeper, more complicated rooflines. We give you an exact, no-obligation quote after a free inspection." },
     { q: "Do you work on older homes?", a: "Yes. Much of the metro is pre-war brick, and those roofs need different flashing and ventilation detailing than a new build. That's normal work for us, not an exception." },
     { q: "Do you install garage doors?", a: "Yes, in St. Louis. Installation and replacement, usually alongside a roofing or siding project so it's one crew and one schedule." },
-    { q: "How long does a roof replacement take?", a: "Most homes are finished in a single day. We'll give you a clear timeline up front and leave the property clean." },
+    { q: "How long does a roof replacement take?", a: "A single day for most homes. We set out the timeline before we start and leave the property clean when we finish." },
   ],
   cta: {
     heading: "Ready for a free, no-pressure estimate?",
-    body: "Tell us what you need — we'll take a look and give you an honest number.",
+    body: "Describe what you need, and we will come out, look it over and give you a straight answer on price.",
   },
   // ── BODY COPY DEPTH (team call, 2026-08-18) ───────────────────────────────────────────────
   // Written from St. Louis's own conditions: hail, humidity, and a brick housing stock that is
@@ -77,7 +77,7 @@ export const stLouis = {
     intro: "St. Louis has a housing stock that does not look like anywhere else we work, and a storm season that does most of the damage in a handful of afternoons.",
     blocks: [
       { h: "Hail is the single biggest driver",
-        p: ["This market sits where it gets real hail, and a bad afternoon can bruise every roof on a street. Hail damage is also the kind that does not announce itself: the granules come off, the mat underneath is exposed, and the roof looks fine from the driveway while its remaining life quietly halves.",
+        p: ["This market gets serious hail, and one bad afternoon can bruise every roof on a street. Hail damage is also the kind that does not announce itself: the granules come off, the mat underneath is exposed, and the roof looks fine from the driveway while its remaining life quietly halves.",
             "That is why most of our St. Louis work starts as an inspection rather than a quote. We photograph what we find the way an adjuster needs it documented, and if the honest answer is that there is no claim here, we say that."] },
       { h: "Brick changes the whole conversation",
         p: ["South City, The Hill, Tower Grove and much of the older county are brick, and brick houses fail at the joints rather than the field — the tuckpointing, the chimney, the parapet, the flashing where brick meets roof.",

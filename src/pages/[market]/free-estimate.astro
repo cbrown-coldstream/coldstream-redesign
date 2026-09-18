@@ -78,7 +78,7 @@ const schema = {
       <ol class="steps">
         <li><strong>We call you back.</strong> Usually the same working day, from {o.city} — a local number, not a call center.</li>
         <li><strong>We book an inspection that suits you.</strong> Most of {market.region} within a day or two.</li>
-        <li><strong>Someone inspects it properly.</strong> The roof or the elevation, up close — not a look from the kerb.</li>
+        <li><strong>Someone inspects it properly.</strong> The roof or the elevation, up close — not a look from the curb.</li>
         <li><strong>You get a written quote.</strong> Scope, materials and price. Free, and yours to keep whatever you decide.</li>
       </ol>
       <p style="color:var(--cs-text-muted);font-size:1.02rem;line-height:1.7;margin-top:18px">
@@ -118,7 +118,7 @@ const schema = {
   <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />
   <OfferBand />
   <FAQ items={[
-    { q: "How quickly can someone come out?", a: `Most of ${market.region} within a day or two of your call. Active leaks and storm damage go to the front of the queue — call ${market.phone} if it is urgent.` },
+    { q: "How quickly can someone come out?", a: `Most of ${market.region} within a day or two of your call. Active leaks and storm damage are scheduled first — call ${market.phone} if it is urgent.` },
     { q: "Is the estimate really free?", a: "Yes. Free, written, no obligation and no call-out charge. You keep the quote whatever you decide." },
     { q: "Do I need to be home?", a: "For an exterior inspection, usually not — though it is easier if you are, because we can walk you through what we found while we are still standing next to it." },
     { q: `What if my street is not on your area list?`, a: `Call and ask. The list is where we work most often across ${market.region}, not a boundary.` },

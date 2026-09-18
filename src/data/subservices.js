@@ -52,8 +52,8 @@ export const MARKET_CONTEXT = {
 
 /** Approved-claim-safe closing FAQ every sub-service carries, localised. */
 const commonFaq = (m) => [
-  { q: "Is the inspection really free?", a: "Yes. The inspection and the written quote are free and carry no obligation, and nobody will lean on you afterwards." },
-  { q: `Do you cover my part of ${m.name}?`, a: `We work across ${m.region} from our ${m.office.city} office. If you are not sure whether your street is in, call ${m.phone} and ask — it takes a minute.` },
+  { q: "Is the inspection really free?", a: "Yes. The inspection and the written quote are free and carry no obligation, and there is no sales pressure afterwards." },
+  { q: `Do you cover my part of ${m.name}?`, a: `We work across ${m.region} from our ${m.office.city} office. If you are not sure whether your area is covered, call ${m.phone} and ask — it takes a minute.` },
 ];
 
 export const SUBSERVICES = {
@@ -72,8 +72,11 @@ export const SUBSERVICES = {
       },
       h1: (m) => `Roof Replacement in ${m.name}`,
       lead: (m) => `Full tear-off and replacement across ${m.region}, priced after a real on-site inspection of your roof — not from a satellite image.`,
-      intro: (m, c) =>
-        `A replacement starts with the decking, not the shingles. We strip the roof to the boards, replace anything soft, and only then talk about what goes back on. ${c.stock} That mix is why we quote after inspecting the roof up close: two houses on the same street can need very different work once the old layers come off.`,
+      intro: (m, c) => ({
+        cincinnati: `${c.stock} With housing that varied, a replacement has to start at the decking rather than the shingles. We strip the roof to the boards, replace anything soft, and only then settle what goes back on. It is also why the quote comes after an up-close inspection: two houses on the same street can need very different work once the old layers are off.`,
+        columbus: `We begin every replacement at the decking, not the shingle. The roof comes off down to the boards, soft sheathing is replaced, and the covering is chosen last. ${c.stock} Because those two eras call for different work, we price the job after inspecting the roof in person rather than from a satellite image.`,
+        "st-louis": `A roof replacement in St. Louis is decided by what the tear-off reveals. ${c.stock} Each of those roofs is stripped to the decking first, anything soft is replaced, and only then do we talk about the shingle or membrane going back on. That is why our quotes follow an on-roof inspection: two houses on one block can need very different scopes once the old layers come off.`,
+      }[m.slug]),
       sections: [
         { title: "Tear-off, not an overlay", body: "Laying new shingles over old hides the decking and traps heat, which shortens the life of what you just paid for. We take it back to the boards so we can see what we are working with." },
         { title: "Decking and ventilation", body: "Soft decking gets replaced before anything goes over it. Intake and exhaust ventilation get sized while the roof is open — it is the easiest moment to fix airflow and the most expensive one to skip." },
@@ -86,7 +89,7 @@ export const SUBSERVICES = {
         { title: "The finish", body: "New underlayment, ice-and-water membrane at the eaves and valleys, new flashing at every penetration. Old flashing caulked back into place is the most common leak we get called out to." },
       ],
       faq: (m, c) => [
-        { q: "How long does a replacement take?", a: "A simple ranch is usually a single day. A larger two-story with a complex roofline runs two to three. Weather moves the schedule and we tell you when it does." },
+        { q: "How long does a replacement take?", a: "A simple ranch is usually a single day. A larger two-story with a complex roofline runs two to three. If weather delays the schedule, we tell you." },
         { q: "Do I need a full replacement or a repair?", a: "The free inspection answers it. Age, the state of the decking and how widespread the damage is decide it, and we will say when a repair is the honest answer." },
         { q: `What does the ${m.name} weather do to a roof?`, a: c.weather },
         ...commonFaq(m),
@@ -126,7 +129,7 @@ export const SUBSERVICES = {
               p: ["A shingle's wind rating assumes it was fastened the way the manufacturer specifies: the right number of nails, placed in the nailing strip, driven flush. High nails and four-nail patterns are quicker, and they are why shingles lift on the first serious gust across open ground.",
                   "We fasten to the specification the rating depends on, and take it up a step on exposed elevations. It costs a little labor and nothing in material."] },
             { h: "A whole subdivision reaches the end at once",
-              p: ["Dublin, Hilliard, New Albany and Lewis Center went up in runs, so the builder-grade covering on a whole street is the same age within a season or two. When one roof starts failing, the neighbours usually are as well.",
+              p: ["Dublin, Hilliard, New Albany and Lewis Center went up in runs, so the builder-grade covering on a whole street is the same age within a season or two. When one roof starts failing, the neighbors' roofs usually are as well.",
                   "That is worth knowing for scheduling rather than as pressure: it is a reason to book before the first hail run of the spring, when every crew in the county is already committed."] },
             { h: "Shallow pitches are a different assembly",
               p: ["The porches, bump-outs and rear additions on newer builds are frequently much shallower than the main roof. Below a certain pitch a shingle is the wrong covering — water does not shed fast enough and wind drives it back up the laps.",
@@ -143,7 +146,7 @@ export const SUBSERVICES = {
           blocks: [
             { h: "Impact-resistant is a real decision, not an upsell",
               p: ["Where hail comes through most summers, an impact-rated shingle is worth weighing on its own terms: it resists the bruising that strips the granule layer and shortens a roof's life without ever making it leak.",
-                  "It costs more up front and it is not armour — a large enough stone will still mark it. Some carriers reduce a premium for one, which is worth asking yours about before you choose rather than after."] },
+                  "It costs more up front and it is not armor — a large enough stone will still mark it. Some carriers reduce a premium for one, which is worth asking yours about before you choose rather than after."] },
             { h: "Brick changes where the roof ends",
               p: ["The city and inner-ring stock is brick, and brick means chimneys, parapets and party walls rather than a simple gable end. Each is a junction properly flashed and cut into the mortar, and each is a place a roof leaks when it was sealed instead of flashed.",
                   "Where the tuckpointing is spent, new flashing into failing mortar buys less time than it should. We would rather tell you that before the roof goes on."] },
@@ -172,8 +175,11 @@ export const SUBSERVICES = {
       },
       h1: (m) => `Roof Repair in ${m.name}`,
       lead: (m) => `Leaks, storm damage and emergency call-outs across ${m.region} — one repair conversation instead of five separate ones.`,
-      intro: (m, c) =>
-        `Most roofs we are called to do not need replacing. They need one detail fixed properly. Flashing at a chimney or a sidewall, a valley that was never lined, boots on the plumbing stacks that have gone brittle — those are the leaks, far more often than the field of the roof. ${c.trees} We trace the water to where it is actually getting in, which is rarely directly above the stain on your ceiling.`,
+      intro: (m, c) => ({
+        cincinnati: `Most roofs we are called to do not need replacing. They need one detail fixed properly. Flashing at a chimney or a sidewall, a valley that was never lined, boots on the plumbing stacks that have gone brittle — those are the leaks, far more often than the field of the roof. ${c.trees} We trace the water to where it is actually getting in, which is rarely directly above the stain on your ceiling.`,
+        columbus: `Most repair calls across Columbus end with one detail put right rather than a new roof. The usual culprits are flashing at a chimney or sidewall, a valley that was never lined, and plumbing-stack boots that have gone brittle; the open field of the roof fails far less often. ${c.trees} Our first job is tracing the water to its entry point, which is rarely directly above the stain on the ceiling.`,
+        "st-louis": `A leak in St. Louis is usually a detail problem, not a roof problem. Brittle stack boots, an unlined valley, flashing at a chimney or sidewall that was sealed instead of replaced — these account for far more calls than worn shingles do. ${c.trees} We follow the water back to where it is getting in, which is seldom the spot directly over the ceiling stain, and repair that.`,
+      }[m.slug]),
       sections: [
         { title: "Leak tracing", body: "Water travels along decking and rafters before it drops. We find the entry point rather than patching the ceiling below it and hoping." },
         { title: "Flashing and penetrations", body: "Chimneys, sidewalls, skylights and stack boots. Old flashing that has been caulked over instead of replaced is the single most common repair we do." },
@@ -269,8 +275,11 @@ export const SUBSERVICES = {
         ? "Your trusted storm damage and insurance claims partner in Cincinnati"
         : `Storm Damage and Insurance Claims in ${m.name}`,
       lead: (m) => `Hail and wind damage documented the way an adjuster needs it documented, then handled with them directly.`,
-      intro: (m, c) =>
-        `Storm damage is often not visible from the ground, and that is the problem with it. Hail bruising takes the granules off a shingle without breaking it, so the roof looks fine from the driveway while its life has been cut short. ${c.weather} We inspect, photograph and document what we find, then deal with your adjuster directly so you are not the one relaying messages between two parties who both do this for a living.`,
+      intro: (m, c) => ({
+        cincinnati: `Storm damage is often invisible from the ground, and that is the problem with it. Hail bruising strips the granules from a shingle without breaking it, so the roof looks fine from the driveway while its life has been cut short. ${c.weather} We inspect, photograph and document what we find, then work with your adjuster directly so you are not left relaying messages between a roofer and an insurance company.`,
+        columbus: `${c.weather} Much of the damage those storms leave cannot be seen from the driveway: a hailstone bruises a shingle and strips its granules without cracking it, and the roof keeps shedding water while its life is quietly shortened. That is why we inspect every slope, photograph and document the findings, and then speak with your adjuster directly rather than leaving you to carry messages between us and the insurer.`,
+        "st-louis": `After a St. Louis storm the roof usually looks fine from the street. It rarely is. Hail knocks the granules off a shingle without breaking it, and the damage only shows up as premature aging years later. ${c.weather} Our job is to find and document that damage slope by slope, then handle the conversation with your adjuster ourselves so you are not translating between a roofer and an insurance company.`,
+      }[m.slug]),
       sections: [
         { title: "The inspection and the documentation", body: "Every affected slope photographed, damage marked and measured, and a written scope. This is the part that decides how a claim goes." },
         { title: "Working with your adjuster", body: "We meet them on site where we can, and we speak to them directly afterwards. You should not have to translate between a roofer and an insurance company." },
@@ -300,7 +309,7 @@ export const SUBSERVICES = {
                   "We will tell you which one we think you have before you file. A denied claim can still sit on your record, and the underlying problem needs fixing either way."] },
             { h: "Heavy tree cover changes what gets damaged",
               p: ["Clermont County and the river townships carry enough canopy that a wind event brings limbs down as often as it lifts shingles. Impact damage from a branch is a straightforward claim and an obvious one.",
-                  "It is also the case that a roof under heavy cover has been ageing faster than its neighbours, which an adjuster will notice. Worth knowing before the conversation rather than during it."] },
+                  "It is also the case that a roof under heavy cover has been aging faster than its neighbors, which an adjuster will notice. Worth knowing before the conversation rather than during it."] },
             { h: "Four counties and a state line",
               p: ["Hamilton, Clermont, Butler and Warren each permit differently, and Northern Kentucky is a different state with its own rules and its own adjusters. A repair scope that is routine on one side of the river is not automatically routine on the other.",
                   "We work both sides and pull the permits either way. It is one fewer thing to discover halfway through a claim."] },
@@ -332,7 +341,7 @@ export const SUBSERVICES = {
           blocks: [
             { h: "Straight-line wind is the event that does visible damage",
               p: ["Most summers bring at least one system with enough sustained wind to lift covering, empty a gutter run off a fascia and bring limbs down. It is the damage people notice and the one they call about.",
-                  "Photograph it before anything is cleared. A tidied-up yard is a harder claim than an untidy one, which is an awkward thing to have to say and a true one."] },
+                  "Photograph the damage before anything is cleared. A yard that has already been tidied up makes for a harder claim than one left as the storm left it."] },
             { h: "Hail marks more than the roof",
               p: ["The same stones that bruise shingles dent gutters, downspouts, siding on the windward elevation and the fins on an air-conditioning condenser. Those are part of the same event and belong in the same scope.",
                   "A roof-only inspection after a hail event routinely under-reports the damage. We walk the elevations and the ground-level units as well, because they are evidence for the roof claim as much as claims in their own right."] },
@@ -508,7 +517,7 @@ export const SUBSERVICES = {
         { q: "What does wind damage on a roof look like?", a: "Missing shingles are the obvious sign. The common ones are subtler: horizontal creases across tabs, shingles that lift by hand because the seal strip broke, and ridge caps sitting slightly proud. None of them show reliably from the ground — which is why the inspection is free and happens up close." },
         { q: "How fast can you get out after high winds?", a: `Same day or next day for anything open to the weather across ${m.region} — emergency cover first, then the full inspection once the roof is safe to inspect.` },
         { q: "Is wind damage covered by insurance?", a: "Often, when it is widespread and documented. We photograph and write up everything we find slope by slope. Whether to claim is your call and the carrier's decision — we will tell you honestly when the damage is minor enough that a straight repair beats involving them." },
-        { q: "Do you offer maintenance for high-wind areas?", a: `Yes — a pre-season check that reseals lifted tabs, re-secures ridge and edge courses, and flags aging shingles before ${c.stormLine} arrive. It is inexpensive and it is the single best predictor of a roof getting through storm season quietly.` },
+        { q: "Do you offer maintenance for high-wind areas?", a: `Yes — a pre-season check that reseals lifted tabs, re-secures ridge and edge courses, and flags aging shingles before ${c.stormLine} arrive. It is inexpensive, and it is the most reliable sign that a roof will get through storm season quietly.` },
       ],
     },
 
@@ -530,8 +539,11 @@ export const SUBSERVICES = {
       },
       h1: (m) => `Siding Replacement in ${m.name}`,
       lead: (m) => `Full re-siding across ${m.region}, installed to the manufacturer's specification — most projects finished inside a week.`,
-      intro: (m, c) =>
-        `Siding fails from the bottom and from behind. The base course takes years of splash-back off the ground, and water that gets behind a poorly flashed window has nowhere to go. ${c.stock} We take the old siding off, look at the sheathing and the water barrier underneath, and fix what we find before anything new goes on — which is the step that decides whether the new siding lasts.`,
+      intro: (m, c) => ({
+        cincinnati: `Siding fails from the bottom and from behind. The base course takes years of splash-back off the ground, and water that gets behind a poorly flashed window has nowhere to go. ${c.stock} We take the old siding off, look at the sheathing and the water barrier underneath, and fix what we find before anything new goes on — which is the step that decides whether the new siding lasts.`,
+        columbus: `${c.stock} Across both, siding fails in the same two places: at the bottom, where the base course takes years of splash-back, and from behind, where water that slipped past a poorly flashed window has nowhere to go. So a re-side here starts with removal. The old siding comes off, the sheathing and water barrier are checked, and anything we find is put right before the new siding goes on — the step that decides how long it lasts.`,
+        "st-louis": `Siding rarely fails where you can see it. The base course rots from years of splash-back, and water that gets behind a badly flashed window works on the wall from the inside. ${c.stock} Whatever the house, we strip the old siding off, examine the sheathing and water barrier, and repair what we find before any new material goes up, because that is what decides whether the new siding lasts.`,
+      }[m.slug]),
       sections: [
         { title: "Tear-off and what is underneath", body: "The old siding comes off so we can see the sheathing. Rot at the base course and around openings is common, and it costs little to put right while the wall is open." },
         { title: "Water barrier and flashing", body: "House wrap taped and lapped properly, and flashing at every window, door and transition. Most siding complaints trace back to installation, not material." },
@@ -552,7 +564,7 @@ export const SUBSERVICES = {
         cincinnati: {
           eyebrow: "Re-siding here",
           heading: "What the wall behind it looks like around the valley",
-          intro: "Siding fails from the bottom and from behind, and in Cincinnati both are driven by the same thing: water that freezes, thaws, and does it again.",
+          intro: "Both of the ways siding fails — at the base and from behind — are driven in Cincinnati by the same thing: water that freezes, thaws, and does it again.",
           blocks: [
             { h: "The base course takes the winter",
               p: ["Splash-back off a path or a driveway soaks the bottom course through the winter, and every freeze cycle works that moisture further into whatever is behind it. On the older frame stock that is sheathing and sill plate, and it is the first thing we look at when the siding comes off.",
@@ -624,7 +636,7 @@ export const SUBSERVICES = {
       },
       h1: (m) => `James Hardie Fiber Cement Siding in ${m.name}`,
       lead: (m) => ({
-        cincinnati: "The cladding that suits Cincinnati's older housing best, fitted by an Elite Preferred crew.",
+        cincinnati: "The cladding that suits Cincinnati's older housing, fitted by an Elite Preferred crew.",
         columbus: "Factory-finished fiber cement, installed to Hardie's own specification across central Ohio.",
         "st-louis": "The most dimensionally stable siding you can put on a house that lives through St. Louis summers.",
       }[m.slug]),
@@ -679,7 +691,7 @@ export const SUBSERVICES = {
           { q: "What does the free assessment involve?", a: "A walk of every elevation, moisture readings where the wall hints at trouble, photographs, and a written itemized quote with the spec attached — usually in your inbox within two business days." },
         ],
         "st-louis": [
-          { q: "Why do you push fiber cement harder in St. Louis than anywhere?", a: "Because our climate's defining stress — the huge summer-to-winter swing — is precisely the stress fiber cement resists best. The material barely moves, so the joints, caulk lines and fasteners it depends on stay where the installer put them." },
+          { q: "Why do you push fiber cement harder in St. Louis than anywhere?", a: "Because our climate's defining stress — the huge summer-to-winter swing — is precisely the stress fiber cement resists most effectively. The material barely moves, so the joints, caulk lines and fasteners it depends on stay where the installer put them." },
           { q: "Can Hardie be used on just a gable or addition?", a: "Yes, and it is some of our most common city work — the trim system closes neatly against brick, and a small area of premium board costs less than people assume. Partial jobs get the same spec discipline as whole houses." },
           { q: "How does it do against summer heat specifically?", a: "It does not soften, sag or oil-can in August the way thin cladding can, and dark ColorPlus shades stay usable here where dark vinyl becomes a liability on west walls." },
           { q: "What is the real cost difference from vinyl?", a: "Typically a meaningful premium on materials and labor — the board is heavier and slower to hang correctly. The written quote shows both systems side by side; on long-hold houses the lifetime math usually closes the gap." },
@@ -724,7 +736,7 @@ export const SUBSERVICES = {
             ]},
             { h: "Wind, quantified", p: [
               "Fastened to specification, fiber cement carries wind ratings far past anything a central Ohio front delivers. The material's mass does what lightweight cladding cannot on open ground: it stays put, quietly, in the October gusts that leave vinyl streets ticking and rattling.",
-              "The quiet compounds with the practical: a wall that is not moving is a wall whose caulk lines, paint film and fastener seats are not working loose either. Stillness is not a luxury feature; it is the mechanism behind the low maintenance. That stillness is audible from inside the house, which surprises people: a Hardie wall in a windstorm simply does not participate. For homeowners replacing a vinyl wall that has spent twenty autumns announcing the weather, it is the upgrade they mention most afterward.",
+              "The quiet compounds with the practical: a wall that is not moving is a wall whose caulk lines, paint film and fastener seats are not working loose either. Stillness is not a luxury feature; it is the mechanism behind the low maintenance. That stillness is noticeable from inside the house, which surprises people: a Hardie wall in a windstorm simply does not react. For homeowners replacing a vinyl wall that has spent twenty autumns announcing the weather, it is the upgrade they mention most afterward.",
             ]},
           ],
         },
@@ -813,7 +825,7 @@ export const SUBSERVICES = {
           { q: "What gauge should replacement panels be?", a: "A step or two heavier than the builder original, at minimum — .044 and up reads flatter, locks stiffer and takes central Ohio wind without chatter. We bring gauge samples so the difference is in your hands, not a spec sheet." },
           { q: "Can new vinyl handle the wind out here?", a: "Rated and fastened properly, comfortably. The failures you have seen are lock design and nailing schedule problems from the build era, not a verdict on the material." },
           { q: "Will it match the neighborhood's look?", a: "Modern lines carry the standard subdivision profiles plus better ones. Staying harmonious while stepping up quality is exactly the brief we hear most in Dublin and Westerville — it is very doable." },
-          { q: "How fast is a typical replacement?", a: "Two to four working days for most two-stories: tear-off and wall correction first, then panels. Weather moves the schedule, never the standard." },
+          { q: "How fast is a typical replacement?", a: "Two to four working days for most two-stories: tear-off and wall correction first, then panels. If weather delays the schedule, we let you know." },
           { q: "Is now a bad time of year?", a: "Vinyl installs run year-round; cold-weather work simply respects the material's contraction with slightly different gapping. The calendar affects scheduling backlog more than quality." },
           { q: "Do you handle just one damaged elevation?", a: "Yes — a west wall that took the worst of a storm can be re-sided alone. We are candid about match visibility on the older profiles, and when several neighbors have the same single-wall damage we can often run them as one mobilization." },
           { q: "What areas around Columbus do your siding crews cover?", a: "The full metro from Galloway: Dublin, Hilliard, Westerville and Grove City most weeks, Worthington and Gahanna, and out through Pickerington and Reynoldsburg. If your subdivision is inside the outerbelt ring, we have almost certainly worked it." },
@@ -825,7 +837,7 @@ export const SUBSERVICES = {
           { q: "Vinyl or fiber cement for my gable?", a: "Small areas narrow the price gap, so gables are where Hardie tempts. But a well-hung vinyl gable over brick remains a perfectly good budget answer, and we quote the pair side by side rather than upselling by default." },
           { q: "Can hail-damaged vinyl go on an insurance claim?", a: "Cracked and holed panels from a documented storm frequently qualify. We photograph wall damage elevation by elevation — the same discipline as our roof documentation — so the conversation with your carrier starts from evidence." },
           { q: "How do repairs work if a panel breaks later?", a: "Panels unzip and swap individually when the profile is still made — we note your profile and color in the job file to make that future repair findable. Discontinued profiles are the honest risk; we tell you the match odds up front." },
-          { q: "What does a ranch re-side run?", a: "South County's long simple walls are vinyl's best value case in the metro — high square footage per setup day. The free inspection turns that into a written number that holds." },
+          { q: "What does a ranch re-side run?", a: "South County's long, simple walls are vinyl's strongest value case in the metro — high square footage per setup day. The free inspection turns that into a written number that holds." },
           { q: "How soon after hail should walls be looked at?", a: "Within a few weeks, while the damage dates cleanly to the storm. Vinyl cracks are unambiguous evidence when fresh; a year later the attribution conversation with a carrier gets harder than it needed to be." },
           { q: "Which parts of the metro do you side from Geyer Road?", a: "All of it: the city's gable work, the inner ring under the oaks, South County ranch country through Mehlville and Oakville, and west through Ballwin and Chesterfield. One crew standard, one written-quote process, everywhere." },
           { q: "Can soffit and fascia be done in the same visit?", a: "Almost always, and under the metro's oak canopy it is usually overdue — those boards live wet here. Same crew, same scaffold time, a fraction of the standalone price, and the whole roofline edge ends up matching instead of half-new." },
@@ -846,8 +858,8 @@ export const SUBSERVICES = {
               "Spring hail sorts vinyl by age: new panels flex and shed it, brittle fifteen-year-old ones crack. If your walls took last spring's storm, the sorting already happened — we read walls after hail the way we read roofs, and cracked vinyl belongs on the same claim as bruised shingles.",
             ]},
             { h: "What a Cincinnati vinyl quote contains", p: [
-              "It also names the crew's working plan: which elevation starts, where material stages, how landscaping and the neighbor's fence line get protected. On the tighter east-side lots that plan is the difference between a smooth week and a strained one, so it is written down like everything else.",
               "Panel spec with gauge named, the wall-preparation scope from the inspection, trim and accessory lines priced individually, haul-away, and the schedule. Nothing labeled miscellaneous, nothing to be determined later — if the tear-off changes the picture, the change order is written and signed before it is worked. That paperwork discipline is not bureaucracy; it is why our jobs end at the number they started at.",
+              "It also names the crew's working plan: which elevation starts, where material stages, how landscaping and the neighbor's fence line get protected. On the tighter east-side lots that plan is the difference between a smooth week and a strained one, so it is written down like everything else.",
             ]},
             { h: "A note on hillside houses", p: [
               "Cincinnati's slopes complicate siding logistics more than siding physics: staging on a grade, protecting the downhill landscaping, sequencing tear-off so debris never travels. Our crews work the hill streets constantly, and the quote reflects real access rather than a flat-lot assumption that falls apart on arrival day.",
@@ -868,8 +880,8 @@ export const SUBSERVICES = {
               "In central Ohio wind, a vinyl wall is only as good as its panel-to-panel lock. Modern lock designs grip through gusts that unzip the originals — it is the least visible upgrade in the catalog and, on open ground, the one that matters most. Ask to feel the difference on samples; it is immediately obvious in the hand.",
             ]},
             { h: "Reading your wall's build year", p: [
-              "The same archaeology sets expectations honestly: a 1994 Hilliard wall will need more correction than a 2004 Westerville one, and the quotes will differ for that stated reason. Two neighbors comparing our numbers see the logic, not a mystery — which is exactly how quoting should work on streets where everyone talks.",
               "A practiced eye dates a Columbus vinyl wall within a few years from the profile, the lock style and the accessory details — and the date predicts the failure list. Pre-1995 walls hide the thinnest panel and the barest sheathing paper; the 2000s brought marginally better wrap and the same tight nailing. When we quote your street, that archaeology is already priced in, which is why our change-order rate on these jobs is nearly zero.",
+              "The same archaeology sets expectations honestly: a 1994 Hilliard wall will need more correction than a 2004 Westerville one, and the quotes will differ for that stated reason. Two neighbors comparing our numbers see the logic, not a mystery — which is exactly how quoting should work on streets where everyone talks.",
             ]},
             { h: "Timing a street-wide problem", p: [
               "Because whole Columbus streets age together, the replacement market moves in waves — and the spring after a visible hail season is always the crowded one. Homeowners who book assessments in the quieter months get faster scheduling and the same pricing; the panels do not know what quarter it is. Worth knowing if your wall is close.",
@@ -890,11 +902,11 @@ export const SUBSERVICES = {
               "So much St. Louis vinyl terminates against masonry that the junction deserves its own paragraph: J-channel alone is not a water plan. Our brick-line details flash behind the channel so the joint sheds rather than collects — the difference shows up in the sheathing five years later, which is exactly why nobody skimps on it twice.",
             ]},
             { h: "Color strategy for the gradient", p: [
-              "The strategy extends to accessories: trim, corner posts and shutters age on the same sun schedule as panels, and mixing new panel with sun-tired accessories shortchanges the result. Our St. Louis quotes bundle the accessory refresh by default, priced separately so you can decline it with open eyes.",
               "St. Louis rewards a specific color logic: lighter shades on the punished west and south walls, freedom everywhere else. Modern vinyl's fade resistance is genuinely improved, but physics still charges dark panels a premium here — more heat, more movement, more visible aging. We bring the exposure map to the color conversation so the pretty choice and the durable choice can be negotiated openly.",
+              "The strategy extends to accessories: trim, corner posts and shutters age on the same sun schedule as panels, and mixing new panel with sun-tired accessories shortchanges the result. Our St. Louis quotes bundle the accessory refresh by default, priced separately so you can decline it with open eyes.",
             ]},
             { h: "Ranch economics, spelled out", p: [
-              "A single-story ranch re-side is the best price-per-square vinyl work in the metro: long runs, minimal ladder time, few penetrations. It is also where sloppy lines show most, which keeps the discipline honest. If you own an Affton or Oakville ranch and have been assuming siding is out of budget, the free quote frequently comes as a pleasant surprise.",
+              "A single-story ranch re-side is the most economical vinyl work in the metro per square: long runs, minimal ladder time, few penetrations. It is also where sloppy lines show most, which keeps the discipline honest. If you own an Affton or Oakville ranch and have been assuming siding is out of budget, the free quote frequently comes as a pleasant surprise.",
             ]},
           ],
         },

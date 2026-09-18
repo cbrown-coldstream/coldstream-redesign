@@ -53,7 +53,7 @@
  * national reader actually has instead — is it really free, and who turns up.
  */
 const commonFaq = () => [
-  { q: "Is the inspection really free?", a: "Yes. The inspection and the written quote are free and carry no obligation, and nobody will lean on you afterwards." },
+  { q: "Is the inspection really free?", a: "Yes. The inspection and the written quote are free and carry no obligation, and no one will pressure you afterward." },
   { q: "Who actually does the work?", a: "Coldstream crews in every market we run — and the person who quotes the job runs it from the first inspection to the final cleanup." },
   { q: "What does the warranty cover?", a: "Industry-leading warranties on what we install, alongside whatever the manufacturer warrants on the material itself. Licensed and insured in every market we work in." },
 ];
@@ -151,7 +151,7 @@ export const NATIONAL_SUBSERVICES = {
         { title: "Repair and check", body: "Our own crew, and a check of the surrounding details while we are up there rather than a return visit for the next one." },
       ],
       faq: [
-        { q: "How fast can you get out for a leak?", a: "Active leaks are prioritised, and if the roof is open to the weather we cover it before we do anything else. Call your nearest office and say it is leaking." },
+        { q: "How fast can you get out for a leak?", a: "Active leaks are prioritized, and if the roof is open to the weather we cover it before we do anything else. Call your nearest office and say it is leaking." },
         { q: "Is a repair worth it on an older roof?", a: "Sometimes. If the decking is sound and the failure is a detail, yes. If the shingles are brittle across the whole roof, a repair is only postponing the real decision." },
         { q: "Can you match my existing shingles?", a: "Often closely, rarely perfectly. Colors are discontinued and the roof around them has weathered. We will tell you how visible a patch is likely to be before we do it." },
         { q: "Do you charge for the inspection?", a: "No. The inspection and the written quote are free, whether the answer is a repair, a replacement or that nothing needs doing yet." },
@@ -169,7 +169,7 @@ export const NATIONAL_SUBSERVICES = {
       description: "Vinyl siding installed so it can move, over a water barrier we inspected first — installation is what most vinyl complaints trace back to. Free quote.",
       h1: "Vinyl siding, installed so it can move",
       lead: "Installed so it can move, over a wall somebody actually looked at.",
-      intro: "Vinyl has a reputation it mostly does not deserve. Nearly every vinyl complaint we are called to look at is an installation fault rather than a material one: panels nailed tight so they cannot expand, no room left at the ends of a run, or a water barrier behind them that was never taped. Fitted properly, over a wall somebody inspected, vinyl gives decades of service for less money than anything else on the wall. Fitted badly, it buckles in its first hot summer and nothing will straighten it afterwards.",
+      intro: "Vinyl has a reputation it mostly does not deserve. Nearly every vinyl complaint we are called to look at is an installation fault rather than a material one: panels nailed tight so they cannot expand, no room left at the ends of a run, or a water barrier behind them that was never taped. Installed properly, over a wall somebody inspected, vinyl gives decades of service for less money than anything else on the wall. Installed badly, it buckles in its first hot summer and nothing will straighten it afterwards.",
       sections: [
         { title: "Hung loose, not pinned", body: "Nailed to allow movement, with the fastener centered in the slot and left slightly proud. Room left at the end of every run. This single detail is most of the difference between vinyl that lasts and vinyl that waves." },
         { title: "What goes behind it", body: "House wrap lapped and taped, and flashing at every window, door and transition. The siding is the rain screen; the barrier behind it is what actually keeps the wall dry." },
@@ -196,7 +196,7 @@ export const NATIONAL_SUBSERVICES = {
         ],
       },
       process: [
-        { title: "Free inspection", body: "We look at how the existing course was fitted and check the wall for rot and moisture — usually where the trouble started." },
+        { title: "Free inspection", body: "We look at how the existing course was installed and check the wall for rot and moisture — usually where the trouble started." },
         { title: "Product and color", body: "Profile and color held against your roof and trim in daylight rather than picked from a chart." },
         { title: "Removal and repair", body: "The old siding comes off, the sheathing and barrier get inspected, and anything soft is replaced before new panels go on." },
         { title: "Installation and finish", body: "Course, trim, soffit and fascia, with the site cleared at the end of each day rather than the end of the job." },
@@ -218,7 +218,7 @@ export const NATIONAL_SUBSERVICES = {
       description: "James Hardie fiber cement siding installed to the clearances the warranty depends on. Holds color, takes a knock, and does not soften in heat.",
       h1: "James Hardie fiber cement siding",
       lead: "The material we recommend most often — it holds its color, it takes a knock, and it does not soften in the heat.",
-      intro: "Fiber cement is cement, sand and cellulose, and it behaves nothing like vinyl on the wall or in the hands of the crew fitting it. It holds paint far longer, it does not crack when something hits it, and it stays dimensionally stable across a temperature range that pulls other materials in and out all year. It costs more up front than vinyl and it is less forgiving to install, which is the whole of the trade-off and the reason the installation details below matter more than the brochure.",
+      intro: "Fiber cement is cement, sand and cellulose, and it behaves nothing like vinyl on the wall or in the hands of the crew installing it. It holds paint far longer, it does not crack when something hits it, and it stays dimensionally stable across a temperature range that pulls other materials in and out all year. It costs more up front than vinyl and it is less forgiving to install, which is the whole of the trade-off and the reason the installation details below matter more than the brochure.",
       sections: [
         { title: "Why fiber cement", body: "It holds color, stands up to impact, does not soften in heat, and gives insects nothing to eat. It costs more than vinyl up front and lasts longer." },
         { title: "ColorPlus or site-painted", body: "Factory-applied finishes arrive consistent and hold longest. Site painting gives you any color you like. We quote both and say which we would choose." },
@@ -228,14 +228,14 @@ export const NATIONAL_SUBSERVICES = {
       depth: {
         eyebrow: "About the material",
         heading: "Fiber cement is a different job, not a different color",
-        intro: "Everything that makes fiber cement worth buying also makes it unlike vinyl to fit. These are the four things that decide whether it performs the way it should.",
+        intro: "Everything that makes fiber cement worth buying also makes it unlike vinyl to install. These are the four things that decide whether it performs the way it should.",
         blocks: [
           { h: "It is heavy, and that changes the crew",
             p: ["A fiber cement plank weighs several times what a vinyl panel does. It needs more hands, different fastening and a substrate that can carry it, and it does not forgive being hung on a wall nobody checked first.",
                 "It is cut rather than snapped. Cutting it releases silica dust, so it is cut with the right blade and the right dust control — a working practice rather than a preference, and one worth asking any contractor about."] },
           { h: "Clearances are where installations fail",
             p: ["Fiber cement has specified gaps: above the roof line, above decking and other horizontal surfaces, and at grade. Those clearances exist because the board will wick water if it sits in it, and wicked water in a climate that crosses freezing splits the board from the inside out.",
-                "It is the single most common fault we find on fiber cement somebody else fitted. The board is fine. It was installed tight to a roof and has been drinking for three winters."] },
+                "It is the single most common fault we find on fiber cement somebody else installed. The board is fine. It was set tight to a roof and has been taking on water for three winters."] },
           { h: "ColorPlus or site-painted",
             p: ["A factory finish is baked on, arrives consistent across every plank, and holds longest. Site-painted means primed board finished on the wall: it costs less, it lets you pick any color at all, and the finish is only ever as good as the conditions on the day it went on.",
                 "Neither is wrong. Factory finish for longevity and consistency, site paint for color freedom or for matching something that already exists. We will quote either and tell you which we would put on our own house."] },
@@ -245,7 +245,7 @@ export const NATIONAL_SUBSERVICES = {
         ],
       },
       process: [
-        { title: "Free inspection", body: "We check the wall, the substrate and how the existing course was fitted before quoting anything." },
+        { title: "Free inspection", body: "We check the wall, the substrate and how the existing course was installed before quoting anything." },
         { title: "Finish and color", body: "ColorPlus or site-painted, with samples held against your roof and trim in daylight." },
         { title: "Removal and repair", body: "The old siding comes off and the sheathing is inspected. Fiber cement is heavy, so what it hangs on gets checked properly." },
         { title: "Installation and finish", body: "Fastening, clearances and trim to specification, with the site cleared at the end of each day." },
@@ -254,7 +254,7 @@ export const NATIONAL_SUBSERVICES = {
         { q: "Hardie or vinyl?", a: "Hardie costs more up front, lasts longer, holds color better and takes an impact without cracking. Vinyl costs less and is perfectly good when installed well. We quote both and let you decide." },
         { q: "Does it need painting?", a: "Eventually, but far less often than wood and much less often than most people expect. A factory-applied finish goes longest." },
         { q: "Why does the installation matter so much?", a: "Because the warranty rests on it. Fastener spacing, butt-joint detail and the specified clearances at grade and roofline are what keep water out of the board, and they are exactly what gets skipped on a fast job." },
-        { q: "Is it worth the extra over vinyl?", a: "On most houses we think so, for the color retention and the impact resistance. On a rental or a short hold, vinyl fitted well is a sound decision and we will say so." },
+        { q: "Is it worth the extra over vinyl?", a: "On most houses we think so, for the color retention and the impact resistance. On a rental or a short hold, vinyl installed well is a sound decision and we will say so." },
         ...commonFaq(),
       ],
     },
@@ -294,7 +294,7 @@ export const NATIONAL_SUBSERVICES = {
             p: ["Veneer is held up off the ground, off paving and off roof surfaces, and a weep screed at the base gives water somewhere to leave. The gap looks like an unfinished edge to anyone who has not seen a wall opened up.",
                 "Stone run down into soil or mulch wicks ground moisture upward continuously and freezes in it every winter. It is the most common reason we are asked to look at spalling stone and a damp interior wall, and it cannot be fixed from the outside without taking the bottom courses off."] },
           { h: "Choosing it, and where to use it",
-            p: ["Manufactured veneer is lighter, cheaper and easier to fit than natural stone, and the good ranges are convincing at the distance anyone actually stands. Natural thin stone costs more, weighs more and reads differently up close on a porch or an entry where people are within arm's length.",
+            p: ["Manufactured veneer is lighter, less expensive and easier to install than natural stone, and the good ranges are convincing at the distance anyone actually stands. Natural thin stone costs more, weighs more and reads differently up close on a porch or an entry where people are within arm's length.",
                 "As for how much: stone tends to look most convincing where a real stone wall would plausibly have been — a base, a pier, a chimney — rather than applied evenly across a whole elevation. We will lay it out against your roof and trim colors before anything is ordered."] },
         ],
       },
