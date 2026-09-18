@@ -232,7 +232,7 @@ export const SERVICE_CONTENT = {
           { q: "Why is everyone's siding failing at once in my subdivision?", a: "Because it all went up the same season, from the same builder order, at the same gauge. Whole streets in the northwest suburbs are hitting the twenty-five-to-thirty-year wall together — which also means we can often quote several neighbors one mobilization." },
           { q: "What does re-siding a Columbus two-story cost?", a: "The honest range depends on gauge, trim scope, and what the tear-off finds — sheathing repair is the variable nobody can price from the curb. We put a written number on it after a free inspection, and it holds unless the scope changes." },
           { q: "Can new siding stand up to the wind out here?", a: "Specified and fastened correctly, yes. Panel wind ratings vary widely, and the fastening schedule matters as much as the rating — we set both for open-ground exposure, not the catalog default." },
-          { q: "How fast can it happen?", a: "Most single-family jobs run three to six working days once materials land. We stage so the house is never left open, and weather moves the schedule rather than the standard." },
+          { q: "How fast can it happen?", a: "Most single-family jobs run three to six working days once materials land. We stage so the house is never left open, and if weather delays the schedule, we let you know." },
         ],
       },
       "st-louis": {

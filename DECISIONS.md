@@ -4173,3 +4173,9 @@ Owner instructions, 2026-09-18:
   as "stays on the job" are comments, not copy, and were left.
 
 Build and verify green; deployed to staging under the Coldstream account.
+
+**Same round, two more of the same:** the market about-page FAQ said "the person who quotes the
+job stays on it" and now says "runs it"; and the siding FAQs in all three markets carried the
+card's old "weather moves the schedule rather than the standard", now "if weather delays the
+schedule, we let you know". A grep of the built site for every phrase this round retired
+returns nothing.

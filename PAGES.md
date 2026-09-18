@@ -23,7 +23,7 @@ change to every page in it.
 | 9 | National service | `src/pages/[service].astro` | 9 / 0 noindex | 0 | 1408 |
 | 4 | Location area | `src/pages/[market]/locations/[area].astro` | 4 / 0 noindex | 0 | 528 |
 | 3 | Market landing | `src/pages/[market]/index.astro` | 3 / 0 noindex | 32 | 1297 |
-| 3 | Market about | `src/pages/[market]/about.astro` | 3 / 0 noindex | 0 | 1120 |
+| 3 | Market about | `src/pages/[market]/about.astro` | 3 / 0 noindex | 0 | 1119 |
 | 3 | Market convert | `src/pages/[market]/free-estimate.astro` | 3 / 0 noindex | 0 | 721 |
 | 3 | Gallery | `src/pages/[market]/gallery.astro` | 0 / 3 noindex | 0 | 542 |
 | 3 | Reviews | `src/pages/[market]/reviews.astro` | 0 / 3 noindex | 0 | 813 |
@@ -64,7 +64,7 @@ change to every page in it.
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
 | `/cincinnati/` | Market landing | Roofing, Siding, Window & Gutter Services in Cincinnati | 1248 | 10 | index |
-| `/cincinnati/about/` | Market about | The Coldstream Crew in Cincinnati | 1112 | — | index |
+| `/cincinnati/about/` | Market about | The Coldstream Crew in Cincinnati | 1111 | — | index |
 | `/cincinnati/commercial-roofing/` | Service hub | Commercial Roofing in Cincinnati | 1053 | 3 | index |
 | `/cincinnati/free-estimate/` | Market convert | Book a Free Inspection in Cincinnati | 713 | — | index |
 | `/cincinnati/gallery/` | Gallery | Roofs, Siding and Gutters We've Finished in Cincinnati | 531 | — | noindex |
@@ -117,7 +117,7 @@ change to every page in it.
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
 | `/columbus/` | Market landing | Roofing, Siding, Windows and Gutters Across Central Ohio | 1304 | 11 | index |
-| `/columbus/about/` | Market about | The Coldstream Crew in Columbus | 1271 | — | index |
+| `/columbus/about/` | Market about | The Coldstream Crew in Columbus | 1270 | — | index |
 | `/columbus/free-estimate/` | Market convert | Book a Free Inspection in Columbus | 724 | — | index |
 | `/columbus/gallery/` | Gallery | Roofs, Siding and Gutters We've Finished in Columbus | 548 | — | noindex |
 | `/columbus/gutters/` | Service hub | Gutter installation, guards, and repair across Columbus | 1634 | 21 | index |
@@ -155,7 +155,7 @@ change to every page in it.
 | `/columbus/roofing/roof-repair/` | Sub-service | Roof Repair in Columbus | 1415 | 15 | index |
 | `/columbus/roofing/roof-replacement/` | Sub-service | Roof Replacement in Columbus | 1428 | 3 | index |
 | `/columbus/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in Columbus | 1250 | — | index |
-| `/columbus/siding/` | Service hub | Siding replacement for Columbus subdivisions and historic streets | 1661 | 5 | index |
+| `/columbus/siding/` | Service hub | Siding replacement for Columbus subdivisions and historic streets | 1662 | 5 | index |
 | `/columbus/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in Columbus | 1664 | 8 | index |
 | `/columbus/siding/siding-replacement/` | Sub-service | Siding Replacement in Columbus | 1303 | 15 | index |
 | `/columbus/siding/vinyl-siding/` | Sub-service | Vinyl Siding in Columbus | 1592 | 3 | index |
@@ -166,7 +166,7 @@ change to every page in it.
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
 | `/st-louis/` | Market landing | Roofing, Siding and Exteriors Across Greater St. Louis | 1338 | 11 | index |
-| `/st-louis/about/` | Market about | The Coldstream Crew in St. Louis | 976 | — | index |
+| `/st-louis/about/` | Market about | The Coldstream Crew in St. Louis | 975 | — | index |
 | `/st-louis/free-estimate/` | Market convert | Book a Free Inspection in St. Louis | 726 | — | index |
 | `/st-louis/gallery/` | Gallery | Roofs, Siding and Gutters We've Finished in St. Louis | 547 | — | noindex |
 | `/st-louis/gutters/` | Service hub | Seamless gutters and downspouts for Greater St. Louis | 1590 | 21 | index |
