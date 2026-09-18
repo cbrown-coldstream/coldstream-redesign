@@ -4297,3 +4297,52 @@ permutations; Sunset Hills/Goshen/Berkeley specifics (rebuilt-house materials, "
 airport program); Columbus Hardie "review boards have approved repeatedly" ×3; /st-louis/reviews/
 tone ("storm chasers have no history and no future"); /financing/ opening with the Reg Z
 reasoning. Low: Columbus gutters "same-week inspections" beside the 24-hour claim.
+
+## 98. Round 91 — audit items #1–#13 applied
+
+Owner instruction, 2026-09-18: implement audit items 1–13 from §97; leave 14–20 untouched.
+
+- **#1 /about-us/** — the "Not yet on this page" box no longer says the page is out of the
+  index (it has been indexed since 2026-08-26) or that nothing is "on file in a form we can stand
+  behind"; it now says the history goes in once each figure is confirmed.
+- **#2 /about-us/** — "The crew that quotes the job is the crew that does it. We do not
+  subcontract… the person on the roof" → the project manager writes the scope and follows the
+  crew to the final review; matches the positioning the owner set 2026-08-24 and rounds 86–87.
+- **#3 roofing hubs** — LOCAL_INTRO.roofing and LOCAL_FAQ.roofing are per market (Cincinnati
+  verbatim, Columbus and St. Louis rewritten around their own exposure with the same facts).
+  Columbus/St. Louis roofing overlap 55.2% → 52.9% only, because what the hubs still share is
+  the LOCKED national roofing content (sections and FAQ) and the identical depth headings; the
+  written intro was the only movable part.
+- **#4 Cincinnati hero line** — "your trusted local … contractors" frame replaced across all
+  Cincinnati pages.
+- **#5 rankings** — seven removed (services.js ×5, subservices.js Columbus storm, Cincinnati
+  landing hail/insurance sentence), each replaced by its local point.
+- **#6 roofing timeline** — the three landings' "most homes in a single day" now carry the
+  owner-approved range (ranch one day, complex two-story two to three), phrased per market.
+  **Could not resolve:** the same single-day answer sits in SERVICE_CONTENT.roofing's FAQ,
+  which renders on the locked national roofing page and, through the same field, on the three
+  market roofing hubs. Left as is; needs the owner's word on the locked page.
+- **#7 siding timelines** — every day count removed (national FAQ, Cincinnati, Columbus,
+  re-side lead and FAQ, vinyl ×2, Hardie ×2, the "two business days" promise); neutral wording,
+  varied per page, the written quote states the days.
+- **#8 statistics** — change-order rate, summer callbacks, "single most common cause", "almost
+  weekly", "every third house", "builder order", 2003 and 2001 single-year precisions (Lewis
+  Center, Polaris) all neutralized.
+- **#9 St. Louis locations** — the reviews sentence naming Ballwin and Florissant rewritten to
+  South and West County. The same two towns plus O'Fallon also appeared in seven hub and
+  sub-service sentences as coverage or work ("full re-sides out through Ballwin", "north through
+  Florissant and O'Fallon"); none is in servedAreas, so each was swapped for a served town
+  (Ellisville, Maryland Heights, Berkeley, Des Peres, Arnold). One illustrative weather sentence
+  ("a storm that hit Ballwin hard can have brushed Chesterfield") stays — it claims no work.
+- **#10 town closings** — 80 of 81 entries trimmed to the permit sentence plus anything
+  town-specific; the office, free-inspection and payment beats already render on every town
+  page. Largest per-entry word drop 6.5%. Town-vs-town pairs unchanged in range (23.7–27.0%).
+- **#11 call-frequency claims** — Murphy ×2, Pleasant Ridge, Ross, Groveport neutralized.
+- **#12 sub-service intros** — Columbus and St. Louis versions of the four sets rewritten with
+  their own opening and argument order; Cincinnati kept.
+- **#13 keyword subjects** — four sentences rewritten in natural order.
+
+Verified against a snapshot of the round-90 build: 122 page bodies changed, every title,
+description, h1 and h2 identical on all 163 pages, homepage and /roofing/ identical, no page
+outside ±12% words. Build and verify green. Deployed to staging under the Coldstream account.
+Items #14–#20 untouched.

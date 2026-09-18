@@ -82,7 +82,7 @@ export const cincinnati = {
   faq: [
     { q: "How much does a new roof cost in Cincinnati?", a: "It depends on size, pitch and material. We carry out a thorough inspection, then give you an exact, no-obligation quote — not a number from a satellite image." },
     { q: "Can you help with a storm or insurance claim?", a: "Yes. We inspect and document the damage, then work directly with your adjuster to make the claim as smooth as possible." },
-    { q: "How long does a roof replacement take?", a: "Most homes are finished in a single day. We'll give you a clear timeline up front and leave the property clean." },
+    { q: "How long does a roof replacement take?", a: "A simple ranch is usually a single day; a larger two-story with a complex roofline can run two to three. You get the timeline in writing before we start, and the property is left clean." },
   ],
 
   cta: {
@@ -107,7 +107,7 @@ export const cincinnati = {
         p: ["A lot of the older stock here is brick with a slate or tile roof originally, replaced at some point with asphalt. Those roofs often have complicated rooflines, low-slope porch sections and original decking that has been patched more than once.",
             "That matters for an honest price: we will not quote a tear-off on a house like that without getting up there, because what is under the last layer decides the job. A satellite measurement cannot see soft decking."] },
       { h: "Butler County and Northern Kentucky",
-        p: ["North through Fairfield, Hamilton and Ross the housing gets newer and the hail gets worse — that stretch takes more hail damage than the core city does, and it is where most of our insurance work comes from.",
+        p: ["North through Fairfield, Hamilton and Ross the housing is newer and more exposed, and spring hail is the reason many homeowners up there first call us — a different roof and a different conversation from the core city.",
             "Across the river, Cold Spring and the Northern Kentucky side are a different permitting picture again. We work both, and the estimate says which rules apply to your address."] },
     ],
   },

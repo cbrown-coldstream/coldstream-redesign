@@ -55,7 +55,7 @@ export const columbus = {
     { q: "How much does a new roof cost in Columbus?", a: "Size, pitch and material decide it. After a thorough inspection we give you an exact, no-obligation quote, rather than a number from a satellite image." },
     { q: "Do you handle hail claims in Central Ohio?", a: "Yes. Spring hail is the most common reason Columbus homeowners call us. We inspect, document the damage properly, and work directly with your adjuster." },
     { q: "Which areas around Columbus do you cover?", a: "From our Galloway office we cover the metro and the ring suburbs — Dublin, Westerville, Gahanna, Hilliard, Grove City, New Albany, Upper Arlington and Worthington among them. The full list is above." },
-    { q: "How long does a roof replacement take?", a: "Most homes are done in a single day. You get a clear timeline up front, and the property is left clean." },
+    { q: "How long does a roof replacement take?", a: "Usually one day for a simple ranch, and two to three for a larger two-story with a complex roofline. The timeline is written into the quote, and the property is left clean when the crew leaves." },
   ],
   cta: {
     heading: "Ready for a free, no-pressure estimate?",

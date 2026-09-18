@@ -60,8 +60,14 @@ import { MARKET_CONTEXT } from "./subservices.js";
 // Contractors Cloud job records still upgrade these pages: when `local[market]` is filled in from
 // real completed work it takes precedence over everything here.
 const LOCAL_INTRO = {
-  roofing: (m, c) =>
-    `Roofs here fail in ways that are specific to this place. ${c.weather} ${c.stock} We quote after a close-up, on-site inspection, because the same age of shingle on two houses a street apart can be in very different condition once you see it up close. ${c.permits}`,
+  // Per market (round 91, 2026-09-18). One paragraph with the market sentences dropped in was the
+  // largest single source of the Columbus/St. Louis roofing overlap; the facts are identical, the
+  // construction is not. Cincinnati keeps the original wording.
+  roofing: (m, c) => ({
+    cincinnati: `Roofs here fail in ways that are specific to this place. ${c.weather} ${c.stock} We quote after a close-up, on-site inspection, because the same age of shingle on two houses a street apart can be in very different condition once you see it up close. ${c.permits}`,
+    columbus: `${c.weather} That is the exposure a Columbus roof is specified against, and it is why the inspection starts at the ridge and rake edges rather than the middle of a slope. ${c.stock} Two houses of the same age a street apart can be in very different condition, so the quote follows the inspection, never the other way around. ${c.permits}`,
+    "st-louis": `${c.stock} ${c.weather} Hail, more than age, is what brings us to St. Louis roofs, and hail damage is judged up close, slope by slope — we quote only after that inspection, never from the street. ${c.permits}`,
+  })[m.slug],
   siding: (m, c) =>
     `${c.stock} Siding on that mix of houses is rarely a single conversation — a mid-century elevation and a 2000s two-story want different materials and different detailing. ${c.weather} That movement is what opens joints and lifts butt ends, so how a wall is installed matters more here than which brand goes on it.`,
   windows: (m, c) =>
@@ -73,7 +79,11 @@ const LOCAL_INTRO = {
 };
 
 const LOCAL_FAQ = {
-  roofing: (m, c) => [{ q: `What should I expect from a roof in ${m.name}?`, a: `${c.weather} A well-installed architectural shingle roof handles that, but the details decide it — ventilation, ice-and-water membrane at the eaves, and flashing that was replaced rather than caulked over.` }],
+  roofing: (m, c) => [{ q: `What should I expect from a roof in ${m.name}?`, a: ({
+    cincinnati: `${c.weather} A well-installed architectural shingle roof handles that, but the details decide it — ventilation, ice-and-water membrane at the eaves, and flashing that was replaced rather than caulked over.`,
+    columbus: `A well-installed architectural shingle roof, with the perimeter fastened for wind, ventilation that is balanced rather than assumed, ice-and-water membrane at the eaves, and new flashing rather than caulk over the old. ${c.weather} Those details are what carry a roof through it.`,
+    "st-louis": `${c.weather} Expect an architectural shingle roof to handle that when the details are right: ventilation sized for the attic, ice-and-water membrane at the eaves and valleys, and flashing replaced at every transition rather than sealed over.`,
+  })[m.slug] }],
   siding: (m, c) => [{ q: `Which siding holds up best around ${m.name}?`, a: `Both fiber cement and vinyl work here when they are installed properly. ${c.weather} Fiber cement moves less under that and holds paint far longer; vinyl costs less and is perfectly good with room left to expand.` }],
   windows: (m, c) => [{ q: `Will new windows make a difference in ${m.name} winters?`, a: `Going from single pane to a modern double-pane unit is a real difference you will feel in a cold snap. Replacing a ten-year-old double-pane with a new one is not — we will tell you which of those you have.` }],
   gutters: (m, c) => [{ q: `Do I need gutter guards in ${m.name}?`, a: `${c.trees} Under that kind of cover, guards turn an annual clean into an occasional one. On an open lot they rarely pay for themselves, and we will say which yours is.` }],
@@ -224,15 +234,15 @@ export const SERVICE_CONTENT = {
         sections: [
           { title: "The nineties package, replaced properly", body: "Dublin, Hilliard and Westerville run on builder-grade vinyl now hitting the end of its life. Replacing it is the moment to fix the wrap and flashing that era skipped." },
           { title: "Historic streets, matching profiles", body: "German Village, Bexley and Clintonville come with review standards. We spec lap widths and trim that pass the board and look right from the sidewalk." },
-          { title: "Wind is the local enemy", body: "Open central-Ohio lots give gusts a straight run at a wall. Fastening schedule and panel lock strength matter more here than in either of our other metros." },
+          { title: "Wind is the local enemy", body: "Open central-Ohio lots give gusts a straight run at a wall. Open central-Ohio lots give gusts a straight run at a wall, so fastening schedule and panel lock strength are the first things we specify here." },
           { title: "One elevation or the whole house", body: "A failed west wall does not always mean re-siding everything. We quote the honest scope — and warn you when a partial match will show." },
         ],
         faq: [
           { q: "Do you handle historic-district approval in Columbus?", a: "We prepare the material and profile documentation your submission needs and spec products that boards have accepted before. The application itself belongs to the homeowner, but you will not be doing it blind." },
-          { q: "Why is everyone's siding failing at once in my subdivision?", a: "Because it all went up the same season, from the same builder order, at the same gauge. Whole streets in the northwest suburbs are hitting the twenty-five-to-thirty-year wall together — which also means we can often quote several neighbors one mobilization." },
+          { q: "Why is everyone's siding failing at once in my subdivision?", a: "Because it all went up in the same season, at the same builder grade. Whole streets in the northwest suburbs are hitting the twenty-five-to-thirty-year wall together — which also means neighbors who replace at the same time can often share one crew visit." },
           { q: "What does re-siding a Columbus two-story cost?", a: "The honest range depends on gauge, trim scope, and what the tear-off finds — sheathing repair is the variable nobody can price from the curb. We put a written number on it after a free inspection, and it holds unless the scope changes." },
           { q: "Can new siding stand up to the wind out here?", a: "Specified and fastened correctly, yes. Panel wind ratings vary widely, and the fastening schedule matters as much as the rating — we set both for open-ground exposure, not the catalog default." },
-          { q: "How fast can it happen?", a: "Most single-family jobs run three to six working days once materials land. We stage so the house is never left open, and if weather delays the schedule, we let you know." },
+          { q: "How fast can it happen?", a: "Most single-family jobs take a few working days once materials land, and the written quote states the days for your house. We stage so the house is never left open, and if weather delays the schedule, we let you know." },
         ],
       },
       "st-louis": {
@@ -268,7 +278,7 @@ export const SERVICE_CONTENT = {
           { q: "What does new siding cost in Cincinnati?", a: "It depends on the wall more than the material: how much sheathing repair is hiding under the old cladding, how many stories and openings, and whether trim and fascia go in the same pass. We put a written number on it after a free inspection — and the quote holds unless the scope itself changes." },
           { q: "Hardie or vinyl for a Cincinnati home?", a: "Fiber cement wins on impact, fire rating and paint life, and suits the older housing stock from Hyde Park to Pleasant Ridge. Quality vinyl wins on budget and maintenance and fits much of the newer stock north of the loop. Where both fit we quote both and say which we would put on our own house." },
           { q: "Can you match historic siding profiles on older homes?", a: "Usually, yes. Hardie's smooth and cedar-textured lap lines come in widths that sit correctly on 1920s facades, and trim details can be reproduced in composite that outlasts the wood it replaces. Bring us a photo of the street face and we will tell you what is matchable." },
-          { q: "How long does a full siding replacement take?", a: "Most single-family homes run three to five working days: tear-off and sheathing repair first, then wrap and flashing, then cladding and trim. If weather delays the schedule, we tell you before it does." },
+          { q: "How long does a full siding replacement take?", a: "Most single-family homes take a few working days, in a fixed order: tear-off and sheathing repair first, then wrap and flashing, then cladding and trim. The quote states the days for your house, and if weather delays the schedule, we tell you before it does." },
           { q: "Do you handle the permits?", a: "Yes. Hamilton, Clermont, Butler and Warren counties each run their own process and several municipalities add their own layer — we pull whatever the address needs before the crew arrives." },
         ],
       },
@@ -289,7 +299,7 @@ export const SERVICE_CONTENT = {
       { q: "Hardie or vinyl?", a: "Hardie costs more up front and lasts longer, holds color better and takes a knock without cracking. Vinyl is a lower price and fine when installed well. We quote both and let you decide." },
       { q: "Can you do siding and gutters together?", a: "Yes, and it is usually faster and cheaper than two visits — the same crew is already set up." },
       { q: "Can you install new siding over what is already there?", a: "Code sometimes allows it and we rarely recommend it. Taking the old course off is what lets us see the sheathing, replace anything rotten and flash the openings properly. Covering it up hides the problem you are paying to solve." },
-      { q: "How long does a siding job take?", a: "Five to ten days on most homes. A single-story ranch is at the short end, a complex two-story with a lot of trim detail at the long end." },
+      { q: "How long does a siding job take?", a: "A few working days on most homes. A single-story ranch is at the short end, a complex two-story with a lot of trim detail at the long end, and the written quote states the days for your house." },
       { q: "Do you work on new construction?", a: "Yes — with homeowners, builders and general contractors, scheduled around the rest of the trades rather than dropped into the middle of them." },
       { q: "What about the soffit, fascia and trim?", a: "Done in the same visit. It is where water actually gets in when it is neglected, and it is the part that makes a siding job look finished rather than wrapped." },
     ],
@@ -320,12 +330,12 @@ export const SERVICE_CONTENT = {
         "Our window crews carry the same rules as every Coldstream trade: a free assessment before any number, a written per-opening quote that holds, and no payments until the work is complete. If a repair honestly beats a replacement on a given window — a reglaze, new balances, weatherstripping — that goes in the quote too, because selling you glass you did not need is not how we keep customers.",
       ],
       columbus: [
-        "There is a particular call we get from Dublin, Hilliard and Westerville almost weekly: the glass has gone cloudy, three windows at once, in a house built in the nineties. That is seal failure. It is arriving street by street across the era's subdivisions, and once the insulated unit has lost its gas fill the window has quietly stopped doing its job — no matter how clean it looks from the yard.",
+        "One call comes from Dublin, Hilliard and Westerville more than any other: the glass has gone cloudy, three windows at once, in a house built in the nineties. That is seal failure. It is arriving street by street across the era's subdivisions, and once the insulated unit has lost its gas fill the window has quietly stopped doing its job — no matter how clean it looks from the yard.",
         "Our Columbus window work is largely that story, plus the opposite one: older Clintonville and Beechwold homes where original frames deserve keeping and an insert unit does the work without touching the trim. Full-frame where the frame has failed, insert where it has not, and a straight answer about which yours is.",
         "Every Columbus window quote is built the same way: each opening measured and listed with its own line, the insert-versus-full-frame call explained per window rather than averaged, and the total written down before anything is ordered. Assessment is free, the number holds unless the scope changes, and nothing is due until the last window is installed and working.",
       ],
       "st-louis": [
-        "Ask what a window is for in St. Louis and the honest answer is: surviving August. Solar heat gain drives summer bills here harder than winter loss does, which flips the glass spec most national guides assume — low-E coatings tuned to reject heat, not just hold it. On a west-facing elevation in Ballwin or Florissant, the right glass package is the difference you can feel standing in the room.",
+        "Ask what a window is for in St. Louis and the honest answer is: surviving August. Solar heat gain drives summer bills here harder than winter loss does, which flips the glass spec most national guides assume — low-E coatings tuned to reject heat, not just hold it. On a west-facing elevation in Ellisville or Maryland Heights, the right glass package is the difference you can feel standing in the room.",
         "The housing adds its own wrinkle: masonry openings on city and inner-ring brick homes need a different installation approach than the frame openings of South County ranches. We do both, measure every opening rather than averaging the house, and put the whole thing in writing after a free assessment.",
         "What that assessment covers: every opening measured and probed, the frames checked for the rot our humidity quietly grows, glass packages recommended per elevation with the reasoning attached, and a written per-window quote with no payments due until completion. It is the same no-pressure process our roofing customers know, applied to glass.",
       ],
@@ -394,7 +404,7 @@ export const SERVICE_CONTENT = {
           { q: "Do new windows help with street and highway noise?", a: "Meaningfully, especially moving from single-pane or loose old units. Laminated glass options push the improvement further where noise is the actual complaint." },
           { q: "What happens if a storm is coming mid-project?", a: "No opening is left unglazed, ever — each window is removed and installed the same day, and we sequence the work so the house is closed every night of the job." },
           { q: "How do I get a real price?", a: "A free assessment where we measure each opening and check the frames. The quote is written, and there are no payments until the work is complete." },
-          { q: "Where in the St. Louis metro do you install?", a: "Metro-wide from Geyer Road: Kirkwood, Webster Groves and the inner ring, South County through Oakville and Mehlville, West County out to Chesterfield and Ballwin, and north through Florissant and O'Fallon." },
+          { q: "Where in the St. Louis metro do you install?", a: "Metro-wide from Geyer Road: Kirkwood, Webster Groves and the inner ring, South County through Oakville and Mehlville, West County out to Chesterfield and Ellisville, and north to Berkeley." },
           { q: "Can grids and styles match a mid-century ranch?", a: "Yes — picture-and-flanker combinations and horizontal sliders are the period vocabulary of South County's housing, and modern lines carry all of them. We match the era's proportions rather than forcing a colonial grid onto a ranch elevation." },
         ],
       },
@@ -452,7 +462,7 @@ export const SERVICE_CONTENT = {
         ],
         faq: [
           { q: "Why does my Cincinnati basement get water every spring?", a: "Walk outside during the next hard rain and watch the gutters. Overflow at the front edge or a downspout dumping beside the wall is the cause more often than the foundation itself — and rerouting water is a far cheaper fix than waterproofing." },
-          { q: "Are guards worth it on a treed lot here?", a: "Under real canopy, genuinely yes — the east side and the river townships are the strongest guard case we see anywhere. On open newer lots the honest answer is usually no, and we say it." },
+          { q: "Are guards worth it on a treed lot here?", a: "Under real canopy, genuinely yes — the east side and the river townships are where guards pay for themselves fastest. On open newer lots the honest answer is usually no, and we say it." },
           { q: "Five-inch or six-inch for my roof?", a: "It follows the square footage and pitch draining into each run. Cincinnati's bigger older roofs and steep sections often justify six-inch with oversized outlets; we do the arithmetic per run rather than defaulting." },
           { q: "Can you handle a hillside property?", a: "It is half our Cincinnati gutter work. Slopes change where water must be discharged, and extensions or drain tie-ins are quoted up front, not discovered later." },
           { q: "Gutters with a new roof, or separately?", a: "With, when a roof is happening anyway — the drip edge and flashing line up correctly in that order. Separately is fine too; we check the roof edge condition either way." },
@@ -490,11 +500,11 @@ export const SERVICE_CONTENT = {
         ],
         faq: [
           { q: "What happens to gutters in a St. Louis summer storm?", a: "The failure is speed: an inch-plus-per-hour cell fills an undersized system in minutes and the overflow looks like a waterfall at the corners. Capacity sizing is the cure — the roof's area and pitch tell us exactly what each run must carry." },
-          { q: "Are guards worth it under the oaks?", a: "Under the inner ring's canopy, more so than anywhere else we work — two heavy load seasons a year is the strongest possible case. On open lots further out, we will honestly steer you to spend the money elsewhere." },
+          { q: "Are guards worth it under the oaks?", a: "Under the inner ring's canopy, yes — two heavy load seasons a year is about as strong a case for guards as there is. On open lots further out, we will honestly steer you to spend the money elsewhere." },
           { q: "My long ranch runs sag in the middle — why?", a: "Hangers spaced for a short wall, or seasons of expansion working them loose. Long single-story runs need closer hanger spacing and set fall — it is detail work, and it is exactly the kind of thing we water-test before leaving." },
           { q: "Where should downspouts discharge?", a: "Away from the slab, always — with extensions or tie-ins where the yard's fall requires. Water sitting against a foundation is the most expensive place in the property to store it." },
           { q: "Roof and gutters together?", a: "Ideal order when both are due: roof first, then gutters, so drip edge and flashing integrate. We quote the pairing as one scope with one number." },
-          { q: "Do you service the whole St. Louis metro?", a: "Yes — city neighborhoods with their box-gutter quirks, the inner ring under the oaks, South County's ranch country, and out through Ballwin, Chesterfield and Florissant. One office on Geyer Road, one crew standard everywhere." },
+          { q: "Do you service the whole St. Louis metro?", a: "Yes — city neighborhoods with their box-gutter quirks, the inner ring under the oaks, South County's ranch country, and out through Ellisville, Chesterfield and Maryland Heights. One office on Geyer Road, one crew standard everywhere." },
           { q: "Can downspouts tie into buried drains?", a: "Where the yard's fall allows, yes — and on clay soil it is often the cleanest permanent answer. We quote the tie-in as its own line so you can weigh it against surface extensions, and we never bury a connection we have not water-tested first." },
         ],
       },
@@ -713,7 +723,7 @@ export const MARKET_HUB_DEPTH = {
           "The original units in most of these houses were chosen by a spreadsheet, not a homeowner. Replacement is the one moment the ceiling lifts: better frames, better glass, better installation — for a house you already know you are keeping. Installing the same builder grade again at that moment is the one mistake worth avoiding.",
         ]},
         { h: "Air-tightness on open ground", p: [
-          "Central Ohio wind does not just push on walls; it finds every gap around every opening. Infiltration ratings — the spec nobody reads — matter more here than almost anywhere, and installation quality matters more than the rating. Level, shimmed, low-expansion foamed, and tested: the last hour of an install is where a window's winter performance is decided.",
+          "Central Ohio wind does not just push on walls; it finds every gap around every opening. Infiltration ratings — the spec nobody reads — matter a great deal on open ground, and installation quality matters more than the rating. Level, shimmed, low-expansion foamed, and tested: the last hour of an install is where a window's winter performance is decided.",
         ]},
         { h: "Historic exceptions to everything above", p: [
           "None of the subdivision logic applies in German Village or on Clintonville's older blocks, where the right answer is usually preserving profiles and sightlines while quietly upgrading the glass. Different problem, different products, same crew — and the review-board paperwork prepared with the quote.",
@@ -735,7 +745,7 @@ export const MARKET_HUB_DEPTH = {
           "Take an infrared camera around a St. Louis house in July and the story writes itself: the west and south glass runs ten degrees hotter than the walls around it. Solar heat gain coefficient — SHGC, the number most window shopping ignores — is the working spec here. We tune it by elevation, because blocking heat on the west wall and welcoming light on the north one are both correct.",
         ]},
         { h: "Brick changes the install, not the goal", p: [
-          "A window in a masonry opening is anchored, flashed and sealed differently from one in a frame wall — and this metro has more masonry openings than any market we serve. Sloppy masonry installs hide behind caulk for a year or two; ours are detailed for the brick from the start, which is most of why they still work in year twenty.",
+          "A window in a masonry opening is anchored, flashed and sealed differently from one in a frame wall — and masonry openings are a large share of the work in this metro. Sloppy masonry installs hide behind caulk for a year or two; ours are detailed for the brick from the start, which is most of why they still work in year twenty.",
         ]},
         { h: "What the storm season asks", p: [
           "Summer cells throw debris as well as rain. For exposed elevations we quote laminated or impact-rated glass as an option with its real price next to it — worth it on some houses, unnecessary on others, and your call once the difference is in writing.",
@@ -862,7 +872,7 @@ export const MARKET_ROOFING_DEPTH = {
         "Impact-resistant shingles earn their premium in this pattern, and we say so when the roof and the budget make the case.",
       ]},
       { h: "Storm season is also insurance season", p: [
-        "Severe weather from spring into summer means the busiest inspection weeks follow the loudest nights. Fresh damage is easiest to attribute while it is fresh: the assessment separates what the storm did from what the years did, in writing, before an adjuster asks — a distinction that decides claims from Florissant to O'Fallon.",
+        "Severe weather from spring into summer means the busiest inspection weeks follow the loudest nights. Fresh damage is easiest to attribute while it is fresh: the assessment separates what the storm did from what the years did, in writing, before an adjuster asks — a distinction that decides claims from Berkeley to Arnold.",
       ]},
       { h: "Heat load and the freeze on either side of it", p: [
         "Summer here puts real heat into a shingle roof and the winter that follows still crosses freezing — the spread works fasteners loose and opens laps year by year. Ventilation carries more of the lifespan here than most homeowners expect, and shaded, slow-drying slopes in the older tree streets of Webster Groves get read closely for moss and held moisture.",
@@ -1009,7 +1019,7 @@ export const heroSeoLine = (m, sKey = null, offersCommercial = false) => {
   // gate failure by design (it would bid against the market landings' own head terms).
   if (!m?.slug) return `Professional ${kind} services from Coldstream Exteriors — ${t.scope} for ${aud}, delivered by our own local crews from offices across Ohio and Missouri.`;
   return {
-    cincinnati: `Professional ${kind} services in Cincinnati, OH from Coldstream Exteriors — your trusted local ${t.trade} contractors, serving ${aud} throughout Greater Cincinnati with ${t.scope}.`,
+    cincinnati: `Coldstream Exteriors provides ${kind} services in Cincinnati, OH — ${t.scope} for ${aud} throughout Greater Cincinnati, from our own licensed, local crews.`,
     columbus: `Coldstream Exteriors brings ${t.scope} to ${aud} across Columbus and Central Ohio — licensed, insured local crews, and a written quote in hand before any work begins.`,
     "st-louis": `Local ${t.trade} contractors for the St. Louis metro: we serve ${aud} across ${m.region} with ${t.scope}, backed by a 25-year workmanship warranty.`,
   }[m.slug] ?? null;

@@ -62,7 +62,7 @@ export const stLouis = {
     { q: "How much does a new roof cost in St. Louis?", a: "It depends on size, pitch and material — and St. Louis has a lot of older housing stock with steeper, more complicated rooflines. We give you an exact, no-obligation quote after a free inspection." },
     { q: "Do you work on older homes?", a: "Yes. Much of the metro is pre-war brick, and those roofs need different flashing and ventilation detailing than a new build. That's normal work for us, not an exception." },
     { q: "Do you install garage doors?", a: "Yes, in St. Louis. Installation and replacement, usually alongside a roofing or siding project so it's one crew and one schedule." },
-    { q: "How long does a roof replacement take?", a: "A single day for most homes. We set out the timeline before we start and leave the property clean when we finish." },
+    { q: "How long does a roof replacement take?", a: "One day for a simple ranch; a larger two-story with a complex roofline can take two to three. We set the timeline out in writing before we start and leave the property clean when we finish." },
   ],
   cta: {
     heading: "Ready for a free, no-pressure estimate?",
