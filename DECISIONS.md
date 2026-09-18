@@ -4144,3 +4144,11 @@ titles are in the website's sentence case, and the "&" in "Storm Damage & Insura
 written "and", as every other heading on the site does. The "satisfied" title is assembled in
 `index.astro` from the claims figure and now reads "11,000+ satisfied homeowners"; the hero's
 "over 11,000" sentence is unchanged. The owner's edit is the source of truth for these cards.
+
+## 93. Round 86 — process step 3, owner sentence
+
+Owner instruction, 2026-09-18, with a screenshot of "The build" card in the four-step process:
+one replacement sentence, applied verbatim in `ProvenProcess.astro`. The roofing depth block's
+"How the job runs" paragraph in services.js shares the "materials arrive ahead of the crew"
+phrasing but was not in the screenshot and is unchanged. Build and verify green; deployed to
+staging under the Coldstream account.
