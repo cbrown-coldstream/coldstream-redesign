@@ -4137,3 +4137,10 @@ untouched.
 
 Rendered at 1320px: six cards, bodies of four to six lines, nothing clipped. Build and
 `npm run verify` green. Deployed to staging under the Coldstream account.
+
+**Same day, superseded:** the owner supplied their own six bodies and three stronger titles, and
+they replaced the rewrite above verbatim. Two departures, both house style rather than copy:
+titles are in the website's sentence case, and the "&" in "Storm Damage & Insurance Support" is
+written "and", as every other heading on the site does. The "satisfied" title is assembled in
+`index.astro` from the claims figure and now reads "11,000+ satisfied homeowners"; the hero's
+"over 11,000" sentence is unchanged. The owner's edit is the source of truth for these cards.

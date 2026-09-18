@@ -167,8 +167,11 @@ export const national = {
     // REWRITTEN TO THE OWNER BRIEF, 2026-08-24. Expertise language, not risk-reversal.
     // BODIES REWRITTEN AGAIN 2026-09-18 on owner instruction: "a little too informal, sounds
     // weird". The conversational asides ("a photo from orbit", "two parties who do this for a
-    // living", "the record the rest of this list has to live up to") are gone; each body now
-    // states the fact in a measured register. Every claim and every substantiation is unchanged.
+    // living", "the record the rest of this list has to live up to") are gone. SUPERSEDED THE
+    // SAME DAY by the owner's own copy, applied verbatim (bodies and three stronger titles;
+    // titles kept in the website's sentence case, "&" written as "and" to match every other
+    // heading on the site). The "satisfied" title is built in index.astro from claims.js and
+    // now reads "11,000+ satisfied homeowners" per the owner's heading list.
     //   · "Our own crews, never subcontracted" REMOVED — Craig dropped the positioning this
     //     round. It was one of the accepted true claims; the old card wording is in git and in
     //     DECISIONS if a future round wants it back.
@@ -179,15 +182,15 @@ export const national = {
     //     top of the concrete 25-year workmanship figure — because the headline without it is
     //     bare puffery, and that condition is what the superlative exception was granted on.
     cards: [
-      { id: "satisfied", title: null, match: ["recommend","happy","satisfied","again"], body: "Across all three of our markets and every service we offer, homeowners return to Coldstream for their next project because the first one was done properly. That is the standard every job is held to." },
-      { title: "Free inspection within 24 hours", match: ["inspection","inspect","came out","next day","same day","quick"], body: "A Coldstream project manager conducts a thorough, in-person inspection of your property. We evaluate the condition of the roof directly rather than relying on satellite imagery, so our recommendation reflects what is actually there." },
+      { id: "satisfied", title: null, match: ["recommend","happy","satisfied","again"], body: "Trusted by more than 11,000 homeowners across Cincinnati, Columbus, and St. Louis." },
+      { title: "Free inspection within 24 hours", match: ["inspection","inspect","came out","next day","same day","quick"], body: "A Coldstream project manager provides a thorough, in-person inspection so we can see exactly what your property needs." },
       // Retitled on owner instruction 2026-09-01: was "Clear pricing, up front". The payment
       // term IS the differentiator, so it moved from the body's tail to the headline; the body
       // keeps the written-quote substance and drops its now-redundant final clause.
-      { title: "No payments until project completion", match: ["price","pricing","quote","estimate","honest","upfront","no pressure","payment","deposit"], body: "You receive a written quote detailing the scope, materials and cost before any work begins. No deposit is required. Payment is due only when the project is complete and you are satisfied with the result." },
-      { title: "Filing a claim made easy", match: ["insurance","insurer","adjuster","claim"], body: "For storm damage, we inspect, photograph and document the damage to the standard insurance adjusters require, then communicate with your insurer directly on your behalf. You are kept informed at every step without having to manage the process yourself." },
-      { title: "Job-specific materials", match: ["shingle","material","hail","storm","tpo","siding"], body: "Every material is specified for your particular home: the pitch of the roof, its exposure and the local climate. That means impact-resistant shingles where hail is a recurring concern, membrane systems on low-slope sections, and fiber cement or vinyl siding matched to the existing wall." },
-      { id: "warranty", title: null, match: ["warranty","stood behind","came back","fixed it"], body: "Our manufacturer certifications allow us to offer coverage that extends beyond a standard installer warranty, in addition to our own 25-year workmanship warranty. Should an issue arise, the same local office that completed your project will resolve it." },
+      { title: "No payments until completion", match: ["price","pricing","quote","estimate","honest","upfront","no pressure","payment","deposit"], body: "Get a detailed written estimate before work begins, with no payment due until your project is complete and you’re satisfied." },
+      { title: "Storm damage and insurance support", match: ["insurance","insurer","adjuster","claim"], body: "For storm damage, we document the damage clearly and help you navigate the insurance claim process from inspection through repair." },
+      { title: "Materials selected for your home", match: ["shingle","material","hail","storm","tpo","siding"], body: "We select roofing and siding materials based on your home, the local climate, and the specific demands of the project." },
+      { id: "warranty", title: null, match: ["warranty","stood behind","came back","fixed it"], body: "Manufacturer-backed coverage and our workmanship warranty give you lasting protection after your roof, siding, or other exterior project is complete." },
     ],
   },
 

@@ -55,7 +55,7 @@ const heroSub =
 // Two why-cards take their titles from claims.js — the satisfied count and the warranty
 // positioning phrase — formatted here, at the point of display, per the brief.
 const whyCards = page.why.cards.map((c) =>
-  c.id === "satisfied" ? { ...c, title: `Over ${satisfied} satisfied homeowners` }
+  c.id === "satisfied" ? { ...c, title: `${satisfied}+ satisfied homeowners` }
   : c.id === "warranty" ? { ...c, title: CLAIMS.warrantyPositioning }
   : c);
 const heroTrust = [
