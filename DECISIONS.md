@@ -4179,3 +4179,21 @@ job stays on it" and now says "runs it"; and the siding FAQs in all three market
 card's old "weather moves the schedule rather than the standard", now "if weather delays the
 schedule, we let you know". A grep of the built site for every phrase this round retired
 returns nothing.
+
+## 95. Round 88 — /roofing/replacement/ in the owner's words, and the lead section reordered
+
+Owner instruction, 2026-09-18, for the national roof replacement page:
+
+- **Structure.** "What a roof replacement job covers" now sits OVER the intro paragraph in the
+  lead section, and the cards below take "What the work involves" as their own h2 (it had been
+  the eyebrow). The national sub-service pages share one template, so all six take the new
+  order; only the copy is page-specific. The page's single h1 stays in the hero — the gate
+  requires exactly one — so the moved heading is an h2 at the lead's size. The market
+  sub-service pages (`[market]/[hub]/[sub].astro`) have their own copy and are unchanged.
+- **Copy, verbatim.** The intro, the four cards (retitled "Balanced ventilation" and "The
+  details that prevent leaks") and the whole "What separates a roof that lasts…" depth block:
+  intro and four two-paragraph blocks. The owner's "Choosing the covering" drops the metal and
+  impact-resistant sentences in favour of "premium shingles", which also removes the one place
+  this national page named metal; no St. Louis rule is affected, since the page is national.
+
+Rendered at 1320px. Build and verify green; deployed to staging under the Coldstream account.

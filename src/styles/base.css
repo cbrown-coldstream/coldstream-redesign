@@ -1232,6 +1232,7 @@ a.rbm-name:hover{color:var(--cs-primary-deep);text-decoration:underline}
 .sublead-copy{position:relative;padding-top:18px}
 .sublead-copy::before{content:"";position:absolute;top:0;left:0;width:64px;height:4px;
   border-radius:2px;background:var(--cs-accent)}
+.sublead-copy h2{margin:0 0 14px}
 .sublead-copy p{margin:0;font-size:1.18rem;line-height:1.75;color:var(--cs-text)}
 .sublead-aside{background:var(--cs-web-hero-ground,linear-gradient(160deg,#12283f,#0E1B2A));
   border-radius:14px;padding:22px 24px;color:#fff}

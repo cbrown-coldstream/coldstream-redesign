@@ -20,7 +20,7 @@ change to every page in it.
 | 24 | Sub-service | `src/pages/[market]/[hub]/[sub].astro` | 24 / 0 noindex | 192 | 1411 |
 | 13 | Service hub | `src/pages/[market]/[service].astro` | 13 / 0 noindex | 132 | 1716 |
 | 10 | Standalone | `src/pages/about-us.astro` | 3 / 7 noindex | 20 | 1804 |
-| 9 | National service | `src/pages/[service].astro` | 9 / 0 noindex | 0 | 1408 |
+| 9 | National service | `src/pages/[service].astro` | 9 / 0 noindex | 0 | 1397 |
 | 4 | Location area | `src/pages/[market]/locations/[area].astro` | 4 / 0 noindex | 0 | 528 |
 | 3 | Market landing | `src/pages/[market]/index.astro` | 3 / 0 noindex | 32 | 1297 |
 | 3 | Market about | `src/pages/[market]/about.astro` | 3 / 0 noindex | 0 | 1119 |
@@ -47,7 +47,7 @@ change to every page in it.
 | `/privacy-policy/` | Standalone | Privacy policy | 416 | — | noindex |
 | `/roofing/` | National service | Your local trusted roof replacement company | 1936 | — | index |
 | `/roofing/repair/` | National service | Roof repair, traced to where the water gets in | 1385 | — | index |
-| `/roofing/replacement/` | National service | Roof replacement, taken back to the boards | 1422 | — | index |
+| `/roofing/replacement/` | National service | Roof replacement, taken back to the boards | 1318 | — | index |
 | `/service-areas/` | Service areas | Roofing and exterior service areas | 706 | — | index |
 | `/siding/` | National service | James Hardie fiber cement and vinyl siding installation | 1265 | — | index |
 | `/siding/james-hardie-siding/` | National service | James Hardie fiber cement siding | 1521 | — | index |
