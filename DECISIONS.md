@@ -4145,10 +4145,12 @@ written "and", as every other heading on the site does. The "satisfied" title is
 `index.astro` from the claims figure and now reads "11,000+ satisfied homeowners"; the hero's
 "over 11,000" sentence is unchanged. The owner's edit is the source of truth for these cards.
 
-## 93. Round 86 — process step 3, owner sentence
+## 93. Round 86 — process steps 3 and 4, owner sentences
 
 Owner instruction, 2026-09-18, with a screenshot of "The build" card in the four-step process:
-one replacement sentence, applied verbatim in `ProvenProcess.astro`. The roofing depth block's
+one replacement sentence, applied verbatim in `ProvenProcess.astro`. Step 4, "Final review and
+warranty", followed the same afternoon with its own owner sentence, also verbatim; "industry-leading
+warranties" is the approved positioning phrase from claims.js and stays. The roofing depth block's
 "How the job runs" paragraph in services.js shares the "materials arrive ahead of the crew"
 phrasing but was not in the screenshot and is unchanged. Build and verify green; deployed to
 staging under the Coldstream account.
