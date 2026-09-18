@@ -4277,3 +4277,23 @@ typed office facts; do not touch anything else; then a READ-ONLY audit (reported
 Verified against a snapshot of the round-89 build: one page body changed (/columbus/), every
 title, description, h1 and h2 identical, the homepage and /roofing/ identical. Build and verify
 green. Deployed to staging under the Coldstream account.
+
+**Read-only audit, same round (reported in chat, NOT applied — awaiting owner approval).** Twenty
+items, ranked. High: /about-us/ says it is "not currently in the search index" (it is) and
+"We do not subcontract… the person on the roof" (positioning the owner dropped 2026-08-24);
+the three roofing hubs share LOCAL_INTRO/LOCAL_FAQ with market sentences dropped in (the 55%
+Columbus/St. Louis overlap); the Cincinnati hero SEO line is the brief's own "bad" example
+("your trusted local siding contractors…"); seven more cross-market rankings of the kind §97
+removed (services.js 227/455/493/716/738, subservices.js 331, cincinnati.js 110); "most homes in
+a single day" on the three landings contradicts the approved replacement FAQ; siding timelines
+disagree (5–10 days national, 3–5 Cincinnati, 3–6 Columbus, more in the sub-services);
+unsupported statistics (change-order rate "nearly zero", summer callbacks, "almost weekly",
+"every third house", "went on in 2003"); /st-louis/reviews/ names Ballwin and Florissant, not
+served; 34 town entries close on the same four-beat paragraph. Medium: town job-frequency claims
+(Murphy, Pleasant Ridge, Ross); the four sub-service intro sets still share a formula; keyword
+noun-phrases as subjects ("Central Ohio flat roof installation…"); the windows/gutters "same
+terms as every Coldstream trade" closer ×6; the landings' hero sub and trust-card trio as three
+permutations; Sunset Hills/Goshen/Berkeley specifics (rebuilt-house materials, "done fast",
+airport program); Columbus Hardie "review boards have approved repeatedly" ×3; /st-louis/reviews/
+tone ("storm chasers have no history and no future"); /financing/ opening with the Reg Z
+reasoning. Low: Columbus gutters "same-week inspections" beside the 24-hour claim.
