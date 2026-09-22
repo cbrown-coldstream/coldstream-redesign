@@ -4346,3 +4346,49 @@ Verified against a snapshot of the round-90 build: 122 page bodies changed, ever
 description, h1 and h2 identical on all 163 pages, homepage and /roofing/ identical, no page
 outside ±12% words. Build and verify green. Deployed to staging under the Coldstream account.
 Items #14–#20 untouched.
+
+## 99. Round 92 — root-level old town URLs, the compact form; a shadowing bug found and fixed
+
+Owner instruction, 2026-09-22, after a plan with counts. Rambow's audit found ~119 old URLs
+with no rule; the pattern is that the old site also published town pages AT THE ROOT
+(/mason/, /west-chester/windows/, /fenton-roofing/) while every rule covered the /{market}/…
+trees. Safety first: local tag `pre-redirects` on the commit before this one; only
+`src/data/redirects.js`, `scripts/build-redirects.mjs`, the generated redirect files and this
+log changed. Not deployed, not pushed.
+
+**What the generator now derives, from data, on every build (464 → 1,264 rules):**
+- **Per-market forms (9):** `/{m}/flat-roofing/`, `/{m}/roofing/wind-damage-repair/`,
+  `/{m}/roofing/free-estimate/` → the flat-roofing page, the wind-damage page, the market
+  estimate page.
+- **Unserved roots (63):** florence, covington → Cincinnati; st-charles, saint-charles,
+  florissant, ofallon, o-fallon → St. Louis; each as `/{name}/`, `/{name}/{hub}/`, `/{name}-{hub}/`.
+- **Every served town, THE COMPACT FORM (owner's choice over ~2,500 explicit rules):** `/{town}/`
+  and `/{town}/:service/` and the four `/{town}-{hub}/` forms all land on the TOWN PAGE, not the
+  service hub — six rules per town, 81 towns plus the aliases anderson, colerain-township,
+  goshen-township, ross-township, mount-lookout, town-country (and the two that existed). One
+  exact exception the owner named: `/west-chester/windows/` → `/cincinnati/windows/`.
+- **The windows set (192):** the 16 window-type slugs moved out of UNDECIDED into SLUG_MAP →
+  windows, so every shape the generator already emits for a variant covers the 25 live URLs.
+  UNDECIDED stays as an empty export so the coverage report keeps its bucket.
+- **Redirection-plugin CSV** now written by the generator itself (`redirects/redirection.csv`,
+  1,263 rows) next to the Netlify and Apache files, so the Bricks kit's copy cannot lag.
+
+**The bug.** SLUG_MAP sends `wind-damage` to the storm page, and when `/{m}/roofing/wind-damage/`
+became a real page the generator kept emitting a rule FROM it. Netlify never fired it (unforced
+rules lose to a real file), which is why nothing noticed; the Apache fragment would have
+redirected all three wind-damage pages to the storm page on WordPress. `add()` now refuses any
+literal source that is a real page and prints what it skipped: the three wind-damage rules, the
+deliberate-while-Roofr-is-blocked `/instant-roof-quote/ → /free-estimate/` (the page exists and
+is noindex; on Apache it would have been unreachable, so the skip is right), and the duplicated
+`/st-louis/garage-doors/` row.
+
+**Verified.** Before/after builds: 163 pages both, the same set, 146 in an identical sitemap;
+158 pages byte-identical once the per-build form ids are masked, the five that differ being the
+four internal `/handoff/` pages and `/sitemap/`, which print the rule count and redirect list.
+No rule starts from a real page, every rule lands on an existing page, no duplicate sources, no
+chains, no loops; gates green; live-URL coverage 443 of 443 except the 47 blog posts PENDING by
+decision. The build-generated pagemap, review board, PAGES.md, llms.txt and lastmod.json were
+restored to HEAD so this commit carries only the authorized files; the next ordinary build
+regenerates them.
+
+**Undo:** `git reset --hard pre-redirects && npm run build`.

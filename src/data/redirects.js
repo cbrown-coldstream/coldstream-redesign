@@ -87,6 +87,13 @@ export const SLUG_MAP = {
   "garage-doors": "",
   "garage-door-installation": "",
   "garage-doors-installation-replacement": "",
+  // Windows — the 25 live window-type pages, folded into the hub (owner, 2026-09-22). Both the
+  // original spellings and the Nov-2025 restructure's spellings, since both were in the sitemap.
+  "windows-replacement": "windows", "replacement-windows": "windows", "window-installation": "windows",
+  "bay-windows": "windows", "bow-windows": "windows", "slider-windows": "windows", "picture-windows": "windows",
+  "double-hung-windows": "windows", "casement-windows": "windows", "energy-efficient-windows": "windows",
+  "window-replacement": "windows", "window-installations": "windows", "vinyl-windows": "windows",
+  "energy-efficient-window": "windows", "bay-bow-windows": "windows", "provia-windows": "windows",
 };
 
 /**
@@ -97,16 +104,11 @@ export const SLUG_MAP = {
  * otherwise. The generator prints them on every run so they cannot be forgotten.
  */
 export const UNDECIDED = {
-  reason: "25 windows pages in review — needs Rambo's page-level ranking data before folding.",
-  slugs: [
-    "windows-replacement", "replacement-windows", "window-installation",
-    "bay-windows", "bow-windows", "slider-windows", "picture-windows",
-    "double-hung-windows", "casement-windows", "energy-efficient-windows",
-    // The Nov-2025 live restructure's spellings for the same pages, from the 2026-08-25 sitemap
-    // diff — still the same open decision, so still no rules, but now ACCOUNTED for by name.
-    "window-replacement", "window-installations", "vinyl-windows",
-    "energy-efficient-window", "bay-bow-windows", "provia-windows",
-  ],
+  // DECIDED 2026-09-22 (owner): the windows set folds into each market's windows hub. The 16
+  // slugs moved into SLUG_MAP below, so the generator emits its standard shapes for them. The
+  // export stays so the coverage report keeps its bucket; an empty list means nothing is held.
+  reason: "none — the windows set was folded into the windows hubs on 2026-09-22.",
+  slugs: [],
 };
 
 /**
@@ -158,6 +160,9 @@ export const EXACT = {
   // the same treatment St. Louis's commercial URLs have always had. (A row here too would emit two
   // rules for one URL — caught on the first build.)
   "/commercial-roofing/": "/cincinnati/commercial-roofing/",
+  // Round 92 (2026-09-22): the one root-level town URL the owner mapped to the SERVICE hub rather
+  // than the town page. Exact, so it wins over the town's /{town}/:service/ placeholder.
+  "/west-chester/windows/": "/cincinnati/windows/",
 };
 
 /**
@@ -238,7 +243,47 @@ export const TOWN_ALIASES = {
   cincinnati: {
     "mason-township": "mason",
     "west-chester-township": "west-chester",
+    // Round 92 (2026-09-22): the township/mount/and variants the old site could have used.
+    "anderson": "anderson-township",
+    "colerain-township": "colerain",
+    "goshen-township": "goshen",
+    "ross-township": "ross",
+    "mount-lookout": "mt-lookout",
   },
   columbus: {},
-  "st-louis": {},
+  "st-louis": {
+    "town-country": "town-and-country",
+  },
+};
+
+/**
+ * ROOT-LEVEL OLD URLS (round 92, 2026-09-22). Rambow's audit found ~119 old URLs with no rule,
+ * and the pattern behind them is that the old site also published town pages AT THE ROOT —
+ * /mason/, /fairfield/, /west-chester/windows/, /fenton-roofing/ — while every rule here covered
+ * only the /{market}/… trees. The generator derives the root forms from the town data, so a
+ * town added to src/data/towns/ gets its root rules on the next build.
+ *
+ * THE COMPACT FORM, by owner decision: /{town}/ and every /{town}/{anything}/ land on the TOWN
+ * PAGE, not the service hub — one placeholder rule per town instead of ~30 explicit ones, which
+ * keeps the Apache fragment Rambow has to paste at a size a person can read. The four hyphen
+ * forms (/{town}-roofing/ …) land on the town page too.
+ */
+export const ROOT_TOWN_HUBS = ["roofing", "siding", "windows", "gutters"];
+
+/** Old root-level forms that are per market rather than per town. */
+export const MARKET_FORMS = [
+  ["/{m}/flat-roofing/", "/{m}/roofing/flat-roofing/"],
+  ["/{m}/roofing/wind-damage-repair/", "/{m}/roofing/wind-damage/"],
+  ["/{m}/roofing/free-estimate/", "/{m}/free-estimate/"],
+];
+
+/**
+ * Root-level town URLs for places the old site published but the new site does not serve. No
+ * town page can be a target, so these land on the market. Northern Kentucky → Cincinnati;
+ * St. Charles County and North County → St. Louis.
+ */
+export const UNSERVED_TOWN_ROOTS = {
+  florence: "cincinnati", covington: "cincinnati",
+  "st-charles": "st-louis", "saint-charles": "st-louis", florissant: "st-louis",
+  ofallon: "st-louis", "o-fallon": "st-louis",
 };
