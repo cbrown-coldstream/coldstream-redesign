@@ -4392,3 +4392,34 @@ restored to HEAD so this commit carries only the authorized files; the next ordi
 regenerates them.
 
 **Undo:** `git reset --hard pre-redirects && npm run build`.
+
+## 100. Round 93 — owner copy and layout notes (2026-09-24)
+
+- **Stone veneer hero sub** is now the owner's line: "Stone transforms the exterior. Proper
+  drainage protects everything behind it."
+- **Vinyl siding: the "What the work involves" cards are off** — the national page and all three
+  market pages. The depth block, process and calculator stay.
+- **Cincinnati crew photo** was stretched: the `<img>` carried width/height attributes and only the
+  global `max-width:100%`, so it shrank sideways and kept its 1067px height. `.teamphoto-real` now
+  sets `height:auto`.
+- **REVERSAL of §81's visible draft note.** The "Local detail on this page … is being checked by
+  our office" paragraph is removed from every town page, not only Anderson — it is one template
+  line. `confirmed: false` still stands in the data; only the visible note is gone.
+- **No "served from our {city} office" anywhere.** Owner: a town page saying Anderson is served
+  from Milford reads as though the reader's town is covered from somewhere else. Every coverage
+  phrasing of that kind ("served from", "from our X office", "based at our X office", "covered
+  from", "run out of") is rewritten or dropped — templates, market data, town FAQs, descriptions.
+  **Kept deliberately:** the office address block, the map pin, the team-photo caption, the
+  "where is your office" FAQs and the Google-profile references — those locate the office, they
+  do not describe coverage.
+- **"Don't see your neighborhood?"** is the one phrasing for the off-list prompt everywhere — town
+  pages, market location lists, the shared served-areas block and the `/service-areas/` FAQ. It
+  replaced "street" and "town". "Your street" in body copy about permits and review boards is a
+  different sentence and stays.
+- **Plain-English copy pass (owner review).** The vinyl page no longer sells fastener technique:
+  new H1, lead, description and "Proper installation prevents buckling and warping" block. The
+  siding hub, fiber-cement and sheathing lines, and three window lines are rewritten in the owner
+  reviewer's wording. The St. Louis vinyl description lost "from Geyer Road" (the served-from rule).
+- **Exception, by owner (same day): the town-page hero sub is unchanged** — it still ends
+  "Served from our {office.city} office." exactly as before this round. Everything else in the
+  served-from removal stands.

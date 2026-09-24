@@ -140,14 +140,17 @@ const schema = {
     />
   )}
 
-  <ServiceDetail
-    id={sub}
-    market={market}
-    eyebrow="What the work involves"
-    heading={`${svc.label} in ${market.name}`}
-    cards={(typeof svc.sections === "function" ? svc.sections(market) : svc.sections)
-      .map((c) => ({ ...c, body: typeof c.body === "function" ? c.body(market) : c.body }))}
-  />
+  {/* Owner, 2026-09-24: the "What the work involves" cards come off the vinyl page. */}
+  {sub !== "vinyl-siding" && (
+    <ServiceDetail
+      id={sub}
+      market={market}
+      eyebrow="What the work involves"
+      heading={`${svc.label} in ${market.name}`}
+      cards={(typeof svc.sections === "function" ? svc.sections(market) : svc.sections)
+        .map((c) => ({ ...c, body: typeof c.body === "function" ? c.body(market) : c.body }))}
+    />
+  )}
 
   {/* PRODUCT DEPTH. Sits straight after the product sections and before the shared trust cards —
       a reader deciding between materials should hit the material argument before the boilerplate.
@@ -188,7 +191,7 @@ const schema = {
     ]}
   />
 
-  <ServedAreas market={market} heading={`${svc.label} across ${market.region}`} intro={`Based at our ${market.office.city} office. ${ctx.permits}`} />
+  <ServedAreas market={market} heading={`${svc.label} across ${market.region}`} intro={ctx.permits} />
 
   {/* Same rhythm as the market landing: proof, then the offer band, then the questions. */}
   <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />

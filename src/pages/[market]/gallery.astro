@@ -69,7 +69,9 @@ const schema = {
   } : {}),
 };
 
-const servedFrom = `Served from our ${office.city} office.`;
+// Owner, 2026-09-24: no "served from our {city} office" — naming another town as the base read
+// as though the reader's town were covered from somewhere else.
+const servedFrom = `Local ${market.name} crews.`;
 ---
 <BaseLayout
   title={`Our Work in ${market.name} | Coldstream Exteriors`}

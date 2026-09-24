@@ -52,7 +52,7 @@ const schema = {
 ---
 <BaseLayout
   title={`About Our ${market.name} Team | Coldstream Exteriors`}
-  description={`Meet the Coldstream Exteriors team serving ${market.region} from our ${o.city} office — local crews, one project manager per job. Call ${market.phone}.`}
+  description={`Meet the Coldstream Exteriors team serving ${market.region} — local crews, one project manager per job. Call ${market.phone}.`}
   canonical={`/${mSlug}/about/`}
   market={market}
   breadcrumbs={[
@@ -71,7 +71,7 @@ const schema = {
     market={market}
     eyebrow={`${market.name} · About us`}
     headline={`The Coldstream Crew in ${market.name}`}
-    sub={`Run out of our ${o.city} office, working across ${market.region}. A local team, a local phone number, and a free inspection before anyone talks about price.`}
+    sub={`Working across ${market.region}. A local team, a local phone number, and a free inspection before anyone talks about price.`}
   />
 
   <BadgeRow market={market} aboveTheFold={true} />
@@ -128,7 +128,7 @@ const schema = {
   <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />
   <OfferBand />
   <FAQ items={[
-    { q: "Are you actually local, or a national brand with a local number?", a: `The ${market.name} work is run from our ${o.city} office by people who live and work in ${market.region}. The phone number on this page reaches that office.` },
+    { q: "Are you actually local, or a national brand with a local number?", a: `The ${market.name} work is run by people who live and work in ${market.region}. The phone number on this page reaches our ${market.name} office.` },
     { q: "Who runs my job day to day?", a: "One Coldstream project manager, from the first inspection to the final cleanup — the person who quotes the job runs it." },
     { q: "Are you licensed and insured?", a: "Yes, for all the work we carry out here, with liability coverage and workers' compensation. We are happy to send the certificates before you commit to anything." },
     { q: "What happens if something goes wrong afterwards?", a: "You call the same office. Our workmanship is covered for 25 years and we would rather come back and put it right than argue about it." },

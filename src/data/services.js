@@ -247,7 +247,7 @@ export const SERVICE_CONTENT = {
       },
       "st-louis": {
         replaceFaq: true,
-        description: "St. Louis siding for frame gables, additions and full ranches — built for the summer-to-winter swing. Free inspection from our Geyer Road office.",
+        description: "St. Louis siding for frame gables, additions and full ranches — built for the summer-to-winter swing. Free inspection.",
         sections: [
           { title: "Where brick ends, we start", body: "Gables, dormers and rear additions above and behind the masonry — small areas where detail matters, because every edge meets brick and every edge has to shed water." },
           { title: "Ranch-scale walls, done in days", body: "South County's long single-story elevations are efficient to re-side and unforgiving of sloppy lines — a wavy course reads across forty feet." },
@@ -267,7 +267,7 @@ export const SERVICE_CONTENT = {
         // pages — the single biggest overlap contributor the audit measured. Cincinnati's FAQ
         // stands alone; the other markets keep the shared set until their rewrites.
         replaceFaq: true,
-        description: "Cincinnati siding contractors for James Hardie and vinyl — tear-off, sheathing repair and spec installation from our Milford office. Free inspection.",
+        description: "Cincinnati siding contractors for James Hardie and vinyl — tear-off, sheathing repair and spec installation. Free inspection.",
         sections: [
           { title: "Fiber cement for the four-seasons test", body: "Hardie board holds paint through Ohio Valley freeze-thaw and shrugs off spring hail — the reason it has been winning the older east-side streets where wood finally gave out." },
           { title: "Vinyl, specified honestly", body: "The right call for much of Mason, Loveland and West Chester: modern heavier-gauge panels on a properly prepared wall, not the thin builder-grade sheet that earned vinyl its reputation." },
@@ -367,7 +367,7 @@ export const SERVICE_CONTENT = {
           { q: "How many windows make a job worth it?", a: "We take single-window jobs, though most homeowners batch at least a wall. Bundling helps the per-unit price mostly by sharing one setup and one trip — and on older houses it lets the crew keep one consistent sightline and trim approach across the elevation instead of matching someone else's earlier work." },
           { q: "What is the timeline right now?", a: "Measurement to installation typically runs a few weeks, driven by the manufacturer's build time on made-to-measure units. Installation itself is one to two hours per window." },
           { q: "Do you handle the disposal and cleanup?", a: "Completely — old units, packaging, and a vacuum pass room by room. Each opening is finished and closed the same day it is opened." },
-          { q: "Which Cincinnati neighborhoods do your window crews cover?", a: "The whole metro from our Milford office — Hyde Park and Oakley east through Anderson Township and Loveland, north through Blue Ash, Mason and West Chester, and across the river towns. If we side or roof there, we do windows there." },
+          { q: "Which Cincinnati neighborhoods do your window crews cover?", a: "The whole metro — Hyde Park and Oakley east through Anderson Township and Loveland, north through Blue Ash, Mason and West Chester, and across the river towns. If we side or roof there, we do windows there." },
         ],
       },
       columbus: {
@@ -821,7 +821,7 @@ export const MARKET_HUB_DEPTH = {
         "Fiber cement has earned its run through Cincinnati's older neighborhoods — it takes an impact, holds paint through the freeze-thaw cycles, and carries the deeper profiles older facades want. We install it to James Hardie's own specification, which is most of what separates a Hardie wall that lasts from one that curls at the butts. But it is not automatic: on a large, simple newer elevation, a heavier-gauge vinyl can be the smarter spend, and we will say so.",
       ]},
       { h: "What the quote actually covers", p: [
-        "Tear-off to the sheathing, repair of what turns up, housewrap lapped and taped, flashing at every opening and transition, the cladding itself, and trim, soffit and fascia detailed in the same pass. One crew, one project manager from our Milford office, and a written scope before anyone touches the wall — across Hamilton, Clermont, Butler and Warren counties and the Northern Kentucky river towns.",
+        "Tear-off to the sheathing, repair of what turns up, housewrap lapped and taped, flashing at every opening and transition, the cladding itself, and trim, soffit and fascia detailed in the same pass. One crew, one project manager, and a written scope before anyone touches the wall — across Hamilton, Clermont, Butler and Warren counties and the Northern Kentucky river towns.",
       ]},
     ],
   },
@@ -923,15 +923,15 @@ export const NATIONAL_DEPTH = {
         "Where both fit the house we quote both, and say which one we would put on our own.",
       ]},
       { h: "Vinyl is hung, not nailed tight", p: [
-        "Vinyl expands and contracts with the weather. A panel nailed hard cannot move, so it buckles in summer and cracks in a cold snap. Fitted right, it hangs on its nailing slots and slides invisibly.",
+        "Vinyl expands and contracts with the weather. A panel nailed hard cannot move, so it buckles in summer and cracks in a cold snap. Installed correctly, each panel has room to move, so the wall stays straight.",
         "Most \"bad vinyl\" is bad fitting — the material takes the blame for the installation.",
       ]},
       { h: "Fiber cement lives and dies by its details", p: [
-        "Clearances off the roofline and the grade, flashed butt joints, sealed cut edges, the right fasteners at the right depth. Fiber cement rewards the crew that respects the spec sheet and punishes the one that improvises.",
+        "Clearances off the roofline and the grade, flashed butt joints, sealed cut edges, the right fasteners at the right depth. Fiber cement requires precise installation. Proper clearances, flashing, fastening and sealed edges all contribute to long-term performance.",
       ]},
       { h: "What's behind the siding matters more than the siding", p: [
         "Some water always gets behind cladding, so the wall underneath gets a drainage plane — housewrap lapped to shed, flashing at every opening. The siding is the umbrella; the wrap is the raincoat.",
-        "Re-siding is also the one chance to see the sheathing. Soft spots found then cost little to put right. Hidden, they cost a wall.",
+        "Re-siding is also the one chance to see the sheathing. Finding moisture or damaged sheathing during installation allows us to address it before it becomes a larger problem.",
       ]},
     ],
   },
@@ -941,11 +941,11 @@ export const NATIONAL_DEPTH = {
     blocks: [
       { h: "Insert or full-frame comes first", p: [
         "An insert replacement sets the new unit inside the existing frame — less disruption, lower cost, and the right call when that frame is square, sound and dry. A full-frame replacement strips back to the rough opening and rebuilds from there.",
-        "Which one your house needs is a measurement, not a preference. Soft sills, racked frames or staining around the casing all point full-frame; covering them with an insert seals the problem in.",
+        "Whether you need an insert or full-frame replacement depends on the condition of the existing frame and opening. Soft sills, racked frames or staining around the casing all point full-frame; covering them with an insert seals the problem in.",
       ]},
       { h: "The glass does the energy work", p: [
         "Two numbers describe most of what a window does: U-factor, how well it holds heat in, and solar heat gain, how much summer sun it lets through. Low-E coatings and gas fill between the panes move both.",
-        "A climate with real winters and real summers needs the two read together — a window chosen only to hold heat can cook a west-facing room in July. We go through the label with you, not around it.",
+        "In Ohio and Missouri, windows need to perform through both hot summers and cold winters, so we consider both ratings when recommending glass options — a window chosen only to hold heat can overheat a west-facing room in July. We go through the label with you, not around it.",
       ]},
       { h: "Fitting decides more than the brand", p: [
         "A well-made window fitted out of square fails early: sashes drag, seals stress, water finds the sill. The parts you never see set the service life — flashing lapped the right way, shims that keep the frame true, insulation that fills the gap without bowing the jambs.",

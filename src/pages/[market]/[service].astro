@@ -297,7 +297,7 @@ const serviceSchema = {
     ]}
   />
 
-  <ServedAreas market={market} heading={`${svc.label} across ${market.region}`} intro={`Based at our ${market.office.city} office.`} />
+  <ServedAreas market={market} heading={`${svc.label} across ${market.region}`} />
 
   {/* Same rhythm as the market landing: proof, then the offer band, then the questions. */}
   <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />

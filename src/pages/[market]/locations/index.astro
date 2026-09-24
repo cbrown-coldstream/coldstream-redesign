@@ -52,7 +52,9 @@ const schema = {
   areaServed: servedPlaces(market),
 };
 
-const servedFrom = `Served from our ${office.city} office.`;
+// Owner, 2026-09-24: no "served from our {city} office" — naming another town as the base read
+// as though the reader's town were covered from somewhere else.
+const servedFrom = `Local ${market.name} crews.`;
 // The services grid heading names every homeowner service from data — see [area].astro for why.
 const offerings = homeownerServicesFor(market).map((s) => s.label.toLowerCase());
 const offeringsList = offerings.length > 1
@@ -61,7 +63,7 @@ const offeringsList = offerings.length > 1
 ---
 <BaseLayout
   title={`Areas We Serve in ${market.name} | Coldstream Exteriors`}
-  description={`The towns and neighborhoods Coldstream Exteriors covers across ${market.region}, from our ${office.city} office. Free, no-obligation inspections.`}
+  description={`The towns and neighborhoods Coldstream Exteriors covers across ${market.region}. Free, no-obligation inspections.`}
   canonical={`/${mSlug}/locations/`}
   market={market}
   breadcrumbs={[
@@ -108,7 +110,7 @@ const offeringsList = offerings.length > 1
       <div class="shead">
         <span class="eyebrow">Towns we cover</span>
         <h2>{market.servedAreas.length} communities across {market.region}</h2>
-        <p>{servedFrom} If your street is not on this list, call {market.phone} and ask — the list is where we work most, not a boundary.</p>
+        <p>{servedFrom} If your neighborhood is not on this list, call {market.phone} and ask — the list is where we work most, not a boundary.</p>
       </div>
       <nav class="areas" aria-label={`Towns served across ${market.name}`}>
         {market.servedAreas.map((t) => {
@@ -145,7 +147,7 @@ const offeringsList = offerings.length > 1
   <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />
   <OfferBand />
   <FAQ items={[
-    { q: `Do you cover my part of ${market.name}?`, a: `We work right across ${market.region} from our ${office.city} office. The list above is where we work most often rather than a hard boundary — call ${market.phone} and ask about your street.` },
+    { q: `Do you cover my part of ${market.name}?`, a: `We work right across ${market.region}. The list above is where we work most often rather than a hard boundary — call ${market.phone} and ask about your neighborhood.` },
     { q: "Is there a call-out charge for an estimate?", a: "No. Inspections and written quotes are free and carry no obligation." },
     { q: "Why isn't there a page for my neighborhood?", a: `Because a page per neighborhood, saying the same thing with the town name swapped, helps nobody. One page covering ${metro.name} properly is more use than thirty thin ones.` },
   ]} />

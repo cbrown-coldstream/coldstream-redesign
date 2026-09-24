@@ -16,7 +16,7 @@ export const columbus = {
   hero: {
     eyebrow: "Central Ohio Roofing and Exteriors",
     headline: "Roofing, Siding, Windows and Gutters Across Central Ohio",
-    sub: "From the first inspection to the last nail, one project manager runs your job — the same person the whole way through, never a salesperson who hands you off after you sign. Free estimates from our Galloway office, and industry-leading warranties.",
+    sub: "From the first inspection to the last nail, one project manager runs your job — the same person the whole way through, never a salesperson who hands you off after you sign. Free estimates, and industry-leading warranties.",
     // Market-scoped CTA — see Hero.astro. Edited here, not in the component.
     cta: "Get my free Columbus estimate →",
   },
@@ -45,7 +45,7 @@ export const columbus = {
   },
   areas: {
     heading: "Serving Central Ohio",
-    intro: "Based at our Galloway office — serving these communities.",
+    intro: "The communities our crews work in most.",
   },
   reviews: {
     heading: "Proven. Trusted. Backed by Your Neighbors.",
@@ -54,7 +54,7 @@ export const columbus = {
   faq: [
     { q: "How much does a new roof cost in Columbus?", a: "Size, pitch and material decide it. After a thorough inspection we give you an exact, no-obligation quote, rather than a number from a satellite image." },
     { q: "Do you handle hail claims in Central Ohio?", a: "Yes. Spring hail is the most common reason Columbus homeowners call us. We inspect, document the damage properly, and work directly with your adjuster." },
-    { q: "Which areas around Columbus do you cover?", a: "From our Galloway office we cover the metro and the ring suburbs — Dublin, Westerville, Gahanna, Hilliard, Grove City, New Albany, Upper Arlington and Worthington among them. The full list is above." },
+    { q: "Which areas around Columbus do you cover?", a: "We cover the metro and the ring suburbs — Dublin, Westerville, Gahanna, Hilliard, Grove City, New Albany, Upper Arlington and Worthington among them. The full list is above." },
     { q: "How long does a roof replacement take?", a: "Usually one day for a simple ranch, and two to three for a larger two-story with a complex roofline. The timeline is written into the quote, and the property is left clean when the crew leaves." },
   ],
   cta: {

@@ -102,7 +102,7 @@ export const TOWNS = [
       { h: "Windows the noise program missed", p: "Some homes got sound-rated windows; the neighbors did not. If yours still rattle under the flight path, that is a replacement conversation, not a repair." },
     ],
     faq: [
-      { q: "Do you work in Berkeley even though most of your St. Louis area is south and west?", a: "Yes. Berkeley is the one North County town we serve from the Sunset Hills office, and it is on the schedule like any other." },
+      { q: "Do you work in Berkeley even though most of your St. Louis area is south and west?", a: "Yes. Berkeley is the one North County town in our regular area, and it is on the schedule like any other." },
       { q: "Can new windows in Berkeley cut aircraft noise?", a: "Yes, meaningfully. A double-pane unit with laminated glass and a proper seal does most of the work; the old single-pane sash was letting noise in as freely as cold. We can quote the laminated option specifically." },
       { q: "Is a Berkeley roof permit a city or county permit?", a: "City. Berkeley is incorporated and issues its own building permits. We pull it and schedule the inspection." },
     ],
@@ -362,7 +362,7 @@ export const TOWNS = [
       { h: "Limbs over the roof", p: "A big oak over the ridge is the storm risk that matters most here. If a limb is resting on the roof we say so; the roof will not last under it." },
     ],
     faq: [
-      { q: "Will your crew come out to acreage in House Springs?", a: "Yes. Jefferson County lots are on the schedule from our Sunset Hills office. The inspection is free regardless of how far up the road you are." },
+      { q: "Will your crew come out to acreage in House Springs?", a: "Yes. Jefferson County lots are on our regular schedule. The inspection is free regardless of how far up the road you are." },
       { q: "Who issues the permit for a roof in House Springs?", a: "Jefferson County, because House Springs is unincorporated. We pull it from the Hillsboro office and arrange the inspection." },
       { q: "How do I keep moss off a shaded roof in House Springs?", a: "Trim what you can, keep the gutters clear so the eaves dry, and have the roof cleaned properly rather than pressure-washed. We tell you on the inspection whether it is moss or a failing shingle." },
     ],

@@ -72,7 +72,7 @@ const chipFor = (town) => {
       <h2>{heading}</h2>
       {/* The plain answer, before any list. Both values come from markets.js. */}
       <p class="areas-lede">
-        We work across {market.region}, out of our {market.office.city} office.
+        We work across {market.region}.
         {towns.length > 0 && <> Here are the towns our crews are in most often.</>}
       </p>
       {intro && <p>{intro}</p>}
@@ -95,7 +95,7 @@ const chipFor = (town) => {
         {/* THE LIST IS NOT THE BOUNDARY. Phone comes from markets.js, and telHref is derived from
             the displayed number in that file so the two cannot disagree. */}
         <p class="areas-ask">
-          Don't see your town? It is probably still a yes — call
+          Don't see your neighborhood? It is probably still a yes — call
           <a href={market.telHref}>{market.phone}</a>
           and we will tell you straight away.
         </p>

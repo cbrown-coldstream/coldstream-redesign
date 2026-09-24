@@ -222,7 +222,7 @@ export const TOWNS = [
     faq: [
       { q: "Is a Kentucky permit different from what you do in Ohio?", a: "Yes, it is a separate state process with its own inspections, and for Cold Spring it runs through Campbell County. We are set up for it and we pull the permit as part of the job." },
       { q: "Why does one side of my subdivision get storm damage and the other side not?", a: "Ridge versus hollow. The houses on the ridge take the wind directly and the ones in the hollow are sheltered but stay damp. Same storm, two different sets of problems, and the inspection reads each house on its own." },
-      { q: "Do you serve Northern Kentucky from an Ohio office?", a: "Yes. Cold Spring and the surrounding Campbell County towns are covered from our Milford office. The inspection is free and no-obligation on either side of the river." },
+      { q: "Do you work in Northern Kentucky?", a: "Yes. Cold Spring and the surrounding Campbell County towns are part of our regular area. The inspection is free and no-obligation on either side of the river." },
     ],
     confirmed: false,
     note: "Drafted from general local knowledge, 2026-09-09. GM to confirm housing and county details.",
@@ -670,7 +670,7 @@ export const TOWNS = [
       { h: "Downspouts in the river bottom", p: "On the flat near the river the water table is high and the ground does not drain. Where a downspout discharges decides whether the crawl space stays dry." },
     ],
     faq: [
-      { q: "Do you come out to Ross Township and Venice?", a: "Yes. Western Butler County is in our regular area, and there is no charge for the distance. The crew comes from our Milford office and the inspection is free." },
+      { q: "Do you come out to Ross Township and Venice?", a: "Yes. Western Butler County is in our regular area, and there is no charge for the distance. The inspection is free." },
       { q: "Can you re-fasten a metal roof rather than replace it?", a: "Often, yes. If the panels are sound and the problem is backed-out screws and opened laps, re-fastening with larger screws and new washers buys years. We say when the panels themselves are past that point." },
       { q: "Does the flood plain along the Great Miami affect a gutter job?", a: "It affects where the water can go. Ground that is already wet cannot take more at the foundation, so downspout routing and discharge distance matter more than on a hillside. We plan each one." },
     ],

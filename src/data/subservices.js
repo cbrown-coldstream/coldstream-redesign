@@ -53,7 +53,7 @@ export const MARKET_CONTEXT = {
 /** Approved-claim-safe closing FAQ every sub-service carries, localised. */
 const commonFaq = (m) => [
   { q: "Is the inspection really free?", a: "Yes. The inspection and the written quote are free and carry no obligation, and there is no sales pressure afterwards." },
-  { q: `Do you cover my part of ${m.name}?`, a: `We work across ${m.region} from our ${m.office.city} office. If you are not sure whether your area is covered, call ${m.phone} and ask — it takes a minute.` },
+  { q: `Do you cover my part of ${m.name}?`, a: `We work across ${m.region}. If you are not sure whether your area is covered, call ${m.phone} and ask — it takes a minute.` },
 ];
 
 export const SUBSERVICES = {
@@ -514,7 +514,7 @@ export const SUBSERVICES = {
         },
       },
       faq: (m, c) => [
-        { q: "What does wind damage on a roof look like?", a: "Missing shingles are the obvious sign. The common ones are subtler: horizontal creases across tabs, shingles that lift by hand because the seal strip broke, and ridge caps sitting slightly proud. None of them show reliably from the ground — which is why the inspection is free and happens up close." },
+        { q: "What does wind damage on a roof look like?", a: "Missing shingles are the obvious sign. The common ones are subtler: horizontal creases across tabs, shingles that lift by hand because the seal strip broke, and ridge caps that have lifted along the peak. None of them show reliably from the ground — which is why the inspection is free and happens up close." },
         { q: "How fast can you get out after high winds?", a: `Same day or next day for anything open to the weather across ${m.region} — emergency cover first, then the full inspection once the roof is safe to inspect.` },
         { q: "Is wind damage covered by insurance?", a: "Often, when it is widespread and documented. We photograph and write up everything we find slope by slope. Whether to claim is your call and the carrier's decision — we will tell you honestly when the damage is minor enough that a straight repair beats involving them." },
         { q: "Do you offer maintenance for high-wind areas?", a: `Yes — a pre-season check that reseals lifted tabs, re-secures ridge and edge courses, and flags aging shingles before ${c.stormLine} arrive. It is inexpensive, and it is the most reliable sign that a roof will get through storm season quietly.` },
@@ -771,7 +771,7 @@ export const SUBSERVICES = {
         description: (m) => ({
           cincinnati: "Vinyl siding hung right on Cincinnati homes — movement room, taped wrap, honest gauge advice. The install decides everything. Free quote: (513) 258-0450.",
           columbus: "Replacing tired builder vinyl across Columbus subdivisions — heavier gauge, wind-rated fastening, a wall fixed before the panels. Free inspection.",
-          "st-louis": "Vinyl siding that survives St. Louis summers: hung loose to move, gauge chosen for heat, wrap inspected first. Free quote from Geyer Road: (314) 380-8111.",
+          "st-louis": "Vinyl siding that survives St. Louis summers: hung loose to move, gauge chosen for heat, wrap inspected first. Free quote: (314) 380-8111.",
         }[m.slug]),
       },
       h1: (m) => `Vinyl Siding in ${m.name}`,

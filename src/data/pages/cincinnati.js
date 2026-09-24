@@ -70,7 +70,7 @@ export const cincinnati = {
 
   areas: {
     heading: "Serving greater Cincinnati",
-    intro: "Based at our Milford office — serving these communities.",
+    intro: "The communities our crews work in most.",
   },
 
   reviews: {

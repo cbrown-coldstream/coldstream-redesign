@@ -62,7 +62,9 @@ export async function getStaticPaths() {
 const { market: mSlug, area } = Astro.params;
 const market = MARKETS[mSlug];
 const office = market.office;
-const servedFrom = `Served from our ${office.city} office.`;
+// Owner, 2026-09-24: no "served from our {city} office" — naming another town as the base read
+// as though the reader's town were covered from somewhere else.
+const servedFrom = `Local ${market.name} crews.`;
 const town = townBySlug(mSlug, area);
 const loc = town ? null : LOCATIONS[mSlug].areas[area];
 const canonical = `/${mSlug}/locations/${area}/`;
@@ -169,7 +171,7 @@ const kindLabel = town && ({
       market={market}
       eyebrow={`${market.name} · ${town.name}`}
       headline={`Roofing and exteriors in ${town.name}`}
-      sub={`${cap(town.hook)}. ${servedFrom}`}
+      sub={`${cap(town.hook)}. Served from our ${office.city} office.`}
       bullets={["Free, no-obligation inspection", "25-year workmanship warranty", "Licensed and insured"]}
     />
   ) : (
@@ -196,13 +198,6 @@ const kindLabel = town && ({
             <h2>{town.name} homes, from the roof down</h2>
           </div>
           {town.intro.map((p) => <p class="town-p">{p}</p>)}
-          {!town.confirmed && (
-            <p class="town-draft" data-needs="town-copy-confirmation">
-              Local detail on this page is written from what we know of {town.name} and is being
-              checked by our {market.name} office. If we have something wrong about your street,
-              tell us when you call.
-            </p>
-          )}
         </div>
       </section>
 
@@ -254,8 +249,7 @@ const kindLabel = town && ({
             <span class="eyebrow">Where we work</span>
             <h2>Around {town.name}</h2>
             <p>
-              {town.name} is served from our <a href={`/${mSlug}/`}>{market.name}</a> office in {office.city}.
-              {" "}Don't see your street? Call <a href={market.telHref}>{market.phone}</a> — the list is where we work most, not a boundary.
+              Don't see your neighborhood? Call <a href={market.telHref}>{market.phone}</a> — the list is where we work most, not a boundary.
             </p>
           </div>
           {siblings.length > 0 && (
@@ -331,7 +325,7 @@ const kindLabel = town && ({
     ]} />
   ) : (
     <FAQ items={[
-      { q: `Do you cover my street in ${loc.name}?`, a: `Almost certainly — the towns above are the ones we work in most. ${servedFrom} If you are not sure, call and ask; it takes a minute.` },
+      { q: `Do you cover my street in ${loc.name}?`, a: `Almost certainly — the towns above are the ones we work in most. If you are not sure, call and ask; it takes a minute.` },
       { q: "Is there a call-out charge for an estimate?", a: "No. Inspections and quotes are free and carry no obligation." },
     ]} />
   )}

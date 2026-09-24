@@ -1147,6 +1147,9 @@ a.rbm-name:hover{color:var(--cs-primary-deep);text-decoration:underline}
   display:grid;place-items:center;align-content:center;gap:10px;background:var(--cs-surface);padding:24px}
 .teamphoto-mark{font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight);
   text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;color:var(--cs-steel)}
+.teamphoto-real{margin:0}
+.teamphoto-real picture,.teamphoto-real img{display:block;width:100%;height:auto;border-radius:14px}
+.teamphoto-real figcaption{margin-top:10px;font-size:.86rem;color:var(--cs-text-muted)}
 .teamphoto-frame figcaption{font-size:.86rem;color:var(--cs-text-muted)}
 @media(max-width:900px){.teamphoto-grid{grid-template-columns:1fr;gap:26px}}
 

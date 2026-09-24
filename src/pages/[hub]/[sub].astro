@@ -135,12 +135,15 @@ const schema = {
     />
   )}
 
-  <ServiceDetail
-    id={sub}
-    market={market}
-    heading="What the work involves"
-    cards={svc.sections}
-  />
+  {/* Owner, 2026-09-24: the "What the work involves" cards come off the vinyl page. */}
+  {sub !== "vinyl-siding" && (
+    <ServiceDetail
+      id={sub}
+      market={market}
+      heading="What the work involves"
+      cards={svc.sections}
+    />
+  )}
 
   {/* The material argument, straight after the summary cards and before any shared trust copy —
       a reader choosing between products should reach it before the boilerplate. The market shim

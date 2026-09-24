@@ -14,7 +14,7 @@ export const stLouis = {
   hero: {
     eyebrow: "Greater St. Louis Roofing and Exteriors",
     headline: "Roofing, Siding and Exteriors Across Greater St. Louis",
-    sub: "Your job is run by one project manager, from the first inspection to the last nail — the same person throughout, not a salesperson who hands you off once you sign. Free estimates from our Geyer Road office and industry-leading warranties.",
+    sub: "Your job is run by one project manager, from the first inspection to the last nail — the same person throughout, not a salesperson who hands you off once you sign. Free estimates and industry-leading warranties.",
     // Market-scoped CTA — see Hero.astro. Edited here, not in the component.
     cta: "Get my free St. Louis estimate →",
   },
@@ -52,7 +52,7 @@ export const stLouis = {
     heading: "Serving Greater St. Louis",
     // One office, one name for it. The prototype called this "Sunset Hills" here and "Geyer Road"
     // in the hero — two names for one address is how NAP drift starts.
-    intro: "Based at our Geyer Road office — serving these communities across the county.",
+    intro: "The communities our crews work in most across the county.",
   },
   reviews: {
     heading: "Proven. Trusted. Backed by Your Neighbors.",
@@ -87,7 +87,7 @@ export const stLouis = {
             "None of that is visible from outside. It is the reason our inspection includes the attic wherever we can safely get into it."] },
       { h: "South County, West County and one town north",
         p: ["The served area is really two: South County and the southern city through Affton, Oakville, Mehlville and down to Arnold, and West County through Kirkwood, Webster Groves, Chesterfield, Des Peres and Creve Coeur. Berkeley is our one North County entry.",
-            "Those are different housing stocks and different price points, and we quote them differently. Working out of the Geyer Road office puts us in the middle of both."] },
+            "Those are different housing stocks and different price points, and we quote them differently. We work in the middle of both."] },
     ],
   },
 
