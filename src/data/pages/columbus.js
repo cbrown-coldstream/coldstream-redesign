@@ -79,7 +79,7 @@ export const columbus = {
         p: ["A lot of that same building era used shallow pitches and generous overhangs. Snow sits on a shallow pitch instead of shedding, warm attic air melts it from underneath, the water runs to a cold eave and refreezes. The dam it forms pushes water back up under the shingles.",
             "The fix is rarely the roof surface. It is ventilation and ice-and-water protection at the eave, and if someone quotes you a Columbus ice dam without looking in the attic, they are guessing."] },
       { h: "The ring is not one place",
-        p: ["I-270 makes Columbus easy to describe and misleading to treat as uniform. German Village and Clintonville are pre-war and dense; Galena and Grove City are neither. We cover the whole ring from the Galloway office, and the estimate reflects the house rather than the metro average."] },
+        p: ["I-270 makes Columbus easy to describe and misleading to treat as uniform. German Village and Clintonville are pre-war and dense; Galena and Grove City are neither. We cover the whole ring, and the estimate reflects the house rather than the metro average."] },
     ],
   },
 

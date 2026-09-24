@@ -147,7 +147,7 @@ export const TOWNS = [
     faq: [
       { q: "Can you roof a barn or outbuilding as well as the house in Bethel?", a: "Yes, and on acreage it is often the same visit. Metal panels on outbuildings and shingles on the house can be quoted together after one inspection." },
       { q: "Why do my ridge caps keep blowing off?", a: "Open ground. Wind that crosses a field arrives at your ridge at full strength, and caps installed with the minimum fastening lift first. Replacing them with proper nailing and a sealed cap is a small job that stops a repeating one." },
-      { q: "Is Bethel far enough from Milford for you to come out?", a: "It is in our regular service area. The crew comes from the Milford office, the inspection is free, and there is no travel charge for Clermont County." },
+      { q: "Do you come out to Bethel?", a: "Yes. It is in our regular service area, the inspection is free, and there is no travel charge for Clermont County." },
     ],
     confirmed: false,
     note: "Drafted from general local knowledge, 2026-09-09. GM to confirm housing and county details.",

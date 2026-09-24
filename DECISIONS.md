@@ -4423,3 +4423,9 @@ regenerates them.
 - **Exception, by owner (same day): the town-page hero sub is unchanged** — it still ends
   "Served from our {office.city} office." exactly as before this round. Everything else in the
   served-from removal stands.
+- **Exception withdrawn (owner, later the same day): the town-page hero sub drops "Served from our
+  {city} office." too.** A final sweep also removed "Based at our {city} office" (about,
+  free-estimate), "from the Milford office" (Hardie FAQ, Bethel FAQ), "reach our Milford office"
+  (Cincinnati vinyl) and "from the Galloway office" (Columbus). The office still appears where it
+  is located rather than credited with coverage: address block, map pin, team-photo caption,
+  reviews contact line.

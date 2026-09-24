@@ -47,7 +47,7 @@ const schema = {
 ---
 <BaseLayout
   title={`Free Roof Estimate in ${market.cityState} | Coldstream Exteriors`}
-  description={`Book a free, no-obligation inspection and written quote across ${market.region}. Call ${market.phone} or send the form — our ${o.city} office answers it.`}
+  description={`Book a free, no-obligation inspection and written quote across ${market.region}. Call ${market.phone} or send the form — our local team answers it.`}
   canonical={`/${mSlug}/free-estimate/`}
   market={market}
   breadcrumbs={[
@@ -67,7 +67,7 @@ const schema = {
     market={market}
     eyebrow={`${market.name} · Free estimate`}
     headline={`Book a Free Inspection in ${market.name}`}
-    sub={`Tell us what you need and we will take a look. No obligation, no deposit to book, and no pressure afterwards. Our ${o.city} office handles it.`}
+    sub={`Tell us what you need and we will take a look. No obligation, no deposit to book, and no pressure afterwards. Our local team handles it.`}
   />
 
   <BadgeRow market={market} aboveTheFold={true} />
@@ -111,7 +111,7 @@ const schema = {
     ]}
   />
 
-  <ServedAreas market={market} heading={`We quote across ${market.region}`} intro={`Based at our ${o.city} office — ${market.servedAreas.length} communities and the streets around them.`} />
+  <ServedAreas market={market} heading={`We quote across ${market.region}`} intro={`${market.servedAreas.length} communities and the neighborhoods around them.`} />
 
 
   {/* Same rhythm as the market landing: proof, then the offer band, then the questions. */}
