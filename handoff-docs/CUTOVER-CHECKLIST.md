@@ -18,8 +18,7 @@ redirects and the pages go live together, or ~1,380 rules point at pages that ar
 - [ ] **Upload** the contents of `website/` to the web root. It is flat static files: `index.html`
       at the root, one folder per page. Nothing to install.
 - [ ] **Redirects:** paste `redirects/htaccess-301s.txt` into `.htaccess` **above** the
-      `# BEGIN WordPress` block. Order matters: WordPress's catch-all must not run first. (On the
-      Bricks path, import `redirects/redirection.csv` into the Redirection plugin instead.)
+      `# BEGIN WordPress` block. Order matters: WordPress's catch-all must not run first.
 - [ ] **Stop WordPress routing these paths.** The static files now own them:
       `/`, `/roofing/`, `/siding/`, `/windows/`, `/gutters/`, `/storm-damage/`,
       `/cincinnati/…`, `/columbus/…`, `/st-louis/…`, `/about-us/`, `/free-estimate/`,

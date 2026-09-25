@@ -3,9 +3,11 @@
 **Package date:** September 25, 2026 · **From:** Craig Brown (craig@coldstreamsolar.com)
 **Preview (the reference build):** https://coldstream-exteriors-staging.netlify.app
 
-This package has everything needed to take the rebuilt coldstreamexteriors.com live. You can
-serve the finished static files as they are, or rebuild in WordPress + Bricks from the kit. The
-previous package was dated August 28. Everything in this one replaces it, so please discard the
+This package has everything needed to take the rebuilt coldstreamexteriors.com live. The site
+is built with Astro and ships as finished static files: plain HTML, CSS and images, served as
+they are. There is nothing to rebuild and no WordPress theme or page builder involved. (The
+WordPress + Bricks rebuild kit from the last package is dropped: serving these files directly
+is the plan.) The previous package was dated August 28. Everything in this one replaces it, so please discard the
 old zips.
 
 ---
@@ -23,7 +25,7 @@ old zips.
 2. **There is no tracking on the pages.** No GTM, no GA4, no PostcardMania snippet, no Search
    Console verification tag. If you serve the static files, add the container to every page's
    `<head>` (one find-and-replace across the HTML), or tell Craig the container ID and it will
-   be built in. If you rebuild in Bricks, add it the usual way.
+   be built in.
 3. **Leave `/blog/` with WordPress.** The live blog posts stay where they are. This package ships
    no `blog/` folder on purpose, so nothing can collide with them.
 
@@ -36,15 +38,10 @@ old zips.
 | `README.html` / `.md` | This file. The `.html` opens formatted in a browser | Everyone |
 | `docs/CUTOVER-CHECKLIST.md` | The launch, step by step, with URLs to spot-check afterwards | Whoever does the cutover |
 | `docs/PAGES.md` | Every page on the site, with its status (indexable or noindex) | Reference |
-| `docs/DESIGN-SYSTEM.md` | Colors, type, spacing, components | Bricks rebuild |
-| `docs/BRICKS-BUILD-GUIDE.md` | How to rebuild the site in Bricks: templates, behaviour, SEO rules | Bricks rebuild |
-| `redirects/htaccess-301s.txt` | ~1,380 Apache 301/410 rules. Paste above `# BEGIN WordPress` | Cutover (static path) |
-| `redirects/redirection.csv` | The same rules in the Redirection plugin's import format | Cutover (Bricks path) |
+| `redirects/htaccess-301s.txt` | ~1,380 Apache 301/410 rules. Paste above `# BEGIN WordPress` | Cutover |
 | `redirects/missing-redirects-resolved.csv` | Your 119-URL "missing redirects" list, row by row, with where each now lands | Your review |
-| `bricks-kit/content/` | One sheet per page: SEO fields, copy in page order, JSON-LD. Start at `content/index.html` | Bricks rebuild |
-| `bricks-kit/design/` | Design tokens as CSS and JSON, plus the copy voice rules | Bricks rebuild |
-| `bricks-kit/seo/meta-all-pages.csv` | Title, description and canonical for every page | Both paths |
-| `website/` | The built site: plain HTML, CSS, images, fonts. No PHP, no database, no build step | Cutover (static path) |
+| `seo/meta-all-pages.csv` | Title, description and canonical for every page, for your records | Reference |
+| `website/` | The built site: plain HTML, CSS, images, fonts. No PHP, no database, no build step | Cutover |
 
 Left out on purpose: the blog folder (see above), Netlify's `_redirects` (the host is Apache),
 the staging robots file (it disallows everything), internal review pages, and the template
@@ -114,8 +111,7 @@ National **(844) 426-8222**.
   "400+ five-star reviews" and "25+ years" are deliberately absent.
 - **Three claims are always true and appear everywhere:** licensed and insured · free,
   no-obligation inspections · 25-year workmanship warranty. It is 25-year, not "lifetime".
-- No superlatives and no absolute "guarantee" language. The voice rules are in
-  `bricks-kit/design/voice-spec.json`.
+- No superlatives and no absolute "guarantee" language.
 
 ### Manufacturer badges
 

@@ -4474,3 +4474,8 @@ Result: 99 of the CSV's rows land on a live page, 2 return 410, 3 left on WordPr
   WordPress). CUTOVER-CHECKLIST and BRICKS-BUILD-GUIDE counts brought current (158 pages, 14
   templates, ~1,380 rules). `handoff-docs/missing-redirects-resolved.csv` answers Rambow's list
   row by row.
+- **The Bricks kit is out of the package (owner, same day).** The Astro build is served as-is;
+  nobody rebuilds it in WordPress. This reverses §68's plan-of-record change back to "The
+  handoff" in CLAUDE.md. Dropped from the zip: the kit, BRICKS-BUILD-GUIDE, DESIGN-SYSTEM and
+  the Redirection-plugin CSV. The Apache fragment is the one redirect file. The kit script stays
+  in the repo in case the question reopens.
