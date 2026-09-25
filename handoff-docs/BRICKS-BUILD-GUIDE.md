@@ -11,8 +11,11 @@ nothing has drifted: they can't.
 |---|---|
 | `content/` | One HTML sheet per page (open `content/index.html` first). SEO fields, full copy in page order, and the page's JSON-LD |
 | `design/` | `tokens.css` + `ui-tokens.css` (the CSS custom properties), brand tokens and voice rules as JSON |
-| `seo/` | `meta-all-pages.csv`, `redirects-for-redirection-plugin.csv` (380 rules, importable), production `robots.txt`, `llms.txt` |
-| `screens/` | Desktop + mobile screenshots of the key templates |
+| `seo/` | `meta-all-pages.csv` (title, description, canonical for every page) |
+
+The redirect rules live in the package's `redirects/` folder, not here — one copy, not two.
+There are no screenshots: the preview site is current and screenshots go stale the day after
+they are taken.
 
 ## 1. Global setup in Bricks
 
@@ -35,9 +38,9 @@ the WordPress build and the reference share one source of truth for color and ty
 **Breakpoints used by the reference:** 820px (nav collapses, card grids become swipe carousels,
 mobile action bar appears) and 640px (tighter section padding).
 
-## 2. Structure: 13 templates, not 71 pages
+## 2. Structure: 14 templates, not 158 pages
 
-The 71 pages are instances of ~13 layouts. Build each ONCE as a Bricks template and populate
+The 158 pages are instances of ~14 layouts. Build each ONCE as a Bricks template and populate
 per page from the content sheets:
 
 1. Homepage · 2. Market landing (Cincinnati/Columbus/St. Louis) · 3. National service hub
@@ -45,9 +48,10 @@ per page from the content sheets:
 · 6. Market sub-service (~21 pages) · 7. Commercial roofing (Cincinnati only) · 8. Storm damage
 · 9. About (+3 market about) · 10. Free estimate (+3 market variants) · 11. Service areas ·
 12. Utility pages (privacy/terms/financing/thank-you) · 13. Noindex placeholders
-(gallery/reviews/blog index)
+(gallery/reviews/blog index) · 14. **Town page** (`/{market}/locations/{town}/`, 81 pages — each
+town's copy is its own, in `content/`; build the layout once, never template the words)
 
-The `screens/` folder shows desktop and mobile for each major template.
+For what each template looks like on desktop and phone, open it on the preview site.
 
 ## 3. Behaviour to recreate (all of it is on the preview)
 
@@ -73,12 +77,12 @@ The `screens/` folder shows desktop and mobile for each major template.
   indexable pages may share either.
 - Every URL ends in a trailing slash and self-canonicals. Pages marked `noindex` in the CSV
   stay noindex until real content lands.
-- Import `seo/redirects-for-redirection-plugin.csv` into the Redirection plugin (or equivalent)
-  — 380 rules mapping every legacy URL. **The redirects and the new pages go live together.**
+- Import `redirects/redirection.csv` (package root) into the Redirection plugin, or paste
+  `redirects/htaccess-301s.txt` into `.htaccess` — ~1,380 rules mapping every legacy URL. **The redirects and the new pages go live together.**
 - `/blog/` keeps the existing WordPress posts — nothing in this kit touches it.
 - Each content sheet ends with the page's JSON-LD; output it on that page (code block or SEO
   plugin). It is one connected graph per page — keep it intact.
-- Ship `seo/robots.txt` and `seo/llms.txt` at the site root.
+- Ship `website/robots.txt` and `website/llms.txt` at the site root (production versions).
 
 ## 5. Copy rules (why the words are the way they are)
 

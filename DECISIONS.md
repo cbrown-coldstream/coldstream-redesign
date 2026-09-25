@@ -4433,8 +4433,8 @@ regenerates them.
 ## 101. Round 94 — Rambow's missing-redirects CSV, closed (2026-09-25)
 
 Bryan Rambow emailed `coldstream-missing-redirects.csv` on 2026-09-24 — the "119 URL" list from
-the Aug 28 audit (125 rows: 106 rules, 2 gone, 17 /wp-content/ assets). Checked every row against
-the built `_redirects`: 74 already resolved after round 92, 1 is a real page now
+the Aug 28 audit (119 rows: 102 rules, 2 gone, 15 /wp-content/ assets). Checked every row against
+the built `_redirects`: 73 already resolved after round 92, 1 is a real page now
 (/columbus/roofing/flat-roofing/), **30 had no rule.** Added in `src/data/redirects.js`:
 
 - **SLUG_MAP:** wind-damage-repair → the wind-damage page (not the storm page the CSV suggested:
@@ -4453,7 +4453,7 @@ the built `_redirects`: 74 already resolved after round 92, 1 is a real page now
 **Deliberately not done:** /sms-privacy-policy/ and /sms-terms-conditions/ (their targets are
 noindex pending counsel, and SMS carrier registration usually needs those pages live — they stay
 on WordPress); /concrete-history/ (the CSV's target is a WordPress blog URL, and the blog is
-PENDING); the 17 /wp-content/ assets (WordPress keeps serving them). Where the CSV suggested the
+PENDING); the 15 /wp-content/ assets (WordPress keeps serving them). Where the CSV suggested the
 market landing for a served town, the town page wins — the owner's compact-form decision (§99).
 
 Result: 99 of the CSV's rows land on a live page, 2 return 410, 3 left on WordPress by decision.
@@ -4466,3 +4466,11 @@ Result: 99 of the CSV's rows land on a live page, 2 return 410, 3 left on WordPr
   exception to placeholders-over-absence.
 - **Hamilton's hook** is plain now: "Older brick homes near the river and post-war ranches on the
   east side." It feeds the town hero and the meta description.
+- **The Rambow package is one zip now** (`scripts/build-rambow-package.sh`), 17MB against the
+  Aug 28 set's 22MB across three: the stale kit screenshots are out, each redirect format and
+  robots/llms file ships once, and the README is rewritten — a site overview, a what-changed-
+  since-Aug-28 list, and the three launch blockers up top (forms deliver nowhere until the CC
+  endpoints or a host handler exist; no GTM/GA4/PostcardMania on the pages; /blog/ stays on
+  WordPress). CUTOVER-CHECKLIST and BRICKS-BUILD-GUIDE counts brought current (158 pages, 14
+  templates, ~1,380 rules). `handoff-docs/missing-redirects-resolved.csv` answers Rambow's list
+  row by row.
