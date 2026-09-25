@@ -94,6 +94,20 @@ export const SLUG_MAP = {
   "double-hung-windows": "windows", "casement-windows": "windows", "energy-efficient-windows": "windows",
   "window-replacement": "windows", "window-installations": "windows", "vinyl-windows": "windows",
   "energy-efficient-window": "windows", "bay-bow-windows": "windows", "provia-windows": "windows",
+  // Rambow's missing-redirects CSV (emailed 2026-09-24): old slugs the live site used at
+  // /{market}/{slug}/ and /{market}/roofing/{slug}/ that no rule covered. wind-damage-repair goes
+  // to the dedicated wind-damage page rather than the storm page the CSV suggested — the page
+  // exists now, and MARKET_FORMS already sent /{m}/roofing/wind-damage-repair/ there.
+  "wind-damage-repair": "roofing/wind-damage",
+  "hail-damage-repair": "roofing/insurance-storm-damage",
+  "insurance-claim-assistance": "roofing/insurance-storm-damage",
+  "roof-installation": "roofing/roof-replacement",
+  "residential-roof-installation": "roofing/roof-replacement",
+  "asphalt-roofing": "roofing",
+  "hoa-and-community-roofing": "roofing",
+  // Not "reviews": those pages are noindex until the GBP pull, and the gate refuses a 301 into
+  // a noindex page. The market landing carries the review badges meanwhile.
+  "testimonials": "",
 };
 
 /**
@@ -163,6 +177,19 @@ export const EXACT = {
   // Round 92 (2026-09-22): the one root-level town URL the owner mapped to the SERVICE hub rather
   // than the town page. Exact, so it wins over the town's /{town}/:service/ placeholder.
   "/west-chester/windows/": "/cincinnati/windows/",
+  // Rambow's missing-redirects CSV (2026-09-24): root-level WordPress pages with no page here.
+  "/contact-us/": "/free-estimate/",
+  "/home-page-form/": "/free-estimate/",
+  // NOT /sms-privacy-policy/ or /sms-terms-conditions/ (also on that CSV). /privacy-policy/ and
+  // /terms/ are noindex until counsel reads them, which the gate refuses as a 301 target, and SMS
+  // carrier registration (A2P 10DLC) usually needs those two pages reachable as they are. They
+  // stay on WordPress at cutover — no rule, nothing here claims their paths.
+  "/how-often-to-replace-windows/": "/windows/",
+  "/window-parts/": "/windows/",
+  "/asphalt-shingle-roofing-advantages-and-disadvantages/": "/roofing/",
+  // A town published under the market root without /locations/. The town page, as the compact
+  // form does for /mason/ itself.
+  "/cincinnati/mason/": "/cincinnati/locations/mason/",
 };
 
 /**
@@ -204,6 +231,9 @@ export const BLOG = {
  */
 export const KILL = [
   "/sample-page/",
+  // WordPress trash slugs Google still holds (Rambow CSV, 2026-09-24). Gone, not moved.
+  "/wildwood__trashed/roofing/",
+  "/wildwood__trashed/windows/",
 ];
 
 /**
@@ -213,7 +243,10 @@ export const KILL = [
  */
 export const validTargets = (markets, servicesFor, subservices = {}, locations = {}, towns = {}) => {
   const t = new Set(["/", "/free-estimate/", "/thank-you/", "/about-us/", "/financing/",
-                     "/blog/", "/privacy-policy/", "/terms/", "/instant-roof-quote/"]);
+                     "/blog/", "/privacy-policy/", "/terms/", "/instant-roof-quote/",
+                     // The national service hubs are real indexable pages; a root-level old post
+                     // about one service lands on its hub (Rambow CSV, 2026-09-24).
+                     "/roofing/", "/siding/", "/windows/", "/gutters/", "/service-areas/"]);
   for (const [slug, m] of Object.entries(markets)) {
     t.add(`/${slug}/`);
     t.add(`/${slug}/about/`);
@@ -273,7 +306,6 @@ export const ROOT_TOWN_HUBS = ["roofing", "siding", "windows", "gutters"];
 /** Old root-level forms that are per market rather than per town. */
 export const MARKET_FORMS = [
   ["/{m}/flat-roofing/", "/{m}/roofing/flat-roofing/"],
-  ["/{m}/roofing/wind-damage-repair/", "/{m}/roofing/wind-damage/"],
   ["/{m}/roofing/free-estimate/", "/{m}/free-estimate/"],
 ];
 
@@ -286,4 +318,6 @@ export const UNSERVED_TOWN_ROOTS = {
   florence: "cincinnati", covington: "cincinnati",
   "st-charles": "st-louis", "saint-charles": "st-louis", florissant: "st-louis",
   ofallon: "st-louis", "o-fallon": "st-louis",
+  // Rambow CSV (2026-09-24): St. Louis County / St. Charles County roots with no town page.
+  wildwood: "st-louis", wentzville: "st-louis",
 };

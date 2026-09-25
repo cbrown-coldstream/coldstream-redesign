@@ -4429,3 +4429,32 @@ regenerates them.
   (Cincinnati vinyl) and "from the Galloway office" (Columbus). The office still appears where it
   is located rather than credited with coverage: address block, map pin, team-photo caption,
   reviews contact line.
+
+## 101. Round 94 — Rambow's missing-redirects CSV, closed (2026-09-25)
+
+Bryan Rambow emailed `coldstream-missing-redirects.csv` on 2026-09-24 — the "119 URL" list from
+the Aug 28 audit (125 rows: 106 rules, 2 gone, 17 /wp-content/ assets). Checked every row against
+the built `_redirects`: 74 already resolved after round 92, 1 is a real page now
+(/columbus/roofing/flat-roofing/), **30 had no rule.** Added in `src/data/redirects.js`:
+
+- **SLUG_MAP:** wind-damage-repair → the wind-damage page (not the storm page the CSV suggested:
+  the dedicated page exists); hail-damage-repair and insurance-claim-assistance → storm page;
+  roof-installation and residential-roof-installation → roof replacement; asphalt-roofing and
+  hoa-and-community-roofing → the roofing hub; testimonials → the market landing (the reviews
+  pages are noindex and the gate refuses them as targets). The MARKET_FORMS wind-damage-repair row
+  is removed — SLUG_MAP now emits it.
+- **EXACT:** /contact-us/ and /home-page-form/ → /free-estimate/; two root-level window posts →
+  /windows/; the asphalt-shingle post → /roofing/; /cincinnati/mason/ → the Mason town page.
+- **UNSERVED_TOWN_ROOTS:** wildwood, wentzville → St. Louis. **KILL:** the two
+  /wildwood__trashed/ URLs → 410.
+- **validTargets** gains the national hubs (/roofing/, /siding/, /windows/, /gutters/,
+  /service-areas/) — real indexable pages that were simply never on the list.
+
+**Deliberately not done:** /sms-privacy-policy/ and /sms-terms-conditions/ (their targets are
+noindex pending counsel, and SMS carrier registration usually needs those pages live — they stay
+on WordPress); /concrete-history/ (the CSV's target is a WordPress blog URL, and the blog is
+PENDING); the 17 /wp-content/ assets (WordPress keeps serving them). Where the CSV suggested the
+market landing for a served town, the town page wins — the owner's compact-form decision (§99).
+
+Result: 99 of the CSV's rows land on a live page, 2 return 410, 3 left on WordPress by decision.
+1,382 rules. Gates green. Not deployed.
