@@ -27,7 +27,7 @@ change to every page in it.
 | 3 | Market convert | `src/pages/[market]/free-estimate.astro` | 3 / 0 noindex | 3 | 705 |
 | 3 | Gallery | `src/pages/[market]/gallery.astro` | 0 / 3 noindex | 0 | 533 |
 | 3 | Reviews | `src/pages/[market]/reviews.astro` | 0 / 3 noindex | 0 | 816 |
-| 1 | National home | `src/pages/index.astro` | 1 / 0 noindex | 0 | 2066 |
+| 1 | National home | `src/pages/index.astro` | 1 / 0 noindex | 0 | 2041 |
 | 1 | Locations index | `src/pages/[market]/locations/index.astro` | 1 / 0 noindex | 4 | 665 |
 | 1 | Service areas | `src/pages/service-areas.astro` | 1 / 0 noindex | 0 | 680 |
 
@@ -37,7 +37,7 @@ change to every page in it.
 
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
-| `/` | National home | Roofing, siding, windows, and gutters — one local team for the whole exterior | 2066 | — | index |
+| `/` | National home | Roofing, siding, windows, and gutters — one local team for the whole exterior | 2041 | — | index |
 | `/about-us/` | Standalone | Three metros. Our own crew in each. | 1486 | — | index |
 | `/blog/` | Standalone | Straight Answers About Your Home's Exterior | 419 | — | noindex |
 | `/financing/` | Standalone | Paying for the work over time | 816 | — | noindex |
@@ -81,7 +81,7 @@ change to every page in it.
 | `/cincinnati/locations/east/` | Location area | Roofing and Exteriors in Cincinnati East | 511 | — | index |
 | `/cincinnati/locations/fairfield/` | Location town | Roofing and exteriors in Fairfield | 971 | 7 | index |
 | `/cincinnati/locations/goshen/` | Location town | Roofing and exteriors in Goshen | 1022 | 14 | index |
-| `/cincinnati/locations/hamilton/` | Location town | Roofing and exteriors in Hamilton | 962 | 7 | index |
+| `/cincinnati/locations/hamilton/` | Location town | Roofing and exteriors in Hamilton | 963 | 7 | index |
 | `/cincinnati/locations/hyde-park/` | Location town | Roofing and exteriors in Hyde Park | 1048 | 7 | index |
 | `/cincinnati/locations/indian-hill/` | Location town | Roofing and exteriors in Indian Hill | 1034 | 7 | index |
 | `/cincinnati/locations/kenwood/` | Location town | Roofing and exteriors in Kenwood | 959 | 7 | index |
@@ -378,11 +378,10 @@ these sections with this copy.
 7. Materials from manufacturers who stand behind them
 8. Proven. Trusted. Backed by Your Neighbors.
 9. Questions we get asked most
-10. Follow the work
-11. Book a free inspection
-12. Services
-13. Company
-14. Markets
+10. Book a free inspection
+11. Services
+12. Company
+13. Markets
 
 **Locations index** — e.g. `/columbus/locations/`
 

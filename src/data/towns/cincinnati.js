@@ -333,7 +333,7 @@ export const TOWNS = [
     state: "OH",
     county: "Butler County",
     kind: "city",
-    hook: "Victorian brick on the Great Miami, post-war ranches up the east hill",
+    hook: "Older brick homes near the river and post-war ranches on the east side",
     intro: [
       "Hamilton is the Butler County seat and an old river city, built on both banks of the Great Miami where the 1913 flood rewrote the map. The housing stock is deep: Victorian brick and frame in the Dayton Lane and Rossville historic districts, German Village cottages and rowhouses, 1920s bungalows on the streets behind, and post-war ranches and bi-levels spreading east up the hill toward the county line. It is a city where three eras of construction can share one block.",
       "Victorian roofs are steep, complicated and were often slate or standing-seam metal originally; what is on them now is usually the second or third asphalt roof over the original decking. Flashing at the many chimneys and dormers is the weak point, and the box gutters in the cornice let water into the walls when they fail. Brick houses have soft lime-mortar joints that need care around new counterflashing. The bungalow streets have low front-porch roofs that pond. Out on the east side, the 1960s and 1970s houses are due for their second or third roof and their first set of replacement windows.",

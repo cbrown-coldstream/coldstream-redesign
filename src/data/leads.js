@@ -1,6 +1,6 @@
 // LEAD PLUMBING CONFIG — everything here is OWNER-SUPPLIED, and everything unsupplied is null.
 // Null never renders a fake: forms fall back to the static /thank-you/ flow, the calculator
-// renders its labeled pending state, the Instagram section renders a labeled placeholder.
+// renders its labeled pending state, the Instagram section does not render at all (owner, 2026-09-25).
 // (Rambow audit phase 5, 2026-08-31.)
 
 // CONTRACTORS CLOUD — three accounts, ONE PER MARKET, never shared across markets (the brief is
@@ -40,7 +40,7 @@ export const CC_ENDPOINTS = {
 // what was asked for on 2026-08-31.
 
 // INSTAGRAM — the embed markup or handle config for the homepage feed. While null the section
-// renders a labeled placeholder, never a fake feed.
+// does not render — no placeholder, never a fake feed.
 export const INSTAGRAM = null;
 
 // ZIP_PREFIXES and the service-area ZIP checker were REMOVED 2026-09-09 (owner: "remove zip

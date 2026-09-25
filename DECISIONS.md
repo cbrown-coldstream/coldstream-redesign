@@ -4458,3 +4458,11 @@ market landing for a served town, the town page wins — the owner's compact-for
 
 Result: 99 of the CSV's rows land on a live page, 2 return 410, 3 left on WordPress by decision.
 1,382 rules. Gates green. Not deployed.
+
+## 102. Round 95 — Instagram placeholder off, Hamilton line simplified, Rambow package (2026-09-25)
+
+- **The homepage Instagram placeholder is removed**, not just emptied — the section renders only
+  once `INSTAGRAM` in data/leads.js has an embed. Owner: no account access yet. A deliberate
+  exception to placeholders-over-absence.
+- **Hamilton's hook** is plain now: "Older brick homes near the river and post-war ranches on the
+  east side." It feeds the town hero and the meta description.
