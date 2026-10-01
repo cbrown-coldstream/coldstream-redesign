@@ -4479,3 +4479,28 @@ Result: 99 of the CSV's rows land on a live page, 2 return 410, 3 left on WordPr
   handoff" in CLAUDE.md. Dropped from the zip: the kit, BRICKS-BUILD-GUIDE, DESIGN-SYSTEM and
   the Redirection-plugin CSV. The Apache fragment is the one redirect file. The kit script stays
   in the repo in case the question reopens.
+
+## 103. Round 96 — REVERSAL: the Rambow package is a WordPress + Bricks build again (2026-10-01)
+
+- **§102's "Bricks kit out" is reversed.** Rambow's Oct 1 email recommended rebuilding in
+  WordPress + Bricks rather than serving the Astro build. His case: keeping the blog on
+  WordPress beside a static site means two hosts or moving it to a subdomain, and moving
+  `/blog/` to `blog.` would break every post URL and the rankings with it; every content change
+  would be a redeploy on his Vercel plan; and the team wants to edit the site itself (he offers
+  an AI editing tool on top of WordPress). The owner agreed the same day. One install now holds
+  the whole site and `/blog/` never moves.
+- **Back in the zip:** `bricks-kit/` (content sheets, design tokens, meta CSV), the Bricks build
+  guide, the design-system doc and `redirects/redirection.csv`. `website/` stays: it is the
+  image source and the fallback if the plan flips again.
+- **The README's three launch items are rewritten for WordPress:** forms in Gravity Forms or
+  Bricks, routed by a hidden `market` field and redirecting to `/thank-you/`; GTM
+  `GTM-NWP5JCD5` site-wide with the conversion on `/thank-you/` (the container ID came from
+  the Sept 28 email); the blog untouched. The cutover checklist is rewritten for publishing
+  pages and retiring old ones instead of uploading files.
+- **Two stale lines in the Bricks guide fixed:** assets pointed at the Aug 28 package's
+  `2-website-files.zip`, and the form spec listed name/phone/ZIP/service against a form that
+  has been name/email/phone/location/service/details since round 93. The meta CSV is
+  described as what it holds (title, description, index/noindex); it has no canonical column.
+- **Deliberately not changed:** no page, copy or redirect. The repo still builds and verifies
+  the Astro site; it is the spec the Bricks build is checked against. The office inbox per
+  market is still the owner's to supply.

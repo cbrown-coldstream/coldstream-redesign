@@ -11,9 +11,10 @@ nothing has drifted: they can't.
 |---|---|
 | `content/` | One HTML sheet per page (open `content/index.html` first). SEO fields, full copy in page order, and the page's JSON-LD |
 | `design/` | `tokens.css` + `ui-tokens.css` (the CSS custom properties), brand tokens and voice rules as JSON |
-| `seo/` | `meta-all-pages.csv` (title, description, canonical for every page) |
+| `seo/` | `meta-all-pages.csv` (title, description, index/noindex for every page) |
 
 The redirect rules live in the package's `redirects/` folder, not here — one copy, not two.
+The images live in the package's `website/` folder (see §6).
 There are no screenshots: the preview site is current and screenshots go stale the day after
 they are taken.
 
@@ -69,7 +70,13 @@ For what each template looks like on desktop and phone, open it on the preview s
   why-trust, detail blocks) — next card peeks past the edge. Desktop: normal grids.
 - **Carousels/marquees** (reviews, partner logos, project photos): auto-scroll, pause on
   hover/focus, and become static/scrollable when the visitor prefers reduced motion.
-- **FAQ** = native accordions. **Estimate form** posts name/phone/ZIP/service → thank-you page.
+- **FAQ** = native accordions.
+- **Estimate form** (Gravity Forms or Bricks forms): name, email, phone, location, service,
+  details, and a hidden `market` set from the page (cincinnati / columbus / st-louis; on
+  national pages, from the market selector). One step, no multi-page wizard. Route each lead to
+  its market's office by `market`; every submission redirects to `/thank-you/`, where the
+  conversion fires.
+- **Tracking:** GTM container `GTM-NWP5JCD5` site-wide (GA4 lives inside it).
 
 ## 4. SEO requirements (non-negotiable)
 
@@ -78,8 +85,11 @@ For what each template looks like on desktop and phone, open it on the preview s
 - Every URL ends in a trailing slash and self-canonicals. Pages marked `noindex` in the CSV
   stay noindex until real content lands.
 - Import `redirects/redirection.csv` (package root) into the Redirection plugin, or paste
-  `redirects/htaccess-301s.txt` into `.htaccess` — ~1,380 rules mapping every legacy URL. **The redirects and the new pages go live together.**
-- `/blog/` keeps the existing WordPress posts — nothing in this kit touches it.
+  `redirects/htaccess-301s.txt` into `.htaccess` — ~1,380 rules mapping every legacy URL. Use
+  one, not both. **The redirects and the new pages go live together**, and the old pages they
+  point away from go to draft at the same time.
+- `/blog/` and every post stay exactly as they are — nothing in this kit touches them. The
+  sitemap lists the indexable pages and the posts, and nothing marked noindex or redirected.
 - Each content sheet ends with the page's JSON-LD; output it on that page (code block or SEO
   plugin). It is one connected graph per page — keep it intact.
 - Ship `website/robots.txt` and `website/llms.txt` at the site root (production versions).
@@ -96,7 +106,7 @@ through legal-and-claims review rounds.
 
 ## 6. Assets
 
-All images live in the site-files zip (`2-website-files.zip`): `/photos/` (real project photos —
+All images live in the package's `website/` folder: `/photos/` (real project photos —
 never replace with stock), `/partners/` (manufacturer logos), `/badges/`, logo files at root,
 `/video/` (placeholder hero clip), favicons and `og-default.jpg`. Filenames are meaningful —
 keep them for traceability.

@@ -173,11 +173,15 @@ and `/service-areas/` with a Google map. The handoff site at `/handoff/`.
 
 ## The handoff
 
-Production is **not** this host. The plan of record is Rambo serving the built HTML from the host
-WordPress already runs on. `/handoff/` (built by `scripts/build-handoff.mjs`) walks that: upload,
-put the 301 fragment **above** the WordPress rewrite block, stop WordPress routing these paths, cut
-over, submit the sitemap. Redirects and pages go live in the same change — publishing the 301s
-early points 273 rules at a 404.
+Production is **not** this host. **Since 2026-10-01 the plan of record is Rambow rebuilding the
+site in WordPress + Bricks** on the existing install (DECISIONS §103, reversing §102), so the
+blog keeps `/blog/` and the team can edit pages without a redeploy. This build is the spec the
+Bricks pages are checked against. `scripts/build-rambow-package.sh` makes the one zip he works
+from: `bricks-kit/` (per-page copy, SEO fields and JSON-LD extracted from `dist/`), the Bricks
+guide, the design system, the Redirection-plugin CSV and `website/` for the images. Redirects
+and the rebuilt pages go live in the same change — publishing the 301s early points them at
+pages that are not there. `/handoff/` (built by `scripts/build-handoff.mjs`) still describes
+the static-upload path as one of two options.
 
 ## Brand files
 

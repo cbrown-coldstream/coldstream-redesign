@@ -1,33 +1,36 @@
 # Coldstream Exteriors: website handoff for Rambow SEO
 
-**Package date:** September 25, 2026 · **From:** Craig Brown (craig@coldstreamsolar.com)
+**Package date:** October 1, 2026 · **From:** Craig Brown (craig@coldstreamsolar.com)
 **Preview (the reference build):** https://coldstream-exteriors-staging.netlify.app
 
-This package has everything needed to take the rebuilt coldstreamexteriors.com live. The site
-is built with Astro and ships as finished static files: plain HTML, CSS and images, served as
-they are. There is nothing to rebuild and no WordPress theme or page builder involved. (The
-WordPress + Bricks rebuild kit from the last package is dropped: serving these files directly
-is the plan.) The previous package was dated August 28. Everything in this one replaces it, so please discard the
-old zips.
+This package has everything needed to rebuild coldstreamexteriors.com in **WordPress + Bricks**
+and take it live. That is the plan as of October 1, following Bryan's recommendation: one
+WordPress install holds the whole site, so the blog stays at `/blog/` with its rankings intact,
+forms and tracking go through WordPress, and the team can edit pages without a redeploy.
+
+The preview site is the spec. Every page's copy, SEO fields and schema in `bricks-kit/` were
+extracted from those exact pages, so the kit and the preview cannot disagree. The finished
+static build is in `website/` as well. That is where the photos, logos and badges come from, and
+it could still be served as-is if the plan ever changes back.
+
+This package replaces the September 25 one, which was built for serving the static files.
+Please discard it.
 
 ---
 
 ## ⚠ Three things to settle before launch
 
-1. **The lead forms do not deliver leads yet.** Every estimate form posts to `/thank-you/` and
-   stops there. Nothing emails, stores or forwards the submission. The site was built to hand
-   each market's leads to its own Contractors Cloud intake endpoint, but the endpoints were never
-   supplied: the CC account holds five companies and which one is which market is still
-   unconfirmed. **Before cutover, the forms need a destination.** That can be the three CC
-   endpoints (Craig to confirm the mapping), or your own form handler on the host. The form
-   markup is plain HTML (`<form method="post" action="/thank-you/" data-lead>`), so either one
-   drops in.
-2. **There is no tracking on the pages.** No GTM, no GA4, no PostcardMania snippet, no Search
-   Console verification tag. If you serve the static files, add the container to every page's
-   `<head>` (one find-and-replace across the HTML), or tell Craig the container ID and it will
-   be built in.
-3. **Leave `/blog/` with WordPress.** The live blog posts stay where they are. This package ships
-   no `blog/` folder on purpose, so nothing can collide with them.
+1. **Lead forms need a destination.** Build the estimate form in Gravity Forms (or Bricks
+   forms) with the fields the reference uses: name, email, phone, location, service, details,
+   plus a hidden `market` (cincinnati / columbus / st-louis, set from the page). Route each
+   lead to its market's office by `market`, and redirect every submission to **`/thank-you/`**,
+   which is where the conversion fires. Craig confirms the three office inboxes. The Contractors
+   Cloud hookup can follow after launch.
+2. **Tracking.** The live site runs everything through GTM container **`GTM-NWP5JCD5`**. Add it
+   site-wide, confirm GA4 is inside it, and add the lead conversion on `/thank-you/`. Also carry
+   over any PostcardMania snippet and Search Console verification from the current install.
+3. **The blog stays exactly where it is.** `/blog/` and every post URL are untouched. Only
+   pages are rebuilt. `bricks-kit/` has no blog sheets on purpose.
 
 ---
 
@@ -36,16 +39,21 @@ old zips.
 | Folder | What it is | Who needs it |
 |---|---|---|
 | `README.html` / `.md` | This file. The `.html` opens formatted in a browser | Everyone |
+| `docs/BRICKS-BUILD-GUIDE.md` | How to build it in Bricks: global setup, 14 templates, behaviour, SEO rules | The build |
+| `docs/DESIGN-SYSTEM.md` | Colors, type, spacing, components | The build |
 | `docs/CUTOVER-CHECKLIST.md` | The launch, step by step, with URLs to spot-check afterwards | Whoever does the cutover |
 | `docs/PAGES.md` | Every page on the site, with its status (indexable or noindex) | Reference |
-| `redirects/htaccess-301s.txt` | ~1,380 Apache 301/410 rules. Paste above `# BEGIN WordPress` | Cutover |
+| `bricks-kit/content/` | One sheet per page: SEO fields, copy in page order, JSON-LD. Start at `content/index.html` | The build |
+| `bricks-kit/design/` | Design tokens as CSS and JSON, plus the copy voice rules | The build |
+| `bricks-kit/seo/meta-all-pages.csv` | Title, description and index/noindex for every page. Each page canonicals to its own URL | The build |
+| `redirects/redirection.csv` | ~1,380 301/410 rules in the Redirection plugin's import format | Cutover |
+| `redirects/htaccess-301s.txt` | The same rules for `.htaccess`, if you'd rather. Paste above `# BEGIN WordPress` | Cutover (alternative) |
 | `redirects/missing-redirects-resolved.csv` | Your 119-URL "missing redirects" list, row by row, with where each now lands | Your review |
-| `seo/meta-all-pages.csv` | Title, description and canonical for every page, for your records | Reference |
-| `website/` | The built site: plain HTML, CSS, images, fonts. No PHP, no database, no build step | Cutover |
+| `website/` | The finished reference build. Pull images, logos, badges, favicons and `robots.txt` / `llms.txt` from here | The build |
 
-Left out on purpose: the blog folder (see above), Netlify's `_redirects` (the host is Apache),
-the staging robots file (it disallows everything), internal review pages, and the template
-screenshots from the last package. The preview site is current and the screenshots were not.
+Left out on purpose: the blog folder (see above), Netlify's `_redirects`, the staging robots
+file (it disallows everything), internal review pages, and template screenshots. The preview
+site is current and screenshots go stale the day after they are taken.
 
 ---
 
@@ -122,7 +130,14 @@ retired program's name. Craig is confirming with the Hardie rep, and the badge m
 
 ---
 
-## What changed since the August 28 package
+## What changed since the September 25 package
+
+- **The plan is WordPress + Bricks again**, so the build kit, the Bricks guide, the design
+  system and the Redirection-plugin CSV are back in the zip. The three launch items above are
+  rewritten for WordPress, with the GTM container and the `/thank-you/` conversion filled in.
+- No page, copy or redirect changes. The pages and rules are the September 25 set.
+
+## What changed between August 28 and September 25
 
 **Pages and structure**
 - **81 town pages added** (`/{market}/locations/{town}/`), each with its own copy, local FAQs,
@@ -172,7 +187,8 @@ retired program's name. Craig is confirming with the Hardie rep, and the badge m
 
 ## Previewing locally
 
-Don't double-click the HTML files. They reference their stylesheets the way a web server
+The preview URL above is the easiest reference. To open `website/` itself, don't
+double-click the HTML files. They reference their stylesheets the way a web server
 serves them, so they open unstyled from a folder. Either use the preview URL above (the same
 build as `website/`), or run `python3 -m http.server` inside `website/` and open
 http://localhost:8000.
