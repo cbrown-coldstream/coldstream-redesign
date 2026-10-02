@@ -4531,3 +4531,13 @@ Result: 99 of the CSV's rows land on a live page, 2 return 410, 3 left on WordPr
   snapshot to re-pull before deploys, not a permanent page body. Whether to index the reviews
   pages on that basis is the owner's call. The Bricks build will use its own Google reviews
   plugin, so none of this ships to production as code.
+
+## 105. Round 97b — each market shows its own reviews (owner, 2026-10-02)
+
+- **Pages under `/[market]/` show only that office's reviews, and that office's own rating and
+  count** (Cincinnati 4.9 · 261, Columbus 5.0 · 55, St. Louis 4.9 · 226). National pages keep
+  all three and the combined 4.9 · 542. `Reviews.astro` reads the market from the route, so no
+  template can forget to pass it. This also fixes `/{market}/reviews/`, whose intro says
+  "every review on this page is from a real customer of our {market} team" and was showing
+  all three markets' reviews.
+- The rating prints to one decimal ("5.0", not "5").

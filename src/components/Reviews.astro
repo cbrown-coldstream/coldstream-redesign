@@ -35,12 +35,21 @@ import { resolve } from "node:path";
 
 const { eyebrow = "Reviews", heading, intro, reviews = [] } = Astro.props;
 
+// ── ONE MARKET'S REVIEWS ON THAT MARKET'S PAGES (owner, 2026-10-02) ──────────────────────────
+// Every page under /[market]/ shows only that office's reviews and that office's own rating and
+// count. National pages (no market in the route) show all three. Read from the route rather
+// than a prop so no page template can forget to pass it. Before this, a St. Louis page could
+// show a Cincinnati review, and /{market}/reviews/ said "every review is from our {market}
+// team" over all three markets' reviews.
+const MARKET = Astro.props.market ?? Astro.params.market ?? null;
+const inScope = (slug) => !MARKET || slug === MARKET;
+
 const PULLED = resolve(process.cwd(), "src/data/generated/reviews.json");
 let pulled = [];
 if (existsSync(PULLED)) {
   try {
     const j = JSON.parse(readFileSync(PULLED, "utf8"));
-    pulled = Object.values(j.markets ?? {}).flatMap((m) => m.reviews ?? []);
+    pulled = Object.entries(j.markets ?? {}).filter(([k]) => inScope(k)).flatMap(([, m]) => m.reviews ?? []);
     pulled.sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
   } catch { pulled = []; }
 }
@@ -73,7 +82,7 @@ let agg = null;
 if (existsSync(PULLED)) {
   try {
     const j = JSON.parse(readFileSync(PULLED, "utf8"));
-    const ms = Object.values(j.markets ?? {}).filter((m) => m.rating && m.count);
+    const ms = Object.entries(j.markets ?? {}).filter(([k]) => inScope(k)).map(([, m]) => m).filter((m) => m.rating && m.count);
     if (ms.length) {
       const count = ms.reduce((n, m) => n + m.count, 0);
       const rating = ms.reduce((n, m) => n + m.rating * m.count, 0) / count;
@@ -94,7 +103,7 @@ const stars = (n) => (Number.isFinite(n) && n >= 1 && n <= 5 ? "★".repeat(Math
         <p class="rev-agg">
           <span class="rev-g" aria-hidden="true">G</span>
           <span class="rev-agg-stars" aria-hidden="true">{"★".repeat(Math.round(agg.rating))}</span>
-          <strong>{agg.rating}</strong> on Google · {agg.count.toLocaleString("en-US")} reviews
+          <strong>{agg.rating.toFixed(1)}</strong> on Google · {agg.count.toLocaleString("en-US")} reviews
         </p>
       )}
     </div>
