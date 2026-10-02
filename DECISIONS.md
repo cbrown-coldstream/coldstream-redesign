@@ -4541,3 +4541,22 @@ Result: 99 of the CSV's rows land on a live page, 2 return 410, 3 left on WordPr
   "every review on this page is from a real customer of our {market} team" and was showing
   all three markets' reviews.
 - The rating prints to one decimal ("5.0", not "5").
+
+## 106. Round 97c — review cards redesigned (owner: "too tall", 2026-10-02)
+
+- **The quote is clamped to five lines in CSS only.** Card height used to follow the longest
+  review (1,296 characters) and every card stretched to match. The full text is still in the
+  HTML, verbatim, and "Read on Google" links to the whole review. A visual clamp is not an
+  edit, so the verbatim rule in contracts.js holds.
+- **New header row:** the reviewer's Google photo (referenced from Google's URL, never
+  downloaded), their name linked to their Google profile, the date as "Sep 2026" instead of
+  ISO, and a small Google mark. This also closes an attribution gap: Google's policy requires
+  avatar, name and profile link, and the old card showed the name only.
+- **A notice under the carousel** says how the reviews are ordered ("newest first, shown as
+  Google returns them"), which the Places policy also requires. On market pages it adds "See
+  all reviews on Google" linking to that office's profile. National pages have no single
+  profile, so they get the notice without the link.
+- The large decorative quote mark is gone, the card is narrower (340px max), and the
+  aggregate line wraps cleanly at 390px.
+- Checked across every built page: the 47 Cincinnati, 43 Columbus and 45 St. Louis pages
+  carry only their own office's reviews, and the 4 national pages mix all three.

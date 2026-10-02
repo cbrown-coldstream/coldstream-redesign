@@ -90,6 +90,19 @@ if (existsSync(PULLED)) {
     }
   } catch {}
 }
+// "See all" target: on a market page, that office's own Google profile. National pages have three
+// profiles and no single one to send people to, so they get the notice without a link.
+let profileUrl = null;
+if (MARKET && existsSync(PULLED)) {
+  try { profileUrl = JSON.parse(readFileSync(PULLED, "utf8")).markets?.[MARKET]?.profileUrl ?? null; } catch {}
+}
+// "Sep 2026", read in UTC so a review posted late on the 30th doesn't print as the next month.
+const fmtDate = (d) => {
+  if (!d) return null;
+  const t = new Date(`${d}T12:00:00Z`);
+  return Number.isNaN(t.getTime()) ? null : t.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+};
+const initial = (n) => (n ?? "?").trim().charAt(0).toUpperCase();
 const stars = (n) => (Number.isFinite(n) && n >= 1 && n <= 5 ? "★".repeat(Math.round(n)) : null);
 ---
 {items.length > 0 && (
@@ -103,7 +116,7 @@ const stars = (n) => (Number.isFinite(n) && n >= 1 && n <= 5 ? "★".repeat(Math
         <p class="rev-agg">
           <span class="rev-g" aria-hidden="true">G</span>
           <span class="rev-agg-stars" aria-hidden="true">{"★".repeat(Math.round(agg.rating))}</span>
-          <strong>{agg.rating.toFixed(1)}</strong> on Google · {agg.count.toLocaleString("en-US")} reviews
+          <span class="rev-agg-txt"><strong>{agg.rating.toFixed(1)}</strong> on Google · {agg.count.toLocaleString("en-US")} reviews</span>
         </p>
       )}
     </div>
@@ -113,30 +126,62 @@ const stars = (n) => (Number.isFinite(n) && n >= 1 && n <= 5 ? "★".repeat(Math
         {items.map((r) => (
           <li class="rev-card">
             {r.sample && <span class="rev-sample">Sample</span>}
+            <header class="rev-head">
+              {r.profile_photo_url && !r.sample
+                ? <img class="rev-avatar" src={r.profile_photo_url} alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" />
+                : <span class="rev-avatar rev-avatar--initial" aria-hidden="true">{initial(r.name)}</span>}
+              <span class="rev-who">
+                {r.author_url
+                  ? <a class="rev-name" href={r.author_url} rel="nofollow noopener" target="_blank">{r.name}</a>
+                  : <span class="rev-name">{r.name}</span>}
+                {fmtDate(r.date) && <span class="rev-date">{fmtDate(r.date)}</span>}
+              </span>
+              {!r.sample && <span class="rev-g rev-g--sm" title="Google review" aria-label="Google review">G</span>}
+            </header>
             {stars(r.rating) && (
               <div class="rev-stars" aria-label={r.sample ? "Sample star row" : `${r.rating} out of 5 stars`}>{stars(r.rating)}</div>
             )}
             <blockquote data-verbatim><p>{r.quote}</p></blockquote>
-            <figcaption>
-              <span class="rev-name">{r.name}</span>
-              {r.date && <span class="rev-date">{r.date}</span>}
-            </figcaption>
+            {r.permalink && !r.sample && (
+              <a class="rev-more" href={r.permalink} rel="nofollow noopener" target="_blank">Read on Google <span aria-hidden="true">→</span></a>
+            )}
           </li>
         ))}
       </ul>
       <ul class="rev-run" aria-hidden="true">
         {items.map((r) => (
           <li class="rev-card">
-            {stars(r.rating) && <div class="rev-stars">{stars(r.rating)}</div>}
+            {r.sample && <span class="rev-sample">Sample</span>}
+            <header class="rev-head">
+              {r.profile_photo_url && !r.sample
+                ? <img class="rev-avatar" src={r.profile_photo_url} alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" />
+                : <span class="rev-avatar rev-avatar--initial" aria-hidden="true">{initial(r.name)}</span>}
+              <span class="rev-who">
+                {r.author_url
+                  ? <a class="rev-name" href={r.author_url} rel="nofollow noopener" target="_blank" tabindex="-1">{r.name}</a>
+                  : <span class="rev-name">{r.name}</span>}
+                {fmtDate(r.date) && <span class="rev-date">{fmtDate(r.date)}</span>}
+              </span>
+              {!r.sample && <span class="rev-g rev-g--sm" title="Google review" aria-label="Google review">G</span>}
+            </header>
+            {stars(r.rating) && (
+              <div class="rev-stars">{stars(r.rating)}</div>
+            )}
             <blockquote data-verbatim><p>{r.quote}</p></blockquote>
-            <figcaption>
-              <span class="rev-name">{r.name}</span>
-              {r.date && <span class="rev-date">{r.date}</span>}
-            </figcaption>
+            {r.permalink && !r.sample && (
+              <a class="rev-more" href={r.permalink} rel="nofollow noopener" target="_blank" tabindex="-1">Read on Google <span aria-hidden="true">→</span></a>
+            )}
           </li>
         ))}
       </ul>
     </div>
+
+    {pulled.length > 0 && (
+      <p class="rev-note">
+        Recent reviews from Google, newest first, shown as Google returns them.
+        {profileUrl && <> <a href={profileUrl} rel="noopener" target="_blank">See all reviews on Google →</a></>}
+      </p>
+    )}
   </div>
 
 
@@ -160,8 +205,9 @@ const stars = (n) => (Number.isFinite(n) && n >= 1 && n <= 5 ? "★".repeat(Math
      pattern. Renders only from pulled figures. */
   .rev-agg {
     display: flex; align-items: center; justify-content: center; gap: 10px;
-    margin: 14px 0 4px; color: #fff; font-size: 1.05rem;
+    margin: 14px 0 4px; color: #fff; font-size: 1.05rem; flex-wrap: wrap; row-gap: 4px;
   }
+  .rev-agg-txt { white-space: nowrap; }
   .rev-agg strong { font-family: var(--cs-web-display); font-size: 1.2rem; }
   .rev-agg-stars { color: var(--cs-accent); letter-spacing: 2px; font-size: 1.25rem; }
   .rev-g {
@@ -184,35 +230,56 @@ const stars = (n) => (Number.isFinite(n) && n >= 1 && n <= 5 ? "★".repeat(Math
   .rev-marquee:hover .rev-run, .rev-marquee:focus-within .rev-run, .rev-marquee:focus .rev-run { animation-play-state: paused; }
   @keyframes revslide { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
+  /* THE CARD (owner, 2026-10-02: "too tall"). Height was set by the longest review — up to 1,300
+     characters — and every card stretched to match. The quote is now clamped to five lines in
+     CSS only: the full text is still in the HTML, verbatim, and "Read on Google" opens the whole
+     review. Attribution per Google's policy (avatar, name, profile link) sits in the header. */
   .rev-card {
-    flex: none; width: clamp(280px, 30vw, 380px);
+    flex: none; width: clamp(272px, 28vw, 340px);
     position: relative; background: var(--cs-paper); border-radius: 14px;
-    padding: 26px 24px 20px; display: flex; flex-direction: column; gap: 12px;
-    border-top: 5px solid var(--cs-accent);
-    box-shadow: 0 16px 38px rgba(11, 20, 30, .38);
-  }
-  .rev-card::before {
-    content: "\201C"; position: absolute; top: 2px; right: 16px;
-    font-family: var(--cs-web-display); font-weight: 900; font-size: 4.4rem; line-height: 1;
-    color: var(--cs-web-hero-accent, #8fc0ea); opacity: .4; pointer-events: none;
+    padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 10px;
+    border-top: 4px solid var(--cs-accent);
+    box-shadow: 0 12px 30px rgba(11, 20, 30, .32);
   }
   .rev-sample {
-    position: absolute; top: 10px; left: 14px;
+    position: absolute; top: 10px; right: 14px;
     font-family: var(--cs-web-display); font-weight: 800; font-size: .62rem;
     letter-spacing: .12em; text-transform: uppercase;
     color: var(--cs-text-muted); border: 1px dashed var(--cs-text-muted);
     border-radius: 4px; padding: 2px 7px; opacity: .85;
   }
-  .rev-stars { color: var(--cs-accent); letter-spacing: 2.5px; font-size: 1.3rem; }
+  .rev-head { display: flex; align-items: center; gap: 11px; }
+  .rev-avatar {
+    width: 40px; height: 40px; border-radius: 50%; flex: none; object-fit: cover;
+    background: var(--cs-cloud, #F2F6F9);
+  }
+  .rev-avatar--initial {
+    display: grid; place-items: center; background: var(--cs-primary); color: #fff;
+    font-family: var(--cs-web-display); font-weight: 800; font-size: 1.05rem;
+  }
+  .rev-who { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+  .rev-name {
+    font-family: var(--cs-web-display); font-weight: var(--cs-web-display-weight-strong);
+    font-size: .98rem; color: var(--cs-text); text-decoration: none;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  a.rev-name:hover { text-decoration: underline; }
+  .rev-date { font-size: .8rem; color: var(--cs-text-muted); }
+  .rev-g--sm { width: 24px; height: 24px; font-size: .9rem; flex: none; border: 1px solid var(--cs-line, #E4EAEF); }
+  .rev-stars { color: var(--cs-accent); letter-spacing: 2px; font-size: 1.1rem; line-height: 1; }
   .rev-card:has(.rev-sample) .rev-stars { color: var(--cs-text-muted); opacity: .55; }
   .rev-card blockquote { margin: 0; flex: 1; }
-  .rev-card blockquote p { margin: 0; font-size: .96rem; line-height: 1.6; color: var(--cs-text); }
-  .rev-card figcaption {
-    border-top: 2px solid var(--cs-web-hero-accent, #8fc0ea);
-    padding-top: 10px; display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+  .rev-card blockquote p {
+    margin: 0; font-size: .94rem; line-height: 1.55; color: var(--cs-text);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden;
   }
-  .rev-name { font-family: var(--cs-web-display); font-weight: var(--cs-web-display-weight-strong); font-size: 1.02rem; }
-  .rev-date { font-size: .8rem; color: var(--cs-text-muted); }
+  .rev-more {
+    font-size: .84rem; font-weight: 700; color: var(--cs-primary-deep, #2A6699);
+    text-decoration: none; align-self: flex-start;
+  }
+  .rev-more:hover { text-decoration: underline; }
+  .rev-note { text-align: center; margin: 6px 0 0; font-size: .85rem; color: var(--cs-web-hero-sub, #c8d8e7); }
+  .rev-note a { color: #fff; font-weight: 700; }
 
   /* Reduced motion: no slide, no duplicate, a plain grid. */
   @media (prefers-reduced-motion: reduce) {

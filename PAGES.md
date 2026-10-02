@@ -16,19 +16,19 @@ change to every page in it.
 
 | Pages | Lane | Template | Index | 301s in | Avg words |
 |---:|---|---|---|---:|---:|
-| 81 | Location town | `src/pages/[market]/locations/[area].astro` | 81 / 0 noindex | 624 | 2051 |
-| 24 | Sub-service | `src/pages/[market]/[hub]/[sub].astro` | 24 / 0 noindex | 252 | 2458 |
-| 13 | Service hub | `src/pages/[market]/[service].astro` | 13 / 0 noindex | 421 | 2757 |
-| 10 | Standalone | `src/pages/about-us.astro` | 3 / 7 noindex | 21 | 2555 |
+| 81 | Location town | `src/pages/[market]/locations/[area].astro` | 81 / 0 noindex | 624 | 2128 |
+| 24 | Sub-service | `src/pages/[market]/[hub]/[sub].astro` | 24 / 0 noindex | 252 | 2535 |
+| 13 | Service hub | `src/pages/[market]/[service].astro` | 13 / 0 noindex | 421 | 2834 |
+| 10 | Standalone | `src/pages/about-us.astro` | 3 / 7 noindex | 21 | 2590 |
 | 9 | National service | `src/pages/[service].astro` | 9 / 0 noindex | 3 | 1383 |
-| 4 | Location area | `src/pages/[market]/locations/[area].astro` | 4 / 0 noindex | 0 | 1500 |
-| 3 | Market landing | `src/pages/[market]/index.astro` | 3 / 0 noindex | 49 | 2387 |
-| 3 | Market about | `src/pages/[market]/about.astro` | 3 / 0 noindex | 0 | 2169 |
-| 3 | Market convert | `src/pages/[market]/free-estimate.astro` | 3 / 0 noindex | 3 | 1775 |
+| 4 | Location area | `src/pages/[market]/locations/[area].astro` | 4 / 0 noindex | 0 | 1577 |
+| 3 | Market landing | `src/pages/[market]/index.astro` | 3 / 0 noindex | 49 | 2464 |
+| 3 | Market about | `src/pages/[market]/about.astro` | 3 / 0 noindex | 0 | 2246 |
+| 3 | Market convert | `src/pages/[market]/free-estimate.astro` | 3 / 0 noindex | 3 | 1852 |
 | 3 | Gallery | `src/pages/[market]/gallery.astro` | 0 / 3 noindex | 0 | 533 |
-| 3 | Reviews | `src/pages/[market]/reviews.astro` | 0 / 3 noindex | 0 | 1893 |
-| 1 | National home | `src/pages/index.astro` | 1 / 0 noindex | 0 | 3168 |
-| 1 | Locations index | `src/pages/[market]/locations/index.astro` | 1 / 0 noindex | 4 | 1912 |
+| 3 | Reviews | `src/pages/[market]/reviews.astro` | 0 / 3 noindex | 0 | 1970 |
+| 1 | National home | `src/pages/index.astro` | 1 / 0 noindex | 0 | 3287 |
+| 1 | Locations index | `src/pages/[market]/locations/index.astro` | 1 / 0 noindex | 4 | 1989 |
 | 1 | Service areas | `src/pages/service-areas.astro` | 1 / 0 noindex | 0 | 680 |
 
 ## Every page
@@ -37,11 +37,11 @@ change to every page in it.
 
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
-| `/` | National home | Roofing, siding, windows, and gutters — one local team for the whole exterior | 3168 | — | index |
-| `/about-us/` | Standalone | Three metros. Our own crew in each. | 3020 | — | index |
+| `/` | National home | Roofing, siding, windows, and gutters — one local team for the whole exterior | 3287 | — | index |
+| `/about-us/` | Standalone | Three metros. Our own crew in each. | 3139 | — | index |
 | `/blog/` | Standalone | Straight Answers About Your Home's Exterior | 419 | — | noindex |
-| `/financing/` | Standalone | Paying for the work over time | 2350 | — | noindex |
-| `/free-estimate/` | Standalone | Your free, no-obligation estimate | 2053 | 12 | index |
+| `/financing/` | Standalone | Paying for the work over time | 2469 | — | noindex |
+| `/free-estimate/` | Standalone | Your free, no-obligation estimate | 2172 | 12 | index |
 | `/gutters/` | National service | Seamless gutter installation, guards, and repair | 1110 | — | index |
 | `/instant-roof-quote/` | Standalone | Instant roof quote | 309 | — | noindex |
 | `/privacy-policy/` | Standalone | Privacy policy | 416 | — | noindex |
@@ -63,154 +63,154 @@ change to every page in it.
 
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
-| `/cincinnati/` | Market landing | Roofing, Siding, Window & Gutter Services in Cincinnati | 2058 | 15 | index |
-| `/cincinnati/about/` | Market about | The Coldstream Crew in Cincinnati | 1885 | — | index |
-| `/cincinnati/commercial-roofing/` | Service hub | Commercial Roofing in Cincinnati | 1833 | 3 | index |
-| `/cincinnati/free-estimate/` | Market convert | Book a Free Inspection in Cincinnati | 1491 | 1 | index |
+| `/cincinnati/` | Market landing | Roofing, Siding, Window & Gutter Services in Cincinnati | 2135 | 15 | index |
+| `/cincinnati/about/` | Market about | The Coldstream Crew in Cincinnati | 1962 | — | index |
+| `/cincinnati/commercial-roofing/` | Service hub | Commercial Roofing in Cincinnati | 1910 | 3 | index |
+| `/cincinnati/free-estimate/` | Market convert | Book a Free Inspection in Cincinnati | 1568 | 1 | index |
 | `/cincinnati/gallery/` | Gallery | Roofs, Siding and Gutters We've Finished in Cincinnati | 522 | — | noindex |
-| `/cincinnati/gutters/` | Service hub | Your trusted gutter company in Cincinnati | 2403 | 25 | index |
-| `/cincinnati/locations/amberley-village/` | Location town | Roofing and exteriors in Amberley Village | 1800 | 7 | index |
-| `/cincinnati/locations/amelia/` | Location town | Roofing and exteriors in Amelia | 1808 | 7 | index |
-| `/cincinnati/locations/anderson-township/` | Location town | Roofing and exteriors in Anderson Township | 1857 | 14 | index |
-| `/cincinnati/locations/batavia/` | Location town | Roofing and exteriors in Batavia | 1798 | 7 | index |
-| `/cincinnati/locations/bethel/` | Location town | Roofing and exteriors in Bethel | 1784 | 7 | index |
-| `/cincinnati/locations/blue-ash/` | Location town | Roofing and exteriors in Blue Ash | 1841 | 7 | index |
-| `/cincinnati/locations/cleves/` | Location town | Roofing and exteriors in Cleves | 1820 | 7 | index |
-| `/cincinnati/locations/cold-spring/` | Location town | Roofing and exteriors in Cold Spring | 1824 | 7 | index |
-| `/cincinnati/locations/colerain/` | Location town | Roofing and exteriors in Colerain | 1804 | 14 | index |
-| `/cincinnati/locations/east/` | Location area | Roofing and Exteriors in Cincinnati East | 1304 | — | index |
-| `/cincinnati/locations/fairfield/` | Location town | Roofing and exteriors in Fairfield | 1764 | 7 | index |
-| `/cincinnati/locations/goshen/` | Location town | Roofing and exteriors in Goshen | 1815 | 14 | index |
-| `/cincinnati/locations/hamilton/` | Location town | Roofing and exteriors in Hamilton | 1756 | 7 | index |
-| `/cincinnati/locations/hyde-park/` | Location town | Roofing and exteriors in Hyde Park | 1841 | 7 | index |
-| `/cincinnati/locations/indian-hill/` | Location town | Roofing and exteriors in Indian Hill | 1827 | 7 | index |
-| `/cincinnati/locations/kenwood/` | Location town | Roofing and exteriors in Kenwood | 1752 | 7 | index |
-| `/cincinnati/locations/landen/` | Location town | Roofing and exteriors in Landen | 1787 | 7 | index |
-| `/cincinnati/locations/loveland/` | Location town | Roofing and exteriors in Loveland | 1823 | 7 | index |
-| `/cincinnati/locations/madeira/` | Location town | Roofing and exteriors in Madeira | 1804 | 7 | index |
-| `/cincinnati/locations/maineville/` | Location town | Roofing and exteriors in Maineville | 1838 | 7 | index |
-| `/cincinnati/locations/mason/` | Location town | Roofing and exteriors in Mason | 1768 | 15 | index |
-| `/cincinnati/locations/milford/` | Location town | Roofing and exteriors in Milford | 1768 | 7 | index |
-| `/cincinnati/locations/montgomery/` | Location town | Roofing and exteriors in Montgomery | 1811 | 7 | index |
-| `/cincinnati/locations/mt-lookout/` | Location town | Roofing and exteriors in Mt. Lookout | 1822 | 14 | index |
-| `/cincinnati/locations/oakley/` | Location town | Roofing and exteriors in Oakley | 1833 | 7 | index |
-| `/cincinnati/locations/pleasant-ridge/` | Location town | Roofing and exteriors in Pleasant Ridge | 1833 | 7 | index |
-| `/cincinnati/locations/ross/` | Location town | Roofing and exteriors in Ross | 1772 | 14 | index |
-| `/cincinnati/locations/silverton/` | Location town | Roofing and exteriors in Silverton | 1809 | 7 | index |
-| `/cincinnati/locations/west-chester/` | Location town | Roofing and exteriors in West Chester | 1841 | 14 | index |
-| `/cincinnati/locations/west/` | Location area | Roofing and Exteriors in Cincinnati West | 1281 | — | index |
-| `/cincinnati/reviews/` | Reviews | Cincinnati Homeowners, in Their Own Words | 1636 | — | noindex |
-| `/cincinnati/roofing/` | Service hub | Your trusted roofing company in Cincinnati | 2952 | 26 | index |
-| `/cincinnati/roofing/flat-roofing/` | Sub-service | Flat Roofing in Cincinnati | 2069 | 1 | index |
-| `/cincinnati/roofing/insurance-storm-damage/` | Sub-service | Your trusted storm damage and insurance claims partner in Cincinnati | 2128 | 27 | index |
-| `/cincinnati/roofing/roof-repair/` | Sub-service | Roof Repair in Cincinnati | 2229 | 15 | index |
-| `/cincinnati/roofing/roof-replacement/` | Sub-service | Roof Replacement in Cincinnati | 2237 | 11 | index |
-| `/cincinnati/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in Cincinnati | 2034 | 4 | index |
-| `/cincinnati/siding/` | Service hub | Your trusted siding company in Cincinnati | 2713 | 9 | index |
-| `/cincinnati/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in Cincinnati | 2430 | 8 | index |
-| `/cincinnati/siding/siding-replacement/` | Sub-service | Siding Replacement in Cincinnati | 2112 | 15 | index |
-| `/cincinnati/siding/vinyl-siding/` | Sub-service | Vinyl Siding in Cincinnati | 2253 | 3 | index |
-| `/cincinnati/windows/` | Service hub | Your trusted window company in Cincinnati | 2389 | 70 | index |
+| `/cincinnati/gutters/` | Service hub | Your trusted gutter company in Cincinnati | 2480 | 25 | index |
+| `/cincinnati/locations/amberley-village/` | Location town | Roofing and exteriors in Amberley Village | 1877 | 7 | index |
+| `/cincinnati/locations/amelia/` | Location town | Roofing and exteriors in Amelia | 1885 | 7 | index |
+| `/cincinnati/locations/anderson-township/` | Location town | Roofing and exteriors in Anderson Township | 1934 | 14 | index |
+| `/cincinnati/locations/batavia/` | Location town | Roofing and exteriors in Batavia | 1875 | 7 | index |
+| `/cincinnati/locations/bethel/` | Location town | Roofing and exteriors in Bethel | 1861 | 7 | index |
+| `/cincinnati/locations/blue-ash/` | Location town | Roofing and exteriors in Blue Ash | 1918 | 7 | index |
+| `/cincinnati/locations/cleves/` | Location town | Roofing and exteriors in Cleves | 1897 | 7 | index |
+| `/cincinnati/locations/cold-spring/` | Location town | Roofing and exteriors in Cold Spring | 1901 | 7 | index |
+| `/cincinnati/locations/colerain/` | Location town | Roofing and exteriors in Colerain | 1881 | 14 | index |
+| `/cincinnati/locations/east/` | Location area | Roofing and Exteriors in Cincinnati East | 1381 | — | index |
+| `/cincinnati/locations/fairfield/` | Location town | Roofing and exteriors in Fairfield | 1841 | 7 | index |
+| `/cincinnati/locations/goshen/` | Location town | Roofing and exteriors in Goshen | 1892 | 14 | index |
+| `/cincinnati/locations/hamilton/` | Location town | Roofing and exteriors in Hamilton | 1833 | 7 | index |
+| `/cincinnati/locations/hyde-park/` | Location town | Roofing and exteriors in Hyde Park | 1918 | 7 | index |
+| `/cincinnati/locations/indian-hill/` | Location town | Roofing and exteriors in Indian Hill | 1904 | 7 | index |
+| `/cincinnati/locations/kenwood/` | Location town | Roofing and exteriors in Kenwood | 1829 | 7 | index |
+| `/cincinnati/locations/landen/` | Location town | Roofing and exteriors in Landen | 1864 | 7 | index |
+| `/cincinnati/locations/loveland/` | Location town | Roofing and exteriors in Loveland | 1900 | 7 | index |
+| `/cincinnati/locations/madeira/` | Location town | Roofing and exteriors in Madeira | 1881 | 7 | index |
+| `/cincinnati/locations/maineville/` | Location town | Roofing and exteriors in Maineville | 1915 | 7 | index |
+| `/cincinnati/locations/mason/` | Location town | Roofing and exteriors in Mason | 1845 | 15 | index |
+| `/cincinnati/locations/milford/` | Location town | Roofing and exteriors in Milford | 1845 | 7 | index |
+| `/cincinnati/locations/montgomery/` | Location town | Roofing and exteriors in Montgomery | 1888 | 7 | index |
+| `/cincinnati/locations/mt-lookout/` | Location town | Roofing and exteriors in Mt. Lookout | 1899 | 14 | index |
+| `/cincinnati/locations/oakley/` | Location town | Roofing and exteriors in Oakley | 1910 | 7 | index |
+| `/cincinnati/locations/pleasant-ridge/` | Location town | Roofing and exteriors in Pleasant Ridge | 1910 | 7 | index |
+| `/cincinnati/locations/ross/` | Location town | Roofing and exteriors in Ross | 1849 | 14 | index |
+| `/cincinnati/locations/silverton/` | Location town | Roofing and exteriors in Silverton | 1886 | 7 | index |
+| `/cincinnati/locations/west-chester/` | Location town | Roofing and exteriors in West Chester | 1918 | 14 | index |
+| `/cincinnati/locations/west/` | Location area | Roofing and Exteriors in Cincinnati West | 1358 | — | index |
+| `/cincinnati/reviews/` | Reviews | Cincinnati Homeowners, in Their Own Words | 1713 | — | noindex |
+| `/cincinnati/roofing/` | Service hub | Your trusted roofing company in Cincinnati | 3029 | 26 | index |
+| `/cincinnati/roofing/flat-roofing/` | Sub-service | Flat Roofing in Cincinnati | 2146 | 1 | index |
+| `/cincinnati/roofing/insurance-storm-damage/` | Sub-service | Your trusted storm damage and insurance claims partner in Cincinnati | 2205 | 27 | index |
+| `/cincinnati/roofing/roof-repair/` | Sub-service | Roof Repair in Cincinnati | 2306 | 15 | index |
+| `/cincinnati/roofing/roof-replacement/` | Sub-service | Roof Replacement in Cincinnati | 2314 | 11 | index |
+| `/cincinnati/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in Cincinnati | 2111 | 4 | index |
+| `/cincinnati/siding/` | Service hub | Your trusted siding company in Cincinnati | 2790 | 9 | index |
+| `/cincinnati/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in Cincinnati | 2507 | 8 | index |
+| `/cincinnati/siding/siding-replacement/` | Sub-service | Siding Replacement in Cincinnati | 2189 | 15 | index |
+| `/cincinnati/siding/vinyl-siding/` | Sub-service | Vinyl Siding in Cincinnati | 2330 | 3 | index |
+| `/cincinnati/windows/` | Service hub | Your trusted window company in Cincinnati | 2466 | 70 | index |
 
 ### Columbus — 44 pages (42 indexable, 2 noindex)
 
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
-| `/columbus/` | Market landing | Roofing, Siding, Windows and Gutters Across Central Ohio | 2579 | 14 | index |
-| `/columbus/about/` | Market about | The Coldstream Crew in Columbus | 2498 | — | index |
-| `/columbus/free-estimate/` | Market convert | Book a Free Inspection in Columbus | 1956 | 1 | index |
+| `/columbus/` | Market landing | Roofing, Siding, Windows and Gutters Across Central Ohio | 2656 | 14 | index |
+| `/columbus/about/` | Market about | The Coldstream Crew in Columbus | 2575 | — | index |
+| `/columbus/free-estimate/` | Market convert | Book a Free Inspection in Columbus | 2033 | 1 | index |
 | `/columbus/gallery/` | Gallery | Roofs, Siding and Gutters We've Finished in Columbus | 539 | — | noindex |
-| `/columbus/gutters/` | Service hub | Gutter installation, guards, and repair across Columbus | 2864 | 21 | index |
-| `/columbus/locations/` | Locations index | Areas We Serve in Columbus | 1912 | 4 | index |
-| `/columbus/locations/bexley/` | Location town | Roofing and exteriors in Bexley | 2293 | 7 | index |
-| `/columbus/locations/blacklick-estates/` | Location town | Roofing and exteriors in Blacklick Estates | 2237 | 7 | index |
-| `/columbus/locations/clintonville/` | Location town | Roofing and exteriors in Clintonville | 2251 | 7 | index |
-| `/columbus/locations/dublin/` | Location town | Roofing and exteriors in Dublin | 2261 | 7 | index |
-| `/columbus/locations/eastmoor/` | Location town | Roofing and exteriors in Eastmoor | 2274 | 7 | index |
-| `/columbus/locations/easton/` | Location town | Roofing and exteriors in Easton | 2252 | 7 | index |
-| `/columbus/locations/gahanna/` | Location town | Roofing and exteriors in Gahanna | 2225 | 7 | index |
-| `/columbus/locations/galena/` | Location town | Roofing and exteriors in Galena | 2208 | 7 | index |
-| `/columbus/locations/galloway/` | Location town | Roofing and exteriors in Galloway | 2235 | 7 | index |
-| `/columbus/locations/german-village/` | Location town | Roofing and exteriors in German Village | 2240 | 7 | index |
-| `/columbus/locations/grandview-heights/` | Location town | Roofing and exteriors in Grandview Heights | 2198 | 7 | index |
-| `/columbus/locations/grove-city/` | Location town | Roofing and exteriors in Grove City | 2216 | 7 | index |
-| `/columbus/locations/groveport/` | Location town | Roofing and exteriors in Groveport | 2227 | 7 | index |
-| `/columbus/locations/hilliard/` | Location town | Roofing and exteriors in Hilliard | 2257 | 7 | index |
-| `/columbus/locations/lewis-center/` | Location town | Roofing and exteriors in Lewis Center | 2255 | 7 | index |
-| `/columbus/locations/lockbourne/` | Location town | Roofing and exteriors in Lockbourne | 2200 | 7 | index |
-| `/columbus/locations/marysville/` | Location town | Roofing and exteriors in Marysville | 2219 | 7 | index |
-| `/columbus/locations/new-albany/` | Location town | Roofing and exteriors in New Albany | 2290 | 7 | index |
-| `/columbus/locations/obetz/` | Location town | Roofing and exteriors in Obetz | 2210 | 7 | index |
-| `/columbus/locations/polaris/` | Location town | Roofing and exteriors in Polaris | 2227 | 7 | index |
-| `/columbus/locations/short-north-arts-district/` | Location town | Roofing and exteriors in Short North Arts District | 2299 | 7 | index |
-| `/columbus/locations/upper-arlington/` | Location town | Roofing and exteriors in Upper Arlington | 2241 | 7 | index |
-| `/columbus/locations/valleyview/` | Location town | Roofing and exteriors in Valleyview | 2167 | 7 | index |
-| `/columbus/locations/westerville/` | Location town | Roofing and exteriors in Westerville | 2198 | 7 | index |
-| `/columbus/locations/whitehall/` | Location town | Roofing and exteriors in Whitehall | 2197 | 7 | index |
-| `/columbus/locations/worthington/` | Location town | Roofing and exteriors in Worthington | 2215 | 7 | index |
-| `/columbus/reviews/` | Reviews | The Reviews Our Columbus Work Earns | 2044 | — | noindex |
-| `/columbus/roofing/` | Service hub | Roof replacement, repair, and storm work across Columbus | 3360 | 25 | index |
-| `/columbus/roofing/flat-roofing/` | Sub-service | Flat Roofing in Columbus | 2493 | 1 | index |
-| `/columbus/roofing/insurance-storm-damage/` | Sub-service | Storm Damage and Insurance Claims in Columbus | 2597 | 27 | index |
-| `/columbus/roofing/roof-repair/` | Sub-service | Roof Repair in Columbus | 2649 | 15 | index |
-| `/columbus/roofing/roof-replacement/` | Sub-service | Roof Replacement in Columbus | 2657 | 11 | index |
-| `/columbus/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in Columbus | 2490 | 4 | index |
-| `/columbus/siding/` | Service hub | Siding replacement for Columbus subdivisions and historic streets | 2922 | 5 | index |
-| `/columbus/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in Columbus | 2897 | 8 | index |
-| `/columbus/siding/siding-replacement/` | Sub-service | Siding Replacement in Columbus | 2559 | 15 | index |
-| `/columbus/siding/vinyl-siding/` | Sub-service | Vinyl Siding in Columbus | 2725 | 3 | index |
-| `/columbus/windows/` | Service hub | Replacement windows for Columbus homes | 2888 | 65 | index |
+| `/columbus/gutters/` | Service hub | Gutter installation, guards, and repair across Columbus | 2941 | 21 | index |
+| `/columbus/locations/` | Locations index | Areas We Serve in Columbus | 1989 | 4 | index |
+| `/columbus/locations/bexley/` | Location town | Roofing and exteriors in Bexley | 2370 | 7 | index |
+| `/columbus/locations/blacklick-estates/` | Location town | Roofing and exteriors in Blacklick Estates | 2314 | 7 | index |
+| `/columbus/locations/clintonville/` | Location town | Roofing and exteriors in Clintonville | 2328 | 7 | index |
+| `/columbus/locations/dublin/` | Location town | Roofing and exteriors in Dublin | 2338 | 7 | index |
+| `/columbus/locations/eastmoor/` | Location town | Roofing and exteriors in Eastmoor | 2351 | 7 | index |
+| `/columbus/locations/easton/` | Location town | Roofing and exteriors in Easton | 2329 | 7 | index |
+| `/columbus/locations/gahanna/` | Location town | Roofing and exteriors in Gahanna | 2302 | 7 | index |
+| `/columbus/locations/galena/` | Location town | Roofing and exteriors in Galena | 2285 | 7 | index |
+| `/columbus/locations/galloway/` | Location town | Roofing and exteriors in Galloway | 2312 | 7 | index |
+| `/columbus/locations/german-village/` | Location town | Roofing and exteriors in German Village | 2317 | 7 | index |
+| `/columbus/locations/grandview-heights/` | Location town | Roofing and exteriors in Grandview Heights | 2275 | 7 | index |
+| `/columbus/locations/grove-city/` | Location town | Roofing and exteriors in Grove City | 2293 | 7 | index |
+| `/columbus/locations/groveport/` | Location town | Roofing and exteriors in Groveport | 2304 | 7 | index |
+| `/columbus/locations/hilliard/` | Location town | Roofing and exteriors in Hilliard | 2334 | 7 | index |
+| `/columbus/locations/lewis-center/` | Location town | Roofing and exteriors in Lewis Center | 2332 | 7 | index |
+| `/columbus/locations/lockbourne/` | Location town | Roofing and exteriors in Lockbourne | 2277 | 7 | index |
+| `/columbus/locations/marysville/` | Location town | Roofing and exteriors in Marysville | 2296 | 7 | index |
+| `/columbus/locations/new-albany/` | Location town | Roofing and exteriors in New Albany | 2367 | 7 | index |
+| `/columbus/locations/obetz/` | Location town | Roofing and exteriors in Obetz | 2287 | 7 | index |
+| `/columbus/locations/polaris/` | Location town | Roofing and exteriors in Polaris | 2304 | 7 | index |
+| `/columbus/locations/short-north-arts-district/` | Location town | Roofing and exteriors in Short North Arts District | 2376 | 7 | index |
+| `/columbus/locations/upper-arlington/` | Location town | Roofing and exteriors in Upper Arlington | 2318 | 7 | index |
+| `/columbus/locations/valleyview/` | Location town | Roofing and exteriors in Valleyview | 2244 | 7 | index |
+| `/columbus/locations/westerville/` | Location town | Roofing and exteriors in Westerville | 2275 | 7 | index |
+| `/columbus/locations/whitehall/` | Location town | Roofing and exteriors in Whitehall | 2274 | 7 | index |
+| `/columbus/locations/worthington/` | Location town | Roofing and exteriors in Worthington | 2292 | 7 | index |
+| `/columbus/reviews/` | Reviews | The Reviews Our Columbus Work Earns | 2121 | — | noindex |
+| `/columbus/roofing/` | Service hub | Roof replacement, repair, and storm work across Columbus | 3437 | 25 | index |
+| `/columbus/roofing/flat-roofing/` | Sub-service | Flat Roofing in Columbus | 2570 | 1 | index |
+| `/columbus/roofing/insurance-storm-damage/` | Sub-service | Storm Damage and Insurance Claims in Columbus | 2674 | 27 | index |
+| `/columbus/roofing/roof-repair/` | Sub-service | Roof Repair in Columbus | 2726 | 15 | index |
+| `/columbus/roofing/roof-replacement/` | Sub-service | Roof Replacement in Columbus | 2734 | 11 | index |
+| `/columbus/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in Columbus | 2567 | 4 | index |
+| `/columbus/siding/` | Service hub | Siding replacement for Columbus subdivisions and historic streets | 2999 | 5 | index |
+| `/columbus/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in Columbus | 2974 | 8 | index |
+| `/columbus/siding/siding-replacement/` | Sub-service | Siding Replacement in Columbus | 2636 | 15 | index |
+| `/columbus/siding/vinyl-siding/` | Sub-service | Vinyl Siding in Columbus | 2802 | 3 | index |
+| `/columbus/windows/` | Service hub | Replacement windows for Columbus homes | 2965 | 65 | index |
 
 ### St. Louis — 46 pages (44 indexable, 2 noindex)
 
 | URL | Lane | H1 | Words | 301s | Index |
 |---|---|---|---:|---:|---|
-| `/st-louis/` | Market landing | Roofing, Siding and Exteriors Across Greater St. Louis | 2523 | 20 | index |
-| `/st-louis/about/` | Market about | The Coldstream Crew in St. Louis | 2123 | — | index |
-| `/st-louis/free-estimate/` | Market convert | Book a Free Inspection in St. Louis | 1878 | 1 | index |
+| `/st-louis/` | Market landing | Roofing, Siding and Exteriors Across Greater St. Louis | 2600 | 20 | index |
+| `/st-louis/about/` | Market about | The Coldstream Crew in St. Louis | 2200 | — | index |
+| `/st-louis/free-estimate/` | Market convert | Book a Free Inspection in St. Louis | 1955 | 1 | index |
 | `/st-louis/gallery/` | Gallery | Roofs, Siding and Gutters We've Finished in St. Louis | 537 | — | noindex |
-| `/st-louis/gutters/` | Service hub | Seamless gutters and downspouts for Greater St. Louis | 2749 | 35 | index |
-| `/st-louis/locations/affton/` | Location town | Roofing and exteriors in Affton | 2182 | 7 | index |
-| `/st-louis/locations/arnold/` | Location town | Roofing and exteriors in Arnold | 2181 | 7 | index |
-| `/st-louis/locations/berkeley/` | Location town | Roofing and exteriors in Berkeley | 2084 | 7 | index |
-| `/st-louis/locations/chesterfield/` | Location town | Roofing and exteriors in Chesterfield | 2204 | 7 | index |
-| `/st-louis/locations/clayton/` | Location town | Roofing and exteriors in Clayton | 2121 | 7 | index |
-| `/st-louis/locations/concord/` | Location town | Roofing and exteriors in Concord | 2153 | 7 | index |
-| `/st-louis/locations/crestwood/` | Location town | Roofing and exteriors in Crestwood | 2088 | 7 | index |
-| `/st-louis/locations/creve-coeur/` | Location town | Roofing and exteriors in Creve Coeur | 2213 | 7 | index |
-| `/st-louis/locations/des-peres/` | Location town | Roofing and exteriors in Des Peres | 2153 | 7 | index |
-| `/st-louis/locations/ellisville/` | Location town | Roofing and exteriors in Ellisville | 2080 | 7 | index |
-| `/st-louis/locations/fenton/` | Location town | Roofing and exteriors in Fenton | 2092 | 7 | index |
-| `/st-louis/locations/green-park/` | Location town | Roofing and exteriors in Green Park | 2102 | 7 | index |
-| `/st-louis/locations/house-springs/` | Location town | Roofing and exteriors in House Springs | 2138 | 7 | index |
-| `/st-louis/locations/kirkwood/` | Location town | Roofing and exteriors in Kirkwood | 2126 | 7 | index |
-| `/st-louis/locations/lemay/` | Location town | Roofing and exteriors in Lemay | 2114 | 7 | index |
-| `/st-louis/locations/maplewood/` | Location town | Roofing and exteriors in Maplewood | 2121 | 7 | index |
-| `/st-louis/locations/maryland-heights/` | Location town | Roofing and exteriors in Maryland Heights | 2103 | 7 | index |
-| `/st-louis/locations/mehlville/` | Location town | Roofing and exteriors in Mehlville | 2087 | 7 | index |
-| `/st-louis/locations/murphy/` | Location town | Roofing and exteriors in Murphy | 2104 | 7 | index |
-| `/st-louis/locations/north/` | Location area | Roofing and Exteriors in West County and North County | 1706 | — | index |
-| `/st-louis/locations/oakville/` | Location town | Roofing and exteriors in Oakville | 2130 | 7 | index |
-| `/st-louis/locations/richmond-heights/` | Location town | Roofing and exteriors in Richmond Heights | 2126 | 7 | index |
-| `/st-louis/locations/south/` | Location area | Roofing and Exteriors in South County and South City | 1710 | — | index |
-| `/st-louis/locations/sunset-hills/` | Location town | Roofing and exteriors in Sunset Hills | 2151 | 7 | index |
-| `/st-louis/locations/the-hill/` | Location town | Roofing and exteriors in The Hill | 2142 | 7 | index |
-| `/st-louis/locations/tower-grove/` | Location town | Roofing and exteriors in Tower Grove | 2155 | 7 | index |
-| `/st-louis/locations/town-and-country/` | Location town | Roofing and exteriors in Town and Country | 2122 | 14 | index |
-| `/st-louis/locations/valley-park/` | Location town | Roofing and exteriors in Valley Park | 2098 | 7 | index |
-| `/st-louis/locations/webster-groves/` | Location town | Roofing and exteriors in Webster Groves | 2101 | 7 | index |
-| `/st-louis/reviews/` | Reviews | What St. Louis Neighbors Tell Each Other | 1998 | — | noindex |
-| `/st-louis/roofing/` | Service hub | Roof replacement, repair, and hail restoration in Greater St. Louis | 3252 | 39 | index |
-| `/st-louis/roofing/flat-roofing/` | Sub-service | Flat Roofing in St. Louis | 2426 | 1 | index |
-| `/st-louis/roofing/insurance-storm-damage/` | Sub-service | Storm Damage and Insurance Claims in St. Louis | 2507 | 27 | index |
-| `/st-louis/roofing/roof-repair/` | Sub-service | Roof Repair in St. Louis | 2557 | 15 | index |
-| `/st-louis/roofing/roof-replacement/` | Sub-service | Roof Replacement in St. Louis | 2593 | 11 | index |
-| `/st-louis/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in St. Louis | 2431 | 4 | index |
-| `/st-louis/siding/` | Service hub | Siding for St. Louis gables, additions, and full ranches | 2771 | 19 | index |
-| `/st-louis/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in St. Louis | 2774 | 8 | index |
-| `/st-louis/siding/siding-replacement/` | Sub-service | Siding Replacement in St. Louis | 2493 | 15 | index |
-| `/st-louis/siding/vinyl-siding/` | Sub-service | Vinyl Siding in St. Louis | 2648 | 3 | index |
-| `/st-louis/windows/` | Service hub | Window replacement across Greater St. Louis | 2751 | 79 | index |
+| `/st-louis/gutters/` | Service hub | Seamless gutters and downspouts for Greater St. Louis | 2826 | 35 | index |
+| `/st-louis/locations/affton/` | Location town | Roofing and exteriors in Affton | 2259 | 7 | index |
+| `/st-louis/locations/arnold/` | Location town | Roofing and exteriors in Arnold | 2258 | 7 | index |
+| `/st-louis/locations/berkeley/` | Location town | Roofing and exteriors in Berkeley | 2161 | 7 | index |
+| `/st-louis/locations/chesterfield/` | Location town | Roofing and exteriors in Chesterfield | 2281 | 7 | index |
+| `/st-louis/locations/clayton/` | Location town | Roofing and exteriors in Clayton | 2198 | 7 | index |
+| `/st-louis/locations/concord/` | Location town | Roofing and exteriors in Concord | 2230 | 7 | index |
+| `/st-louis/locations/crestwood/` | Location town | Roofing and exteriors in Crestwood | 2165 | 7 | index |
+| `/st-louis/locations/creve-coeur/` | Location town | Roofing and exteriors in Creve Coeur | 2290 | 7 | index |
+| `/st-louis/locations/des-peres/` | Location town | Roofing and exteriors in Des Peres | 2230 | 7 | index |
+| `/st-louis/locations/ellisville/` | Location town | Roofing and exteriors in Ellisville | 2157 | 7 | index |
+| `/st-louis/locations/fenton/` | Location town | Roofing and exteriors in Fenton | 2169 | 7 | index |
+| `/st-louis/locations/green-park/` | Location town | Roofing and exteriors in Green Park | 2179 | 7 | index |
+| `/st-louis/locations/house-springs/` | Location town | Roofing and exteriors in House Springs | 2215 | 7 | index |
+| `/st-louis/locations/kirkwood/` | Location town | Roofing and exteriors in Kirkwood | 2203 | 7 | index |
+| `/st-louis/locations/lemay/` | Location town | Roofing and exteriors in Lemay | 2191 | 7 | index |
+| `/st-louis/locations/maplewood/` | Location town | Roofing and exteriors in Maplewood | 2198 | 7 | index |
+| `/st-louis/locations/maryland-heights/` | Location town | Roofing and exteriors in Maryland Heights | 2180 | 7 | index |
+| `/st-louis/locations/mehlville/` | Location town | Roofing and exteriors in Mehlville | 2164 | 7 | index |
+| `/st-louis/locations/murphy/` | Location town | Roofing and exteriors in Murphy | 2181 | 7 | index |
+| `/st-louis/locations/north/` | Location area | Roofing and Exteriors in West County and North County | 1783 | — | index |
+| `/st-louis/locations/oakville/` | Location town | Roofing and exteriors in Oakville | 2207 | 7 | index |
+| `/st-louis/locations/richmond-heights/` | Location town | Roofing and exteriors in Richmond Heights | 2203 | 7 | index |
+| `/st-louis/locations/south/` | Location area | Roofing and Exteriors in South County and South City | 1787 | — | index |
+| `/st-louis/locations/sunset-hills/` | Location town | Roofing and exteriors in Sunset Hills | 2228 | 7 | index |
+| `/st-louis/locations/the-hill/` | Location town | Roofing and exteriors in The Hill | 2219 | 7 | index |
+| `/st-louis/locations/tower-grove/` | Location town | Roofing and exteriors in Tower Grove | 2232 | 7 | index |
+| `/st-louis/locations/town-and-country/` | Location town | Roofing and exteriors in Town and Country | 2199 | 14 | index |
+| `/st-louis/locations/valley-park/` | Location town | Roofing and exteriors in Valley Park | 2175 | 7 | index |
+| `/st-louis/locations/webster-groves/` | Location town | Roofing and exteriors in Webster Groves | 2178 | 7 | index |
+| `/st-louis/reviews/` | Reviews | What St. Louis Neighbors Tell Each Other | 2075 | — | noindex |
+| `/st-louis/roofing/` | Service hub | Roof replacement, repair, and hail restoration in Greater St. Louis | 3329 | 39 | index |
+| `/st-louis/roofing/flat-roofing/` | Sub-service | Flat Roofing in St. Louis | 2503 | 1 | index |
+| `/st-louis/roofing/insurance-storm-damage/` | Sub-service | Storm Damage and Insurance Claims in St. Louis | 2584 | 27 | index |
+| `/st-louis/roofing/roof-repair/` | Sub-service | Roof Repair in St. Louis | 2634 | 15 | index |
+| `/st-louis/roofing/roof-replacement/` | Sub-service | Roof Replacement in St. Louis | 2670 | 11 | index |
+| `/st-louis/roofing/wind-damage/` | Sub-service | Wind Damage Roof Repair in St. Louis | 2508 | 4 | index |
+| `/st-louis/siding/` | Service hub | Siding for St. Louis gables, additions, and full ranches | 2848 | 19 | index |
+| `/st-louis/siding/james-hardie-siding/` | Sub-service | James Hardie Fiber Cement Siding in St. Louis | 2851 | 8 | index |
+| `/st-louis/siding/siding-replacement/` | Sub-service | Siding Replacement in St. Louis | 2570 | 15 | index |
+| `/st-louis/siding/vinyl-siding/` | Sub-service | Vinyl Siding in St. Louis | 2725 | 3 | index |
+| `/st-louis/windows/` | Service hub | Window replacement across Greater St. Louis | 2828 | 79 | index |
 
 ## Section order per lane
 
