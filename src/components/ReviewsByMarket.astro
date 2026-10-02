@@ -222,7 +222,7 @@ const starsFor = (r) => {
                       <span class="visually-hidden">{r.rating} out of 5</span>
                     </p>
                     {/* Verbatim. Astro escapes it; nothing here trims or truncates the text. */}
-                    <blockquote>{r.quote}</blockquote>
+                    <blockquote data-verbatim>{r.quote}</blockquote>
                   </li>
                 ))}
               </ul>
@@ -245,7 +245,7 @@ const starsFor = (r) => {
                         {Array.from({ length: 5 - starsFor(r.rating).full }).map(() => <span class="s-e">★</span>)}
                       </span>
                     </p>
-                    <blockquote>{r.quote}</blockquote>
+                    <blockquote data-verbatim>{r.quote}</blockquote>
                   </li>
                 ))}
               </ul>

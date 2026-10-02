@@ -52,6 +52,7 @@
 // site would silently lose reviews it had, and nobody would notice until someone looked.
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
+import { MARKET_PROFILES } from "../src/data/claims.js";
 
 const OUT = resolve(process.cwd(), "src/data/generated/reviews.json");
 

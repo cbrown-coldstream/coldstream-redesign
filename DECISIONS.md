@@ -4504,3 +4504,30 @@ Result: 99 of the CSV's rows land on a live page, 2 return 410, 3 left on WordPr
 - **Deliberately not changed:** no page, copy or redirect. The repo still builds and verifies
   the Astro site; it is the spec the Bricks build is checked against. The office inbox per
   market is still the owner's to supply.
+
+## 104. Round 97 — the first real Google review pull (2026-10-02)
+
+- **`npm run reviews:pull` ran for the first time** and `src/data/generated/reviews.json` is
+  committed: 5 reviews per office (the Places API's cap, in Google's own order), 15 in total,
+  all five-star, each with the reviewer's name, avatar and link. Profile figures as returned:
+  Cincinnati 4.9 of 261, Columbus 5.0 of 55, St. Louis 4.9 of 226. The carousel now shows the
+  nine newest across all three markets, and the aggregate header reads "4.9 on Google · 542
+  reviews" (count-weighted). The nine "Sample" cards are gone, replaced automatically.
+- **The key lives in the `coldstreamgbp` Google Cloud project on the owner's personal Google
+  account (owner's choice), restricted to Places API (New).** The site does not depend on it:
+  the key is used only when someone runs the pull. Anyone at Coldstream can make a new key and
+  re-pull, because the place IDs are in `MARKET_PROFILES`. Run it with
+  `node --env-file=.env scripts/pull-reviews.mjs`.
+- **The pull script had never run.** It referenced `MARKET_PROFILES` without importing it and
+  threw on line 63. The import is added.
+- **GATE NARROWED, stated out loud: review quotes are exempt from the banned-words scan.** The
+  first pull put "amazing" on every page. The voice spec governs Coldstream's copy, not a
+  customer's, and contracts.js forbids editing a quote. Passing the old check would have meant
+  rewriting a review or dropping one for being too warm. Only `<blockquote data-verbatim>` is
+  skipped, and that attribute is on the review components only (Reviews, ReviewsByMarket and
+  WhyTrust). Everything else is scanned as before.
+- **Deliberately not changed:** the three `/{market}/reviews/` pages stay noindex. Google's
+  policy says Places review text shouldn't be stored long-term, so these reviews are a
+  snapshot to re-pull before deploys, not a permanent page body. Whether to index the reviews
+  pages on that basis is the owner's call. The Bricks build will use its own Google reviews
+  plugin, so none of this ships to production as code.

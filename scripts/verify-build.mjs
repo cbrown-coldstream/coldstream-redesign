@@ -190,13 +190,22 @@ leaked.length
     );
 
 // 6. Voice-spec banned words.
+//
+// CUSTOMER REVIEWS ARE EXEMPT, AND ONLY THEM (2026-10-02, DECISIONS §104). The voice spec governs
+// what Coldstream says; a review is what a customer said, and contracts.js forbids editing a
+// quote. The first real pull put "amazing" on every page through the review carousel, and the
+// only ways to pass the old check were to alter the customer's words or drop a review for
+// praising too warmly, which is filtering by sentiment. So a blockquote marked `data-verbatim`
+// (the review components, nothing else) is removed before the scan. Our own copy in any other
+// element is scanned exactly as before.
 const voice = JSON.parse(readFileSync(resolve(root, "brand/voice-spec.json"), "utf8"));
 const bannedWords = voice.never_use_words
   .map((w) => w.replace(/\s*\(.*\)$/, ""))
   .filter((w) => w.length > 3 && w !== "guarantee");
 const badWord = [];
 for (const p of pages) {
-  const text = p.html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, "");
+  const text = p.html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, "")
+    .replace(/<blockquote data-verbatim[^>]*>[\s\S]*?<\/blockquote>/g, "");
   for (const w of bannedWords)
     if (new RegExp(`\\b${w}\\b`, "i").test(text)) badWord.push(`${p.url}: "${w}"`);
   if (/\bguarantee/i.test(text)) badWord.push(`${p.url}: "guarantee"`);
