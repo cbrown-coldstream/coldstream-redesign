@@ -70,6 +70,10 @@ For what each template looks like on desktop and phone, open it on the preview s
   why-trust, detail blocks) — next card peeks past the edge. Desktop: normal grids.
 - **Carousels/marquees** (reviews, partner logos, project photos): auto-scroll, pause on
   hover/focus, and become static/scrollable when the visitor prefers reduced motion.
+- **Google reviews, per market:** market pages show only that office's reviews and rating;
+  national pages mix all three. Use a Google reviews plugin with one source per office (place
+  IDs in the README), not the snapshot text in the content sheets. Cards: avatar, name, date,
+  stars, quote clamped to five lines, "Read on Google".
 - **FAQ** = native accordions.
 - **Estimate form** (Gravity Forms or Bricks forms): name, email, phone, location, service,
   details, and a hidden `market` set from the page (cincinnati / columbus / st-louis; on

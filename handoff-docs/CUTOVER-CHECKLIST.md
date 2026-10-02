@@ -15,6 +15,9 @@ rules point at pages that are not there yet.
 - [ ] Back up the current WordPress site, its database and its `.htaccess`.
 - [ ] Every page in `docs/PAGES.md` is built, and its title, description and index/noindex
       match `bricks-kit/seo/meta-all-pages.csv`, and it canonicals to its own URL. The 14 noindex pages stay noindex.
+- [ ] **Reviews are per market:** Cincinnati, Columbus and St. Louis pages each show only
+      their own office's Google reviews and rating; national pages mix all three (README,
+      "Google reviews").
 - [ ] Side-by-side check against the preview at desktop and 390px wide: homepage, one market
       landing, one sub-service, one town page, the free-estimate page.
 

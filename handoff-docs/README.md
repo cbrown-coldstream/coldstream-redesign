@@ -1,6 +1,6 @@
 # Coldstream Exteriors: website handoff for Rambow SEO
 
-**Package date:** October 1, 2026 · **From:** Craig Brown (craig@coldstreamsolar.com)
+**Package date:** October 2, 2026 · **From:** Craig Brown (craig@coldstreamsolar.com)
 **Preview (the reference build):** https://coldstream-exteriors-staging.netlify.app
 
 This package has everything needed to rebuild coldstreamexteriors.com in **WordPress + Bricks**
@@ -121,6 +121,29 @@ National **(844) 426-8222**.
   no-obligation inspections · 25-year workmanship warranty. It is 25-year, not "lifetime".
 - No superlatives and no absolute "guarantee" language.
 
+### Google reviews
+
+The reference build shows real Google reviews, **per market**:
+
+| Pages | Reviews shown | Rating line |
+|---|---|---|
+| `/cincinnati/…` | Cincinnati office only | 4.9 · 261 reviews |
+| `/columbus/…` | Columbus office only | 5.0 · 55 reviews |
+| `/st-louis/…` | St. Louis office only | 4.9 · 226 reviews |
+| Home, `/about-us/`, `/free-estimate/`, `/financing/` | All three offices, mixed | 4.9 · 542 reviews (combined) |
+
+(Figures as of October 2, 2026.) In Bricks, use your Google reviews plugin with one source per
+office, so the reviews and ratings stay live rather than going stale. The Google place IDs are:
+
+- Cincinnati (Milford): `ChIJ3w7fczqpQYgRsnyuc5zh9u4`
+- Columbus (Galloway): `ChIJpd-Lmp2ROIgRb3SgLyNG3Hc`
+- St. Louis: `ChIJo2VtiJW12IcRVxyjr7GQBCw`
+
+The review text in the content sheets is a snapshot for reference, so please don't paste it in
+as static copy. Card design on the preview: reviewer photo, name and date, stars, the review cut
+off at five lines, and "Read on Google". Under the carousel there's a "See all reviews on
+Google" link to that office's profile.
+
 ### Manufacturer badges
 
 The site shows James Hardie **Elite Preferred**, GAF **GoldElite Commercial**, Owens Corning
@@ -135,7 +158,10 @@ retired program's name. Craig is confirming with the Hardie rep, and the badge m
 - **The plan is WordPress + Bricks again**, so the build kit, the Bricks guide, the design
   system and the Redirection-plugin CSV are back in the zip. The three launch items above are
   rewritten for WordPress, with the GTM container and the `/thank-you/` conversion filled in.
-- No page, copy or redirect changes. The pages and rules are the September 25 set.
+- **Real Google reviews are in.** Each market's pages show that office's own reviews and
+  rating, and national pages mix all three. See "Google reviews" below for how to carry this
+  into Bricks.
+- No copy or redirect changes otherwise. The pages and rules are the September 25 set.
 
 ## What changed between August 28 and September 25
 

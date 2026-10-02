@@ -4560,3 +4560,13 @@ Result: 99 of the CSV's rows land on a live page, 2 return 410, 3 left on WordPr
   aggregate line wraps cleanly at 390px.
 - Checked across every built page: the 47 Cincinnati, 43 Columbus and 45 St. Louis pages
   carry only their own office's reviews, and the 4 national pages mix all three.
+
+## 107. Round 98 — Rambow package for the Bricks build, with reviews (2026-10-02)
+
+- `coldstream-handoff-2026-10-02.zip` replaces the Oct 1 build. It is the same Bricks-path
+  package (§103) plus the per-market review work (§104–§106).
+- README gains a "Google reviews" section covering which pages show which office, the rating
+  line per page group, and the three place IDs. It asks for a Google reviews plugin with one
+  source per office rather than pasting the snapshot text from the content sheets, so the
+  reviews stay live on WordPress. The checklist and Bricks guide carry the same per-market
+  rule.
