@@ -5048,3 +5048,18 @@ Owner: "make sure we are optimized for mobile still… run a qc check and make a
 - Phones (≤640) with a video hero show the sub's first sentence instead of all six lines, so both CTAs sit above the fold at 390×844 and the form comes ~140px sooner.
 - Tap targets ≤920px: form inputs/select and the hero call link are 44px min (were 40 / 28).
 - No horizontal page scroll at any width; form fields 16px (no iOS zoom); options A/B/C are desktop-only, phones get poster + the even .58 overlay (white 4.57:1 on the poster).
+
+## Round 106 — the Columbus office moved: 747 North Wilson Rd, Columbus, OH 43204 (2026-12-01)
+
+The office moved on 2026-11-23 and the live WordPress site was changed that day, but the change was
+only ever made in a stale worktree on the September code and never reached this branch. With the
+site about to be served from this repo again, `main` would have put the old Galloway address back.
+
+Changed: `markets.js` (the one source the footer, schema and NAP read), the claims.js source note,
+and every sentence that placed the office in Galloway: "From Galloway", "one Galloway dispatch",
+"local Galloway crews", "Milford and Galloway" now say Columbus. Same listing, same phone.
+
+Deliberately NOT changed: Galloway stays in the served-areas list and keeps its town page, because
+it is still a place we work. On that page the lines that only made sense with the office in town
+("describe from the window", "Being in Galloway ourselves") were cut, and the stop-by FAQ no longer
+names Fieldcrest Drive. The BBB URL still contains `/oh/galloway/`; that is BBB's record, not ours.

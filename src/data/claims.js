@@ -273,7 +273,7 @@ export const MARKET_PROFILES = {
   },
   columbus: {
     gbp: "https://www.google.com/maps/place/?q=place_id:ChIJpd-Lmp2ROIgRb3SgLyNG3Hc",
-    source: "Supplied by the business 2026-08-24 as the canonical profile for 5825 Fieldcrest Dr, Galloway, OH 43119.",
+    source: "Supplied by the business 2026-08-24 as the canonical profile for 5825 Fieldcrest Dr, Galloway, OH 43119. Same listing moved to 747 North Wilson Rd, Columbus, OH 43204 on 2026-11-23.",
   },
   "st-louis": {
     gbp: "https://www.google.com/maps/place/?q=place_id:ChIJo2VtiJW12IcRVxyjr7GQBCw",

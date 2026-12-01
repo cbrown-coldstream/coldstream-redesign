@@ -111,8 +111,10 @@ export const MARKETS = {
     get telHref() { return tel(this.phone); },
     office: {
       label: "Columbus Office",
-      street: "5825 Fieldcrest Dr",
-      city: "Galloway", state: "OH", zip: "43119",
+      // MOVED 2026-11-23 from 5825 Fieldcrest Dr, Galloway, OH 43119. New address read off the
+      // updated Google Business Profile: same listing, same phone. The live site changed that day.
+      street: "747 North Wilson Rd",
+      city: "Columbus", state: "OH", zip: "43204",
       mapUrl: null,
     },
     // site-plan's market-landing note for Columbus: "Keeps commercial roofing."

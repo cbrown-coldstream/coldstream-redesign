@@ -236,11 +236,11 @@ export const TOWNS = [
     state: "OH",
     county: "Franklin County",
     kind: "community",
-    hook: "Where our Columbus office is, on the flat farm ground by the Darby",
+    hook: "On the flat farm ground by the Darby, on the far west side",
     intro: [
-      "Our Columbus office is in Galloway, so this is the one town on this list we can describe from the window. Galloway is an unincorporated community in Prairie Township on the far west side, with parts annexed into Columbus over the years. It sits on flat former farmland that runs out toward Big Darby Creek and the metro park along it. The housing is a mix: 1960s and 1970s ranches on the older streets, then 1990s and 2000s subdivisions that filled in the fields between them.",
-      "Flat and open is the working condition. There is little mature canopy, so wind crosses the subdivisions without a break, and the newer two-stories with their tall gables take it on the windward side. The builder shingles from those years are aging out now, and the vinyl siding that went on at the same time has faded on the sun walls. The older ranches have simpler roofs but shallower pitches, and their aluminum siding and original windows are past due. The gutters we see from the office window tell the story: on the newer two-stories they overflow at the inside corners where two roof planes meet, and on the ranches they sag where the spike-and-ferrule hangers have worked loose.",
-      "Being in Galloway ourselves does not change the process, but it does make the inspection easy to schedule. Permits depend on which side of the line the house is on: Franklin County for the township, Columbus for the annexed streets. We check the parcel and pull the right one.",
+      "Galloway is an unincorporated community in Prairie Township on the far west side, with parts annexed into Columbus over the years. It sits on flat former farmland that runs out toward Big Darby Creek and the metro park along it. The housing is a mix: 1960s and 1970s ranches on the older streets, then 1990s and 2000s subdivisions that filled in the fields between them.",
+      "Flat and open is the working condition. There is little mature canopy, so wind crosses the subdivisions without a break, and the newer two-stories with their tall gables take it on the windward side. The builder shingles from those years are aging out now, and the vinyl siding that went on at the same time has faded on the sun walls. The older ranches have simpler roofs but shallower pitches, and their aluminum siding and original windows are past due. The gutters tell the story: on the newer two-stories they overflow at the inside corners where two roof planes meet, and on the ranches they sag where the spike-and-ferrule hangers have worked loose.",
+      "Permits depend on which side of the line the house is on: Franklin County for the township, Columbus for the annexed streets. We check the parcel and pull the right one.",
     ],
     watch: [
       { h: "Township or city parcel", p: "Galloway addresses split between Prairie Township and annexed Columbus land. The permit desk is different for each. Getting it wrong costs a week." },
@@ -248,7 +248,7 @@ export const TOWNS = [
       { h: "Ranch roofs with a shallow pitch", p: "The older streets have low-slope roofs that hold snow. Eave membrane and working soffit vents are the difference between a roof that lasts and one that ice-dams every February." },
     ],
     faq: [
-      { q: "Is your Galloway office somewhere I can stop by?", a: "The office on Fieldcrest Drive is where the Columbus crews are based, and you are welcome to call ahead on (614) 812-0811. The inspection itself happens at your house, and the written quote follows it." },
+      { q: "Do you have an office near Galloway I can stop by?", a: "Our Columbus office is where the crews are based, and you are welcome to call ahead on (614) 812-0811. The inspection itself happens at your house, and the written quote follows it." },
       { q: "Which building department covers my Galloway address?", a: "Either Franklin County or the City of Columbus, depending on the parcel. Many neighbors are on opposite sides of that line without knowing it. We look it up before filing, and the permit is our job." },
       { q: "How does open farm ground affect a Galloway roof?", a: "Wind is the main effect. Without trees to break it, gusts lift shingle tabs at the ridge and rakes first. The inspection starts there, and if the roof is due, we quote a shingle and a fastening pattern rated for it." },
     ],
