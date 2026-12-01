@@ -1,75 +1,47 @@
 ---
-// /terms/ — noindex until counsel has read it.
+// /terms/ — THE LIVE SITE'S OWN TERMS, VERBATIM (owner, 2026-10-22: "we will use the privacy
+// terms on the current site"; launch question A2).
 //
-// Same rule as the privacy policy: what is here is only what is verifiable, and the parts that
-// need a legal answer are marked as unanswered rather than filled with boilerplate. Terms that
-// contradict the actual contract a homeowner signs are worse than no terms page at all.
+// The text is Coldstream Exteriors LLC's SMS Terms & Conditions as published at
+// coldstreamexteriors.com/sms-terms-conditions/, recovered from the Wayback Machine capture of
+// 2025-10-09 because the live URL now returns 404. Nothing is added to it. It covers the SMS
+// program only, not the website or the work contract. Still noindex, like the privacy policy.
 import PageShell from "../layouts/PageShell.astro";
-import { NATIONAL } from "../data/markets.js";
 ---
 <PageShell
   hero={false}
   badges={false}
-  title="Terms of Use | Coldstream Exteriors"
-  description="The terms that apply to this website and to the estimates we provide through it."
+  title="Terms & Conditions | Coldstream Exteriors"
+  description="Coldstream Exteriors LLC terms and conditions for SMS communications: message frequency, opt-out, help and rates."
   canonical="/terms/"
   noindex={true}
   cta={false}
   eyebrow="Legal"
-  heading="Terms of use"
-  intro="What this website is, and what it isn't."
+  heading="Terms and conditions"
+  intro="Coldstream Exteriors LLC SMS Terms & Conditions"
 >
   <section>
     <div class="wrap prose">
-      <div class="unsourced">
-        <strong>Draft — not yet in force</strong>
-        <p>
-          These terms have not been reviewed by counsel and the sections marked below are
-          unanswered. The page is kept out of the search index until both are resolved.
-        </p>
-      </div>
+      <h2>Program Description</h2>
+      <p>Coldstream Exteriors LLC offers SMS communications to provide updates, promotions, and important notifications regarding our services. By opting in, you agree to receive text messages from us as described below.</p>
 
-      <h2>Estimates and quotes</h2>
-      <p>
-        Anything on this website is a description of the work we do, not an offer of a contract.
-        Prices, timelines and scope come from a written quote after an inspection of your
-        property, and nothing on this site changes what that quote says.
-      </p>
-      <p>
-        A quote is not a contract either. The work is governed by the agreement you sign before
-        it starts.
-      </p>
+      <h2>Message Frequency</h2>
+      <p>You can expect to receive between 5-10 messages per month from us, Coldstream Exteriors, as a result of your appointment or estimate related communication.</p>
 
-      <h2>Our workmanship warranty</h2>
-      <p>
-        We warrant our workmanship for 25 years. The warranty document issued with your project
-        sets out what it covers and what it does not; where this page and that document differ,
-        that document is the one that counts. Manufacturer warranties on materials are separate
-        and come from the manufacturer.
-      </p>
+      <h2>Opt-Out Instructions</h2>
+      <p>You may cancel SMS communications at any time by replying with [STOP]. Upon sending [STOP], you will receive a confirmation message confirming your unsubscription. After confirmation, you will no longer receive SMS messages from us. To rejoin, simply opt in again through our website or designated sign-up method.</p>
 
-      <h2>This website</h2>
-      <p>
-        The text, photographs and design on this site belong to Coldstream Exteriors. Job
-        photographs are of work our crews carried out.
-      </p>
-      <p>
-        We keep the site as accurate as we can, but it is a description of services, not a
-        specification. If something here matters to your decision, ask us and we will put the
-        answer in writing.
-      </p>
+      <h2>Help and Support</h2>
+      <p>If you experience issues with our messaging service, reply with the keyword HELP or contact us via webform for assistance.</p>
 
-      <div class="unsourced">
-        <strong>Unanswered</strong>
-        <p>
-          The registered legal entity and state, the governing law and venue for disputes, and
-          any limitation-of-liability terms. These have to come from counsel, not from a website
-          build.
-        </p>
-      </div>
+      <h2>Message Delivery Disclaimer</h2>
+      <p>Message delivery may be subject to delays or interruptions beyond our control. Wireless carriers are not responsible for delayed or undelivered messages.</p>
 
-      <h2>Questions</h2>
-      <p>Call us on <a href={NATIONAL.telHref}>{NATIONAL.phone}</a>.</p>
+      <h2>Message and Data Rates</h2>
+      <p>Standard message and data rates may apply. If you have any concerns about your messaging or data plan, please contact your wireless provider for more details.</p>
+
+      <h2>Privacy Policy</h2>
+      <p>Your privacy is important to us. For details on how we collect, use, and protect your personal information, please review our privacy policy here: <a href="/privacy-policy/">SMS Privacy Policy</a></p>
     </div>
   </section>
 </PageShell>

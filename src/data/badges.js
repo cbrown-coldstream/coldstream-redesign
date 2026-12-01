@@ -164,6 +164,30 @@ export const BADGES = [
     source: "https://dabella.us/wp-content/uploads/2023/10/elite-preferred.png — official badge as displayed by an Elite Preferred member (clean encode); same artwork first sourced from m-mcorp.com",
   },
   {
+    // ST. LOUIS ONLY (Greg Morse, owner, 2026-11-04: replace OC Preferred and GAF Commercial with
+    // these two). Official Malarkey artwork, the same file Malarkey's contractor finder shows on
+    // Coldstream Exteriors LLC's own listing, so the tier is confirmed by the manufacturer.
+    key: "malarkey-certified-pro",
+    alt: "Malarkey Roofing Products Certified Pro Contractor",
+    file: "/badges/malarkey-certified-pro.webp",
+    fallback: "/badges/malarkey-certified-pro.png",
+    w: 600, h: 600,
+    href: null,
+    source: "https://www.malarkeyroofing.com/app/uploads/2025/08/certified-pro-contractor-badge-malarkey.png — shown on Coldstream's listing at malarkeyroofing.com/homeowners/find-a-contractor/?zip=63127 (checked 2026-11-04)",
+  },
+  {
+    // The owner asked for "CertainTeed Master Craftsman Certified". The official badge reads
+    // "Master Craftsman Roofing Contractor — Credentialed", so the alt says what the artwork says.
+    // ⚠ Owner-stated: no public CertainTeed profile for Coldstream was found on 2026-11-04.
+    key: "certainteed-master-craftsman",
+    alt: "CertainTeed Master Craftsman Roofing Contractor",
+    file: "/badges/certainteed-master-craftsman.webp",
+    fallback: "/badges/certainteed-master-craftsman.png",
+    w: 600, h: 600,
+    href: null,
+    source: "https://certainteed.widen.net/content/4shutbcqhg/web/MasterCraftsman%20Badges_Outlined_production_MC%20Roofing%20Contractor.png — from certainteed.com/master-craftsman-roofing-contractor",
+  },
+  {
     key: "gaf",
     // Tier stated, from the artwork. See "THE GAF TIER, RESOLVED" above before changing this.
     alt: "GAF GoldElite Commercial Contractor",

@@ -20,6 +20,9 @@ import { TESTIMONIALS } from "../data/claims.js";
 const {
   title, description, canonical, noindex = false, schema = [],
   eyebrow, heading, intro, cta = true, breadcrumbs = [],
+  // The breadcrumb's short page name. Falls back to the heading, which on some pages is a whole
+  // sentence (launch question D12, 2026-10-22: "Use the short page name").
+  crumb = null,
   // ROUND 8: the global pages join the design system. They used to open with a plain centered
   // heading block while every market page opened with the hero; that difference was the only
   // reason /about-us/ looked like a different website from /cincinnati/about/.
@@ -39,7 +42,7 @@ const market = NATIONAL;
   market={market}
   noindex={noindex}
   schema={schema}
-  breadcrumbs={breadcrumbs.length ? breadcrumbs : [{ name: "Home", href: "/" }, { name: heading, href: canonical }]}
+  breadcrumbs={breadcrumbs.length ? breadcrumbs : [{ name: "Home", href: "/" }, { name: crumb ?? heading, href: canonical }]}
 >
   <Fragment slot="chrome-top">
     <UtilityBar market={market} resolvedFrom="default" />
@@ -75,7 +78,7 @@ const market = NATIONAL;
     <CTABand
       market={market}
       heading="Ready for a free, no-pressure estimate?"
-      body="Tell us what you need — we'll take a look and give you an honest number."
+      body="Tell us what you need, and we'll take a look and give you an honest number."
     />
   )}
 

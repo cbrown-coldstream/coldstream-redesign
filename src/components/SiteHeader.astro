@@ -43,6 +43,7 @@
 // DROPDOWNS OPEN ON HOVER *AND* FOCUS-WITHIN on desktop, and are plain nested lists on mobile — a
 // hover-only submenu is unreachable by keyboard and meaningless on a touch screen.
 import { estimateHref } from "../data/markets.js";
+import { quoteHref } from "../data/roofr.js";
 import { MARKET_LIST } from "../data/markets.js";
 import { NAV, NAV_RIGHT, navHref, childHref } from "../data/nav.js";
 import { MARKET_VARIANTS } from "../data/markets.js";
@@ -128,7 +129,12 @@ const activeKey = (() => {
         <span data-cs-phone-text>{market.phone}</span>
       </a>
 
-      <a class="btn navcta" href={estimateHref(market)} data-mhref={MARKET_VARIANTS[estimateHref(market)]}>Get Free Estimate</a>
+      {/* Two equal buttons (owner, 2026-11-06): the instant quote was only a side tab while the
+          estimate had the header. Orange is the instant quote everywhere on the site. */}
+      <div class="navctas">
+        <a class="btn navcta" href={estimateHref(market)} data-mhref={MARKET_VARIANTS[estimateHref(market)]}>Free Estimate</a>
+        <a class="btn btn-orange navcta" href={quoteHref(market?.slug ? market : null)} data-quote-cta="header">Instant Quote</a>
+      </div>
     </div>
   </div>
 </header>

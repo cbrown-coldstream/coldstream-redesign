@@ -44,7 +44,7 @@ export const OG = {
   image: "/og-default.jpg",
   width: 1200,
   height: 630,
-  alt: "Coldstream Exteriors — roofing, siding, windows and gutters in Cincinnati, Columbus and St. Louis",
+  alt: "Coldstream Exteriors: roofing, siding, windows and gutters in Cincinnati, Columbus and St. Louis",
   locale: "en_US",
 };
 
@@ -71,6 +71,8 @@ export const ROBOTS_INDEXABLE = "index, follow, max-image-preview:large, max-sni
 export const sameAs = () => {
   const out = PROFILES.map((p) => p.url);
   if (CLAIMS.bbb?.profileUrl) out.push(CLAIMS.bbb.profileUrl);
+  // The other offices' BBB records are the same business too (D16, 2026-10-22).
+  for (const u of Object.values(CLAIMS.bbb?.offices ?? {})) if (!out.includes(u)) out.push(u);
   return out;
 };
 

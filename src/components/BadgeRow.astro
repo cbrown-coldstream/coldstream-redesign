@@ -49,7 +49,10 @@ const bbbLabel = CLAIMS.bbb?.rating
   : "BBB Accredited Business";
 const labelFor = (b) => (b.key === "bbb" ? bbbLabel : b.pendingLabel);
 const altFor = (b) => b.alt ?? labelFor(b);
-const hrefFor = (b) => b.href ?? (b.key === "bbb" ? CLAIMS.bbb?.profileUrl ?? null : null);
+// Each office's badge links to that office's own BBB record (D16, 2026-10-22); national pages
+// keep the Milford record.
+const bbbHref = CLAIMS.bbb?.offices?.[market?.slug] ?? CLAIMS.bbb?.profileUrl ?? null;
+const hrefFor = (b) => b.href ?? (b.key === "bbb" ? bbbHref : null);
 ---
 <div class="logos" aria-label="Ratings and certifications">
   <div class="wrap">

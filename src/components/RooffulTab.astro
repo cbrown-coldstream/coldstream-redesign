@@ -23,14 +23,18 @@
 //
 // It is deliberately NOT rendered on the estimate pages themselves — a floating tab pointing at the
 // page you are already on is noise.
-import { estimateHref } from "../data/markets.js";
+//
+// 2026-11-06: WIRED. The tab now does what it was reserved for — it opens the Roofle instant quote
+// (data/roofr.js), with the market preselected. The header keeps "Get Free Estimate", so the two
+// offers each have their own button instead of three pointing at the estimate form.
+import { quoteHref } from "../data/roofr.js";
 const { market } = Astro.props;
 ---
 <a
   class="roofful-tab"
-  href={estimateHref(market)}
-  data-needs="roofful-embed"
-  aria-label="Get a free estimate"
+  href={quoteHref(market?.slug ? market : null)}
+  data-quote-cta="tab"
+  aria-label="Get an instant roof quote"
 >
-  <span class="roofful-tab-txt">Free Estimate</span>
+  <span class="roofful-tab-txt">Instant Quote</span>
 </a>

@@ -16,7 +16,7 @@ import MarketNotice from "../../components/MarketNotice.astro";
 import Hero from "../../components/Hero.astro";
 import BadgeRow from "../../components/BadgeRow.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
-import WhyTrust from "../../components/WhyTrust.astro";
+import WhyTrustStage from "../../components/WhyTrustStage.astro";
 import ServiceDetail from "../../components/ServiceDetail.astro";
 import ServedAreas from "../../components/ServedAreas.astro";
 import TeamPhoto from "../../components/TeamPhoto.astro";
@@ -76,14 +76,19 @@ const localBusiness = businessNode(market);
     <SiteHeader market={market} />
   </Fragment>
 
+  {/* The drone hero on every market home (owner, 2026-11-09: "make sure this hero is on the
+      St. Louis and Columbus homepage"). Same clip as /, so the contrast measured there covers it. */}
   <Hero market={market} {...page.hero}
+    media={{ poster: "/video/hero-crew-poster.jpg", mp4: "/video/hero-crew-1080.mp4", webm: "/video/hero-crew-1080.webm" }}
     seoLine={heroSeoLine(market, null, servicesFor(market).some((s) => s.key === "commercial-roofing"))} />
   <MarketNotice market={market} />
   <BadgeRow market={market} aboveTheFold={true} />
 
   <ServicesGrid market={market} heading={page.services.heading} intro={page.services.intro} />
-  <WhyTrust heading={page.why.heading} cards={page.why.cards}
-            reviews={TESTIMONIALS[slug]} marketSlug={slug} />
+  {/* Same scroll-stage design as the home page, this market's own heading and cards (owner,
+      2026-11-09). The card grid's matched review quotes rendered nothing on any market; the real
+      reviews stay in the Reviews section further down. */}
+  <WhyTrustStage eyebrow="Why homeowners choose us" heading={page.why.heading} cards={page.why.cards} />
   <ServiceDetail id="roofing" market={market} {...page.roofing} />
 
   {/* THE ROOFING SCRUB MOVED TO /[market]/roofing/ — it is not on this page any more.
@@ -102,8 +107,9 @@ const localBusiness = businessNode(market);
   <MarketDepth market={market} depth={page.depth} />
 
   {/* Team photo sits after the areas list and before reviews: the page has just said where we
-      work, and this says who turns up. Placeholder — see TeamPhoto.astro. */}
-  <TeamPhoto market={market} photo={TEAM_PHOTOS[market.slug] ?? null} />
+      work, and this says who turns up. Launch questions B3/B4 (2026-10-26): a market with no team
+      photo hides the block instead of showing the "Photo pending" frame. */}
+  {TEAM_PHOTOS[market.slug] && <TeamPhoto market={market} photo={TEAM_PHOTOS[market.slug]} />}
 
   {/* WHAT WE INSTALL — MARKET-SCOPED, AND IT RENDERS ONLY WHERE THE DATA EXISTS.
       Named per market in markets.js; a market with no `partners` array gets no section at all,

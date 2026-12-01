@@ -43,7 +43,7 @@ const NAMES = Object.fromEntries(MARKET_LIST.map((m) => [m.slug, m.name]));
       });
       Array.prototype.forEach.call(notes, function (n) {
         if (slug && name) {
-          n.textContent = "Showing " + name + " — the cards below link to our " + name + " pages.";
+          n.textContent = "Showing " + name + ". The cards below link to our " + name + " pages.";
           n.hidden = false;
         } else {
           n.hidden = true;

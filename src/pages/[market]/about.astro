@@ -40,6 +40,59 @@ const market = MARKETS[mSlug];
 const ctx = MARKET_CONTEXT[mSlug];
 const o = market.office;
 
+// PER-MARKET STEPS AND FAQ (launch question E17, 2026-10-26). These were one list with the city
+// swapped in, word for word on all three pages. Each office now gets its own, built from what is
+// already true of that market elsewhere on the site (its permits, its weather, its office). No new
+// claim rides on them. Office towns come from markets.js; "Geyer Road" is the street, as on the
+// reviews page, because markets.js records that office's city as "St. Louis" (DECISIONS §97).
+const ABOUT = {
+  cincinnati: {
+    steps: [
+      [`Call the ${o.city} office or send the form.`, "We aim to have an inspection booked within a day, anywhere from Clermont County to Butler County and across the river."],
+      ["We go up on the roof.", "A project manager checks every slope, the flashing, the decking at the eaves and the gutters, then shows you the photographs."],
+      ["You get an itemized quote in writing.", "Scope, materials and price on paper, with no obligation. We follow up once, and that is all."],
+      ["We pull the permit, then the crew starts.", "Ohio and Kentucky permit differently, and so do the towns inside them. We handle it and book the crew for a date you agree to."],
+      ["A walk-through before anything is due.", "Magnet over the drive, debris hauled away, and we look over the finished work with you."],
+    ],
+    faq: [
+      { q: `Is the Cincinnati office really local?`, a: `Yes. It is in ${o.city}, on the east side, and the number on this page rings there. Our crews work across ${market.region} and Northern Kentucky from it.` },
+      { q: "Do you work on the Kentucky side of the river?", a: "Yes. Kentucky permits differently from Ohio, and we pull the permit on whichever side you are." },
+      { q: "Who will I deal with while the job is running?", a: "One project manager, from the inspection to the walk-through at the end. The person who quotes your job is the person who runs it." },
+      { q: "What if there is a problem after the job is finished?", a: `Call the ${o.city} office. Our Premier warranty covers the work, and we would rather come back and fix it than argue about it.` },
+    ],
+  },
+  columbus: {
+    steps: [
+      [`Call ${o.city} or send the form.`, "The phone reaches our Columbus office, and we aim to have someone out within a day."],
+      ["An inspection on the roof, not from the street.", "Wind off the fronts that cross central Ohio lifts shingle tabs that look fine from the ground, so every slope is checked by hand and photographed."],
+      ["A written number you can keep.", "Materials, scope and price on one quote, yours to compare or take to someone else. No obligation."],
+      ["One project manager, one crew.", "The person who quoted the job runs it, and the same crew stays on it from tear-off to trim."],
+      ["Clean-up and a last look together.", "Nails swept, debris gone, and a walk around the house with you before anything is due."],
+    ],
+    faq: [
+      { q: "Is the Columbus team local?", a: `Yes. The office is in ${o.city}, on the west side of the metro, and the number on this page rings there.` },
+      { q: "How quickly can you inspect after a storm?", a: "We aim to book within a day. After a big front, every roofer in the metro gets busy at once, and we will tell you plainly when our earliest slot is." },
+      { q: "Are you licensed and insured in Ohio?", a: "Yes. We are licensed and insured for the work we do here, and we will send the certificates before you sign anything." },
+      { q: "Who do I call once the job is done?", a: `The same ${o.city} office. Our Premier warranty covers the work, and a call is all it takes to have us back out.` },
+    ],
+  },
+  "st-louis": {
+    steps: [
+      ["Call Geyer Road or send the form.", "A staffed local office, not a storm-season phone number. We aim to book an inspection within a day."],
+      ["Documentation comes first.", "Every slope photographed, and if it is storm damage, a written scope your adjuster can work from."],
+      ["A written quote, with no deposit to book.", "Scope, materials and price in writing. No obligation, and nothing to pay to hold a date."],
+      ["Permits, then the crew.", "St. Louis County and its municipalities permit separately, and Jefferson County is different again. We handle it before the crew arrives."],
+      ["The final review, then payment.", "Nothing is due until the work is complete and you have walked it with us."],
+    ],
+    faq: [
+      { q: "How do I know you are not a storm chaser?", a: "We have a staffed office on Geyer Road and crews who work here between storms as well as after them. Our review history goes back further than any single hail season." },
+      { q: "Will you deal with my insurance adjuster?", a: "Yes. We share the photographs and written scope with your adjuster, meet them on site where we can, and deal with them directly afterwards." },
+      { q: "Are you licensed in Missouri?", a: "Yes, licensed and insured for the work we carry out here. Ask and we will send the certificates." },
+      { q: "What if something goes wrong after the work is done?", a: "Call the Geyer Road office. The Premier warranty covers our work, and we would rather put it right than argue about it." },
+    ],
+  },
+}[mSlug];
+
 // AboutPage, referencing the market's business node by @id. No PostalAddress is restated here —
 // the one address for this market is written on the market landing page and nowhere else.
 const schema = {
@@ -52,7 +105,7 @@ const schema = {
 ---
 <BaseLayout
   title={`About Our ${market.name} Team | Coldstream Exteriors`}
-  description={`Meet the Coldstream Exteriors team serving ${market.region} — local crews, one project manager per job. Call ${market.phone}.`}
+  description={`Meet the Coldstream Exteriors team serving ${market.metaRegion ?? market.region}: local crews, one project manager per job. Call ${market.phone}.`}
   canonical={`/${mSlug}/about/`}
   market={market}
   breadcrumbs={[
@@ -101,11 +154,7 @@ const schema = {
     <div class="wrap" style="max-width:780px">
       <div class="shead"><span class="eyebrow">How a job runs</span><h2>What working with us looks like</h2></div>
       <ol class="steps">
-        <li><strong>You call or send the form.</strong> We aim to have an inspection booked within a day.</li>
-        <li><strong>A thorough, in-person inspection.</strong> Not a satellite image, not a guess from the driveway.</li>
-        <li><strong>You get a written quote.</strong> Scope, materials and number, in writing, with no obligation and nobody chasing you afterwards.</li>
-        <li><strong>Our crew does the work.</strong> The same crew, start to finish, with the timeline agreed before we begin.</li>
-        <li><strong>We go over it with you and clean up.</strong> Magnet over the drive, debris away, and a final look together before we call it done.</li>
+        {ABOUT.steps.map(([t, b]) => <li><strong>{t}</strong> {b}</li>)}
       </ol>
     </div>
   </section>
@@ -114,7 +163,7 @@ const schema = {
     heading="What we hold ourselves to"
     cards={[
       { title: "Licensed and insured", body: "Fully licensed for the work we do here and carrying liability coverage and workers' compensation. Ask and we will send the certificates." },
-      { title: "Industry-leading warranties", body: "Materials carry their manufacturer warranty. Our workmanship carries ours, for 25 years." },
+      { title: "Industry-leading warranties", body: "Materials carry their manufacturer warranty. Our work carries ours, the Premier warranty." },
       { title: "Free, no-obligation inspections", body: "The inspection and the written quote cost nothing, and saying no costs nothing either." },
     ]}
   />
@@ -127,12 +176,7 @@ const schema = {
   {/* Same rhythm as the market landing: proof, then the offer band, then the questions. */}
   <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />
   <OfferBand />
-  <FAQ items={[
-    { q: "Are you actually local, or a national brand with a local number?", a: `The ${market.name} work is run by people who live and work in ${market.region}. The phone number on this page reaches our ${market.name} office.` },
-    { q: "Who runs my job day to day?", a: "One Coldstream project manager, from the first inspection to the final cleanup — the person who quotes the job runs it." },
-    { q: "Are you licensed and insured?", a: "Yes, for all the work we carry out here, with liability coverage and workers' compensation. We are happy to send the certificates before you commit to anything." },
-    { q: "What happens if something goes wrong afterwards?", a: "You call the same office. Our workmanship is covered for 25 years and we would rather come back and put it right than argue about it." },
-  ]} />
+  <FAQ items={ABOUT.faq} />
 
   <CTABand market={market} heading="Want us to take a look?" body={`Call ${market.phone} or send the form and we will book a free inspection.`} />
 

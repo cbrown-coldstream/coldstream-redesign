@@ -40,14 +40,28 @@
 // prints a financing figure without them (see offers.js regZViolation, claims.js financing).
 import { estimateHref } from "./markets.js";
 
+// ── 2026-11-06: LIVE. The vendor is ROOFLE (Roof Quote Pro), not Roofr — the owner's existing
+// account, the same embed the production WordPress site runs on coldstreamexteriors.com/instant-
+// roof-quote/. Wired because the staging button opened a "tool pending" stub whose only action
+// was "Get my free estimate", so "instant quote" read as the free-estimate form. The script
+// renders the widget where its tag sits, so RoofrEmbed puts the tag INSIDE the mount.
 export const ROOFR = {
-  embed: null,                 // ⚠ BLOCKED — see above
+  embed: { kind: "script", src: "https://app.roofle.com/roof-quote-pro-embedded-widget.js?id=M42wFzu2F_tnYygVkXk6I", attrs: { async: true } },
   marketParam: "market",
-  leadDestination: "Roofr dashboard (vendor-side); site forms post to /thank-you/ (static) until CC_ENDPOINTS land",
+  leadDestination: "Roofle dashboard (vendor-side); site forms post to /thank-you/ (static) until CC_ENDPOINTS land",
   financingInWidget: null,     // set true/false once the widget has been seen; true means STOP
 };
 
 export const roofrLive = () => Boolean(ROOFR.embed);
+
+// D2, OWNER DECISION 2026-10-23: the second roofing button opens the instant-quote tool and reads
+// "Get an instant roof quote". This deliberately overrides the fallback above for the CTA only:
+// the button points at /instant-roof-quote/ even while `embed` is null, because the production
+// build (Rambow, WordPress + Bricks) carries the owner's existing Roofle account and wires it at
+// launch. The page itself still follows `embed` — noindex, out of the sitemap, and the per-market
+// 301s unchanged — until the embed is in this repo. Set false to restore the written-quote fallback.
+export const ROOFLE_CTA = true;
+const ctaToTool = () => roofrLive() || ROOFLE_CTA;
 
 /** The instant-quote page, with the market preselected. Only meaningful when live. */
 export const instantQuoteHref = (market) =>
@@ -58,13 +72,20 @@ export const instantQuoteHref = (market) =>
  * flow, which is the honest version of the same promise — a real number from someone who has
  * looked at the roof.
  */
-export const quoteHref = (market) => (roofrLive() ? instantQuoteHref(market) : estimateHref(market));
+export const quoteHref = (market) => (ctaToTool() ? instantQuoteHref(market) : estimateHref(market));
 
 /** CTA wording follows the same switch, so no page can promise what the config cannot deliver. */
-export const quoteLabel = () => (roofrLive() ? "Get your instant roof quote →" : "Get a written roof quote →");
+export const quoteLabel = () => (ctaToTool() ? "Get an instant roof quote →" : "Get a written roof quote →");
 export const quoteLine = () => (roofrLive()
   ? "get your exact good, better and best quote in about a minute"
-  : "get your exact good, better and best quote in writing after a free inspection");
+  : ROOFLE_CTA
+    ? "get an instant roof quote online, then a free inspection confirms the written number"
+    : "get your exact good, better and best quote in writing after a free inspection");
+export const quoteNote = () => (roofrLive()
+  ? "Good, better and best, in about a minute."
+  : ROOFLE_CTA
+    ? "A free inspection confirms the written number."
+    : "Free inspection first. The written quote holds unless the scope changes.");
 
 /** Named on every build until the embed lands. */
 export const ROOFR_PENDING = roofrLive() ? [] : [

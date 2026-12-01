@@ -31,7 +31,10 @@
 //
 //   · Licensed & insured
 //   · Free, no-obligation inspections and quotes
-//   · 25-year workmanship warranty
+//   · Premier warranty — owner, 2026-10-23 (C5). It replaced "25-year workmanship warranty"
+//     and states no term, so no page may give it one. Still never "lifetime".
+//
+//   Licensing confirmed by the owner 2026-10-23 (C6): Ohio, Kentucky and Missouri.
 //
 // Also ungated: "locally owned", "our own crews" and "factory-certified installers" — three real
 // offices with three real crews back the first two, and the manufacturer badges back the third
@@ -45,6 +48,8 @@ export const CLAIMS = {
   /**
    * Consumer financing. `{ from: "$__/mo", zeroDown: bool, lender, apr, terms }`.
    * Needs the lender's own advertised terms, not a number from a design comp.
+   * C3, owner 2026-10-23: there is no lender application link to publish, so the financing
+   * page carries none. Do not add an "apply" button without one.
    */
   financing: null,
 
@@ -185,7 +190,18 @@ export const CLAIMS = {
     accredited: true,
     rating: "A+",
     accreditedSince: "2017-03-27",
-    profileUrl: "https://www.bbb.org/us/oh/cincinnati/profile/roofing-contractors/coldstream-exteriors-0292-90017698",
+    // The Milford form of the same profile ID, as the owner supplied it 2026-10-22. That settles
+    // the "two URLs for one profile" note below in favour of the office's real town.
+    profileUrl: "https://www.bbb.org/us/oh/milford/profile/roofing-contractors/coldstream-exteriors-0292-90017698",
+    // ONE PROFILE PER OFFICE (launch question D16; URLs supplied by the owner 2026-10-22). Each
+    // market's badge links to its own office's record. ⚠ Only the Milford record was ever read
+    // (A+, accredited since 2017-03-27). The Galloway and St. Louis grades were NOT checked:
+    // BBB answers automated requests with 403. Someone opening the two links settles it.
+    offices: {
+      cincinnati: "https://www.bbb.org/us/oh/milford/profile/roofing-contractors/coldstream-exteriors-0292-90017698",
+      columbus: "https://www.bbb.org/us/oh/galloway/profile/roofing-contractors/coldstream-exteriors-llc-0302-70162334",
+      "st-louis": "https://www.bbb.org/us/mo/saint-louis/profile/roofing-contractors/coldstream-exteriors-llc-0734-1000012289",
+    },
     source: "VERIFIED AGAINST BBB, 2026-08-21 — that profile states A+ and \"BBB Accredited Since: 3/27/2017\". Confirmed by the business 2026-08-19 and now checked against the record itself.",
   },
 };
@@ -211,13 +227,12 @@ export const CLAIMS = {
  * cannot be guessed from a search result, so it is null until someone opens the dashboard.
  */
 export const PROFILES = [
+  // C10, owner 2026-10-23: Facebook and Instagram are the company's pages "as of now". LinkedIn
+  // came out — it was found by search and never confirmed, and sameAs is a claim of identity.
   { url: "https://www.facebook.com/coldstreamexteriors/",
-    source: "FOUND 2026-08-21 — public page under the exact brand handle, listing (513) 258-0450 " +
-            "and info@coldstreamexteriors.com. CONFIRM OWNERSHIP before this is treated as settled." },
+    source: "FOUND 2026-08-21, CONFIRMED by the owner 2026-10-23 (C10)." },
   { url: "https://www.instagram.com/coldstreamexteriors/",
-    source: "FOUND 2026-08-21 — public profile under the exact brand handle. CONFIRM OWNERSHIP." },
-  { url: "https://www.linkedin.com/company/coldstream-exteriors",
-    source: "FOUND 2026-08-21 — company page under the brand name. CONFIRM OWNERSHIP." },
+    source: "FOUND 2026-08-21, CONFIRMED by the owner 2026-10-23 (C10)." },
 ];
 
 /**
@@ -468,7 +483,7 @@ export const matchReviewsToCards = (reviews = [], cards = []) => {
  */
 export const heroBullets = () => {
   const out = ["Free, no-obligation inspection"];
-  if (CLAIMS.financing) out.push(`Financing available — as low as ${CLAIMS.financing.from}`);
+  if (CLAIMS.financing) out.push(`Financing available, as low as ${CLAIMS.financing.from}`);
   if (CLAIMS.paymentTerms) out.push(CLAIMS.paymentTerms);
   out.push("Industry-leading warranties", "Licensed and insured");
   return out.slice(0, 3);

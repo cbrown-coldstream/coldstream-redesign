@@ -14,9 +14,8 @@
 // typed. The two gated figures have slots waiting: fill in claims.js and they appear here in
 // order, ahead of the derived ones, with no code change.
 //
-// "25-year workmanship warranty" is one of the three pre-approved always-true claims, so it can
-// carry a numeral honestly. That is the figure doing the credibility work until the real
-// company-history numbers land.
+// The warranty used to sit here as "25 yr". The owner renamed it the Premier warranty with no
+// term on 2026-10-23 (C5), so it has no numeral to show and left the band.
 import { MARKET_LIST, SERVICES } from "../data/markets.js";
 import { CLAIMS } from "../data/claims.js";
 
@@ -30,7 +29,6 @@ const figures = [
   { value: `${MARKET_LIST.length}`, label: "Metros, each locally owned" },
   { value: `${communities}`, label: "Communities we work in" },
   { value: `${SERVICES.length}`, label: "Exterior services, one crew" },
-  { value: "25", suffix: "yr", label: "Workmanship warranty" },
 ].filter(Boolean).slice(0, 4);
 ---
 <section class="numbers reveal" aria-label="Coldstream Exteriors by the numbers">

@@ -110,7 +110,7 @@ const offeringsList = offerings.length > 1
       <div class="shead">
         <span class="eyebrow">Towns we cover</span>
         <h2>{market.servedAreas.length} communities across {market.region}</h2>
-        <p>{servedFrom} If your neighborhood is not on this list, call {market.phone} and ask — the list is where we work most, not a boundary.</p>
+        <p>{servedFrom} If your neighborhood is not on this list, call {market.phone} and ask. The list is where we work most, not a boundary.</p>
       </div>
       <nav class="areas" aria-label={`Towns served across ${market.name}`}>
         {market.servedAreas.map((t) => {
@@ -147,9 +147,10 @@ const offeringsList = offerings.length > 1
   <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />
   <OfferBand />
   <FAQ items={[
-    { q: `Do you cover my part of ${market.name}?`, a: `We work right across ${market.region}. The list above is where we work most often rather than a hard boundary — call ${market.phone} and ask about your neighborhood.` },
+    { q: `Do you cover my part of ${market.name}?`, a: `We work right across ${market.region}. The list above is where we work most often rather than a hard boundary, so call ${market.phone} and ask about your neighborhood.` },
     { q: "Is there a call-out charge for an estimate?", a: "No. Inspections and written quotes are free and carry no obligation." },
-    { q: "Why isn't there a page for my neighborhood?", a: `Because a page per neighborhood, saying the same thing with the town name swapped, helps nobody. One page covering ${metro.name} properly is more use than thirty thin ones.` },
+    /* "Why isn't there a page for my neighborhood?" came out (launch question D9, 2026-10-22):
+        every market has had town pages since 2026-09-09, so its answer was no longer true. */
   ]} />
   <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body={`Tell us what you need and we will take a look. Call ${market.phone} or send the form.`} />
 

@@ -1,87 +1,73 @@
 ---
-// /privacy-policy/ — noindex until the real data practices are documented and counsel has read it.
+// /privacy-policy/ — THE LIVE SITE'S OWN POLICY, VERBATIM (owner, 2026-10-22: "we will use the
+// privacy terms on the current site"; launch question A1).
 //
-// THIS IS NOT A TEMPLATE POLICY WITH THE COMPANY NAME SWAPPED IN, and it must not become one. A
-// privacy policy is a set of factual claims about what an organisation actually does with
-// personal data; a generic one is simply inaccurate, and the accurate version is the one that
-// holds up when someone asks. So the sections below state only what is verifiable from this
-// codebase — the estimate form's four fields — and every question that needs an answer from the
-// business is marked in the page as unanswered rather than filled with boilerplate.
+// The text is Coldstream Exteriors LLC's SMS Privacy Policy as published at
+// coldstreamexteriors.com/sms-privacy-policy/ (effective 5/27/25), recovered from the Wayback
+// Machine capture of 2025-10-09 because the live URL now returns 404. Nothing is added to it.
 //
-// What is still needed: analytics and ad pixels, call tracking (CallRail is planned), which CRM
-// receives leads, retention periods, SMS/TCPA consent language for the phone field, and whether
-// any of this is shared with lead-buying partners. Then counsel review.
+// What it does NOT cover, on record: it is written for the SMS program, so it says nothing about
+// the website's estimate form, analytics or ad pixels, or call tracking. The earlier draft of this
+// page listed those as unanswered; the owner chose the existing policy instead. Still noindex — a
+// legal page has nothing to rank for, and that keeps it off the sitemap gate either way.
 import PageShell from "../layouts/PageShell.astro";
-import { MARKET_LIST, NATIONAL } from "../data/markets.js";
 ---
 <PageShell
   hero={false}
   badges={false}
   title="Privacy Policy | Coldstream Exteriors"
-  description="How Coldstream Exteriors handles the information you give us through this website."
+  description="How Coldstream Exteriors LLC collects, uses and protects your information, including our SMS messaging program."
   canonical="/privacy-policy/"
   noindex={true}
   cta={false}
   eyebrow="Legal"
   heading="Privacy policy"
-  intro="What we collect through this website, and what we do with it."
+  intro="Coldstream Exteriors LLC SMS Privacy Policy"
 >
   <section>
     <div class="wrap prose">
-      <div class="unsourced">
-        <strong>Draft — not yet in force</strong>
-        <p>
-          This policy is incomplete and has not been reviewed by counsel. The sections marked
-          below need answers from the business before it can be published, and the page is kept
-          out of the search index until then.
-        </p>
-      </div>
+      <p>Effective Date: 5/27/25<br />Last Updated: 5/27/25</p>
 
-      <h2>What we collect</h2>
-      <p>
-        The estimate form on this site asks for four things: your name, your phone number, your
-        ZIP code, and which service you are enquiring about. Those four fields are the only
-        personal information this website asks you to provide.
-      </p>
-      <p>
-        If you call one of the numbers on this site, you are giving us your phone number and
-        whatever you tell us on the call.
-      </p>
+      <h2>Introduction</h2>
+      <p>Coldstream Exteriors LLC (“we,” “our,” “us”) values your privacy and is committed to protecting your personal data. This Privacy Policy explains how we collect, use, and safeguard your information when you opt into our SMS messaging program. By subscribing, you acknowledge and accept the practices outlined below.</p>
 
-      <div class="unsourced">
-        <strong>Unanswered</strong>
-        <p>
-          Whether this site runs analytics, advertising pixels or call-tracking software — and if
-          so, which — is not yet documented. Each of those collects information automatically and
-          has to be disclosed here by name.
-        </p>
-      </div>
-
-      <h2>What we use it with</h2>
-      <p>
-        We use what you give us to contact you about the work you asked about — to call you back,
-        arrange an inspection, and send you a quote.
-      </p>
-
-      <div class="unsourced">
-        <strong>Unanswered</strong>
-        <p>
-          Which systems your details are stored in, how long they are kept, who else receives
-          them, and what consent your phone number carries for calls and texts. None of these can
-          be answered from the website alone, and none of them will be guessed at here.
-        </p>
-      </div>
-
-      <h2>Contacting us about your information</h2>
-      <p>
-        To ask what we hold about you, or to ask us to delete it, call the office for your area:
-      </p>
+      <h2>Information We Collect</h2>
+      <p>When you enroll in our SMS communications, we may collect and store the following data:</p>
       <ul>
-        {MARKET_LIST.map((m) => (
-          <li>{m.name} — {m.office.street}, {m.office.city}, {m.office.state} {m.office.zip}. <a href={m.telHref}>{m.phone}</a></li>
-        ))}
-        <li>Anywhere else — <a href={NATIONAL.telHref}>{NATIONAL.phone}</a></li>
+        <li>Personal Information: Your phone number, name (if provided), and SMS preferences.</li>
+        <li>Message Data: Interaction history, including responses, HELP requests, opt-out confirmations, and customer service inquiries.</li>
+        <li>Device Information: Data related to your mobile carrier, device type, and message delivery status.</li>
       </ul>
+
+      <h2>How We Use Your Information</h2>
+      <p>We use the collected information to:</p>
+      <ul>
+        <li>Deliver important updates, promotions, service-related announcements, and reminders.</li>
+        <li>Respond to customer inquiries, including HELP requests and opt-out confirmations.</li>
+        <li>Improve our messaging program and optimize engagement strategies.</li>
+        <li>Comply with legal obligations and protect against unauthorized access or fraud.</li>
+      </ul>
+
+      <h2>Message Frequency and Opt-Out</h2>
+      <p>You will receive messages, varying in frequency, depending on your level of engagement and subscription preferences. You may opt out of SMS communications at any time by replying with [STOP]. Once unsubscribed, you will receive a confirmation message, and no further SMS messages will be sent unless you opt in again.</p>
+
+      <h2>Data Sharing &amp; Third-Party Partners</h2>
+      <p>We do not sell, rent, or share your personal information for marketing purposes. However, we may share SMS-related data with trusted service providers who facilitate message delivery, system security, and customer support. These third-party partners adhere to strict data protection standards.</p>
+
+      <h2>Message Delivery &amp; Carrier Liability</h2>
+      <p>We strive to ensure timely message delivery. However, wireless carriers are not responsible for delayed or undelivered messages, as factors such as network issues and system interruptions may occur.</p>
+
+      <h2>Fees and Message Rates</h2>
+      <p>Message and data rates may apply based on your wireless carrier’s plan. If you are unsure about potential charges, please contact your service provider.</p>
+
+      <h2>Data Security &amp; Retention</h2>
+      <p>Coldstream Exteriors LLC employs industry-standard security measures to safeguard your information from unauthorized access, misuse, or disclosure. We retain SMS-related data only as long as necessary to fulfill our services and comply with applicable regulations.</p>
+
+      <h2>Policy Updates</h2>
+      <p>We may update this Privacy Policy periodically to reflect changes in our SMS practices, legal requirements, or business operations. Updates will be posted on our website, and continued use of our SMS services signifies acceptance of these modifications.</p>
+
+      <h2>Contact Information</h2>
+      <p>If you have questions about this Privacy Policy or wish to manage your SMS preferences, please contact us at <a href="mailto:support@coldstreamexteriors.com">support@coldstreamexteriors.com</a>.</p>
     </div>
   </section>
 </PageShell>

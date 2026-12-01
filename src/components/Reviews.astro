@@ -66,7 +66,7 @@ const PLACEHOLDERS = Array.from({ length: 9 }, (_, i) => ({
   name: "Your customer",
   date: null,
   quote: [
-    "This is a sample review. When the Google review feed connects, your real customer reviews rotate through here — names, stars and dates straight from Google.",
+    "This is a sample review. When the Google review feed connects, your real customer reviews rotate through here, with names, stars and dates straight from Google.",
     "Sample review card. Real reviews from your local Google Business Profiles will fill this carousel.",
     "A shorter sample card, to show how varied review lengths sit side by side.",
   ][i % 3],
@@ -121,7 +121,7 @@ const stars = (n) => (Number.isFinite(n) && n >= 1 && n <= 5 ? "★".repeat(Math
       )}
     </div>
 
-    <div class="rev-marquee" tabindex="0" aria-label="Customer reviews — rotating; focus or hover to pause">
+    <div class="rev-marquee" tabindex="0" aria-label="Customer reviews, rotating; focus or hover to pause">
       <ul class="rev-run">
         {items.map((r) => (
           <li class="rev-card">

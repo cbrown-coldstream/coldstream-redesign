@@ -52,7 +52,9 @@ const {
   // SECONDARY QUOTE CTA (Rambow SEO review, 2026-09-09) — every roofing page's hero carries the
   // range → quote hand-off beside the estimate button. What it promises follows data/roofr.js:
   // "written quote" while the embed is absent, "instant quote" once it lands. Opt-in per page.
-  quoteCta = false,
+  // 2026-11-06: on by default (homepage, market homes) — Roofle is live, and the owner found
+  // "Free Estimate" drowning out the instant quote. Service pages still pass it per service.
+  quoteCta = true,
 } = Astro.props;
 import RoofrCta from "./RoofrCta.astro";
 // ── THE MEDIA GATE, AND THE CONTRAST NUMBERS THAT DEPEND ON IT ───────────────────────────────
@@ -88,14 +90,38 @@ import RoofrCta from "./RoofrCta.astro";
 const hasVideo = Boolean(media && media.poster && (media.mp4 || media.webm));
 const hasStill = Boolean(media && media.img);
 const showMedia = hasVideo || hasStill;
+// PARKED 2026-11-11 (owner: "let's match live for now… just the form and other text"). The video
+// stays; the copy and the form go back to the standard layout the live site was built from (text
+// left, full form card right). The cinematic CSS in base.css is kept; set this back to
+// `hasVideo` to bring it back.
+const cine = false;
 
 const reviews = market.reviews ?? null;
 const bbb = CLAIMS.bbb;
 const words = headline.trim().split(/\s+/);
 const head = words.slice(0, -1).join(" ");
+// Option C's one-line lede: the sub's own first sentence, so it carries no new claim.
+const HERO_OPT_JS = `(function(){var s=document.currentScript.parentElement,v=null;try{var q=new URLSearchParams(location.search).get("hero");if(q&&/^[abc]$/i.test(q)){v=q.toLowerCase();sessionStorage.setItem("csHero",v)}else{v=sessionStorage.getItem("csHero")}}catch(e){}if(v==="b")s.classList.add("hero--glass");if(v==="c")s.classList.add("hero--cine","hero--min");if(v){s.setAttribute("data-hero-opt",v);document.documentElement.setAttribute("data-hero-review","")}})();`;
+const subShort = (sub.match(/^[\s\S]*?[.!?](?=\s|$)/)?.[0] ?? sub).trim();
 const last = words[words.length - 1];
 ---
-<section class="hero" id="quote">
+{/* CINEMATIC MODE (owner, 2026-11-09: the house was "mostly missing behind all of the text").
+    With video, desktop leaves the footage clear across the top, sets a compact copy block low-left
+    and a smaller copy of the live site's white form card low-right (owner, 2026-11-11, after a
+    one-line bar and then a glass card: "switch back to the original, the one on the live site, but
+    make it smaller"). Phones never load the video, so below 921px nothing changes. */}
+<section class={cine ? "hero hero--cine" : "hero"} id="quote">
+  {/* HERO OPTIONS A / B / C (owner, 2026-11-12: "let's do an A B… give me both options… and C,
+      more minimalistic"). Video heroes only, desktop only (phones never load the video).
+        A  the default: live layout, form in place, lighter wash.
+        B  A with a clear glass form, so the footage shows through the form column.
+        C  minimal: big headline low-left, one line, the two equal buttons, no form.
+      Picked with ?hero=a|b|c and remembered for the session, so a reviewer can walk from / to a
+      market page on the same option. Runs inline, before the hero's children parse: no flash.
+      All three are contrast-gated in verify-build on the same poster. */}
+  {hasVideo && (
+    <script is:inline set:html={HERO_OPT_JS} />
+  )}
   {/* ⚠ PLACEHOLDER ASSET — data-needs="hero-video" makes it greppable with the rest of the punch
       list. The clip currently at /video/hero-placeholder.mp4 is NOT footage: it is a faint
       Coldstream wordmark on near-black, the same watermark this component's header records as
@@ -121,7 +147,8 @@ const last = words[words.length - 1];
                  data-mp4={media.mp4} data-webm={media.webm}></video>
         </>
       ) : (
-        <img src={media.img} alt="" width="1600" height="900" fetchpriority="high" />
+        <img src={media.img} alt="" width="1600" height="900" fetchpriority="high"
+             style={media.position ? `object-position:${media.position}` : undefined} />
       )}
     </div>
   )}
@@ -142,20 +169,18 @@ const last = words[words.length - 1];
       <span class="eyebrow">{eyebrow}</span>
       <h1>{head} <span class="last">{last}</span></h1>
       <p class="sub">{sub}</p>
-      <ul class="hbul">
-        {bullets.map((b) => (
-          <li><span class="ck" aria-hidden="true">✓</span>{b}</li>
-        ))}
-      </ul>
-      {/* Same color token as .sub so it inherits the sub's measured AA on the hero ground —
-          the contrast gate's numbers cover this text because it introduces no new color. */}
-      {seoLine && <p class="hseo">{seoLine}</p>}
-      <div class="cta-row">
+      {hasVideo && <p class="sub-short">{subShort}</p>}
+      {/* EQUAL BILLING (owner, 2026-11-06: Roofle must not be "overshadowed by get free estimate",
+          "spread evenly and obvious to click"). The pair sits directly under the sub, above the
+          fold, at equal width. The instant quote is the orange one everywhere (header, this row,
+          the edge tab, the phone bar); the estimate is white here because the form beside it is
+          already all estimate. */}
+      <div class={`cta-row${quoteCta ? " cta-pair" : ""}`}>
         {/* The site's primary CTA pointed at /instant-roof-quote/ on every page. That page
             does not exist here and is not being built — there is no instant-quote vendor, and a
             button promising an instant quote that cannot give one is a broken promise. */}
-        <a class="btn btn-orange" href={estimateHref(market)}>{cta}</a>
-        {quoteCta && <RoofrCta market={market} variant="button" ghost={true} />}
+        <a class={`btn ${quoteCta ? "btn-quote" : "btn-orange"}`} href={estimateHref(market)}>{cta}</a>
+        {quoteCta && <RoofrCta market={market} variant="button" accent={true} />}
         {videoModal && video && (
           <button type="button" class="playbtn" id="heroPlay" aria-haspopup="dialog">
             <span class="playbtn-ic" aria-hidden="true">▶</span>
@@ -169,9 +194,24 @@ const last = words[words.length - 1];
           Or call <span data-cs-phone-text>{market.phone}</span>
         </a>
       </div>
+      <ul class="hbul">
+        {bullets.map((b) => (
+          <li><span class="ck" aria-hidden="true">✓</span>{b}</li>
+        ))}
+      </ul>
+      {/* Same color token as .sub so it inherits the sub's measured AA on the hero ground —
+          the contrast gate's numbers cover this text because it introduces no new color. */}
+      {seoLine && <p class="hseo">{seoLine}</p>}
     </div>
-    <EstimateForm offer={offer} market={market} />
+    <EstimateForm offer={offer} market={market} quoteSwitch={quoteCta} />
   </div>
+  {/* Review switcher: rendered for video heroes, shown only once someone has opened ?hero=… */}
+  {hasVideo && (
+    <nav class="hero-opts" aria-label="Hero design option (review)">
+      <span>Hero option</span>
+      <a href="?hero=a" data-o="a">A</a><a href="?hero=b" data-o="b">B</a><a href="?hero=c" data-o="c">C</a>
+    </nav>
+  )}
 </section>
 
 {videoModal && video && (
@@ -187,7 +227,7 @@ const last = words[words.length - 1];
         <a href={video.mp4}>Download it instead</a>.
       </video>
     </div>
-    <p class="vmodal-note">Placeholder footage — the real tour video replaces this file, not this page.</p>
+    <p class="vmodal-note">Placeholder footage. The real tour video replaces this file, not this page.</p>
   </dialog>
 )}
 <script is:inline>

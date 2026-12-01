@@ -31,7 +31,7 @@ export const WHAT_WE_DO = [
     key: "residential-roofing",
     label: "Roof Replacement and Repair",
     benefit: "Expert roof replacement and repairs designed to protect your home for years to come",
-    body: "Architectural asphalt and impact-resistant roofs, replaced and repaired. Specified after a thorough inspection — never from a photo — and backed by industry-leading warranties.",
+    body: "Architectural asphalt and impact-resistant roofs, replaced and repaired. Specified after a thorough inspection (never from a photo) and backed by industry-leading warranties.",
     href: "/roofing/",
     subs: [
       { label: "Roof replacement", href: "/roofing/replacement/" },
@@ -84,7 +84,7 @@ export const WHAT_WE_DO = [
     key: "james-hardie",
     label: "James Hardie Siding",
     benefit: "James Hardie siding expertly installed to manufacturer specifications for lasting performance",
-    body: "James Hardie fiber cement siding installed to Hardie's own specification — clearances, flashed joints, sealed edges. Fire-resistant, impact-tough, and it holds its finish.",
+    body: "James Hardie fiber cement siding installed to Hardie's own specification: clearances, flashed joints, sealed edges. Fire-resistant, impact-tough, and it holds its finish.",
     href: "/siding/james-hardie-siding/",
     subs: [
       { label: "All siding", href: "/siding/" },
@@ -102,7 +102,7 @@ export const WHAT_WE_DO = [
     key: "vinyl-siding",
     label: "Vinyl Siding",
     benefit: "Quality vinyl siding installation that provides lasting protection and a clean, finished look",
-    body: "Vinyl siding hung so it moves with the weather instead of buckling against it — the economical way to re-side a whole elevation, over an inspected water barrier.",
+    body: "Vinyl siding hung so it moves with the weather instead of buckling against it. It is the economical way to re-side a whole elevation, over an inspected water barrier.",
     href: "/siding/vinyl-siding/",
     subs: [
       { label: "All siding", href: "/siding/" },
@@ -121,7 +121,7 @@ export const WHAT_WE_DO = [
     key: "windows",
     label: "Replacement Windows",
     benefit: "Replacement windows professionally measured and installed for a proper fit and improved efficiency",
-    body: "Insert and full-frame replacement windows, measured opening by opening. Low-E glass and proper flashing decide the performance — we go through the label with you.",
+    body: "Insert and full-frame replacement windows, measured opening by opening. Low-E glass and proper flashing decide the performance, and we go through the label with you.",
     href: "/windows/",
     subs: [
       { label: "Free estimate", href: "/free-estimate/" },
@@ -157,7 +157,7 @@ export const WHAT_WE_DO = [
     key: "commercial-roofing",
     label: "Commercial Roofing",
     benefit: "Commercial roofing solutions for flat and low-slope buildings, from repairs to full replacement",
-    body: "TPO, EPDM and coating systems for flat and low-slope buildings — multi-family, HOA and commercial. Restoration where the membrane has life left, replacement where it does not.",
+    body: "TPO, EPDM and coating systems for flat and low-slope buildings (multi-family, HOA and commercial). Restoration where the membrane has life left, replacement where it does not.",
     // Straight into Cincinnati: the one market running commercial (owner, 2026-08-27).
     href: "/cincinnati/commercial-roofing/",
     subs: [

@@ -7,7 +7,7 @@
 export const columbus = {
   title: "Roofing & Exteriors in Columbus, OH | Coldstream Exteriors",
   description:
-    "Columbus roofing and exteriors, Dublin to Gahanna — no payments until completion, free inspections, local Galloway crews. Call (614) 812-0811.",
+    "Columbus roofing and exteriors, Dublin to Gahanna. No payments until completion, free inspections, local Galloway crews. Call (614) 812-0811.",
 
   // HERO SUB REWRITTEN ON THE TEAM CALL (2026-08-18). It used to end "backed by our own local
   // crews", which reads as though a crew is sourced per market — i.e. subcontracted. We do not sub.
@@ -16,7 +16,7 @@ export const columbus = {
   hero: {
     eyebrow: "Central Ohio Roofing and Exteriors",
     headline: "Roofing, Siding, Windows and Gutters Across Central Ohio",
-    sub: "From the first inspection to the last nail, one project manager runs your job — the same person the whole way through, never a salesperson who hands you off after you sign. Free estimates, and industry-leading warranties.",
+    sub: "From the first inspection to the last nail, one project manager runs your job: the same person the whole way through, never a salesperson who hands you off after you sign. Free estimates, and industry-leading warranties.",
     // Market-scoped CTA — see Hero.astro. Edited here, not in the component.
     cta: "Get my free Columbus estimate →",
   },
@@ -54,7 +54,7 @@ export const columbus = {
   faq: [
     { q: "How much does a new roof cost in Columbus?", a: "Size, pitch and material decide it. After a thorough inspection we give you an exact, no-obligation quote, rather than a number from a satellite image." },
     { q: "Do you handle hail claims in Central Ohio?", a: "Yes. Spring hail is the most common reason Columbus homeowners call us. We inspect, document the damage properly, and work directly with your adjuster." },
-    { q: "Which areas around Columbus do you cover?", a: "We cover the metro and the ring suburbs — Dublin, Westerville, Gahanna, Hilliard, Grove City, New Albany, Upper Arlington and Worthington among them. The full list is above." },
+    { q: "Which areas around Columbus do you cover?", a: "We cover the metro and the ring suburbs, with Dublin, Westerville, Gahanna, Hilliard, Grove City, New Albany, Upper Arlington and Worthington among them. The full list is above." },
     { q: "How long does a roof replacement take?", a: "Usually one day for a simple ranch, and two to three for a larger two-story with a complex roofline. The timeline is written into the quote, and the property is left clean when the crew leaves." },
   ],
   cta: {
@@ -70,11 +70,11 @@ export const columbus = {
     intro: "Columbus is a ring city on flat ground, and its housing stock is unusually uniform. Both of those change what goes wrong and when.",
     blocks: [
       { h: "Wind, not slope, is the problem here",
-        p: ["There is very little to break the wind across Central Ohio. Storms come across open ground and hit a roofline at full strength, and what fails first is almost always an edge — a ridge cap, a rake edge, the first course above a gable.",
+        p: ["There is very little to break the wind across Central Ohio. Storms come across open ground and hit a roofline at full strength, and what fails first is almost always an edge: a ridge cap, a rake edge, the first course above a gable.",
             "So the details we fuss over here are different from a hillside market. Starter course, nailing pattern and ridge attachment are where a Columbus roof is won or lost, and a roof that loses shingles in the first big blow usually lost them at the perimeter."] },
       { h: "A suburban ring built within about fifteen years",
-        p: ["Dublin, Powell, Hilliard, New Albany, Westerville and Gahanna filled in largely between the early nineties and the mid two-thousands. That means an enormous number of houses in this market are hitting twenty-five to thirty years old at the same time — which is exactly when an original builder-grade roof stops being repairable.",
-            "It is why a Columbus roof of that age is usually a replacement conversation rather than a repair. If your neighbors are all replacing roofs, that is not a coincidence and it is not a sales pitch — the street went up together."] },
+        p: ["Dublin, Powell, Hilliard, New Albany, Westerville and Gahanna filled in largely between the early nineties and the mid two-thousands. That means an enormous number of houses in this market are hitting twenty-five to thirty years old at the same time. That is exactly when an original builder-grade roof stops being repairable.",
+            "It is why a Columbus roof of that age is usually a replacement conversation rather than a repair. If your neighbors are all replacing roofs, that is not a coincidence and it is not a sales pitch. The street went up together."] },
       { h: "Ice damming on shallow pitches",
         p: ["A lot of that same building era used shallow pitches and generous overhangs. Snow sits on a shallow pitch instead of shedding, warm attic air melts it from underneath, the water runs to a cold eave and refreezes. The dam it forms pushes water back up under the shingles.",
             "The fix is rarely the roof surface. It is ventilation and ice-and-water protection at the eave, and if someone quotes you a Columbus ice dam without looking in the attic, they are guessing."] },

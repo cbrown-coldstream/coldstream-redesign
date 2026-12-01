@@ -61,8 +61,8 @@ const svc = SERVICE_CONTENT[service];
 const market = NATIONAL;
 
 const LEAD = {
-  "commercial-roofing": "Flat and low-slope roofing for multi-family, HOA and commercial properties — installed, restored and repaired.",
-  roofing: "Replacement, repair and storm work — asphalt, metal and flat systems, quoted after a free inspection.",
+  "commercial-roofing": "Flat and low-slope roofing for multi-family, HOA and commercial properties: installed, restored and repaired.",
+  roofing: "Replacement, repair and storm work on asphalt, metal and flat systems, quoted after a free inspection.",
   siding: "James Hardie fiber cement and vinyl siding, installed and repaired for the whole exterior.",
   windows: "Energy-efficient replacement windows, measured and installed by trained crews.",
   gutters: "Seamless gutters, guards and downspouts, sized to the roof they are draining.",
@@ -88,10 +88,10 @@ const title = {
 }[service];
 
 const description = {
-  roofing: "Roof replacement, repair and storm damage work — free inspections, a written quote first, and industry-leading warranties on every job.",
-  siding: "James Hardie fiber cement and vinyl siding, installed to the manufacturer's own specification — old cladding off, wall inspected first. Free written quote.",
-  windows: "Energy-efficient replacement windows, insert and full-frame — measured opening by opening rather than averaged from a plan. Free, no-obligation quote.",
-  gutters: "Seamless gutters, gutter guards and downspouts, sized to the roof actually draining into them — rolled on site and fitted the same day. Free inspection.",
+  roofing: "Roof replacement, repair and storm damage work. Free inspections, a written quote first, and industry-leading warranties on every job.",
+  siding: "James Hardie fiber cement and vinyl siding, installed to the manufacturer's own specification. Old cladding off, wall inspected first. Free written quote.",
+  windows: "Energy-efficient replacement windows, insert and full-frame, measured opening by opening rather than averaged from a plan. Free, no-obligation quote.",
+  gutters: "Seamless gutters, gutter guards and downspouts, sized to the roof actually draining into them. Rolled on site and fitted the same day. Free inspection.",
   // Unused while commercial is single-market (no national page builds) — kept accurate anyway.
   "commercial-roofing": "Flat and low-slope roofing for multi-family, HOA and commercial properties in Cincinnati. TPO, EPDM, coatings and scheduled maintenance.",
 }[service];
@@ -113,14 +113,14 @@ const description = {
 // brief asks, as the card that links out — and it names its two markets honestly.
 const ROOFING_SERVICES = [
   { icon: "▲", t: "Roof Replacement", d: "Full tear-off to the deck, decking inspected, new flashing throughout.", href: "/roofing/replacement/" },
-  { icon: "⚒", t: "Roof Repair", d: "Leak tracing, flashing and storm repairs — and an honest answer when repair beats replacement.", href: "/roofing/repair/" },
+  { icon: "⚒", t: "Roof Repair", d: "Leak tracing, flashing and storm repairs, and an honest answer when repair beats replacement.", href: "/roofing/repair/" },
   { icon: "⛈", t: "Storm Damage Repair", d: "Same-day or next-day attention for anything actively letting water in.", href: "/storm-damage/" },
   { icon: "❄", t: "Hail Damage", d: "Bruised shingles and cracked mats, documented before they are argued about.", href: "/storm-damage/" },
   { icon: "〰", t: "Wind Damage", d: "Lifted tabs and creased shingles caught before the next storm finds them.", href: "/storm-damage/" },
   { icon: "🗎", t: "Insurance Claim Assistance", d: "Photographed, measured and written up the way an adjuster needs it.", href: "/storm-damage/" },
   // Cincinnati-only since 2026-08-27 (owner) — the card links straight into that market's page,
   // because the national hub stops building the moment only one market runs the service.
-  { icon: "▦", t: "Commercial & Multi-Family", d: "TPO, EPDM and coatings for flat and low-slope buildings — a Cincinnati service line.", href: "/cincinnati/commercial-roofing/" },
+  { icon: "▦", t: "Commercial & Multi-Family", d: "TPO, EPDM and coatings for flat and low-slope buildings. A Cincinnati service line.", href: "/cincinnati/commercial-roofing/" },
 ];
 // OFFER-BASED H1s (owner 2026-09-01): the previous set led with differentiator lines
 // ("…who inspect before they quote"); these lead with what the page actually sells.
@@ -180,7 +180,7 @@ const scrubIntro = PROCESS_INTRO[service] ?? {};
 
   <Hero
     market={market}
-    eyebrow={`${svc.label} — all three metros`}
+    eyebrow={`${svc.label} in all three metros`}
     headline={h1}
     sub={LEAD[service]}
     seoLine={heroSeoLine(market, service, true)}
@@ -208,7 +208,7 @@ const scrubIntro = PROCESS_INTRO[service] ?? {};
     <ProjectShowcase
       id="roofing-homes"
       heading="Roofs we've replaced"
-      intro="Real Coldstream projects from our own job gallery — never stock."
+      intro="Real Coldstream projects from our own job gallery, never stock."
       items={ROOFING_SHOWCASE}
       pending={0}
     />
@@ -252,7 +252,7 @@ const scrubIntro = PROCESS_INTRO[service] ?? {};
       and the Roofr hand-off. Siding, windows and gutters carry the calculator alone. */}
   {service === "roofing" && <PricingSection market={market} id="cost" />}
   {["siding", "windows", "gutters"].includes(service) && (
-    <ServiceCalculator service={service} market={market} heading={`What ${svc.label.toLowerCase()} usually costs`} />
+    <ServiceCalculator service={service} market={market} heading={`What ${svc.label.toLowerCase()} usually ${/s$/i.test(svc.label) ? "cost" : "costs"}`} />
   )}
 
   {/* Below the fold, after the detail cards that describe the work and before the FAQ — the same
@@ -272,7 +272,7 @@ const scrubIntro = PROCESS_INTRO[service] ?? {};
     <ProjectShowcase
       id="siding-homes"
       heading="Homes we've re-sided"
-      intro="Real Coldstream projects — James Hardie fiber cement and vinyl, photographed by our own crews."
+      intro="Real Coldstream projects in James Hardie fiber cement and vinyl, photographed by our own crews."
       items={SIDING_SHOWCASE}
       pending={0}
     />
@@ -292,9 +292,10 @@ const scrubIntro = PROCESS_INTRO[service] ?? {};
   )}
 
   <WhyTrust
+    eyebrow={service === "commercial-roofing" ? "Why property owners choose us" : undefined}
     heading="Straightforward from quote to cleanup"
     cards={[
-      { title: "Honest, upfront pricing", body: "A clear quote after a free inspection — no surprises, no pressure, no games on price." },
+      { title: "Honest, upfront pricing", body: "A clear quote after a free inspection. No surprises, no pressure, no games on price." },
       { title: "One project manager, start to finish", body: "The person who quotes the job runs the job, and is the person you call afterwards." },
       { title: "Backed by industry-leading warranties", body: "Industry-leading warranties, fully insured, and one team for the whole exterior." },
     ]}
@@ -308,7 +309,7 @@ const scrubIntro = PROCESS_INTRO[service] ?? {};
 
   <FAQ items={svc.faq.map((f) => ({ ...f, a: typeof f.a === "function" ? f.a(market) : f.a }))} />
 
-  <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body="Tell us what you need — we'll take a look and give you an honest number." quoteCta={service === "roofing"} />
+  <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body="Tell us what you need, and we'll take a look and give you an honest number." quoteCta={service === "roofing"} />
 
   <MarketVariantLinks />
 

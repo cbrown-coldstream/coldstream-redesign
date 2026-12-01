@@ -157,6 +157,7 @@ const kindLabel = town && ({
   title={town ? townTitle : `${loc.name} Roofing | Coldstream Exteriors`}
   description={town ? townDescription : (loc.description ?? loc.blurb)}
   canonical={canonical}
+  noindex={!town && areaJobs.length === 0}
   market={market}
   breadcrumbs={breadcrumbs}
   schema={[schema]}
@@ -170,9 +171,9 @@ const kindLabel = town && ({
     <Hero
       market={market}
       eyebrow={`${market.name} · ${town.name}`}
-      headline={`Roofing and exteriors in ${town.name}`}
+      headline={`Roofing and Exteriors in ${town.name}`}
       sub={`${cap(town.hook)}.`}
-      bullets={["Free, no-obligation inspection", "25-year workmanship warranty", "Licensed and insured"]}
+      bullets={["Free, no-obligation inspection", "Premier warranty", "Licensed and insured"]}
     />
   ) : (
     <Hero
@@ -209,7 +210,10 @@ const kindLabel = town && ({
         blocks: town.watch.map((w) => ({ h: w.h, p: [w.p] })),
       }} />
 
-      {/* Real completed work in this town, when there is any that passed the consent gate. */}
+      {/* Real completed work in this town. NO PHOTOS, NO SECTION (Bryan's launch question B6,
+          answered 2026-10-22: "Remove the section until we have photos"). The empty-state note it
+          used to carry is gone with it; a town's first filed job brings the section back. */}
+      {townJobs.length > 0 && (
       <section class="mist">
         <div class="wrap">
           <div class="shead">
@@ -217,13 +221,6 @@ const kindLabel = town && ({
             <h2>Work we've finished in {town.name}</h2>
             <p>{servedFrom}</p>
           </div>
-          {!townJobs.length && (
-            <p class="empty-state">
-              Photographs of our {town.name} jobs are being pulled together from our job records,
-              with each homeowner's permission, and will appear here. Until then, call {market.phone}
-              and we will tell you what we have done nearby.
-            </p>
-          )}
           <div class="jobs">
             {townJobs.map((j) => (
               <figure class="job">
@@ -238,8 +235,9 @@ const kindLabel = town && ({
           </div>
         </div>
       </section>
+      )}
 
-      <ServicesGrid market={market} heading={`${offeringsList} in ${town.name}`} intro="The same crews and the same 25-year workmanship warranty across every service." />
+      <ServicesGrid market={market} heading={`${offeringsList} in ${town.name}`} intro="The same crews and the same Premier warranty across every service." />
 
       {/* Where this town sits in the market, and the towns around it. The links are the point:
           a crawler reaches every town page from its neighbours, not only from the market list. */}
@@ -249,7 +247,7 @@ const kindLabel = town && ({
             <span class="eyebrow">Where we work</span>
             <h2>Around {town.name}</h2>
             <p>
-              Don't see your neighborhood? Call <a href={market.telHref}>{market.phone}</a> — the list is where we work most, not a boundary.
+              Don't see your neighborhood? Call <a href={market.telHref}>{market.phone}</a>. The list is where we work most, not a boundary.
             </p>
           </div>
           {siblings.length > 0 && (
@@ -268,7 +266,9 @@ const kindLabel = town && ({
   {loc && (
     <>
       {/* THE REASON THE AREA PAGE EXISTS. Real completed work in this sub-area, with the detail
-          that makes it ours — not a stock photo with a town name written under it. */}
+          that makes it ours — not a stock photo with a town name written under it. Hidden while
+          the area has none (launch question B6, 2026-10-22), like the town pages. */}
+      {areaJobs.length > 0 && (
       <section>
         <div class="wrap">
           <div class="shead">
@@ -276,13 +276,6 @@ const kindLabel = town && ({
             <h2>Work we've finished in {loc.name}</h2>
             <p>{servedFrom}</p>
           </div>
-          {!areaJobs.length && (
-            <p class="empty-state">
-              We have finished plenty of work across {loc.name} — the photographs for this page are
-              still being pulled together from our job records. In the meantime, call {market.phone}
-              and we will talk you through what we have done nearby.
-            </p>
-          )}
           <div class="jobs">
             {areaJobs.map((j) => (
               <figure class="job">
@@ -297,6 +290,7 @@ const kindLabel = town && ({
           </div>
         </div>
       </section>
+      )}
 
       {/* Every town in the area links to its own page now — this is the area's index. */}
       <section class="mist">
@@ -325,11 +319,11 @@ const kindLabel = town && ({
     ]} />
   ) : (
     <FAQ items={[
-      { q: `Do you cover my street in ${loc.name}?`, a: `Almost certainly — the towns above are the ones we work in most. If you are not sure, call and ask; it takes a minute.` },
+      { q: `Do you cover my street in ${loc.name}?`, a: `Almost certainly. The towns above are the ones we work in most. If you are not sure, call and ask; it takes a minute.` },
       { q: "Is there a call-out charge for an estimate?", a: "No. Inspections and quotes are free and carry no obligation." },
     ]} />
   )}
-  <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body="Tell us what you need — we'll take a look and give you an honest number." />
+  <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body="Tell us what you need, and we'll take a look and give you an honest number." />
 
   <Fragment slot="chrome-bottom">
     <SiteFooter market={market} />
@@ -343,7 +337,6 @@ const kindLabel = town && ({
   .job figcaption{display:flex;flex-direction:column;gap:4px;padding-top:10px}
   .job figcaption strong{font-size:.92rem}
   .job figcaption span{color:var(--cs-text-muted);font-size:.95rem;line-height:1.5}
-  .empty-state{max-width:640px;color:var(--cs-text-muted);font-size:1rem;line-height:1.7;border-left:3px solid var(--cs-line);padding-left:18px}
   .town-p{color:var(--cs-text-muted);font-size:1.04rem;line-height:1.7;max-width:70ch}
   /* The draft notice is visible on purpose — placeholders are labelled, never silent (§59). */
   .town-draft{max-width:70ch;font-size:.9rem;line-height:1.6;color:var(--cs-text-muted);border-left:3px dashed var(--cs-line);padding-left:14px;margin-top:18px}

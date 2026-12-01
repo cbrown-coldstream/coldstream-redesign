@@ -27,7 +27,7 @@
 export const national = {
   title: "Roofing, Siding, Windows & Gutters | Coldstream Exteriors",
   description:
-    "Roofing, siding, windows and gutters by local crews in three metros — free inspections, no payments until completion, industry-leading warranties.",
+    "Roofing, siding, windows and gutters by local crews in three metros. Free inspections, no payments until completion, industry-leading warranties.",
 
   // 1 — HERO. The situation line LEADS and the service list supports, swapped 2026-08-24.
   //
@@ -47,10 +47,10 @@ export const national = {
     // than being deleted; the brief specifies the H1 and is silent on the eyebrow, and the two
     // read correctly stacked. NO SUB HERE: the brief requires it composed from claims.js values
     // with formatting at the point of display, so index.astro builds it and passes it down.
-    eyebrow: "Storm damage or an aging roof — either way, start here",
+    eyebrow: "Storm damage or an aging roof? Either way, start here",
     // OFFER, NOT SLOGAN (owner 2026-09-01, superseding the 08-24/08-28 H1): "experts" was the
     // slogan half; what remains is the offer, plus the one-team point that is a fact, not hype.
-    headline: "Roofing, siding, windows, and gutters — one local team for the whole exterior",
+    headline: "Roofing, siding, windows, and gutters: one local team for the whole exterior",
   },
 
   // 2 — TRUST BAND. Live: "Locally Owned & Operated | BBB A+ Accredited | Fully Insured".
@@ -71,7 +71,7 @@ export const national = {
     heading: "Show up, do the work properly, stand behind it",
     body: [
       "Coldstream Exteriors works across Ohio, Kentucky and Missouri on roofing, siding, windows and gutters. Each market has its own office and its own crew, so the person who inspects your roof and writes your quote is on the job when the work happens. Nothing is handed to a subcontractor.",
-      "Every inspection and every written quote is free and carries no obligation. If a repair is the honest answer rather than a replacement, we will say so — it is a shorter conversation than the one after a replacement you did not need.",
+      "Every inspection and every written quote is free and carries no obligation. If a repair is the honest answer rather than a replacement, we will say so. It is a shorter conversation than the one after a replacement you did not need.",
     ],
   },
 
@@ -83,7 +83,7 @@ export const national = {
   services: {
     eyebrow: "What we do",
     heading: "Everything on the outside of your house",
-    intro: "Roofing is the core of the business. Siding, windows and gutters finish the house — and doing them with one crew is faster and cheaper than booking three separate trades.",
+    intro: "Roofing is the core of the business. Siding, windows and gutters finish the house, and doing them with one crew is faster and cheaper than booking three separate trades.",
     // What each card lists. Ported from the live site's own service descriptions.
     includes: {
       roofing: ["Full tear-off and replacement", "Leak and storm repair", "Insurance claim handling", "Flat and low-slope systems"],
@@ -129,7 +129,7 @@ export const national = {
     heading: "Local crews who treat your house like it's their own",
     body: [
       "Coldstream is three local teams, in Cincinnati, Columbus and St. Louis, each with its own office, its own crews, and a phone that rings at a desk in your metro. The person who inspects your roof writes your quote, runs the job, and picks up when you call afterwards.",
-      "We are licensed and insured, every inspection is free with no obligation, and our workmanship is backed for 25 years. Mostly, though, we are the people in this photo, and we would like the work to make you glad you called.",
+      "We are licensed and insured, every inspection is free with no obligation, and our work is backed by our Premier warranty. Mostly, though, we are the people in this photo, and we would like the work to make you glad you called.",
     ],
   },
 
@@ -144,10 +144,10 @@ export const national = {
   roofing: {
     eyebrow: "Roofing",
     heading: "Not sure what your roof needs?",
-    intro: "Most people call us because of a stain on a ceiling or a storm that took shingles off. We come out, inspect it up close, and tell you whether it is a repair or a replacement — free, and in writing.",
+    intro: "Most people call us because of a stain on a ceiling or a storm that took shingles off. We come out, inspect it up close, and tell you, free and in writing, whether it is a repair or a replacement.",
     cards: [
       { title: "Roof Replacement", body: "Full tear-off and installation, sized and priced after a real inspection rather than a look at a satellite image." },
-      { title: "Roof Repair", body: "Leaks, emergency call-outs, storm, hail and wind damage — one repair conversation rather than five separate ones." },
+      { title: "Roof Repair", body: "Leaks, emergency call-outs, storm, hail and wind damage, all in one repair conversation rather than five separate ones." },
       { title: "Storm and Insurance Claims", body: "We document the damage the way an adjuster needs it documented, then deal with them directly." },
       { title: "Commercial and Multi-Family", body: "Flat, TPO, EPDM and coatings for apartment blocks, HOA properties and commercial buildings." },
     ],
@@ -231,7 +231,7 @@ export const national = {
     intro: "The same eight questions come up on nearly every call. Here they are with straight answers.",
     items: [
       { q: "Are you licensed and insured?",
-        a: "Yes — fully licensed for the work we carry out in Ohio, Kentucky and Missouri, with liability coverage and workers' compensation so both your property and our crew are covered. We are happy to send the certificates before you commit to anything." },
+        a: "Yes. We are fully licensed for the work we carry out in Ohio, Kentucky and Missouri, with liability coverage and workers' compensation so both your property and our crew are covered. We are happy to send the certificates before you commit to anything." },
       { q: "Do I have to pay anything upfront?",
         a: "There is no deposit to book an inspection and no charge for the quote. Payment terms for the work itself are set out in your written quote before anything starts, so there is nothing to discover later." },
       { q: "How long does a typical roof replacement take?",
@@ -243,7 +243,7 @@ export const national = {
       { q: "How quickly can you provide a free estimate?",
         a: "Usually within about 24 hours. Call (844) 426-8222 or send the form and we will book a time that suits you. Someone will walk the property, answer your questions and leave you with clear pricing in writing before any work is agreed." },
       { q: "What areas do you serve?",
-        a: "Greater Cincinnati and Northern Kentucky, Columbus and Central Ohio, and Greater St. Louis. Each market is locally owned and operated. If you are not sure whether your area is covered, call and ask — it takes a minute." },
+        a: "Greater Cincinnati and Northern Kentucky, Columbus and Central Ohio, and Greater St. Louis. Each market is locally owned and operated. If you are not sure whether your area is covered, call and ask. It takes a minute." },
       { q: "What makes Coldstream different from other contractors?",
         a: "One project manager who runs your job from quote to cleanup. Local ownership in each market rather than a national brand with a local number. And a written quote up front, with an honest answer when a repair beats a replacement." },
     ],
@@ -253,6 +253,6 @@ export const national = {
   cta: {
     eyebrow: "Take the next step",
     heading: "Book a free inspection",
-    body: "Tell us what is going on and we will come and look at it. Free, no obligation, and a written quote at the end of it — wherever you are in our service area.",
+    body: "Tell us what is going on and we will come and look at it. Free, no obligation, and a written quote at the end of it, wherever you are in our service area.",
   },
 };

@@ -21,12 +21,13 @@ const org = organizationNode();
   reviews={true}
   offer={true}
   title="About Coldstream Exteriors | Ohio & Missouri Roofers"
-  description="Coldstream Exteriors runs three offices — Milford and Galloway in Ohio, and Geyer Road in St. Louis — with a local team in each. Licensed and insured."
+  description="Coldstream Exteriors runs three offices (Milford and Galloway in Ohio, and Geyer Road in St. Louis) with a local team in each. Licensed and insured."
   canonical="/about-us/"
   schema={[org]}
   eyebrow="About us"
+  crumb="About us"
   heading="Three metros. Our own crew in each."
-  intro="We do roofs, siding, windows and gutters. We do them with our own people, out of a real office in each market — not a call center with a map on the wall."
+  intro="We do roofs, siding, windows and gutters. We do them with our own people, out of a real office in each market, not a call center with a map on the wall."
 >
   {/* THE OWNERS, ABOVE EVERYTHING ELSE (owner brief 2026-08-25): Jon, Greg and Tyler, ported
       from the live about page — same info, same images. An about page whose first section is
@@ -38,16 +39,24 @@ const org = organizationNode();
     <div class="wrap prose">
       <h2>How we run the company</h2>
       <p>
-        Three local businesses under one name, each run by an owner who lives where he works —
-        the values are the ones you just read: faith, family, honest craftsmanship, and giving
+        Three local businesses under one name, each run by an owner who lives where he works.
+        The values are the ones you just read: faith, family, honest craftsmanship, and giving
         back to the communities that hire us, from Ronald McDonald House volunteer work in
         Cincinnati to Children's Hospital initiatives in Columbus.
       </p>
+      {/* C4 (launch questions, 2026-10-26): the owner approved the homeowner count for this page.
+          It reads from claims.js, so it is gone the day that field is emptied. */}
+      {CLAIMS.satisfiedCustomers && (
+        <p>
+          Across the three offices, more than {CLAIMS.satisfiedCustomers.toLocaleString("en-US")} homeowners
+          have trusted us with their homes.
+        </p>
+      )}
       {/* HOVER, REFRAMED PER SEO-GAP: the live site sold it ambiguously; here it is explicitly a
           visualisation aid AFTER the in-person inspection, never a substitute for one. */}
       <p>
         Our partnership with Hover lets us turn photos of your home into a customizable 3D
-        rendering, so you can preview products and color combinations before deciding — after the
+        rendering, so you can preview products and color combinations before deciding. That comes after the
         thorough in-person inspection, never instead of it.
       </p>
     </div>
@@ -57,14 +66,14 @@ const org = organizationNode();
     <div class="wrap prose">
       <h2>What we do</h2>
       <p>
-        Roofing, siding, windows and gutters — the whole outside of a house. Roofing is the core of
+        Roofing, siding, windows and gutters: the whole outside of a house. Roofing is the core of
         the business and the rest grew around it, for a straightforward reason: water that gets
         past the roof shows up in the siding, and a gutter that cannot carry a downpour ends up in
         the basement. Treating the outside of a building as one system rather than four trades is
         the difference between fixing a symptom and fixing a cause.
       </p>
       <p>
-        We also do commercial and multi-family work — flat and low-slope systems, coatings and
+        We also do commercial and multi-family work: flat and low-slope systems, coatings and
         restoration, and the scheduling that makes a roof replaceable while the building stays
         occupied.
       </p>
@@ -90,7 +99,7 @@ const org = organizationNode();
       <h2>How a job actually runs</h2>
       <p>
         Every job starts with a free inspection. Someone looks at what is actually
-        happening, up close, photographs it, and tells you what they found — including when a repair is the
+        happening, up close, photographs it, and tells you what they found, including when a repair is the
         honest answer and a replacement is not. Then you get a written quote with a number on it,
         the scope spelled out and the materials named.
       </p>
@@ -116,13 +125,13 @@ const org = organizationNode();
       <h2>Licensing, insurance and the warranty</h2>
       <p>
         We are licensed for the work we carry out in Ohio, Kentucky and Missouri, and we carry
-        liability coverage and workers' compensation — so both your property and the people on it are
+        liability coverage and workers' compensation, so both your property and the people on it are
         covered. We will send the certificates before you commit to anything; you should ask any
         contractor for them and be suspicious of one who hesitates.
       </p>
       <p>
         Materials carry their manufacturer's warranty, which is the manufacturer's promise about
-        the product. Our workmanship carries ours, for 25 years, which is our promise about the
+        the product. Our Premier warranty is ours, which is our promise about the
         installation. They are separate things and a contractor who blurs them is worth a second
         look.
       </p>
@@ -131,8 +140,8 @@ const org = organizationNode();
         <div class="unsourced">
           <strong>Not yet on this page</strong>
           <p>
-            The company history — when Coldstream started, who owns each market, how many people
-            are on the crews and how many homes we have worked on — will be published here once
+            The company history (when Coldstream started, who owns each market, how many people
+            are on the crews and how many homes we have worked on) will be published here once
             each figure has been confirmed. Until then, the three owners above and the three
             offices below are the record, and any of them will tell you how long they have been at it.
           </p>

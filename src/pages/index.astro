@@ -29,9 +29,10 @@ import MarketNotice from "../components/MarketNotice.astro";
 import FAQ from "../components/FAQ.astro";
 import CTABand from "../components/CTABand.astro";
 import WhatWeDo from "../components/WhatWeDo.astro";
-import ProvenProcess from "../components/ProvenProcess.astro";
+import ProcessScroll from "../components/ProcessScroll.astro";
 import PricingTeaser from "../components/PricingTeaser.astro";
 import WhyTrust from "../components/WhyTrust.astro";
+import WhyTrustStage from "../components/WhyTrustStage.astro";
 import TeamBand from "../components/TeamBand.astro";
 import { TEAM_PHOTOS } from "../data/team.js";
 import Reviews from "../components/Reviews.astro";
@@ -49,7 +50,7 @@ import { TESTIMONIALS, ALWAYS_TRUE, CLAIMS } from "../data/claims.js";
 const satisfied = CLAIMS.satisfiedCustomers.toLocaleString("en-US");
 const heroSub =
   "Roof replacement and repair, James Hardie and vinyl siding, seamless gutters, replacement " +
-  "windows and storm damage restoration. One team for every exterior need — " +
+  "windows and storm damage restoration. One team for every exterior need, " +
   CLAIMS.warrantyPositioning.toLowerCase() + ", and a track record of over " + satisfied +
   " satisfied homeowners.";
 // Two why-cards take their titles from claims.js — the satisfied count and the warranty
@@ -69,15 +70,12 @@ import { national as page } from "../data/pages/national.js";
 
 const market = NATIONAL;
 
-// THE MODAL'S FILE, and only the modal's. The hero ground is the navy gradient — no media prop
-// is passed, so the placeholder logo plate no longer paints behind the headline on any page.
-// This is still placeholder footage; it plays because a visitor chose to open it, which is a
-// different bargain from a placeholder painted behind the H1 whether or not anyone asked.
-const video = {
-  poster: "/video/hero-poster.jpg",
-  mp4: "/video/hero-placeholder.mp4",
-  webm: "/video/hero-placeholder.webm",
-};
+// HERO STILL, NOT VIDEO (Bryan's launch question B2, answered 2026-10-22: "Remove the
+// placeholder; use a still hero photo"). The placeholder clip and its opt-in modal are gone. The
+// ground is a finished roof on a brick colonial in Wildwood (St. Louis) from the 2026-10-20
+// Contractors Cloud pull; consent is on record in jobs.js. The first pick, a Columbus aerial, was
+// rejected by the owner the same day. `position` pulls the crop down to the house, since the
+// 4:3 frame is mostly sky and treetops at a 16:9 hero. verify measures the scrim contrast over it.
 
 // One Organization node with all three offices, rather than a LocalBusiness — the national page
 // is not a location and should not claim to be one. LocalBusiness lives on the market pages.
@@ -104,20 +102,10 @@ const org = organizationNode();
       that page's HTML literally would put a Milford address and a Cincinnati LocalBusiness node on
       the national URL, and leave / and /cincinnati/ as two pages with the same content competing
       for the same searches. Same shape, honest data. */}
-  {/* ⚠ PLACEHOLDER HERO VIDEO. Poster is /video/hero-ground-poster.jpg — a render of the CSS
-      hero_ground gradient from ui-tokens.json, so if the video is slow, blocked or fails the hero
-      looks exactly as it does today. There was no existing hero still to use: the hero ground is a
-      gradient, and the only image on disk was the rejected logo watermark.
-
-      MEASURED, NOT ASSUMED. Through the existing scrim: the poster gives white 13.29:1 / accent
-      6.90:1 and the video's BRIGHTEST frame gives 15.40:1 / 7.99:1 — both above the 13.6/7.1 the
-      CSS ground scores, because the clip is darker than the gradient. The scrim is unchanged.
-
-      Only this page passes media. A market hero can opt in with the same one prop. */}
   <Hero
     market={market}
-    media={{ poster: "/video/hero-ground-poster.jpg", mp4: "/video/hero-placeholder.mp4", webm: "/video/hero-placeholder.webm" }}
-    video={video} videoModal={true} {...page.hero} sub={heroSub} bullets={heroTrust}
+    media={{ poster: "/video/hero-crew-poster.jpg", mp4: "/video/hero-crew-1080.mp4", webm: "/video/hero-crew-1080.webm" }}
+    {...page.hero} sub={heroSub} bullets={heroTrust}
     seoLine={heroSeoLine(market, null, true)} />
   <MarketNotice market={market} />
 
@@ -146,8 +134,11 @@ const org = organizationNode();
   {/* eyebrow suppressed: "Why homeowners choose us" over "Why homeowners keep calling us back" is
       the same sentence twice, and the eyebrow is accent orange, so it was also the loudest thing
       in the section competing with nothing. */}
-  <WhyTrust eyebrow={null} heading={page.why.heading} cards={whyCards}
-            reviews={TESTIMONIALS.national} marketSlug="national" />
+  {/* Scroll-stage redesign (owner's pick, option B, 2026-11-06). The card grid is kept below,
+      commented out, for a one-line revert. */}
+  <WhyTrustStage />
+  {/* <WhyTrust eyebrow={null} heading={page.why.heading} cards={whyCards}
+            reviews={TESTIMONIALS.national} marketSlug="national" /> */}
 
   {/* THE TEAM (owner, 2026-09-11): the crew photo beside the `who` copy that national.js has
       carried unrendered since round 7. Sits after the trust cards — the claims, then the people
@@ -162,7 +153,8 @@ const org = organizationNode();
       after Offers replaced the roofing block. The offers SHELL and its Reg Z gate survive in
       src/data/offers.js, unrendered, so a confirmed promotion is a data edit away. "Cinch" is
       unconfirmed and slotted, not hardcoded — see ProvenProcess.astro. */}
-  <ProvenProcess market={market} />
+  {/* Scroll-driven version, same four approved steps (owner, 2026-11-04; ported 2026-11-06). */}
+  <ProcessScroll />
 
   {/* PRICING TEASER (Rambow SEO review, 2026-09-09, §5): the home page's body copy links into
       each market roofing hub's pricing section with descriptive anchor text — the page with the

@@ -34,6 +34,7 @@ import MarketDepth from "../../components/MarketDepth.astro";
 import PricingSection from "../../components/PricingSection.astro";
 import LocalRoofingBrief from "../../components/LocalRoofingBrief.astro";
 import ServiceCalculator from "../../components/ServiceCalculator.astro";
+import { factorsFor } from "../../data/pricing-factors.js";
 import SectionNav from "../../components/SectionNav.astro";
 import MaterialToggle from "../../components/MaterialToggle.astro";
 import { MARKET_CONTEXT } from "../../data/subservices.js";
@@ -147,7 +148,7 @@ const serviceSchema = {
       { href: `#${sKey}`, label: "What we do" },
       { href: "#materials", label: "Hardie vs vinyl" },
       { href: "#walls", label: "Cincinnati walls" },
-      { href: "#cost", label: "What it costs" },
+      ...(factorsFor(sKey) ? [{ href: "#cost", label: "What it costs" }] : []),
       { href: "#process", label: "How a job runs" },
       { href: "#faq", label: "Questions" },
     ]} />
@@ -208,7 +209,7 @@ const serviceSchema = {
   {sKey === "roofing" && <PricingSection market={market} id="cost" />}
   {["siding", "windows", "gutters"].includes(sKey) && (
     <ServiceCalculator service={sKey} market={market} id={interactive ? "cost" : undefined}
-      heading={`What ${svc.label.toLowerCase()} usually costs in ${market.name}`} />
+      heading={`What ${svc.label.toLowerCase()} usually ${/s$/i.test(svc.label) ? "cost" : "costs"} in ${market.name}`} />
   )}
 
   {/* After the detail cards and well below the fold. It says what the words above just described,
@@ -229,7 +230,7 @@ const serviceSchema = {
     <ProjectShowcase
       id="roofing-homes"
       heading="Roofs we've replaced"
-      intro="Real Coldstream projects from our own job gallery — never stock."
+      intro="Real Coldstream projects from our own job gallery, never stock."
       items={ROOFING_SHOWCASE}
       pending={0}
     />
@@ -241,9 +242,10 @@ const serviceSchema = {
     <ProjectShowcase
       id="siding-homes"
       heading="Homes we've re-sided"
-      intro="Real Coldstream projects — James Hardie fiber cement and vinyl, photographed by our own crews."
+      intro="Real Coldstream projects in James Hardie fiber cement and vinyl, photographed by our own crews."
       items={SIDING_SHOWCASE}
       pending={0}
+      market={market.slug}
     />
   )}
 
@@ -289,9 +291,10 @@ const serviceSchema = {
   )}
 
   <WhyTrust
+    eyebrow={sKey === "commercial-roofing" ? "Why property owners choose us" : undefined}
     heading="Straightforward from quote to cleanup"
     cards={[
-      { title: "Honest, upfront pricing", body: "A clear written quote after a free inspection — no surprises and no pressure afterwards." },
+      { title: "Honest, upfront pricing", body: "A clear written quote after a free inspection. No surprises and no pressure afterwards." },
       { title: "One project manager, start to finish", body: "The person who quotes the job runs the job, and is the person you call afterwards." },
       { title: "Backed by industry-leading warranties", body: "Industry-leading warranties, fully insured, and one team for the whole exterior." },
     ]}
@@ -300,10 +303,10 @@ const serviceSchema = {
   <ServedAreas market={market} heading={`${svc.label} across ${market.region}`} />
 
   {/* Same rhythm as the market landing: proof, then the offer band, then the questions. */}
-  <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />
+  <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from ${sKey === "commercial-roofing" ? "customers" : "homeowners"} across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />
   <OfferBand />
   <FAQ id={interactive ? "faq" : undefined} items={(local?.replaceFaq ? local.faq : [...(local?.faq ?? []), ...svc.faq]).map((f) => ({ ...f, a: typeof f.a === "function" ? f.a(market) : f.a }))} />
-  <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body="Tell us what you need — we'll take a look and give you an honest number." quoteCta={sKey === "roofing"} />
+  <CTABand market={market} heading="Ready for a free, no-pressure estimate?" body="Tell us what you need, and we'll take a look and give you an honest number." quoteCta={sKey === "roofing"} />
 
   <Fragment slot="chrome-bottom">
     <SiteFooter market={market} />

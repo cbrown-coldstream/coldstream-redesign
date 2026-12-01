@@ -13,6 +13,12 @@
 // to "instant quote" and point here, and build-redirects repoints /{market}/instant-roof-quote/
 // here with ?market= preselected. One data edit in roofr.js; no template changes.
 //
+// 2026-11-06: THE TOOL IS THE PAGE. The widget sits directly under a compact heading — no hero,
+// badge row or closing "free estimate" band — and BaseLayout drops the side tab, the phone's
+// bottom bar and the market prompt here, because every one of those is a "Free Estimate" button.
+// Visitors tapping one while Roofle loaded were landing on the free-estimate form and reading it
+// as the instant quote.
+//
 // Market-aware: ?market=cincinnati|columbus|st-louis preselects the office so the lead routes
 // correctly the moment the widget exists.
 import PageShell from "../layouts/PageShell.astro";
@@ -23,19 +29,20 @@ const live = roofrLive();
 <PageShell
   title="Instant Roof Quote | Coldstream Exteriors"
   description={live
-    ? "Get an instant good, better and best roof quote from Coldstream Exteriors in about a minute — then a free inspection confirms the number."
+    ? "Get an instant good, better and best roof quote from Coldstream Exteriors in about a minute. A free inspection then confirms the number."
     : "An instant roof quote from Coldstream Exteriors. Until the tool goes live, the free in-person inspection is the fastest route to a real number."}
   canonical="/instant-roof-quote/"
   noindex={!live}
   eyebrow="Instant quote"
   heading="Instant roof quote"
   intro={live
-    ? "Answer a few questions about your roof and get a good, better and best range in about a minute. A free inspection confirms the written number."
+    ? "Enter your address below and get a price range for a new roof in about a minute. A free inspection then confirms the written number."
     : "The instant-quote tool is on its way. Until it is live, the fastest route to a real number is the one that has always worked: a free inspection, and a written quote."}
   reviews={false} offer={false}
+  hero={false} badges={false} cta={false}
 >
-  <section>
-    <div class="wrap" style="max-width:820px">
+  <section style="padding-top:0">
+    <div class="wrap" style="max-width:960px">
       <RoofrEmbed />
     </div>
   </section>

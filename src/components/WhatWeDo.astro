@@ -74,70 +74,63 @@ const src = (p, ext) => `/photos/${p.dir ?? "live"}/${p.base}.${ext}`;
 <MarketVariantLinks />
 
 <style>
-  .wwd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+  /* SWORD-STYLE CARDS (owner, 2026-11-04; ported to this build 2026-11-06). Same rules as
+     rambow-handoff-kit/design/mobile.css section 0, which the live Bricks site gets, so staging
+     shows what the owner approved there. Modelled on swordroof.com's service cards: white card,
+     photo across the top, a short accent bar, title, one-line summary, link at the foot. The
+     long paragraph is hidden at every width ("we can read the rest on the next page") but stays
+     in the HTML. Replaces the hover-reveal photo cards, which showed empty blocks on any narrow
+     window that could hover. Phones: one card per row, the operator's 2026-10-05 choice. */
+  .wwd-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 821px) { .wwd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+  @media (min-width: 1100px) { .wwd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .wwd-card {
-    position: relative; border-radius: 14px; overflow: hidden;
-    background: var(--cs-primary-deep); border: 1px solid var(--cs-line);
-    min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end;
+    display: flex; flex-direction: column; overflow: hidden; border-radius: 14px;
+    background: var(--cs-paper, #fff); color: var(--cs-text); border: 1px solid var(--cs-line);
+    box-shadow: 0 1px 2px rgba(16,25,34,.05), 0 6px 18px rgba(16,25,34,.07);
   }
-  .wwd-media, .wwd-media picture { position: absolute; inset: 0; }
-  .wwd-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .wwd-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; flex: none; }
+  .wwd-media picture { position: absolute; inset: 0; }
+  .wwd-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  /* Face: name + the owner's benefit sentence on a bottom gradient so it reads over any photo. */
-  .wwd-face {
-    position: relative; padding: 74px 20px 18px; color: #fff;
-    background: linear-gradient(0deg, rgba(11,20,30,.88) 0%, rgba(15,32,52,.55) 55%, transparent 100%);
-    transition: opacity .18s ease-out;
-  }
+  .wwd-face { padding: 20px 20px 0; }
+  .wwd-face::before { content: ""; display: block; width: 32px; height: 3px; border-radius: 2px; background: var(--cs-accent); margin: 0 0 14px; }
   .wwd-face h3 {
     font-family: var(--cs-web-display); font-weight: var(--cs-web-display-weight-strong);
-    font-size: 1.18rem; letter-spacing: var(--cs-web-display-ls); margin: 0 0 3px;
-    color: #fff;   /* base.css's element rule paints headings ink-navy; on this scrim that is
-                      near-invisible, so the color is stated rather than inherited */
+    letter-spacing: var(--cs-web-display-ls); margin: 0 0 6px; font-size: 1.25rem; line-height: 1.2;
+    color: var(--cs-primary-deep);
   }
-  .wwd-face p { margin: 0; font-size: .87rem; color: var(--cs-web-hero-sub, #c8d8e7); line-height: 1.45; }
+  .wwd-face p { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--cs-text); }
 
-  /* Overlay: same 105deg direction as the hero scrim, accent per the brief. */
-  .wwd-over {
-    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
-    gap: 9px; padding: 18px; color: #fff;
-    background: linear-gradient(105deg, rgba(11,20,30,.94) 0%, rgba(15,32,52,.9) 46%, rgba(20,45,73,.82) 100%);
-    opacity: 0; visibility: hidden; transition: opacity .2s ease-out, visibility .2s;
-  }
-  .wwd-card:hover .wwd-over, .wwd-card:focus-within .wwd-over { opacity: 1; visibility: visible; }
-  .wwd-card:hover .wwd-face, .wwd-card:focus-within .wwd-face { opacity: 0; }
-  /* Clamp is the FENCE, not the plan: bodies are written to fit (~25 words), and if a future
-     edit runs long the card clips it at seven lines instead of shoving the content off the top
-     of the box — which is exactly what happened before the trim. Touch layout lifts the clamp:
-     there the overlay is static flow, so long text just makes the card taller. */
-  .wwd-body {
-    margin: 0; font-size: .87rem; line-height: 1.55; color: #e7eff7;
-    display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .wwd-subs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+  .wwd-over { display: flex; flex-direction: column; flex: 1 1 auto; gap: 14px; padding: 10px 20px 20px; }
+  .wwd-body { display: none; }
+  .wwd-subs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .wwd-subs a {
-    display: inline-block; font-size: .8rem; font-weight: 600; color: #fff; text-decoration: none;
-    border: 1px solid color-mix(in srgb, var(--cs-web-hero-accent, #8fc0ea) 55%, transparent);
-    border-radius: 999px; padding: 4px 12px;
+    display: inline-flex; align-items: center; min-height: 40px; font-size: .85rem; font-weight: 600;
+    color: var(--cs-primary-deep); text-decoration: none;
+    border: 1px solid var(--cs-line); border-radius: 999px; padding: 4px 13px;
   }
-  .wwd-subs a:hover, .wwd-subs a:focus-visible { background: color-mix(in srgb, var(--cs-web-hero-accent, #8fc0ea) 22%, transparent); }
+  .wwd-subs a:hover, .wwd-subs a:focus-visible { background: var(--cs-surface); }
   .wwd-cta {
-    font-family: var(--cs-web-display); font-weight: var(--cs-web-display-weight);
-    color: var(--cs-web-hero-accent, #8fc0ea); text-decoration: none; font-size: .95rem;
+    margin: auto 0 0; padding-top: 2px; min-height: 44px; display: inline-flex; align-items: center;
+    font-family: var(--cs-web-display); font-weight: 700;
+    color: var(--cs-primary-deep); text-decoration: none; font-size: 1rem;
   }
+  .wwd-cta span { display: inline-block; margin-left: 4px; }
   .wwd-cta:hover, .wwd-cta:focus-visible { text-decoration: underline; }
   .wwd-card a:focus-visible { outline: 2px solid var(--cs-ui-focus); outline-offset: 2px; border-radius: 4px; }
 
-  /* Touch and any no-hover device: the overlay content is simply part of the card. */
-  @media (hover: none) {
-    .wwd-card { min-height: 0; }
-    .wwd-media, .wwd-media picture { position: relative; }
-    .wwd-media img { aspect-ratio: 3 / 2; height: auto; }
-    .wwd-face { display: none; }
-    .wwd-over { position: relative; opacity: 1; visibility: visible; background: var(--cs-primary-deep); }
-    .wwd-body { display: block; -webkit-line-clamp: unset; overflow: visible; }
+  @media (min-width: 821px) and (hover: hover) {
+    .wwd-card { transition: box-shadow .18s ease-out, transform .18s ease-out; }
+    .wwd-card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(16,25,34,.06), 0 12px 28px rgba(16,25,34,.11); }
+  }
+  @media (max-width: 820px) {
+    .wwd-media { aspect-ratio: 4 / 3; }
+    .wwd-face { padding: 18px 18px 0; }
+    .wwd-face::before { margin-bottom: 12px; }
+    .wwd-over { padding: 14px 18px 18px; gap: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .wwd-face, .wwd-over { transition: none; }
+    .wwd-card, .wwd-card:hover { transition: none; transform: none; }
   }
 </style>

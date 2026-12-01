@@ -14,22 +14,22 @@
 //   variant="button"  a .btn — hero secondary and CTA band
 //   variant="inline"  a sentence with the link in it — pricing prose
 //   variant="card"    the closing card under a calculator
-import { quoteHref, quoteLabel, quoteLine, roofrLive } from "../data/roofr.js";
-const { market, variant = "button", ghost = false } = Astro.props;
+import { quoteHref, quoteLabel, quoteLine, quoteNote, roofrLive, ROOFLE_CTA } from "../data/roofr.js";
+const { market, variant = "button", ghost = false, solid = false, accent = false } = Astro.props;
 const href = quoteHref(market);
 ---
 {variant === "button" && (
-  <a class={`btn${ghost ? " btn-ghost" : ""}`} href={href} data-quote-cta={roofrLive() ? "live" : "fallback"}>{quoteLabel()}</a>
+  <a class={`btn${ghost ? " btn-ghost" : ""}${solid ? " btn-quote" : ""}${accent ? " btn-orange" : ""}`} href={href} data-quote-cta={roofrLive() ? "live" : ROOFLE_CTA ? "roofle" : "fallback"}>{quoteLabel()}</a>
 )}
 {variant === "inline" && (
   <span class="qcta-inline">
-    <a href={href} data-quote-cta={roofrLive() ? "live" : "fallback"}>{quoteLine()}</a>.
+    <a href={href} data-quote-cta={roofrLive() ? "live" : ROOFLE_CTA ? "roofle" : "fallback"}>{quoteLine()}</a>.
   </span>
 )}
 {variant === "card" && (
   <div class="qcta-card">
     <p>Want the real number, not the range?</p>
-    <a class="btn btn-orange" href={href} data-quote-cta={roofrLive() ? "live" : "fallback"}>{quoteLabel()}</a>
-    <small>{roofrLive() ? "Good, better and best, in about a minute." : "Free inspection first. The written quote holds unless the scope changes."}</small>
+    <a class="btn btn-orange" href={href} data-quote-cta={roofrLive() ? "live" : ROOFLE_CTA ? "roofle" : "fallback"}>{quoteLabel()}</a>
+    <small>{quoteNote()}</small>
   </div>
 )}

@@ -79,6 +79,8 @@ const graph = {
     ...pageNodes,
   ],
 };
+const isQuoteTool = String(canonical ?? "").includes("instant-roof-quote");
+const quietChrome = isQuoteTool || String(canonical ?? "").includes("free-estimate");
 ---
 <!doctype html>
 <html lang="en">
@@ -144,11 +146,13 @@ const graph = {
   {/* Right-edge instant-quote tab. PLACEMENT ONLY — no Roofful embed exists yet; see
       RooffulTab.astro. Suppressed on the estimate pages, where it would point at the page you
       are already reading. */}
-  {market && !String(canonical ?? "").includes("free-estimate") && <RooffulTab market={market} />}
-  {market && !String(canonical ?? "").includes("free-estimate") && <MobileActionBar market={market} />}
+  {/* The instant-quote page is the Roofle tool and nothing else: no "Free Estimate" tab or bar
+      competing with it, and no market prompt sliding over the widget (2026-11-06). */}
+  {market && !quietChrome && <RooffulTab market={market} />}
+  {market && !quietChrome && <MobileActionBar market={market} />}
   {/* The scroll-triggered market prompt (audit phase 5): national pages only — a market page IS
       the answer — and never a redirect, only an offer. */}
-  {market && !market.slug && <MarketPrompt />}
+  {market && !market.slug && !isQuoteTool && <MarketPrompt />}
 
   <slot name="chrome-bottom" />
   {/* REVEAL ON VIEW — the script ARMS the hidden state; it does not undo it.

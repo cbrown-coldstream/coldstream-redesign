@@ -10,6 +10,11 @@
 // anywhere (placeholders are labelled, never silent — and never invented). Fill the entry and
 // the same markup becomes the working calculator.
 //
+// SWITCHED OFF UNTIL RATES ARRIVE (Bryan's launch question C1, answered 2026-10-22: "Switch
+// calculators off for launch and remove the 'pending rates' box"). A null entry now renders
+// nothing at all, heading included; the pending card below is kept only for a caller that asks
+// for it with showPending. Fill the entry and the calculator appears on every page that calls it.
+//
 // HOW IT WORKS WITH JAVASCRIPT OFF. The range table is rendered on the server for four sizes and
 // every tier, always in the DOM, so a crawler and a no-JS visitor get the same numbers a slider
 // user gets. The slider, the number field and the live read-out are an enhancement layered on
@@ -35,6 +40,7 @@ const {
   roofr = false,
   // "embedded" drops the section chrome so PricingSection can host it inside its own section.
   embedded = false,
+  showPending = false,
 } = Astro.props;
 
 const cfg = factorsFor(service);
@@ -44,7 +50,9 @@ const tiers = cfg ? Object.entries(cfg.tiers) : [];
 const range = (size, mult) => `${money(size * cfg.low * mult)}–${money(size * cfg.high * mult)}`;
 const unitWord = cfg ? ({ sqft: "sq ft", openings: "windows", linearFeet: "linear ft" }[cfg.unit] ?? cfg.unit) : "";
 const Tag = embedded ? "div" : "section";
+const render = Boolean(cfg) || showPending;
 ---
+{render && (
 <Tag id={id} class={embedded ? "pcalc pcalc-embedded" : "pcalc"} aria-labelledby={`pcalc-h-${service}`}>
   <div class={embedded ? "" : "wrap"}>
     <div class="shead">
@@ -113,6 +121,7 @@ const Tag = embedded ? "div" : "section";
     )}
   </div>
 </Tag>
+)}
 {cfg && (
   <script is:inline>
     (function () {

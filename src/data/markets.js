@@ -26,7 +26,7 @@ export const SERVICES = [
   // true in a market with no commercial roofing. See copyFor and the St. Louis ruling below.
   { key: "roofing",  label: "Roofing",  icon: "▲", href: "roofing/",
     // Materials are market facts too: St. Louis is shingle and low-slope only (owner, 2026-08-27).
-    blurb: (m) => `Replacement and repair, ${offers(m, "commercial-roofing") ? "residential and commercial" : "residential"} — ${m?.slug === "st-louis" ? "shingle, low-slope" : "shingle, metal, low-slope"}.` },
+    blurb: (m) => `Replacement and repair, ${offers(m, "commercial-roofing") ? "residential and commercial" : "residential"} (${m?.slug === "st-louis" ? "shingle, low-slope" : "shingle, metal, low-slope"}).` },
   { key: "siding",   label: "Siding",   icon: "▤", blurb: "James Hardie and vinyl siding, installation and repair.",                     href: "siding/" },
   { key: "windows",  label: "Windows",  icon: "☐", blurb: "Energy-efficient replacement windows, professionally installed.",             href: "windows/" },
   { key: "gutters",  label: "Gutters",  icon: "〣", blurb: "Seamless gutters, guards and downspouts.",                                    href: "gutters/" },
@@ -54,7 +54,10 @@ export const MARKETS = {
     name: "Cincinnati",
     possessive: "Cincinnati's",
     cityState: "Cincinnati, OH",
-    region: "Southwest Ohio",
+    region: "Southwest Ohio and Northern Kentucky",
+    // Meta descriptions only: the full region pushes seven Cincinnati descriptions past 160
+    // characters. "Greater Cincinnati" conventionally includes Northern Kentucky.
+    metaRegion: "Greater Cincinnati",
     phone: "(513) 258-0450",
     get telHref() { return tel(this.phone); },
     office: {
@@ -165,7 +168,15 @@ export const MARKETS = {
     // CREDENTIALS SHOWN IN THIS MARKET'S BADGE ROW — keys resolve against badges.js.
     // Per market because manufacturer programmes are: Leaf Preferred (Columbus) and Malarkey
     // (St. Louis) are real but UNCONFIRMED, so neither is listed. Adding one is a key here.
-    credentials: ["gaf", "james-hardie", "owens-corning", "bbb", "google", "yelp", "angi", "homeadvisor"],
+    // JAMES HARDIE OFF FOR ST. LOUIS (Ben Davis, COO, 2026-10-20): Cincinnati and Columbus are
+    // Elite Preferred; "I don't believe STL has any James Hardie accreditation" and "leave it off
+    // — it's extremely easy for a homeowner to verify on Hardie site". Launch question C8.
+    // GAF AND OWENS CORNING OFF, MALARKEY AND CERTAINTEED ON (Greg Morse, owner, 2026-11-04):
+    // "STL is not an OC Preferred nor a GAF Commercial contractor." Malarkey Certified Pro is
+    // confirmed on Malarkey's own contractor finder (Coldstream Exteriors LLC, Certified Pro badge,
+    // checked 2026-11-04). CertainTeed Master Craftsman rests on the owner's word; no public
+    // CertainTeed profile for Coldstream was found.
+    credentials: ["malarkey-certified-pro", "certainteed-master-craftsman", "bbb", "google", "yelp", "angi", "homeadvisor"],
 
     // ── THE MANUFACTURERS THIS MARKET INSTALLS (named 2026-08-19) ──────────────────────────
     //
@@ -175,7 +186,7 @@ export const MARKETS = {
     //
     // NOT THE SAME SET AS THE NATIONAL STRIP, deliberately. Malarkey is this market's roofing
     // line and appears nowhere else; James Hardie, Norandex and WinCore are not in this list.
-    // Note that James Hardie stays in this market's `credentials` above — an Elite Preferred
+    // Note that James Hardie is no longer in this market's `credentials` (C8, 2026-10-20) — an Elite Preferred
     // CERTIFICATION and a product line we stock are different claims, and only the second one
     // is what this strip is about.
     partners: ["malarkey", "provia", "royal", "owens-corning", "certainteed", "gaf"],    // commercial-roofing REMOVED 2026-08-25 — owner brief: "Commercial and multi are Cincinnati
@@ -184,12 +195,15 @@ export const MARKETS = {
     // commercial URLs into /st-louis/roofing/ automatically via the SLUG_MAP fallback.
     services: ["roofing", "siding", "windows", "gutters"],
     reviews: null,          // PENDING
+    // 2026-11-04 (Greg Morse, owner): Berkeley, Concord, Green Park and Murphy removed; Wildwood,
+    // Eureka, St. Charles, O'Fallon, Wentzville and Ballwin added. Retired town URLs 301 via
+    // redirects.js EXACT.
     servedAreas: [
-      "Affton", "Arnold", "Berkeley", "Chesterfield", "Clayton", "Concord", "Crestwood",
-      "Creve Coeur", "Des Peres", "Ellisville", "Fenton", "Green Park", "House Springs",
-      "Kirkwood", "Lemay", "Maplewood", "Maryland Heights", "Mehlville", "Murphy", "Oakville",
-      "Richmond Heights", "Sunset Hills", "The Hill", "Tower Grove", "Town and Country",
-      "Valley Park", "Webster Groves",
+      "Affton", "Arnold", "Ballwin", "Chesterfield", "Clayton", "Crestwood", "Creve Coeur",
+      "Des Peres", "Ellisville", "Eureka", "Fenton", "House Springs", "Kirkwood", "Lemay",
+      "Maplewood", "Maryland Heights", "Mehlville", "O'Fallon", "Oakville", "Richmond Heights",
+      "St. Charles", "Sunset Hills", "The Hill", "Tower Grove", "Town and Country",
+      "Valley Park", "Webster Groves", "Wentzville", "Wildwood",
     ],
   },
 };
@@ -200,7 +214,7 @@ export const NATIONAL = {
   name: "Coldstream Exteriors",
   possessive: "Our",
   cityState: "Ohio & Missouri",
-  region: "Ohio and Missouri",
+  region: "Ohio, Northern Kentucky and Missouri",
   phone: NATIONAL_PHONE,
   telHref: tel(NATIONAL_PHONE),
   office: null,

@@ -27,7 +27,8 @@
     "og": "node scripts/build-og-image.mjs",
     "icons": "node scripts/build-icons.mjs",
     "lastmod": "node scripts/build-lastmod.mjs",
-    "llms": "node scripts/build-llms-txt.mjs"
+    "llms": "node scripts/build-llms-txt.mjs",
+    "gallery:images": "node scripts/build-gallery-images.mjs"
   },
   "devDependencies": {
     "astro": "^4.16.18"

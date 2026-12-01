@@ -85,29 +85,29 @@ export const TOWNS = [
   },
 
   {
-    slug: "berkeley",
-    name: "Berkeley",
+    slug: "ballwin",
+    name: "Ballwin",
     state: "MO",
     county: "St. Louis County",
     kind: "city",
-    hook: "Post-war North County homes beside Lambert Airport",
+    hook: "Split-levels and ranches under a full West County canopy",
     intro: [
-      "Berkeley sits hard against Lambert Airport, and the airport has shaped the city more than anything else. Runway expansion took whole streets of homes, and the ones that remain are mostly post-war: small frame and brick ranches from the 1940s and 1950s on flat ground, many with attached carports and low-pitched roofs. It is the one North County town on our list, and it is a city in its own right with its own building department.",
-      "Flat ground and open sky mean wind gets a long run at these roofs, and the low pitches were built for a lighter shingle than most of them carry now. A noise-insulation program reached some Berkeley homes years ago and missed others, so one house has heavy sound-rated windows and the one next door still rattles when a plane goes over. Aluminum siding from the 1960s is still common, and once it chalks and dents it does not come back. Gutters here are more often bent than clogged, because the trees are younger and the wind is not.",
-      "The permit here is municipal, and we take care of it.",
+      "Ballwin filled in during the 1960s and 1970s, when Manchester Road was still the way out to the country and subdivisions went up a cul-de-sac at a time. What it has now is a dense run of split-levels, ranches and early two-stories on modest lots, with the trees the developers planted grown into a canopy that covers most streets by June. It is one of the larger cities in West County by population, and its housing is more uniform in age than most of its neighbors.",
+      "Fifty-year-old houses on fifty-year-old trees means the work here is often about water. Gutters fill twice a year and overflow at the inside corners, the fascia behind them softens, and the shaded north slopes hold moisture long enough to grow moss on the shingles. Split-levels carry two rooflines that meet a wall at different heights, and the step flashing where the upper roof meets the side of the second floor is a common leak that shows up as a stain in a lower-level ceiling. The siding is usually the second skin these houses have worn: aluminum or early vinyl over the original wood, and it is often loose at the corners. Windows from the 1980s replacement wave are now reaching the end of their seals.",
+      "Ballwin is incorporated, and we confirm which office issues the permit for your address before the job is scheduled, then pull it.",
     ],
     watch: [
-      { h: "Aluminum siding that has chalked out", p: "Once aluminum siding chalks and dents it cannot be restored. Vinyl or fiber cement over a checked wrap is the honest fix, and the flat lots make the work quick." },
-      { h: "Wind across open ground", p: "With few big trees to break it, a gust front hits the whole roof at once. Creased tabs on the windward slope are the standard find here after a summer storm." },
-      { h: "Windows the noise program missed", p: "Some homes got sound-rated windows; the neighbors did not. If yours still rattle under the flight path, that is a replacement conversation, not a repair." },
+      { h: "Split-level wall flashing", p: "Where the lower roof meets the upper floor's wall, the step flashing is the leak point. Water runs down inside the wall and shows up as a stain one level below, which is why it is often blamed on the wrong roof." },
+      { h: "Moss on shaded north slopes", p: "Under a full canopy the north side of the roof never dries. Moss lifts the shingle edges and holds water against the mat. We check how far it has gone before deciding between a cleaning and a replacement." },
+      { h: "Fascia behind overflowing gutters", p: "Gutters under mature oaks overflow at the corners, and the board behind them rots from the top edge down. We probe it on the inspection, because a new gutter hung on soft fascia pulls loose within a season." },
     ],
     faq: [
-      { q: "Do you work in Berkeley even though most of your St. Louis area is south and west?", a: "Yes. Berkeley is the one North County town in our regular area, and it is on the schedule like any other." },
-      { q: "Can new windows in Berkeley cut aircraft noise?", a: "Yes, meaningfully. A double-pane unit with laminated glass and a proper seal does most of the work; the old single-pane sash was letting noise in as freely as cold. We can quote the laminated option specifically." },
-      { q: "Is a Berkeley roof permit a city or county permit?", a: "City. Berkeley is incorporated and issues its own building permits. We pull it and schedule the inspection." },
+      { q: "My Ballwin split-level has a water stain in the lower-level ceiling. Is that the roof?", a: "Often it is the flashing where the lower roof meets the upper wall rather than the shingles. We trace it from the attic and the outside wall, and the written findings say which it is." },
+      { q: "Do gutter guards make sense under Ballwin's trees?", a: "On most streets, yes. A guard will not stop every leaf, but it keeps the gutter from filling twice a year. We price it as an option, not as part of the base quote." },
+      { q: "Is there siding under the aluminum on my Ballwin house?", a: "Usually the original wood is still there. We check its condition at a corner before quoting, because it changes how the new siding is fastened." },
     ],
     confirmed: false,
-    note: "Drafted from general local knowledge, 2026-09-09. GM to confirm housing and county details.",
+    note: "Drafted from general local knowledge, 2026-11-04 (town added by Greg Morse). GM to confirm housing and permit office.",
   },
 
   {
@@ -157,32 +157,6 @@ export const TOWNS = [
       { q: "Will a Clayton roof replacement need city review beyond a standard permit?", a: "It depends on the street and the scope. The city permits every roof; some homes sit in areas with added review. We find out before quoting and handle the paperwork either way." },
       { q: "Can you keep the look of an old Clayton roof with an architectural shingle?", a: "A heavier dimensional shingle in a slate-gray blend reads well on a steep pitch. We bring samples up the ladder so you can see them against the brick." },
       { q: "What is a built-in gutter and why does mine leak into the wall?", a: "It is a trough built into the roof edge and lined with metal. When the metal rusts through, water drops inside the cornice. The fix is a new liner or a change to hung gutters." },
-    ],
-    confirmed: false,
-    note: "Drafted from general local knowledge, 2026-09-09. GM to confirm housing and county details.",
-  },
-
-  {
-    slug: "concord",
-    name: "Concord",
-    state: "MO",
-    county: "St. Louis County",
-    kind: "CDP",
-    hook: "Ranches and split-levels on Tesson Ferry's rolling ground",
-    intro: [
-      "Concord is hard to place on a map, because it has no city hall. It is a census-designated place in unincorporated South County, spread across the rolling ground around Tesson Ferry Road and Lindbergh, and it reads as a run of subdivisions from the 1950s through the 1970s: brick-front ranches, split-levels with a garage under, and a few later two-stories filling in the gaps. The lots are wooded and the streets curve with the hills.",
-      "Split-levels put a lot of roof in a small footprint and they have a wall junction where the upper roof meets the lower one, which is a common leak on these houses. The wooded lots keep the north slopes damp, so moss and lifted shingle edges show up on the shaded side long before the sunny side looks tired. Behind the brick fronts the side and rear walls are usually the original hardboard or an early vinyl siding, and hardboard on the shaded side has been drinking water for decades. The picture windows across those ranch fronts are single-pane aluminum as often as not, and they are cold to stand beside in January. Gutters here fill with oak leaves and maple seeds every autumn, and the ones on the garage-under side often run to a downspout that dumps beside the foundation. The tree cover softens hail a little, which is not the same as stopping it.",
-      "No city means the permit is St. Louis County's; we file it.",
-    ],
-    watch: [
-      { h: "The split-level roof junction", p: "Where the upper roof meets the lower wall, the step flashing takes runoff from two levels. If it was sealed rather than flashed, it fails in the freeze. We open and reflash it." },
-      { h: "Shaded north slopes", p: "Oak cover keeps the north side wet. Moss lifts shingle edges and holds water under them. We read the shaded slope separately from the rest of the roof." },
-      { h: "Downspouts at the foundation", p: "Garage-under designs often drop a downspout right at the corner of the house. Extending it away from the wall is a small job that saves a wet basement." },
-    ],
-    faq: [
-      { q: "Is Concord in a city, or do I get a county permit?", a: "Concord is unincorporated, so it is a St. Louis County permit. If your mail says Concord but your street is actually inside Sunset Hills or Crestwood, it becomes a city permit; we check the parcel." },
-      { q: "Why does one side of my Concord roof look older than the other?", a: "Trees. The shaded slope stays wet longer, grows moss and ages faster. The sunny slope takes more hail. Both matter and both get inspected." },
-      { q: "Do gutter guards work under heavy oak cover?", a: "The right ones do. Maple seeds and small leaves defeat a coarse screen, so we recommend a guard with a fine mesh and show you the difference on the inspection." },
     ],
     confirmed: false,
     note: "Drafted from general local knowledge, 2026-09-09. GM to confirm housing and county details.",
@@ -293,6 +267,32 @@ export const TOWNS = [
   },
 
   {
+    slug: "eureka",
+    name: "Eureka",
+    state: "MO",
+    county: "St. Louis County",
+    kind: "city",
+    hook: "An old river town and new hillside streets along I-44",
+    intro: [
+      "Eureka began as a railroad town on the Meramec, and the oldest part of it still sits close to the river on low ground. Most of the city is newer than that: subdivisions climbed the hills either side of I-44 from the 1980s on, and the newest streets are only a few years old. Six Flags is the landmark most people know, but the housing is mostly two-story frame homes with brick fronts on the slopes and smaller older houses down near the original town.",
+      "The two halves of Eureka have different problems. Up on the ridges, a house takes storms with little shelter, and a long run of exposed slope is where wind lifts shingle tabs first. Hilly lots also mean downspouts have to send a lot of water a long way before it is clear of the foundation, and many were cut short at the corner. Down near the river the concern is flooding, which reached parts of Eureka in the record Meramec floods of recent years. A house that has taken water needs its lowest siding courses and the sheathing behind them looked at, not just a pressure wash. The newer subdivisions are still on their first roofs, and builder-grade shingles from the 2000s are now at the age where hail finds them. Their windows are the same vintage, and the seals on the sunny side are starting to fog.",
+      "Eureka is incorporated, and we confirm whether the city or the county issues your permit, then pull it.",
+    ],
+    watch: [
+      { h: "Exposed ridge-top slopes", p: "Homes on the high ground take a storm without trees or neighbors to break it. Creased or lifted tabs on the windward slope are the usual find, and they tend to leak a season later rather than right away." },
+      { h: "Downspouts on a slope", p: "On a hillside lot a downspout that ends at the corner sends water back under the house. Extensions or buried lines carry it clear. We look at where each one discharges." },
+      { h: "After a Meramec flood", p: "If water reached the walls, the bottom courses of siding and the sheathing behind them need opening up. We check that before we quote anything above it." },
+    ],
+    faq: [
+      { q: "My Eureka subdivision is from the early 2000s. Is the roof due?", a: "It may be close. Builder-grade shingles from that period are often at the end of their life now, and a hail season can bring that forward. The free inspection gives you a straight answer either way." },
+      { q: "Our Eureka house flooded. Can you replace the damaged siding only?", a: "Yes, once we know how far the water got behind it. We open the lowest courses, check the sheathing, and quote the wall that actually needs work." },
+      { q: "Who issues a roof permit in Eureka?", a: "That depends on the address. We check it for your house and pull the permit ourselves, so you do not have to deal with the office." },
+    ],
+    confirmed: false,
+    note: "Drafted from general local knowledge, 2026-11-04 (town added by Greg Morse). GM to confirm flood history wording and permit office.",
+  },
+
+  {
     slug: "fenton",
     name: "Fenton",
     state: "MO",
@@ -313,32 +313,6 @@ export const TOWNS = [
       { q: "My address says Fenton but I am in Jefferson County. Who permits my roof?", a: "Jefferson County, from its office in Hillsboro. If you are inside the Fenton city limits it is the city. We check the parcel record and pull the right one." },
       { q: "After the Meramec floods, what should I have checked on the outside of my Fenton house?", a: "The bottom siding courses, the sheathing behind them, and the sill area. Water wicks up. We open a section to look before we recommend anything." },
       { q: "Do the newer subdivisions on the Fenton bluffs need a different shingle?", a: "Often an impact-resistant one is worth the difference because of the exposure. We put both options in the quote and explain the trade." },
-    ],
-    confirmed: false,
-    note: "Drafted from general local knowledge, 2026-09-09. GM to confirm housing and county details.",
-  },
-
-  {
-    slug: "green-park",
-    name: "Green Park",
-    state: "MO",
-    county: "St. Louis County",
-    kind: "city",
-    hook: "A small 1990s city of 1960s ranches off Lindbergh",
-    intro: [
-      "Green Park is one of the county's youngest cities, incorporated in the 1990s, but its houses are not young. It carved itself out of unincorporated Mehlville around the Lindbergh and Tesson Ferry area, and the housing is South County's standard: brick-front ranches from the 1950s and 1960s, a run of split-levels, and a handful of newer infill homes. It is small enough that the whole city shares the same trees, the same storms and the same builders.",
-      "A South County ranch of that age is on its second or third roof, and the question on each is what the earlier crews left behind. Overlaid roofs, where new shingles went over old, hide soft decking and trap heat, and we take them back to the boards. Gutters are the other constant: mature oaks over a low, wide roof clog a five-inch trough every autumn and the overflow rots the fascia behind it. Aluminum siding from the era has chalked and dented, and original windows leak air.",
-      "Green Park's small size means the permit path is not the same as its unincorporated neighbors', and we confirm which office issues it before the crew is scheduled.",
-    ],
-    watch: [
-      { h: "Roofs laid over roofs", p: "Two layers of shingles on a 1960s ranch hide the decking and cook the lower layer. We strip to the boards so the new roof goes on something sound." },
-      { h: "Fascia behind overflowing gutters", p: "Oak leaves block the outlet, the trough overflows at the back, and the fascia takes it. Replacing the fascia with the gutter is the honest scope here." },
-      { h: "Chalked aluminum siding", p: "Once aluminum chalks and dents, paint will not bring it back. New siding over a checked wrap is the fix." },
-    ],
-    faq: [
-      { q: "Is Green Park a city for permit purposes?", a: "Yes, Green Park is incorporated. Which office issues its building permits is something we confirm for each job, and we pull it; you do not need to." },
-      { q: "My Green Park ranch has two layers of shingles. Can you go over them again?", a: "No. Three layers is not allowed and two is already too many. We take it to the decking and replace any soft boards before the new roof goes on." },
-      { q: "How do I know if my Green Park gutters are the problem or the roof is?", a: "Stained or peeling fascia and soil washed out under the eave say gutters. Water inside, away from the wall, says roof. The free inspection sorts one from the other." },
     ],
     confirmed: false,
     note: "Drafted from general local knowledge, 2026-09-09. GM to confirm housing and county details.",
@@ -501,32 +475,6 @@ export const TOWNS = [
   },
 
   {
-    slug: "murphy",
-    name: "Murphy",
-    state: "MO",
-    county: "Jefferson County",
-    kind: "CDP",
-    hook: "Unincorporated Jefferson County ridges west of Arnold",
-    intro: [
-      "Murphy is a census-designated place, not a town, in unincorporated Jefferson County west of Arnold. It is hilly, wooded and residential, a spread of subdivisions and larger lots built mainly from the 1970s through the 1990s: frame ranches, split-foyers and two-stories with vinyl or hardboard siding and brick on some fronts, on ground that rises and falls enough to put one house's roof at the level of the next one's foundation.",
-      "Split-foyers put the living space up a flight of stairs and the front door at the landing, which gives them a tall gable end facing the street and a roof that is easy to reroof but exposed to wind on the ridge lots. Hardboard siding from the 1980s is the material most at risk on these homes; it swells, softens and lets go at the nails. The wooded lots keep the back roofs damp and fill gutters every autumn. Storms come over these ridges with real force, so the west-facing slopes get read closely. The tall street-facing gable of a split-foyer carries a big window at the landing, and the aluminum sliders and early vinyl units in these homes have lost their seals on the sunny side; a fogged pane there is usually what prompts a homeowner to look at the windows.",
-      "The permit is a Jefferson County permit issued from Hillsboro, and we handle that filing before the crew is scheduled.",
-    ],
-    watch: [
-      { h: "Split-foyer gable ends", p: "A tall gable facing the street catches wind and the siding on it is high off the ground. We check the upper courses for loose panels after every big storm." },
-      { h: "Hardboard that has let go", p: "Swollen, soft hardboard at the nail line is a replacement, not a paint job. Fiber cement is the durable answer on these walls." },
-      { h: "Ridge exposure to the west", p: "Homes on the crest take the storm first. West slopes are where bruising and creasing turn up." },
-    ],
-    faq: [
-      { q: "Murphy is not a city. Where does my building permit come from?", a: "Jefferson County. The county issues permits for unincorporated Murphy and we pull it from the Hillsboro office." },
-      { q: "Can the hardboard siding on my Murphy split-foyer be repaired rather than replaced?", a: "Small areas, sometimes. Once the swelling runs along the whole bottom edge, the board has failed and paint will not hold. We tell you which it is." },
-      { q: "Do you come out to the Murphy side of Arnold for a free inspection?", a: "Yes. Jefferson County is on our schedule from Sunset Hills, and the inspection is free and carries no obligation." },
-    ],
-    confirmed: false,
-    note: "Drafted from general local knowledge, 2026-09-09. GM to confirm housing and county details.",
-  },
-
-  {
     slug: "oakville",
     name: "Oakville",
     state: "MO",
@@ -553,6 +501,32 @@ export const TOWNS = [
   },
 
   {
+    slug: "ofallon",
+    name: "O'Fallon",
+    state: "MO",
+    county: "St. Charles County",
+    kind: "city",
+    hook: "Thirty years of fast-built subdivisions off I-70",
+    intro: [
+      "O'Fallon grew faster than almost anywhere in Missouri through the 1990s and 2000s, and the housing shows it. Subdivision after subdivision went up off I-70, Highway K and Highway 364, most of them two-story homes with a brick or stone front, vinyl on the other three sides and an attached two-car garage. Whole neighborhoods were built by the same few production builders in the same few years, so the houses on a street tend to age together.",
+      "That shared age is the most useful thing to know about an O'Fallon exterior. The first roofs on the 1990s streets are at or past the end of their life, and the 2000s streets are not far behind. Builder-grade shingles were the norm, and the vents and pipe boots that came with them are often the first thing to fail. Open ground means hail and wind arrive at full strength, and a storm that crosses a subdivision can mark every roof on it the same afternoon. The vinyl siding was hung quickly on large walls, and long runs that were nailed tight have buckled in the heat. Builder windows from the same years are losing their seals, and the gutters were sized for a bare lot rather than the trees that have since grown up beside them. Most subdivisions have an HOA, and its color and material rules decide what the new roof or siding can look like.",
+      "O'Fallon is a city in St. Charles County, and we confirm the permit office for your address and pull the permit before the crew is booked.",
+    ],
+    watch: [
+      { h: "Builder-grade first roofs", p: "Many homes here still have the roof they were built with. The shingles were an entry-level product and the pipe boots crack before the field fails. We check both on the inspection." },
+      { h: "A whole street hit at once", p: "A storm cell crossing open ground can mark every roof in a subdivision the same afternoon. We document your slopes on their own rather than assuming what a neighbor's adjuster found." },
+      { h: "Long vinyl runs on big walls", p: "Large two-story side walls carry long panels, and a panel nailed tight cannot move with the heat. Waves in the siding on a sunny wall are the first sign." },
+    ],
+    faq: [
+      { q: "Half my O'Fallon street is getting new roofs. Do I need one too?", a: "Not necessarily. Same builder and same age is a reason to look, not a verdict. The free inspection tells you what your roof shows, in writing." },
+      { q: "Will you work within my O'Fallon HOA's approved colors?", a: "Yes. We give you the product and color sheets your HOA asks for, and the quote is written to their approved list." },
+      { q: "Do you cross the river for O'Fallon jobs?", a: "Yes. St. Charles County is part of our regular St. Louis area." },
+    ],
+    confirmed: false,
+    note: "Drafted from general local knowledge, 2026-11-04 (town added by Greg Morse). GM to confirm housing and permit office.",
+  },
+
+  {
     slug: "richmond-heights",
     name: "Richmond Heights",
     state: "MO",
@@ -576,6 +550,32 @@ export const TOWNS = [
     ],
     confirmed: false,
     note: "Drafted from general local knowledge, 2026-09-09. GM to confirm housing and county details.",
+  },
+
+  {
+    slug: "st-charles",
+    name: "St. Charles",
+    state: "MO",
+    county: "St. Charles County",
+    kind: "city",
+    hook: "Missouri's first capital, from brick Main Street to new suburbs",
+    intro: [
+      "St. Charles is older than almost anywhere else in the metro. It was Missouri's first state capital, and the brick buildings along Main Street and the Frenchtown neighborhood north of it are 19th-century work, with steep roofs, tall windows and a lot of original detail. Away from the river the city is newer: post-war ranches nearer the old core, then subdivisions from the 1970s onward, and newer two-story homes toward the county's growing western edge.",
+      "That range means there is no typical St. Charles job. On the old brick houses, the roof meets masonry at chimneys, parapets and side walls, and the flashing there matters more than the shingles. Wood trim, soffits and porch details were built by hand and are worth repairing where they can be saved. Homes in the historic districts may need exterior changes reviewed before work starts, and that review can affect the windows and siding you choose. In the newer neighborhoods the work looks like the rest of St. Charles County: builder roofs reaching their age, vinyl that has buckled on sunny walls, and fogged double-hung windows. Being near the Missouri River also means summer humidity is heavy, which makes attic ventilation worth checking on houses of every age. On the older houses, half-round or box gutters were often replaced with whatever fit, and a gutter that does not match the roof edge sends water down the brick.",
+      "St. Charles is a city and issues its own permits; we pull them, and for a house in a historic district we check what review it needs first.",
+    ],
+    watch: [
+      { h: "Masonry flashing on older brick", p: "On a 19th-century house the leaks are at chimneys, parapets and the side walls, where the roof meets brick. We check the flashing and the mortar joints at each one." },
+      { h: "Historic-district review", p: "Windows and siding on a house in a historic district may need approval before work starts. We find out what applies to your address before we quote materials." },
+      { h: "Humid attics near the river", p: "Heavy summer humidity condenses on the underside of a poorly vented roof deck. Rusted nail tips in the attic are the sign we look for." },
+    ],
+    faq: [
+      { q: "My St. Charles house is in a historic district. Can I still replace the windows?", a: "Often, yes, but the style may need approval. We check what review applies to your address and quote windows that fit it." },
+      { q: "Can you work on a brick house on or near Main Street in St. Charles?", a: "Yes. Brick changes the job, since the flashing at the masonry matters more than the shingles. We inspect it before writing the quote." },
+      { q: "Do you serve the newer subdivisions in St. Charles too?", a: "Yes. The newer neighborhoods are a large share of the city, and the work there is mostly roofs and siding reaching their first replacement." },
+    ],
+    confirmed: false,
+    note: "Drafted from general local knowledge, 2026-11-04 (town added by Greg Morse). GM to confirm historic-district wording and permit office.",
   },
 
   {
@@ -732,6 +732,58 @@ export const TOWNS = [
     ],
     confirmed: false,
     note: "Drafted from general local knowledge, 2026-09-09. GM to confirm housing and county details.",
+  },
+
+  {
+    slug: "wentzville",
+    name: "Wentzville",
+    state: "MO",
+    county: "St. Charles County",
+    kind: "city",
+    hook: "New subdivisions on open farmland at the metro's western edge",
+    intro: [
+      "Wentzville has been one of the fastest-growing cities in Missouri for most of the last twenty years. It was a small town around a railroad and, later, the GM assembly plant; now subdivisions spread across what was farmland on both sides of I-70 and Highway 61, and new streets are still opening. Most homes are recent two-stories and ranches, many under fifteen years old, with vinyl siding, a stone or brick accent at the front and an attached garage.",
+      "New does not mean trouble-free. Former farmland is flat and open, and with few mature trees a storm arrives at full strength. Wind lifts shingle tabs along the eaves and ridges, and hail can mark a young roof long before the shingles wear out. Because these roofs are new, the question after a storm is often whether the damage is a claim or a builder issue, and the written inspection helps sort that out. Vinyl siding on the windward walls takes the same storms, and loose or cracked panels show up first on the west and south sides. Windows on those walls take blown rain, and the caulk at a builder-grade frame is often the first thing to let it in. Gutters on new construction are often sized at the minimum and downspouts left short, which washes out fresh landscaping. Most subdivisions have an HOA with rules on colors and materials.",
+      "Wentzville is a city in St. Charles County; we confirm the permit office for your address and pull the permit for you.",
+    ],
+    watch: [
+      { h: "Wind on open ground", p: "Without mature trees to slow it, wind lifts tabs along the eaves and ridge. A lifted tab may not leak yet. We photograph it so it is on record after the storm that caused it." },
+      { h: "Hail on a young roof", p: "A roof only a few years old can still be marked by hail, and the damage is easy to miss from the ground. We check soft metals and shingle surfaces together." },
+      { h: "Minimum-size gutters", p: "New construction often gets the smallest gutters and shortest downspouts that pass. Overflow and washed-out beds near the corners are the signs. Larger downspouts are usually the fix." },
+    ],
+    faq: [
+      { q: "My Wentzville house is only a few years old. Why would it need an inspection?", a: "Because a storm does not care how old the roof is. If hail or wind has marked it, a written record made soon after the storm is what an adjuster asks for." },
+      { q: "Is storm damage on a new Wentzville roof a builder issue or an insurance claim?", a: "It depends on what caused it. Installation problems and storm damage look different up close, and the inspection says which we found." },
+      { q: "Can you match the siding color the builder used in my Wentzville subdivision?", a: "Usually, if the line is still made. We identify the product from a panel before quoting, and tell you up front if an exact match is not available." },
+    ],
+    confirmed: false,
+    note: "Drafted from general local knowledge, 2026-11-04 (town added by Greg Morse). GM to confirm housing and permit office.",
+  },
+
+  {
+    slug: "wildwood",
+    name: "Wildwood",
+    state: "MO",
+    county: "St. Louis County",
+    kind: "city",
+    hook: "Large wooded lots in the far western hills of the county",
+    intro: [
+      "Wildwood is the far western edge of St. Louis County and its largest city by area. It incorporated in 1995 partly to keep its open, wooded character, and the result is a city of big lots on rolling, forested hills, with state parks and conservation land on its borders. Most homes were built from the 1980s onward: large two-stories and ranches with walk-out basements, often set well back from the road on a long drive.",
+      "Woods and hills shape the exteriors here. Tall trees close to the house drop limbs in storms and fill gutters faster than anywhere else in the county, and the debris holds water in valleys and against the shingles. Shaded roofs grow moss and algae, and the streaks show up on lighter colors first. Walk-out basements mean one side of the house is a full three stories tall, which puts the siding and gutters on that wall a long way up and makes the work there slower. Rolling ground also means each lot drains differently, and downspouts have to carry water clear of the foundation on the downhill side. Many homes are on their second roof now, and the larger, more complex roofs of the 1990s and 2000s have more valleys and penetrations to check.",
+      "We confirm which office handles the permit for your Wildwood address and pull it as part of the job.",
+    ],
+    watch: [
+      { h: "Limbs over the roof", p: "Mature trees close to the house drop branches in every storm. We look for punctures and cracked shingles under the overhanging limbs and note which trees are the risk." },
+      { h: "Debris in valleys", p: "Leaves and needles collect in valleys and hold water against the shingles. Long-term, that rots the deck under the valley. We check the valleys from the roof, not the ground." },
+      { h: "The walk-out wall", p: "The back of a walk-out house is a full three stories. Siding, windows and gutters on that wall are the hardest to reach and the least often checked." },
+    ],
+    faq: [
+      { q: "Do you work on Wildwood homes with long driveways and wooded lots?", a: "Yes. We plan the dumpster and material drop around the drive and the trees, and walk you through that before the job starts." },
+      { q: "Why does my Wildwood roof have black streaks?", a: "Usually algae, which grows where a roof stays shaded and damp. It is mostly cosmetic early on. We tell you whether it has gone further than that." },
+      { q: "Can you reach the siding on the three-story side of my Wildwood walk-out?", a: "Yes. That wall takes more staging and is priced that way, and the quote shows it separately." },
+    ],
+    confirmed: false,
+    note: "Drafted from general local knowledge, 2026-11-04 (town added by Greg Morse). GM to confirm housing and permit office.",
   },
 ];
 

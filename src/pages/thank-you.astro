@@ -13,13 +13,14 @@ import { MARKET_LIST, NATIONAL } from "../data/markets.js";
 ---
 <PageShell
   badges={false}
-  title="Thanks — we'll be in touch | Coldstream Exteriors"
+  title="Thanks, we'll be in touch | Coldstream Exteriors"
   description="Your request is in. We'll call you back to arrange a free, no-obligation inspection."
   canonical="/thank-you/"
   noindex={true}
   cta={false}
   eyebrow="Request received"
-  heading="Thanks — that's all we need for now."
+  crumb="Thank you"
+  heading="Thanks. That's all we need for now."
   intro="We'll call you back to arrange a time that suits you. Nothing else is needed from you today."
 >
   <section>
@@ -33,7 +34,7 @@ import { MARKET_LIST, NATIONAL } from "../data/markets.js";
         </li>
         <li>
           <strong>We agree on a time.</strong> Most of our areas can be seen within a day or two.
-          You do not need to take a day off — for an exterior inspection you usually do not need
+          You do not need to take a day off. For an exterior inspection you usually do not need
           to be home at all, though it is easier if you are.
         </li>
         <li>
@@ -50,14 +51,14 @@ import { MARKET_LIST, NATIONAL } from "../data/markets.js";
       <p>
         There is no deposit for an inspection and no charge for the quote. If the answer turns out
         to be that a repair will do, or that the job can safely wait a season, we will tell you
-        that — it is a shorter conversation than the one after a replacement you did not need.
+        that. It is a shorter conversation than the one after a replacement you did not need.
       </p>
 
       <h2>Two things worth having ready</h2>
       <ul>
         <li>
           <strong>Roughly how old the roof or siding is,</strong> if you know. You often will not,
-          especially if you did not buy the house new — that is fine, we can usually tell.
+          especially if you did not buy the house new. That is fine, we can usually tell.
         </li>
         <li>
           <strong>Any photos you already took,</strong> particularly of an interior stain or
@@ -76,24 +77,24 @@ import { MARKET_LIST, NATIONAL } from "../data/markets.js";
 
       <h2>Need us sooner?</h2>
       <p>
-        If it is urgent — an active leak, storm damage, something open to the weather — call the
+        If it is urgent (an active leak, storm damage, something open to the weather), call the
         office for your area directly rather than waiting for the callback.
       </p>
       <ul>
         {MARKET_LIST.map((m) => (
           <li>
-            <a href={`/${m.slug}/`}>{m.name}</a> — <a href={m.telHref}>{m.phone}</a>
+            <a href={`/${m.slug}/`}>{m.name}</a>: <a href={m.telHref}>{m.phone}</a>
             <span style="color:var(--cs-steel)"> · {m.office.city}, {m.office.state}</span>
           </li>
         ))}
-        <li>Anywhere else — <a href={NATIONAL.telHref}>{NATIONAL.phone}</a></li>
+        <li>Anywhere else: <a href={NATIONAL.telHref}>{NATIONAL.phone}</a></li>
       </ul>
 
       <h2>While you wait</h2>
       <ul>
-        <li><a href="/cincinnati/roofing/roof-repair/">What actually causes most roof leaks</a> — it is rarely the middle of the roof.</li>
-        <li><a href="/cincinnati/roofing/insurance-storm-damage/">How a storm claim works</a> — and when filing one is not worth it.</li>
-        <li><a href="/cincinnati/siding/james-hardie-siding/">Fiber cement or vinyl</a> — the honest comparison.</li>
+        <li><a href="/roofing/repair/">What actually causes most roof leaks</a>. It is rarely the middle of the roof.</li>
+        <li><a href="/storm-damage/">How a storm claim works</a>, and when filing one is not worth it.</li>
+        <li><a href="/siding/james-hardie-siding/">Fiber cement or vinyl</a>: the honest comparison.</li>
       </ul>
     </div>
   </section>

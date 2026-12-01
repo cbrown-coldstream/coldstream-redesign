@@ -13,12 +13,14 @@
 //   page you are on is noise — RooffulTab's rule, inherited).
 // · The bar is chrome, not content: plain links, no JS of its own, safe-area padded for iPhones.
 import { estimateHref } from "../data/markets.js";
+import { quoteHref } from "../data/roofr.js";
 const { market } = Astro.props;
 ---
-<nav class="mactions" aria-label="Call or book an estimate">
+<nav class="mactions" aria-label="Call, book an estimate or get an instant quote">
   <a class="mact mact-call" href={market.telHref} data-cs-phone>
     <span aria-hidden="true">✆</span>
-    <span data-cs-phone-text>{market.phone}</span>
+    Call<span class="visually-hidden"> <span data-cs-phone-text>{market.phone}</span></span>
   </a>
   <a class="mact mact-est" href={estimateHref(market)}>Free Estimate</a>
+  <a class="mact mact-quote" href={quoteHref(market?.slug ? market : null)} data-quote-cta="bar">Instant Quote</a>
 </nav>

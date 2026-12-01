@@ -7,7 +7,7 @@
 // thing it was missing.
 import { MARKETS, MARKET_LIST, NATIONAL, servicesFor, offers } from "./markets.js";
 import { SERVICE_CONTENT } from "./services.js";
-import { publishedLocations, marketsWithGallery, marketsWithPhotos, metroLocations } from "./locations.js";
+import { publishedLocations, hasJobProof, marketsWithGallery, marketsWithPhotos, metroLocations } from "./locations.js";
 import { allTowns } from "./towns/index.js";
 import { roofrLive } from "./roofr.js";
 import { marketsWithReviews, marketsWithSourcedReviews } from "./claims.js";
@@ -73,8 +73,14 @@ export const urls = () => {
   // first two, sourced GBP reviews for the third. There is no thin version of any of them, so
   // every one that builds is indexable, and the sitemap has to ask the same three gates the
   // templates ask rather than keeping its own list beside them.
-  for (const { market, key } of publishedLocations()) {
-    out.push({ path: `/${market}/locations/${key}/`, index: true, priority: "0.7" });
+  //
+  // AREA PAGES ARE THE EXCEPTION (round 101, 2026-10-26). Their one unique section was recent
+  // work, and B6 hid it while an area has no jobs. What was left measured 91% the same as its
+  // sibling (Cincinnati East vs West, 89% St. Louis North vs South): a town list and one blurb
+  // inside the market's shared sections. They stay built, as breadcrumb parents of the town
+  // pages, and index again the day an area has a showable job. No redirect points at them.
+  for (const { market, key, area } of publishedLocations()) {
+    out.push({ path: `/${market}/locations/${key}/`, index: hasJobProof(area), priority: "0.7" });
   }
   for (const { market } of metroLocations()) {
     out.push({ path: `/${market}/locations/`, index: true, priority: "0.7" });

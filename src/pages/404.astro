@@ -15,6 +15,7 @@ import { MARKET_LIST, NATIONAL, servicesFor, serviceHref } from "../data/markets
   noindex={true}
   cta={false}
   eyebrow="404"
+  crumb="Page not found"
   heading="That page isn't here."
   intro="It may have moved. Here's everything, in one short list."
 >
@@ -24,7 +25,7 @@ import { MARKET_LIST, NATIONAL, servicesFor, serviceHref } from "../data/markets
       <ul>
         {MARKET_LIST.map((m) => (
           <li>
-            <a href={`/${m.slug}/`}>{m.name}</a> — {servicesFor(m).map((s) => s.label).join(", ")}.
+            <a href={`/${m.slug}/`}>{m.name}</a>: {servicesFor(m).map((s) => s.label).join(", ")}.
             {" "}<a href={m.telHref}>{m.phone}</a>
           </li>
         ))}

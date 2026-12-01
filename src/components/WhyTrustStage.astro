@@ -1,0 +1,61 @@
+---
+// "WHY HOMEOWNERS TRUST COLDSTREAM", OPTION B: SCROLL STAGE (owner's pick, 2026-11-06).
+// One source, as with ProcessScroll: the kit file Rambow pastes into Bricks
+// (rambow-handoff-kit/sections/why-trust/option-b-scroll-stage.html) is read at build time and
+// inlined, so staging and the live paste cannot drift.
+//
+// MARKET HOMES USE IT TOO (owner, 2026-11-09: "Why Homeowners Choose Us should have the same style
+// across all markets, but keep that market's appropriate language"). Pass `heading` and `cards`
+// and the kit's design renders that market's own copy from data/pages/<market>.js. The slides,
+// the 01/0N counter, the dot rail and the pinned scroll length are rebuilt for however many cards
+// the market has. Its eyebrow ("Why homeowners choose us") is kept, so the section still says
+// what it is. With no props, the home page renders the kit's six live-copy slides unchanged.
+//
+// ⚠ The home page copy is the live site's, word for word, including "11,000+ satisfied
+// homeowners" and "workmanship warranty". Neither is signed off in claims.js. The market copy is
+// the same claims-gated copy the card grid carried; nothing new is claimed.
+import fs from "node:fs";
+import path from "node:path";
+const { eyebrow = null, heading = null, cards = null } = Astro.props;
+
+let html = fs
+  .readFileSync(path.resolve("rambow-handoff-kit/sections/why-trust/option-b-scroll-stage.html"), "utf8")
+  .replace(/<!--[\s\S]*?-->/, "");
+
+if (cards && cards.length) {
+  // The kit's own icons, picked by theme so a card never borrows a meaning it does not have.
+  const icons = [...html.matchAll(/<span class="cwb-ic">([\s\S]*?)<\/span>/g)].map((m) => m[1]);
+  const [people, clipboard, card, storm, layers, shield] = icons;
+  const iconFor = (t) =>
+    /warrant/i.test(t) ? shield :
+    /pric|pay|quote|cost/i.test(t) ? card :
+    /manager|team|crew|owner/i.test(t) ? people :
+    /storm|insur|hail/i.test(t) ? storm :
+    /material|product/i.test(t) ? layers : clipboard;
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const n = cards.length;
+  const pad = (k) => String(k).padStart(2, "0");
+  const slides = cards
+    .map((c, k) => `
+      <li class="cwb-slide${k === 0 ? " is-on" : ""}">
+        <span class="cwb-ic">${iconFor(c.title)}</span>
+        <h3>${esc(c.title)}</h3>
+        <p>${esc(c.body)}</p>
+      </li>`)
+    .join("");
+  const dots = cards.map((_, k) => `<i class="${k === 0 ? "is-on" : ""}"></i>`).join("");
+  html = html
+    .replace(/<ol class="cwb-slides">[\s\S]*?<\/ol>/, `<ol class="cwb-slides">${slides}\n        </ol>`)
+    .replace(/<div class="cwb-dots" aria-hidden="true">[\s\S]*?<\/div>/, `<div class="cwb-dots" aria-hidden="true">${dots}</div>`)
+    .replace(/<span>\/ 06<\/span>/, `<span>/ ${pad(n)}</span>`)
+    // Scroll length scales with the slide count: each reason still holds the screen for ~45vh.
+    .replace(/6 \* 45vh/g, `${n} * 45vh`)
+    .replace(/6 \* 40vh/g, `${n} * 40vh`);
+}
+if (heading) html = html.replace(/(<h2 id="cwb-h">)[\s\S]*?(<\/h2>)/, `$1${heading.replace(/</g, "&lt;")}$2`);
+if (eyebrow)
+  html = html
+    .replace(/<h2 id="cwb-h">/, `<p class="cwb-eyebrow">${eyebrow}</p>\n          <h2 id="cwb-h">`)
+    .replace(/<\/style>/, `.cwb-eyebrow{font-family:var(--cs-web-display,Montserrat,sans-serif);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#8fc0ea;margin:0 0 10px}\n</style>`);
+---
+<Fragment set:html={html} />

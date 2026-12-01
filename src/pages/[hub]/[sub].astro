@@ -70,6 +70,8 @@ const schema = {
   areaServed: markets.map((m) => placeNode(m.name)),
   isPartOf: { "@type": "WebPage", "@id": `https://coldstreamexteriors.com/${hub}/` },
 };
+// Lower-cased for mid-sentence use, except a brand name (launch question E12, 2026-10-22).
+const lcLabel = svc.label.replace(/^(James Hardie)?(.*)$/, (_, brand = "", rest) => brand + rest.toLowerCase());
 ---
 <BaseLayout
   title={svc.title}
@@ -109,7 +111,7 @@ const schema = {
         {/* Owner, 2026-09-18 (roof replacement, applied to every national sub-service since they
             share this file): the "What a … job covers" heading sits OVER the intro rather than
             under it on the cards, and the cards take "What the work involves" as their h2. */}
-        <h2>What a {svc.label.toLowerCase()} job covers</h2>
+        <h2>What a {lcLabel} job covers</h2>
         <p>{svc.intro}</p>
       </div>
       <aside class="sublead-aside" aria-label="True on every job">
@@ -129,9 +131,9 @@ const schema = {
     <ProjectShowcase
       id="hardie-homes"
       heading="James Hardie homes we've completed"
-      intro="Real projects by our crews — no stock photography. More are on the way."
+      intro="Real projects by our crews, no stock photography."
       items={HARDIE_SHOWCASE}
-      pending={2}
+      pending={0}
     />
   )}
 
@@ -153,7 +155,7 @@ const schema = {
 
   <HowItWorks
     eyebrow="What happens next"
-    heading={`How a ${svc.label.toLowerCase()} job runs`}
+    heading={`How a ${lcLabel} job runs`}
     steps={svc.process}
   />
 
@@ -162,7 +164,7 @@ const schema = {
   <WhyTrust
     heading="Straightforward from quote to cleanup"
     cards={[
-      { title: "Honest, upfront pricing", body: "A clear written quote after a free inspection — no surprises and no pressure afterwards." },
+      { title: "Honest, upfront pricing", body: "A clear written quote after a free inspection, with no surprises and no pressure afterwards." },
       { title: "One project manager, start to finish", body: "The person who quotes the job runs the job, and is the person you call afterwards." },
       { title: "Backed by industry-leading warranties", body: "Industry-leading warranties, fully licensed and insured, and one team for the whole exterior." },
     ]}

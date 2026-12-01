@@ -190,6 +190,14 @@ export const EXACT = {
   // A town published under the market root without /locations/. The town page, as the compact
   // form does for /mason/ itself.
   "/cincinnati/mason/": "/cincinnati/locations/mason/",
+  // TOWNS RETIRED 2026-11-04 (Greg Morse, owner: "Please remove: Berkeley, Concord, Green Park,
+  // and Murphy"). Each town page was live and indexed.
+  // They land on the market page: the area pages that held them are noindex here (awaiting
+  // content), and the gate refuses a 301 to a noindex page.
+  "/st-louis/locations/berkeley/": "/st-louis/",
+  "/st-louis/locations/concord/": "/st-louis/",
+  "/st-louis/locations/green-park/": "/st-louis/",
+  "/st-louis/locations/murphy/": "/st-louis/",
 };
 
 /**
@@ -286,6 +294,9 @@ export const TOWN_ALIASES = {
   columbus: {},
   "st-louis": {
     "town-country": "town-and-country",
+    // Added with the towns themselves, 2026-11-04 — these were UNSERVED_TOWN_ROOTS until then.
+    "saint-charles": "st-charles",
+    "o-fallon": "ofallon",
   },
 };
 
@@ -316,8 +327,9 @@ export const MARKET_FORMS = [
  */
 export const UNSERVED_TOWN_ROOTS = {
   florence: "cincinnati", covington: "cincinnati",
-  "st-charles": "st-louis", "saint-charles": "st-louis", florissant: "st-louis",
-  ofallon: "st-louis", "o-fallon": "st-louis",
-  // Rambow CSV (2026-09-24): St. Louis County / St. Charles County roots with no town page.
-  wildwood: "st-louis", wentzville: "st-louis",
+  florissant: "st-louis",
+  // st-charles, saint-charles, ofallon, o-fallon, wildwood and wentzville LEFT this list
+  // 2026-11-04: they are served towns now, so the compact town form sends them to their pages.
+  // The four towns retired the same day take their place here.
+  berkeley: "st-louis", concord: "st-louis", "green-park": "st-louis", murphy: "st-louis",
 };

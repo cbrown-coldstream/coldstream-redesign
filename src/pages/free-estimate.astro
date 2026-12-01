@@ -49,7 +49,7 @@ const market = NATIONAL;
         <h1>Your free, no-obligation estimate</h1>
         <p>
           Tell us what you need and we'll take a look. Fill this in and we'll call you back to
-          arrange a time — someone comes out, inspects what is actually there, and gives you a
+          arrange a time. Someone comes out, inspects what is actually there, and gives you a
           number with nothing attached to it.
         </p>
         <ul>
@@ -63,7 +63,7 @@ const market = NATIONAL;
         </p>
         <ul>
           {MARKET_LIST.map((m) => (
-            <li><a href={`/${m.slug}/`}>{m.name}</a> — <a href={m.telHref}>{m.phone}</a></li>
+            <li><a href={`/${m.slug}/`}>{m.name}</a>: <a href={m.telHref}>{m.phone}</a></li>
           ))}
         </ul>
       </div>
@@ -81,12 +81,12 @@ const market = NATIONAL;
       <div class="shead"><span class="eyebrow">What happens next</span><h2>From this form to a number in writing</h2></div>
       <p style="color:var(--cs-text-muted);line-height:1.7">
         We call back to set a time, usually within about a day. Someone comes out and inspects
-        what is actually there — a thorough inspection, not a price from a satellite photo. We tell you what we found, including when the honest
+        what is actually there. It is a thorough inspection, not a price from a satellite photo. We tell you what we found, including when the honest
         answer is a repair, or nothing at all.
       </p>
       <h3 style="margin-top:26px">What the written quote contains</h3>
       <p style="color:var(--cs-text-muted);line-height:1.7">
-        The scope of work, the materials by name, and the price — and the price does not move
+        The scope of work, the materials by name, and the price. The price does not move
         unless the scope does. There is no deposit to book the inspection and no charge for the
         quote. It is yours to keep, sit with, and compare.
       </p>

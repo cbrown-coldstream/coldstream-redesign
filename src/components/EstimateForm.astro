@@ -15,25 +15,38 @@
 // data plumbing, not one of the five fields: on a market page the site already knows the
 // market, and Location asks the finer question a dispatcher actually needs answered.
 import { CC_ENDPOINTS } from "../data/leads.js";
-const { offer, market = null } = Astro.props;
+const { offer, market = null, quoteSwitch = false } = Astro.props;
+import { quoteHref } from "../data/roofr.js";
 const id = "f" + Math.random().toString(36).slice(2, 7);
 const endpoint = market?.slug ? CC_ENDPOINTS[market.slug] ?? null : null;
 ---
 <div class="lead">
   {offer && <div class="ohead">{offer}</div>}
+  {/* Two ways to a number, side by side at the top of the card (owner, 2026-11-06). The estimate
+      tab is this form; the instant-quote tab leaves for the Roofle page. */}
+  {quoteSwitch && (
+    <div class="lead-switch">
+      <span class="ls-on" aria-current="true">Free estimate</span>
+      <a class="ls-quote" href={quoteHref(market?.slug ? market : null)} data-quote-cta="form-switch">Instant roof quote <span aria-hidden="true">→</span></a>
+    </div>
+  )}
   <div class="top">
     <h2>Get Your Free Estimate</h2>
     <p>60 seconds · no obligation · same-day callback</p>
   </div>
   <form method="post" action="/thank-you/" data-lead data-endpoint={endpoint}>
     <input type="hidden" name="market" value={market?.slug ?? ""} />
-    <div>
-      <label for={`nm-${id}`}>Name</label>
-      <input id={`nm-${id}`} name="name" type="text" autocomplete="name" placeholder="Your name" required />
-    </div>
-    <div>
-      <label for={`em-${id}`}>Email</label>
-      <input id={`em-${id}`} name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
+    {/* Name and email share a row (owner, 2026-11-09: the hero was "a long scroll on the hero
+        alone"). Same six fields, same order for a screen reader; one row less of height. */}
+    <div class="row2">
+      <div>
+        <label for={`nm-${id}`}>Name</label>
+        <input id={`nm-${id}`} name="name" type="text" autocomplete="name" placeholder="Your name" required />
+      </div>
+      <div>
+        <label for={`em-${id}`}>Email</label>
+        <input id={`em-${id}`} name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
+      </div>
     </div>
     <div class="row2">
       <div>
@@ -57,12 +70,13 @@ const endpoint = market?.slug ? CC_ENDPOINTS[market.slug] ?? null : null;
     </div>
     <div>
       <label for={`dt-${id}`}>Anything additional <span class="opt">(optional)</span></label>
-      <textarea id={`dt-${id}`} name="details" rows="2" placeholder="Leak over the kitchen, hail last week…"></textarea>
+      <textarea id={`dt-${id}`} name="details" rows="1" placeholder="Leak over the kitchen, hail last week…"></textarea>
     </div>
     <button class="btn" type="submit">Get My Free Estimate →</button>
     <div class="fine"><b aria-hidden="true">✓</b> Your info is safe. We never sell your data.</div>
   </form>
 </div>
+
 <script is:inline>
   (function () {
     // Contractors Cloud: only when this market's endpoint is configured. Errors fall back to

@@ -54,7 +54,7 @@
  */
 const commonFaq = () => [
   { q: "Is the inspection really free?", a: "Yes. The inspection and the written quote are free and carry no obligation, and no one will pressure you afterward." },
-  { q: "Who actually does the work?", a: "Coldstream crews in every market we run — and the person who quotes the job runs it from the first inspection to the final cleanup." },
+  { q: "Who actually does the work?", a: "Coldstream crews in every market we run, and the person who quotes the job runs it from the first inspection to the final cleanup." },
   { q: "What does the warranty cover?", a: "Industry-leading warranties on what we install, alongside whatever the manufacturer warrants on the material itself. Licensed and insured in every market we work in." },
 ];
 
@@ -67,9 +67,9 @@ export const NATIONAL_SUBSERVICES = {
       title: "Roof Replacement | Coldstream Exteriors",
       description: "Full tear-off roof replacement. Decking inspected, ventilation balanced, new flashing throughout, and industry-leading warranties.",
       h1: "Roof replacement, taken back to the boards",
-      lead: "A full tear-off, a deck somebody actually looked at, and a written quote after a free inspection — not a price off a satellite image.",
+      lead: "A full tear-off, a deck somebody actually looked at, and a written quote after a free inspection. Not a price off a satellite image.",
       // Owner copy, 2026-09-18, verbatim: intro, the four cards and the depth block below.
-      intro: "A roof replacement is more than just the shingles you see. What’s underneath matters just as much — from the decking and underlayment to ventilation and the flashing around roof penetrations. That’s why we inspect every roof on site before recommending replacement. Two homes built in the same year, even on the same street, can have very different needs once the existing roofing is removed.",
+      intro: "A roof replacement is more than just the shingles you see. What’s underneath matters just as much: the decking and underlayment, the ventilation, and the flashing around roof penetrations. That’s why we inspect every roof on site before recommending replacement. Two homes built in the same year, even on the same street, can have very different needs once the existing roofing is removed.",
       sections: [
         { title: "Tear-off, not an overlay", body: "Installing new shingles over an existing roof can hide damaged decking and trap heat and moisture. We tear the roof down to the decking so the underlying condition is properly inspected." },
         { title: "Decking, then everything else", body: "Soft or damaged decking is replaced before the new roof goes on. This creates a solid foundation for the roofing system and helps prevent problems from being covered up." },
@@ -86,17 +86,17 @@ export const NATIONAL_SUBSERVICES = {
                 "Soft spots around chimneys, valleys and eaves are common on older roofs because those areas see more water and wear. Replacing damaged decking as the roof is stripped allows the new roofing system to start with a solid foundation."] },
           { h: "Ventilation is not an upsell",
             p: ["Air needs to enter low and leave high. Without proper airflow, moisture can collect beneath the roof deck during the winter while excessive heat builds in the attic during the summer, shortening the life of the roofing system.",
-                "The common problem is exhaust without enough intake — such as ridge vents without adequate soffit ventilation, or intake blocked by insulation. A balanced ventilation system is easier to install while the roof is open and much harder to correct afterward."] },
+                "The common problem is exhaust without enough intake, such as ridge vents without adequate soffit ventilation, or intake blocked by insulation. A balanced ventilation system is easier to install while the roof is open and much harder to correct afterward."] },
           { h: "Flashing is where roofs actually leak",
             p: ["The open field of a roof rarely fails first. Leaks typically begin where the roof meets something else: a chimney, skylight, valley, plumbing vent or sidewall. These transitions require properly installed flashing designed to move water away from vulnerable areas.",
                 "Reusing old flashing or relying on caulk may save time during installation, but it can create problems later. Caulk is a maintenance material, not a replacement for properly installed flashing. New flashing provides a more reliable transition between the roof and the structures around it."] },
           { h: "Choosing the covering, honestly",
             p: ["Architectural asphalt shingles are a practical fit for most homes and remain one of the most common roofing materials. Premium shingles can make sense when appearance, durability or specific performance characteristics justify the additional investment.",
-                "A low-slope section — such as a porch, dormer or addition — requires a different roofing system than a steep-slope roof. These areas should be evaluated separately to determine the appropriate materials and installation method."] },
+                "A low-slope section (such as a porch, dormer or addition) requires a different roofing system than a steep-slope roof. These areas should be evaluated separately to determine the appropriate materials and installation method."] },
         ],
       },
       process: [
-        { title: "Free inspection", body: "A thorough inspection — photographs of what we find, and a check of decking, flashing and ventilation rather than pricing off an aerial image." },
+        { title: "Free inspection", body: "A thorough inspection, with photographs of what we find and a check of decking, flashing and ventilation rather than pricing off an aerial image." },
         { title: "Written scope and quote", body: "Materials, tear-off, ventilation and the number, in writing, before anything is ordered." },
         { title: "Tear-off and installation", body: "Our own crew, on the day we said. Most homes are stripped and re-covered inside a day." },
         { title: "Clean-up and final review", body: "A magnet run over the property for nails, then a review of the finished job with you." },
@@ -118,7 +118,7 @@ export const NATIONAL_SUBSERVICES = {
       description: "Leak tracing, flashing and storm repairs by trained crews. We find where the water is actually getting in, and say so when a repair is not the honest answer.",
       h1: "Roof repair, traced to where the water gets in",
       lead: "Most roofs we are called to look at do not need replacing. They need one detail fixed properly.",
-      intro: "Water does not drop straight down. It runs along decking and rafters and finds the first low point, which is why the stain on a ceiling is rarely underneath the hole that caused it. A repair that starts by patching above the stain fixes nothing and costs the same as one that starts by tracing the water. Almost every leak we find begins at a junction — flashing at a chimney or sidewall, an unlined valley, a plumbing stack boot gone brittle — rather than in the open field of the roof.",
+      intro: "Water does not drop straight down. It runs along decking and rafters and finds the first low point, which is why the stain on a ceiling is rarely underneath the hole that caused it. A repair that starts by patching above the stain fixes nothing and costs the same as one that starts by tracing the water. Almost every leak we find begins at a junction rather than in the open field of the roof: flashing at a chimney or sidewall, an unlined valley, a plumbing stack boot gone brittle.",
       sections: [
         { title: "Leak tracing first", body: "We find the entry point rather than patching the ceiling below it and hoping. That means following the path the water is taking, not the shortest line to the damage." },
         { title: "Flashing and penetrations", body: "Chimneys, sidewalls, skylights and stack boots. Old flashing that has been caulked over instead of replaced is the single most common repair we do." },
@@ -135,7 +135,7 @@ export const NATIONAL_SUBSERVICES = {
                 "So we work from the inside out and the outside in: where the staining is, where the framing runs, and what sits directly uphill of it on that slope. Patching the deck above a stain is the repair that gets redone."] },
           { h: "Boots, valleys and sidewalls",
             p: ["Rubber plumbing-stack boots harden and split, usually well before the shingles around them are worn. They cost very little to replace, they are a common cause of a ceiling stain in an otherwise sound roof, and they are easy to miss from the ground.",
-                "Valleys and sidewalls are the other two. A valley that was never properly lined, or a sidewall where the step flashing was replaced with a bead of sealant, will leak in wind-driven rain and stay dry in a downpour — which is exactly the intermittent leak that is hardest to pin down."] },
+                "Valleys and sidewalls are the other two. A valley that was never properly lined, or a sidewall where the step flashing was replaced with a bead of sealant, will leak in wind-driven rain and stay dry in a downpour. That is exactly the intermittent leak that is hardest to pin down."] },
           { h: "Storm damage is not always visible",
             p: ["Hail can take the granule layer off a shingle without cracking it. The roof looks intact from the driveway while its remaining life has been cut short, and the failure arrives a year or two later as a leak nobody connects to the storm.",
                 "Wind damage is similar: a shingle can be lifted and reseated by the next warm day with the seal strip broken underneath. It looks fine and it is no longer sealed. Both are worth documenting when they happen rather than when they leak."] },
@@ -155,7 +155,9 @@ export const NATIONAL_SUBSERVICES = {
         { q: "Is a repair worth it on an older roof?", a: "Sometimes. If the decking is sound and the failure is a detail, yes. If the shingles are brittle across the whole roof, a repair is only postponing the real decision." },
         { q: "Can you match my existing shingles?", a: "Often closely, rarely perfectly. Colors are discontinued and the roof around them has weathered. We will tell you how visible a patch is likely to be before we do it." },
         { q: "Do you charge for the inspection?", a: "No. The inspection and the written quote are free, whether the answer is a repair, a replacement or that nothing needs doing yet." },
-        ...commonFaq(),
+        // The shared "Is the inspection really free?" duplicated the question above (launch
+        // question E15, 2026-10-22: keep the first only).
+        ...commonFaq().slice(1),
       ],
     },
   },
@@ -173,7 +175,7 @@ export const NATIONAL_SUBSERVICES = {
       sections: [
         { title: "Hung loose, not pinned", body: "Vinyl grows and shrinks with the weather, so we leave the nails a little loose and leave a gap at the end of every run. That lets each panel slide instead of buckling. This single detail is most of the difference between vinyl that lasts and vinyl that waves." },
         { title: "What goes behind it", body: "House wrap lapped and taped, and flashing at every window, door and transition. The siding is the rain screen; the barrier behind it is what actually keeps the wall dry." },
-        { title: "Insulated panels", body: "Foam-backed panels are stiffer and sit flatter on the wall, and they add a modest amount of insulation. Worth it on some elevations and not all — we will say which." },
+        { title: "Insulated panels", body: "Foam-backed panels are stiffer and sit flatter on the wall, and they add a modest amount of insulation. Worth it on some elevations and not all, and we will say which." },
         { title: "Repairs and partial replacement", body: "Storm damage and cracked panels can often be swapped rather than re-siding a whole elevation, when the profile is still available." },
       ],
       depth: {
@@ -196,7 +198,7 @@ export const NATIONAL_SUBSERVICES = {
         ],
       },
       process: [
-        { title: "Free inspection", body: "We look at how the existing course was installed and check the wall for rot and moisture — usually where the trouble started." },
+        { title: "Free inspection", body: "We look at how the existing course was installed and check the wall for rot and moisture, which is usually where the trouble started." },
         { title: "Product and color", body: "Profile and color held against your roof and trim in daylight rather than picked from a chart." },
         { title: "Removal and repair", body: "The old siding comes off, the sheathing and barrier get inspected, and anything soft is replaced before new panels go on." },
         { title: "Installation and finish", body: "Course, trim, soffit and fascia, with the site cleared at the end of each day rather than the end of the job." },
@@ -204,7 +206,7 @@ export const NATIONAL_SUBSERVICES = {
       faq: [
         { q: "How long does vinyl siding last?", a: "Decades, when it is installed with room to move and there is a sound water barrier behind it. The installation matters more than the brand." },
         { q: "Will it fade?", a: "Modern vinyl holds color far better than it once did, and darker colors hold it least well. We will tell you which of your choices is most likely to shift." },
-        { q: "Can you match my existing siding?", a: "Sometimes. Profiles and colors get discontinued, so an exact match on an older house is not always possible — we check before promising it." },
+        { q: "Can you match my existing siding?", a: "Sometimes. Profiles and colors get discontinued, so an exact match on an older house is not always possible. We check before promising it." },
         { q: "Vinyl or fiber cement?", a: "Vinyl costs less and is perfectly good installed well. Fiber cement costs more, lasts longer, holds color better and takes an impact without cracking. We quote both." },
         ...commonFaq(),
       ],
@@ -217,7 +219,7 @@ export const NATIONAL_SUBSERVICES = {
       title: "James Hardie Fiber Cement Siding | Coldstream Exteriors",
       description: "James Hardie fiber cement siding installed to the clearances the warranty depends on. Holds color, takes a knock, and does not soften in heat.",
       h1: "James Hardie fiber cement siding",
-      lead: "The material we recommend most often — it holds its color, it takes a knock, and it does not soften in the heat.",
+      lead: "The material we recommend most often. It holds its color, it takes a knock, and it does not soften in the heat.",
       intro: "Fiber cement is cement, sand and cellulose, and it behaves nothing like vinyl on the wall or in the hands of the crew installing it. It holds paint far longer, it does not crack when something hits it, and it stays dimensionally stable across a temperature range that pulls other materials in and out all year. It costs more up front than vinyl and it is less forgiving to install, which is the whole of the trade-off and the reason the installation details below matter more than the brochure.",
       sections: [
         { title: "Why fiber cement", body: "It holds color, stands up to impact, does not soften in heat, and gives insects nothing to eat. It costs more than vinyl up front and lasts longer." },
@@ -232,7 +234,7 @@ export const NATIONAL_SUBSERVICES = {
         blocks: [
           { h: "It is heavy, and that changes the crew",
             p: ["A fiber cement plank weighs several times what a vinyl panel does. It needs more hands, different fastening and a substrate that can carry it, and it does not forgive being hung on a wall nobody checked first.",
-                "It is cut rather than snapped. Cutting it releases silica dust, so it is cut with the right blade and the right dust control — a working practice rather than a preference, and one worth asking any contractor about."] },
+                "It is cut rather than snapped. Cutting it releases silica dust, so it is cut with the right blade and the right dust control. That is a working practice rather than a preference, and one worth asking any contractor about."] },
           { h: "Clearances are where installations fail",
             p: ["Fiber cement has specified gaps: above the roof line, above decking and other horizontal surfaces, and at grade. Those clearances exist because the board will wick water if it sits in it, and wicked water in a climate that crosses freezing splits the board from the inside out.",
                 "It is the single most common fault we find on fiber cement somebody else installed. The board is fine. It was set tight to a roof and has been taking on water for three winters."] },
@@ -267,17 +269,17 @@ export const NATIONAL_SUBSERVICES = {
     "stone-veneer": {
       label: "Stone Veneer",
       marketService: "siding",
-      marketNote: "Stone veneer is quoted from each of our offices alongside the rest of the exterior — start at your market's siding page and ask for it by name.",
+      marketNote: "Stone veneer is quoted from each of our offices alongside the rest of the exterior. Start at your market's siding page and ask for it by name.",
       title: "Stone Veneer Installation | Coldstream Exteriors",
       description: "Manufactured stone veneer installed over a proper drainage plane, with the clearances and weep detail that keep water moving out of the wall.",
       h1: "Stone veneer, installed as a drained wall",
       lead: "Stone transforms the exterior. Proper drainage protects everything behind it.",
       intro: "Stone veneer is a thin facing rather than a structural wall. Manufactured veneer is a cement-based product cast and colored to look like quarried stone, at a fraction of the weight, which is what lets it go onto an ordinary framed wall without a footing under it. That lightness is the reason it is affordable and also the reason it is unforgiving: a facing this thin has no capacity to store water and get rid of it later, so the assembly behind it has to move water out. Nearly every stone veneer failure we see is a drainage failure, not a stone failure.",
       sections: [
-        { title: "The drainage plane behind it", body: "A water-resistant barrier, lath and a scratch coat go on before any stone does. Water gets behind adhered veneer by design and has to have a path back out — that path is the whole assembly." },
+        { title: "The drainage plane behind it", body: "A water-resistant barrier, lath and a scratch coat go on before any stone does. Water gets behind adhered veneer by design and has to have a path back out, and that path is the whole assembly." },
         { title: "Clearances and the weep detail", body: "Veneer is held clear of grade, paving and roof surfaces, with a weep screed at the bottom so water leaves the wall. Stone taken down to the dirt is the fault we find most often." },
         { title: "Where it earns its place", body: "Wainscot below a window line, columns and porch piers, a chimney chase, or a single gable. Used as an accent against siding it does more for an elevation than covering the whole thing in it." },
-        { title: "Full-height and mixed elevations", body: "Full walls work, and they need the transitions thought through — where the stone stops, how it terminates, and how the siding above sheds onto it." },
+        { title: "Full-height and mixed elevations", body: "Full walls work, and they need the transitions thought through: where the stone stops, how it terminates, and how the siding above sheds onto it." },
       ],
       depth: {
         eyebrow: "About the material",
@@ -295,7 +297,7 @@ export const NATIONAL_SUBSERVICES = {
                 "Stone run down into soil or mulch wicks ground moisture upward continuously and freezes in it every winter. It is the most common reason we are asked to look at spalling stone and a damp interior wall, and it cannot be fixed from the outside without taking the bottom courses off."] },
           { h: "Choosing it, and where to use it",
             p: ["Manufactured veneer is lighter, less expensive and easier to install than natural stone, and the good ranges are convincing at the distance anyone actually stands. Natural thin stone costs more, weighs more and reads differently up close on a porch or an entry where people are within arm's length.",
-                "As for how much: stone tends to look most convincing where a real stone wall would plausibly have been — a base, a pier, a chimney — rather than applied evenly across a whole elevation. We will lay it out against your roof and trim colors before anything is ordered."] },
+                "As for how much, stone tends to look most convincing where a real stone wall would plausibly have been (a base, a pier, a chimney) rather than applied evenly across a whole elevation. We will lay it out against your roof and trim colors before anything is ordered."] },
         ],
       },
       process: [

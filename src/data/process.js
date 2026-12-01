@@ -35,7 +35,7 @@ export const PROCESS = {
     { title: "Underlayment",
       body: "A water-resistant layer goes down over the deck, with extra protection in the valleys and along the eaves. It is the part you never see and the part doing the quiet work." },
     { title: "Shingles",
-      body: "Shingles go on from the bottom up, each row lapping the one below it. Nail placement matters more than it looks — get it wrong and a roof ages years early." },
+      body: "Shingles go on from the bottom up, each row lapping the one below it. Nail placement matters more than it looks. Get it wrong and a roof ages years early." },
     { title: "Ridge cap",
       body: "Capped shingles finish the peak and the ridge vent lets hot air leave your attic. Then we run a magnet over the lawn and the drive until the nails are gone." },
   ],
@@ -53,7 +53,7 @@ export const PROCESS = {
 
   gutters: [
     { title: "Fascia",
-      body: "We start at the fascia board behind your gutter. If an old leak has left it soft, it gets sorted first — nothing should hang off wood that cannot hold it." },
+      body: "We start at the fascia board behind your gutter. If an old leak has left it soft, it gets sorted first, because nothing should hang off wood that cannot hold it." },
     { title: "Hangers",
       body: "Hidden hangers go on at even spacing along the run. A full gutter in heavy rain is heavier than people expect, so where these land matters." },
     { title: "The run",

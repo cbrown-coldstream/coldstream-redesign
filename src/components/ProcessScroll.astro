@@ -1,0 +1,28 @@
+---
+// THE SCROLL-DRIVEN PROCESS SECTION, ported to this build 2026-11-06 so staging shows what the
+// live Bricks site is being asked to run (rambow-handoff-kit/sections/process-scroll/section.html,
+// round 102c). The owner liked swordroof.com's process section (steps light up as you scroll, a
+// picture beside them changes) and asked for something better than a copy.
+//
+// ONE SOURCE. The kit file is read at build time and inlined, so the Bricks paste and this page
+// cannot drift apart. The only change made here: the four image URLs point at this build's own
+// copies of the same photos instead of the live site's media library.
+//
+// It replaces ProvenProcess on the home page only. Copy is the same approved four steps.
+import fs from "node:fs";
+import path from "node:path";
+
+const kit = path.resolve("rambow-handoff-kit/sections/process-scroll/section.html");
+const LOCAL = {
+  "https://coldstreamexteriors.com/wp-content/uploads/2026/10/roof-aerial-gables-1024x576-1.webp": "/photos/projects/roof-aerial-gables-1024x576.webp",
+  "https://coldstreamexteriors.com/wp-content/uploads/2026/10/roof-skylight-closeup-1024x768-1.webp": "/photos/projects/roof-skylight-closeup-1024x768.webp",
+  "https://coldstreamexteriors.com/wp-content/uploads/2026/10/roof-replacement-underlayment-1024x600-1.webp": "/photos/live/roof-replacement-underlayment-1024x600.webp",
+  "https://coldstreamexteriors.com/wp-content/uploads/2026/10/wildwood-roofing-01-1600x1200-1.webp": "/photos/gallery/st-louis/wildwood-roofing-01-1600x1200.webp",
+};
+let html = fs.readFileSync(kit, "utf8").replace(/<!--[\s\S]*?-->/, "");
+for (const [from, to] of Object.entries(LOCAL)) html = html.split(from).join(to);
+if (html.includes("coldstreamexteriors.com/wp-content")) {
+  throw new Error("ProcessScroll: a live-site image URL in section.html has no local copy mapped");
+}
+---
+<Fragment set:html={html} />

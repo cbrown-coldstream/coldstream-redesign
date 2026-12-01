@@ -47,7 +47,7 @@ const schema = {
 ---
 <BaseLayout
   title={`Free Roof Estimate in ${market.cityState} | Coldstream Exteriors`}
-  description={`Book a free, no-obligation inspection and written quote across ${market.region}. Call ${market.phone} or send the form — our local team answers it.`}
+  description={`Book a free, no-obligation inspection and written quote across ${market.metaRegion ?? market.region}. Call ${market.phone} or send the form; our local team answers it.`}
   canonical={`/${mSlug}/free-estimate/`}
   market={market}
   breadcrumbs={[
@@ -76,14 +76,14 @@ const schema = {
     <div class="wrap" style="max-width:780px">
       <div class="shead"><span class="eyebrow">What happens next</span><h2>From this form to a number</h2></div>
       <ol class="steps">
-        <li><strong>We call you back.</strong> Usually the same working day, from {o.city} — a local number, not a call center.</li>
+        <li><strong>We call you back.</strong> Usually the same working day, from {o.city}, on a local number, not a call center.</li>
         <li><strong>We book an inspection that suits you.</strong> Most of {market.region} within a day or two.</li>
-        <li><strong>Someone inspects it properly.</strong> The roof or the elevation, up close — not a look from the curb.</li>
+        <li><strong>Someone inspects it properly.</strong> The roof or the elevation, up close. Not a look from the curb.</li>
         <li><strong>You get a written quote.</strong> Scope, materials and price. Free, and yours to keep whatever you decide.</li>
       </ol>
       <p style="color:var(--cs-text-muted);font-size:1.02rem;line-height:1.7;margin-top:18px">
-        {ctx.permits} If the job turns out to be a repair rather than a replacement, we will say so
-        — it is a shorter conversation than the one after a replacement you did not need.
+        {ctx.permits} If the job turns out to be a repair rather than a replacement, we will say so.
+        It is a shorter conversation than the one after a replacement you did not need.
       </p>
     </div>
   </section>
@@ -118,11 +118,11 @@ const schema = {
   <Reviews heading="Proven. Trusted. Backed by Your Neighbors." intro={`Feedback from homeowners across ${market.region}.`} reviews={TESTIMONIALS[mSlug] ?? []} />
   <OfferBand />
   <FAQ items={[
-    { q: "How quickly can someone come out?", a: `Most of ${market.region} within a day or two of your call. Active leaks and storm damage are scheduled first — call ${market.phone} if it is urgent.` },
+    { q: "How quickly can someone come out?", a: `Most of ${market.region} within a day or two of your call. Active leaks and storm damage are scheduled first, so call ${market.phone} if it is urgent.` },
     { q: "Is the estimate really free?", a: "Yes. Free, written, no obligation and no call-out charge. You keep the quote whatever you decide." },
-    { q: "Do I need to be home?", a: "For an exterior inspection, usually not — though it is easier if you are, because we can walk you through what we found while we are still standing next to it." },
+    { q: "Do I need to be home?", a: "For an exterior inspection, usually not, though it is easier if you are, because we can walk you through what we found while we are still standing next to it." },
     { q: `What if my street is not on your area list?`, a: `Call and ask. The list is where we work most often across ${market.region}, not a boundary.` },
-    { q: "What do you need from me to quote?", a: "Your address and a sentence about what is wrong. Photos help if you have them, but they are not necessary — we would rather look ourselves." },
+    { q: "What do you need from me to quote?", a: "Your address and a sentence about what is wrong. Photos help if you have them, but they are not necessary. We would rather look ourselves." },
   ]} />
 
   <Fragment slot="chrome-bottom">

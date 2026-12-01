@@ -84,7 +84,7 @@ const chipFor = (town) => {
           <div class="areas-group">
             {g.name && <h3>{g.name}</h3>}
             {g.blurb && <p class="areas-blurb">{g.blurb}</p>}
-            <nav class="areas" aria-label={`${market.name} — areas served`}>
+            <nav class="areas" aria-label={`${market.name}: areas served`}>
               {g.towns.map((t) => chipFor(t)).map((c) => (
                 c.href ? <a href={c.href}>{c.town}</a> : <span class="area-text">{c.town}</span>
               ))}
@@ -95,7 +95,7 @@ const chipFor = (town) => {
         {/* THE LIST IS NOT THE BOUNDARY. Phone comes from markets.js, and telHref is derived from
             the displayed number in that file so the two cannot disagree. */}
         <p class="areas-ask">
-          Don't see your neighborhood? It is probably still a yes — call
+          Don't see your neighborhood? It is probably still a yes. Call
           <a href={market.telHref}>{market.phone}</a>
           and we will tell you straight away.
         </p>
