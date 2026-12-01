@@ -161,8 +161,12 @@ export const measureHero = (posterPath, web) => {
   execFileSync("sips", ["-s", "format", "png", "-z", "56", "100", posterPath, "--out", png], { stdio: "pipe" });
   const { W, H, ch, rows } = decodePng(readFileSync(png));
 
-  const wash = parseStops(web.hero_scrim);
-  const accent = parseColor(web.hero_accent);
+  // A page with media paints the photo wash, not the ground wash (base.css, 2026-10-22).
+  const wash = parseStops(web.hero_scrim_photo ?? web.hero_scrim);
+  // On footage the headline's last phrase and the small copy take the media colors (base.css,
+  // 2026-11-12): measured with the colors that actually paint, not the CSS-ground ones.
+  const accent = parseColor(web.hero_accent_media ?? web.hero_accent);
+  const body = parseColor(web.hero_text_media ?? "#ffffff");
 
   // The wash is translucent and thins out to the right, so the worst pixel is not simply the
   // brightest one — it is the brightest one AFTER the wash that covers it. Composite per pixel.
@@ -179,7 +183,76 @@ export const measureHero = (posterPath, web) => {
   return {
     avgLuminance: sum / n,
     brightestLuminance: worst,
-    whiteRatio: ratio(1.0, worst),                                  // h1, sub, bullets, call link
+    whiteRatio: ratio(1.0, worst),                                  // h1, call link
+    bodyRatio: ratio(relL(body.r, body.g, body.b), worst),          // sub, eyebrow, bullets, SEO line
     accentRatio: ratio(relL(accent.r, accent.g, accent.b), worst),  // the headline's last phrase
   };
+};
+
+// ── the cinematic hero (2026-11-09) ─────────────────────────────────────────────────────────
+// A hero with video renders `hero--cine` on desktop: the house stays clear in the upper middle,
+// the copy sits low-left, and the lead form is a solid bar beneath it. Its wash runs BOTTOM TO
+// TOP, so it is sampled by y, not x, and over the box the copy actually occupies. The bar is an
+// opaque panel with its own colors and is not part of this measurement. Any other wash layered on
+// top (the left vignette in base.css) only darkens, so leaving it out errs light, which is the
+// safe direction for a contrast floor.
+const COPY_CINE = { x0: 0.04, x1: 0.56, y0: 0.40, y1: 0.84 };
+
+export const measureHeroCine = (posterPath, web, box = COPY_CINE) => {
+  const dir = mkdtempSync(join(tmpdir(), "cs-contrast-"));
+  const png = join(dir, "s.png");
+  execFileSync("sips", ["-s", "format", "png", "-z", "56", "100", posterPath, "--out", png], { stdio: "pipe" });
+  const { W, H, ch, rows } = decodePng(readFileSync(png));
+  const wash = parseStops(web.hero_scrim_cine);
+  const accent = parseColor(web.hero_accent_media ?? web.hero_accent);
+  const body = parseColor(web.hero_text_media ?? "#ffffff");
+  let worst = 0;
+  for (let y = Math.floor(box.y0 * H); y < Math.floor(box.y1 * H); y++) {
+    const w = sample(wash, y / H);
+    for (let x = Math.floor(box.x0 * W); x < Math.floor(box.x1 * W); x++) {
+      const o = x * ch;
+      const px = over(w, { r: rows[y][o], g: rows[y][o + 1], b: rows[y][o + 2], a: 1 });
+      const L = relL(px.r, px.g, px.b);
+      if (L > worst) worst = L;
+    }
+  }
+  return {
+    brightestLuminance: worst,
+    whiteRatio: ratio(1.0, worst),
+    bodyRatio: ratio(relL(body.r, body.g, body.b), worst),
+    accentRatio: ratio(relL(accent.r, accent.g, accent.b), worst),
+  };
+};
+
+// ── option C, the minimal hero (2026-11-12) ────────────────────────────────────────────────────
+// Same bottom-up wash as the cinematic hero, but with no form the copy runs wider: up to ~78% of
+// the frame at 1440. Sampled over that wider box.
+export const COPY_MIN = { x0: 0.04, x1: 0.80, y0: 0.40, y1: 0.95 };
+
+// ── option B, the glass form (2026-11-12) ──────────────────────────────────────────────────────
+// The form card is translucent navy (`hero_glass`) with a backdrop blur, sitting in the right-hand
+// column. Its labels, heading and tab text are white or near-white on whatever footage shows
+// through. Measured WITHOUT the blur: blur only averages bright pixels down, so the unblurred
+// worst pixel errs light, which is the safe direction for a contrast floor.
+const FORM_BOX = { x0: 0.55, x1: 0.90, y0: 0.22, y1: 0.95 };
+
+export const measureGlass = (posterPath, web) => {
+  const dir = mkdtempSync(join(tmpdir(), "cs-contrast-"));
+  const png = join(dir, "s.png");
+  execFileSync("sips", ["-s", "format", "png", "-z", "56", "100", posterPath, "--out", png], { stdio: "pipe" });
+  const { W, H, ch, rows } = decodePng(readFileSync(png));
+  const glass = parseColor(web.hero_glass);
+  // The card sits ON the page's photo overlay, so the footage behind it is overlay-then-glass.
+  const wash = parseStops(web.hero_scrim_photo ?? web.hero_scrim);
+  const label = parseColor(web.hero_text_media ?? "#ffffff");
+  let worst = 0;
+  for (let y = Math.floor(FORM_BOX.y0 * H); y < Math.floor(FORM_BOX.y1 * H); y++) {
+    for (let x = Math.floor(FORM_BOX.x0 * W); x < Math.floor(FORM_BOX.x1 * W); x++) {
+      const o = x * ch;
+      const px = over(glass, over(sample(wash, x / W), { r: rows[y][o], g: rows[y][o + 1], b: rows[y][o + 2], a: 1 }));
+      const L = relL(px.r, px.g, px.b);
+      if (L > worst) worst = L;
+    }
+  }
+  return { brightestLuminance: worst, labelRatio: ratio(relL(label.r, label.g, label.b), worst) };
 };

@@ -79,8 +79,10 @@ for (const [p, needle, why] of EXPECT_EXCLUDED) check(page(p) && !html(p).includ
 if (page("cincinnati/gallery")) {
   // Assert on JOB CONTENT, not town names: every served town appears on this page in the
   // served-areas block, so "does the page mention Loveland" is a different question.
-  const figures = (html("cincinnati/gallery").match(/<figure class="job"/g) ?? []).length;
-  check(figures === 1, `Cincinnati gallery renders exactly 1 job figure, not 3 (found ${figures})`);
+  // Since the real pull (2026-10-20) the page carries real jobs too, so count FIXTURE records
+  // only: each rendered job carries data-job={jobId}.
+  const figures = (html("cincinnati/gallery").match(/data-job="FIXTURE-/g) ?? []).length;
+  check(figures === 1, `Cincinnati gallery renders exactly 1 fixture job, not 3 (found ${figures})`);
 }
 check(!page("columbus/locations/north") && !page("columbus/locations/south"),
   "Columbus has one metro locations page, not a compass split");
@@ -106,7 +108,13 @@ build(false);
 // The pages must STILL EXIST — they are inventory pages — and be back to their empty states.
 for (const p of ALWAYS) check(page(p), `${p}/ still built without fixtures`);
 for (const [p, needle, why] of EXPECT_CONTENT) check(!html(p).includes(needle), `${p}/ back to its empty state`);
-check(html("cincinnati/gallery").includes("Photographs are on their way"), "empty gallery renders its honest empty state");
+// The galleries are no longer empty in a normal build (real jobs, 2026-10-20). What must hold now
+// is that they render as the catalog and carry no fixture record; the empty state is still in the
+// template for a market whose jobs are all withheld.
+for (const m of ["cincinnati", "columbus", "st-louis"]) {
+  const g = html(`${m}/gallery`);
+  check(g.includes("data-catalog") && !g.includes('data-job="FIXTURE-'), `${m} gallery renders the catalog from real jobs only`);
+}
 // The needle followed the copy: the 2026-08-31 rewrite ("live where we cannot edit them — on
 // Google") left this test looking for the old phrase, and it had been failing quietly since.
 check(html("cincinnati/reviews").includes("live where we cannot edit them"), "empty reviews page says so rather than inventing one");

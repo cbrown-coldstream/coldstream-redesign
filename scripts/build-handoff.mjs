@@ -466,7 +466,7 @@ const wpBody = `
     ["services[]", "repeater", `Label, slug, per-market availability. ${Object.keys(SERVICE_CONTENT).length} rows. Availability is why St. Louis has no commercial roofing page and its landing has no commercial card.`],
     ["claims", "group", "The gate. Rating, review count, BBB, financing terms, promotions — each empty until sourced. <b>Empty means the component does not render at all</b>, not that it renders blank."],
     ["badges[] / partners[]", "repeater", "Accreditation row and manufacturer strip. Image, alt, source URL. Self-hosted — never hotlink the manufacturers."],
-    ["approved_claims", "text[]", "Licensed &amp; insured · free, no-obligation inspections · 25-year workmanship warranty. Nothing else is pre-approved."],
+    ["approved_claims", "text[]", "Licensed &amp; insured · free, no-obligation inspections · Premier warranty. Nothing else is pre-approved."],
   ])}
 
   <h3 style="margin:22px 0 8px">Market landing — <code>page-market.php</code></h3>
@@ -597,9 +597,9 @@ const wpBody = `
     <code>src/data/claims.js</code></td></tr>
     <tr><td><b>Opening hours</b>, per office</td><td>The "Open now" line beside a local result.</td><td><code>HOURS</code> in
     <code>src/data/claims.js</code> — currently <code>null</code>, deliberately</td></tr>
-    <tr><td><b>Confirmation the Facebook, Instagram and LinkedIn pages are Coldstream's</b></td><td>They are already declared.
-    A wrong one merges the company with a different business in Google's records.</td><td><code>PROFILES</code>, each entry
-    flagged <code>CONFIRM OWNERSHIP</code></td></tr>
+    <tr><td><b>Confirmation the Facebook and Instagram pages are Coldstream's</b></td><td>They are already declared.
+    A wrong one merges the company with a different business in Google's records.</td><td><code>PROFILES</code>, both
+    confirmed by the owner 2026-10-23; LinkedIn removed</td></tr>
     <tr><td><b>Founding year, ownership, crew size</b></td><td><code>/about-us/</code> comes out of noindex, and "25+ years"
     stops being gated.</td><td><code>CLAIMS.experience</code> in <code>src/data/claims.js</code></td></tr>
     <tr><td><b>Job photographs with consent</b></td><td>Three gallery pages and the location pages behind them.</td>

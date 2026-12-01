@@ -117,7 +117,7 @@ lines.push("");
 lines.push("- Each metro has its own phone number. Quoting the wrong one sends a customer to the wrong crew.");
 lines.push("- There are exactly three offices. No others exist, in any town.");
 lines.push('- Warranty positioning is \"industry-leading warranties\", substantiated by manufacturer');
-  lines.push('  certifications. It is a workmanship warranty plus manufacturer coverage — never \"lifetime\".');
+  lines.push('  certifications. It is the Premier warranty plus manufacturer coverage — never \"lifetime\".');
 lines.push("- The gallery and review pages are intentionally empty pending verified photographs and");
 lines.push("  reviews. An empty page here means no data, not a failed fetch.");
 lines.push("");

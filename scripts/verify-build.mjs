@@ -20,7 +20,7 @@ import { BLOG } from "../src/data/redirects.js";
 import { urls } from "../src/data/sitemap.js";
 import { CLAIMS } from "../src/data/claims.js";
 import { offers, regZViolation } from "../src/data/offers.js";
-import { measureHero, measureHeroGround } from "./lib/contrast.mjs";
+import { measureHero, measureHeroGround, measureHeroCine, measureGlass, COPY_MIN } from "./lib/contrast.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = resolve(root, "dist");
@@ -241,7 +241,9 @@ const rules = redirects.map((l) => l.trim().split(/\s+/)).map(([from, to, status
 // 9a. Every target is a page this build produces — a 301 into a 404 loses the ranking value
 //     exactly like the 404 it replaced, but looks handled.
 const badTarget = rules
-  .filter((r) => r.status === "301" && !r.to.includes(":") && !built.has(r.to))
+  // The query string is stripped before the lookup: /instant-roof-quote/?market=x is the page
+  // /instant-roof-quote/ with a preselected market (Roofle live, 2026-11-06), not a missing page.
+  .filter((r) => r.status === "301" && !r.to.includes(":") && !built.has(r.to.split("?")[0]))
   .map((r) => `${r.from} -> ${r.to}`);
 badTarget.length ? fail("301 points at a page that does not exist", badTarget)
                  : pass(`all ${rules.length} redirect rules point at real pages`);
@@ -356,6 +358,7 @@ const AA_BODY = 4.5, AA_LARGE = 3.0;   // the h1 is clamp(2.05rem…) — large 
 const checkAA = (c, what) => {
   const bad = [];
   if (c.whiteRatio < AA_BODY) bad.push(`white body copy is ${c.whiteRatio.toFixed(2)}:1, needs ${AA_BODY}:1`);
+  if (c.bodyRatio !== undefined && c.bodyRatio < AA_BODY) bad.push(`sub, eyebrow and bullets are ${c.bodyRatio.toFixed(2)}:1, needs ${AA_BODY}:1`);
   if (c.accentRatio < AA_LARGE) bad.push(`accent headline phrase is ${c.accentRatio.toFixed(2)}:1, needs ${AA_LARGE}:1`);
   bad.length
     ? fail(`hero copy fails AA on ${what}`, bad)
@@ -367,14 +370,30 @@ try {
   checkAA(measureHeroGround(web), "the CSS hero ground (no page passes media)");
 
   // Any hero media a page does pass, measured on its own terms.
-  const posters = new Set();
+  // A cinematic hero (class="hero hero--cine", any page with hero video) is measured against
+  // the bottom-up wash over its own copy box; every other media hero against the 105° photo wash.
+  const posters = new Map();
   for (const p of pages) {
-    for (const m of p.html.matchAll(/class="hero-media"[\s\S]*?(?:poster|src)="([^"]+)"/g)) posters.add(m[1]);
+    const cine = /<section class="hero hero--cine"/.test(p.html);
+    for (const m of p.html.matchAll(/class="hero-media"[\s\S]*?(?:poster|src)="([^"]+)"/g))
+      posters.set(`${m[1]}|${cine ? "cine" : "photo"}`, { src: m[1], cine, video: /id="heroVideo"/.test(p.html) });
   }
-  for (const src of posters) {
+  for (const { src, cine, video } of posters.values()) {
     const file = resolve(root, "public", src.replace(/^\//, ""));
-    if (existsSync(file)) checkAA(measureHero(file, web), `hero media ${src}`);
-    else fail("a hero references media that is not in public/", [src]);
+    if (!existsSync(file)) { fail("a hero references media that is not in public/", [src]); continue; }
+    if (cine) checkAA(measureHeroCine(file, web), `cinematic hero ${src} (bottom-up wash)`);
+    else {
+      checkAA(measureHero(file, web), `hero media ${src} (option A, the default)`);
+      // HERO OPTIONS B AND C (2026-11-12). A video hero can be switched to B or C at runtime with
+      // ?hero=b|c (Hero.astro), so both are measured on the same poster, every build.
+      if (video) {
+        const g = measureGlass(file, web);
+        g.labelRatio < AA_BODY
+          ? fail(`option B glass form fails AA on ${src}`, [`labels are ${g.labelRatio.toFixed(2)}:1, needs ${AA_BODY}:1`])
+          : pass(`option B glass form clears AA on ${src} — labels ${g.labelRatio.toFixed(1)}:1`);
+        checkAA(measureHeroCine(file, web, COPY_MIN), `option C minimal hero ${src} (bottom-up wash, wide copy)`);
+      }
+    }
   }
 } catch (e) {
   console.log(`  ⚠ hero contrast not measured — ${e.message.split("\n")[0]}`);

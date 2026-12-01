@@ -118,7 +118,7 @@ const briefFor = (mSlug, market, sKey) => {
   L.push("## Compliance");
   L.push("");
   L.push("- Voice, banned words and approved claims: `design-systems/exteriors/voice-spec.json`, verbatim. Do not re-derive.");
-  L.push("- Only three claims are always-true: licensed & insured · free, no-obligation inspections · 25-year workmanship warranty.");
+  L.push("- Only three claims are always-true: licensed & insured · free, no-obligation inspections · Premier warranty.");
   L.push("- No \"guarantee\" as an absolute promise. No superlatives. No \"lifetime\" warranty.");
   L.push(`- Anything about pricing, financing, promotions, BBB or years in business is gated in \`claims.js\` and must not be written into this copy.`);
   if (sKey === "commercial-roofing") {
