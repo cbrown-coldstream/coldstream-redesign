@@ -34,6 +34,8 @@
  */
 
 import { SURFACES } from "./contracts.js";
+// The first real pull (2026-10-20). Market pool only — see the header of jobs.js for why.
+import { JOBS } from "./jobs.js";
 // Town pages (2026-09-09): a served town links to its own page before it links to an area page.
 // towns/index.js imports nothing from here, so this cannot cycle.
 import { townHref } from "./towns/index.js";
@@ -46,7 +48,7 @@ export const LOCATIONS = {
     // areas are to be DERIVED from these clusters, per the note on that market below), and it is
     // what the market gallery draws on together with the area jobs — so a gallery does not
     // require an area split to exist first. Same gate as everything else: empty means no page.
-    jobs: [],
+    jobs: [...JOBS.cincinnati],
     // The core metro splits east/west cleanly. Butler County and Northern Kentucky do not —
     // see `review` below. Two buckets is the current shape, not a settled one.
     townsConfirmed: false,
@@ -65,8 +67,8 @@ export const LOCATIONS = {
       // Cincinnati — so the town pages (data/towns/) can name their parent area. GM call as ever.
       east: {
         name: "Cincinnati East",
-        blurb: "The east side and Clermont County — Milford, Loveland, Batavia, Amelia and the river towns.",
-        description: "Roofing, siding and gutters on Cincinnati's east side and Clermont County — Milford, Loveland, Batavia and the river towns. Free inspection: (513) 258-0450.",
+        blurb: "The east side and Clermont County: Milford, Loveland, Batavia, Amelia and the river towns.",
+        description: "Roofing, siding and gutters on Cincinnati's east side and Clermont County (Milford, Loveland, Batavia and the river towns). Free inspection: (513) 258-0450.",
         towns: [
           "Amberley Village", "Amelia", "Anderson Township", "Batavia", "Bethel", "Blue Ash", "Goshen",
           "Hyde Park", "Indian Hill", "Kenwood", "Landen", "Loveland", "Madeira", "Maineville", "Mason",
@@ -76,8 +78,8 @@ export const LOCATIONS = {
       },
       west: {
         name: "Cincinnati West",
-        blurb: "The west side and Butler County — Colerain, Cleves, Ross, Fairfield and Hamilton.",
-        description: "Roofing, siding and gutters on Cincinnati's west side and in Butler County — Colerain, Fairfield, Ross and Hamilton. Free inspection: (513) 258-0450.",
+        blurb: "The west side and Butler County, from Colerain and Cleves to Ross, Fairfield and Hamilton.",
+        description: "Roofing, siding and gutters on Cincinnati's west side and in Butler County (Colerain, Fairfield, Ross and Hamilton). Free inspection: (513) 258-0450.",
         towns: ["Cleves", "Colerain", "Fairfield", "Hamilton", "Ross", "West Chester"],
         jobs: [],
       },
@@ -92,7 +94,7 @@ export const LOCATIONS = {
   // gets its location pages defined by WHERE THE REAL JOBS ARE, per the ruling above. Until the
   // job pull lands, all 26 towns render as plain text on the market page, which is correct.
   columbus: {
-    jobs: [],               // see the note on cincinnati.jobs — this is where the clusters land
+    jobs: [...JOBS.columbus], // see the note on cincinnati.jobs — this is where the clusters land
     // ONE METRO PAGE, at /columbus/locations/. Columbus is a ring city around I-270 with served
     // towns at every compass point, and any two-way cut puts Westerville and Grove City in the
     // same bucket. The Page System asks for a single locations page here rather than a split, and
@@ -100,7 +102,7 @@ export const LOCATIONS = {
     // 26 towns.
     metro: {
       name: "Central Ohio",
-      blurb: "The whole ring around I-270 and out — Dublin, Hilliard, Westerville, Gahanna, New Albany, Upper Arlington, Grove City and the rest of Central Ohio.",
+      blurb: "The whole ring around I-270 and out, from Dublin, Hilliard, Westerville, Gahanna, New Albany, Upper Arlington and Grove City to the rest of Central Ohio.",
     },
     townsConfirmed: false,
     review:
@@ -111,15 +113,14 @@ export const LOCATIONS = {
   },
 
   "st-louis": {
-    jobs: [],
+    jobs: [...JOBS["st-louis"]],
     // RENAMED. The served-area list is overwhelmingly South County plus West County — exactly
     // one town is north. The halves were "north/south", which was simply wrong; they are now
     // "south" and "west". Any old /st-louis/locations/north/ URL is a 301 to the market page.
     townsConfirmed: false,
     review:
       "Slugs are north/south to match the Page System; the towns are really South County and " +
-      "West County. Berkeley is the only true North County entry and is filed under the north " +
-      "slug. GM confirmation still outstanding on the split itself.",
+      "West County plus St. Charles County. GM confirmation still outstanding on the split itself.",
     unassigned: {},
     // SLUGS ARE north/south TO MATCH THE PAGE SYSTEM. The geography is not: the served-area list
     // is overwhelmingly South County plus West County, and exactly one town is genuinely north.
@@ -127,25 +128,31 @@ export const LOCATIONS = {
     // honestly — so the URL says north and the page says West County and North County, which is
     // what those towns actually are. Berkeley is assigned here rather than left flagged: it is the
     // one North County town and this is the page whose slug is north.
+    //
+    // 2026-11-04 (Greg Morse, owner): Berkeley, Concord, Green Park and Murphy came off the list;
+    // Wildwood, Eureka, Ballwin, St. Charles, O'Fallon and Wentzville went on. With Berkeley gone
+    // there is no North County town left, so the north page is now "West County and St. Charles"
+    // ("... St. Charles County" ran the title to 65 characters). The slug stays /north/.
     areas: {
       south: {
         name: "South County and South City",
-        blurb: "South County and the southern city — Kirkwood, Webster Groves, Sunset Hills, Oakville, Mehlville, Affton and down through Fenton to Arnold.",
-        description: "Roofing, siding and gutters across South County — Kirkwood, Webster Groves, Oakville, Mehlville and Affton. Free inspection: (314) 380-8111.",
+        blurb: "South County and the southern city: Kirkwood, Webster Groves, Sunset Hills, Oakville, Mehlville, Affton and down through Fenton to Arnold.",
+        description: "Roofing, siding and gutters across South County (Kirkwood, Webster Groves, Oakville, Mehlville and Affton). Free inspection: (314) 380-8111.",
         towns: [
-          "Affton", "Arnold", "Concord", "Crestwood", "Fenton", "Green Park", "House Springs",
-          "Kirkwood", "Lemay", "Mehlville", "Murphy", "Oakville", "Sunset Hills", "The Hill",
-          "Tower Grove", "Valley Park", "Webster Groves",
+          "Affton", "Arnold", "Crestwood", "Fenton", "House Springs", "Kirkwood", "Lemay",
+          "Mehlville", "Oakville", "Sunset Hills", "The Hill", "Tower Grove", "Valley Park",
+          "Webster Groves",
         ],
         jobs: [],
       },
       north: {
-        name: "West County and North County",
-        blurb: "West County and the inner ring — Chesterfield, Town and Country, Creve Coeur, Clayton, Des Peres and Maryland Heights — plus Berkeley in North County.",
-        description: "Roofing, siding and gutters across West County and the inner ring — Chesterfield, Creve Coeur, Clayton and Des Peres. Free inspection: (314) 380-8111.",
+        name: "West County and St. Charles",
+        blurb: "West County and the inner ring (Chesterfield, Town and Country, Creve Coeur, Clayton, Ballwin, Wildwood and Eureka), plus St. Charles, O'Fallon and Wentzville across the Missouri.",
+        description: "Roofing, siding and gutters across West County and St. Charles County (Chesterfield, Wildwood, St. Charles and O'Fallon). Free inspection: (314) 380-8111.",
         towns: [
-          "Berkeley", "Chesterfield", "Clayton", "Creve Coeur", "Des Peres", "Ellisville",
-          "Maplewood", "Maryland Heights", "Richmond Heights", "Town and Country",
+          "Ballwin", "Chesterfield", "Clayton", "Creve Coeur", "Des Peres", "Ellisville", "Eureka",
+          "Maplewood", "Maryland Heights", "O'Fallon", "Richmond Heights", "St. Charles",
+          "Town and Country", "Wentzville", "Wildwood",
         ],
         jobs: [],
       },

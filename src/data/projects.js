@@ -22,18 +22,24 @@
 // round-49 rule: the caption claims the work, not the product, because nobody has verified what
 // is on those walls.
 //
+// THE TOWN IS A FIELD, NOT PART OF THE CAPTION (Bryan's launch questions B7–B9, answered
+// 2026-10-22). The same strip runs on every market's siding and Hardie pages, so a caption that
+// said "Columbus area" sat under a St. Louis headline. `place` names where the job really is;
+// ProjectShowcase prints it only on that market's pages and on national pages, and drops it
+// elsewhere. Relabelling a Columbus house as a St. Louis one was the rejected option.
+//
 // Shape matches whatwedo.js: { base, dir, w, h, alt } resolves to /photos/{dir}/{base}.{ext}.
 
 export const HARDIE_SHOWCASE = [
   { base: "hardie-columbus-front-1400x1050", dir: "projects", w: 1400, h: 1050,
     alt: "Two-story home in the Columbus area with new James Hardie fiber cement siding in slate blue",
-    label: "James Hardie fiber cement", caption: "Full re-side, Columbus area — completed 2026" },
+    label: "James Hardie fiber cement", caption: "Full re-side, completed 2026", place: { market: "columbus", label: "Columbus area" } },
   { base: "hardie-columbus-angle-1400x1050", dir: "projects", w: 1400, h: 1050,
     alt: "Corner view of the same Columbus-area home showing James Hardie lap siding and white trim",
-    label: "James Hardie fiber cement", caption: "Lap siding with wrapped trim, Columbus area" },
+    label: "James Hardie fiber cement", caption: "Lap siding with wrapped trim", place: { market: "columbus", label: "Columbus area" } },
   { base: "hardie-columbus-rear-1400x1050", dir: "projects", w: 1400, h: 1050,
     alt: "Rear elevation with new James Hardie lap siding and new white window trim",
-    label: "James Hardie fiber cement", caption: "Rear elevation, same project — every side matters" },
+    label: "James Hardie fiber cement", caption: "Rear elevation, same project. Every side matters" },
 ];
 
 // ROOFING SHOWCASE — six completed roofs from Coldstream's own live-site gallery
@@ -49,7 +55,7 @@ export const HARDIE_SHOWCASE = [
 export const ROOFING_SHOWCASE = [
   { base: "roof-aerial-gables-1024x576", dir: "projects", w: 1024, h: 576,
     alt: "Aerial view of a completed architectural shingle roof over a multi-gable home",
-    label: "Roof replacement", caption: "Completed roof, multi-gable home — from our job gallery" },
+    label: "Roof replacement", caption: "Completed roof, multi-gable home, from our job gallery" },
   { base: "roof-skylight-closeup-1024x768", dir: "projects", w: 1024, h: 768,
     alt: "Close view of new architectural shingles around a skylight on a completed roof",
     label: "Roof replacement", caption: "New shingles and flashing around a skylight" },
@@ -71,7 +77,7 @@ export const SIDING_SHOWCASE = [
   ...HARDIE_SHOWCASE,
   { base: "Cincinnati-siding-1-1024x771", dir: "live", w: 1024, h: 771,
     alt: "Completed Coldstream siding project on a Cincinnati home",
-    label: "Siding", caption: "Completed siding project, Cincinnati" },
+    label: "Siding", caption: "Completed siding project", place: { market: "cincinnati", label: "Cincinnati" } },
   { base: "415775438-848354917293152-631252259915544195-n-1", dir: "live", w: 900, h: 675,
     alt: "Blue two-story home with siding installed by Coldstream Exteriors",
     label: "Siding", caption: "Whole-home siding by our crew" },

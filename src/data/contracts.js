@@ -87,10 +87,14 @@ export const validateJob = (job, markets, serviceKeys) => {
   if (job.publishable === true && !(job.consent && isStr(job.consent.by) && ISO_DATE.test(job.consent.on ?? "")))
     out.push("`publishable: true` requires consent { by, on: YYYY-MM-DD } — who cleared it and when");
 
+  // The metro itself is never in servedAreas (seo.js adds it separately), and a job in the city
+  // of Columbus is not a mistyped town. `beyondServedAreas` is the explicit acknowledgement that
+  // a job happened outside the listed coverage — gallery-only, never filed to an area, and NOT a
+  // reason to add the town to servedAreas, which would spawn a town page. See data/jobs.js.
   const market = markets[job.market];
   if (!market) out.push(`unknown market \`${job.market}\``);
-  else if (isStr(job.town) && !market.servedAreas.includes(job.town))
-    out.push(`town "${job.town}" is not in ${job.market}'s servedAreas — add it to markets.js or correct the record`);
+  else if (isStr(job.town) && !market.servedAreas.includes(job.town) && job.town !== market.name && job.beyondServedAreas !== true)
+    out.push(`town "${job.town}" is not in ${job.market}'s servedAreas — add it to markets.js, correct the record, or mark it beyondServedAreas`);
 
   if (isStr(job.service) && !serviceKeys.includes(job.service))
     out.push(`service "${job.service}" is not a canonical service key (${serviceKeys.join(", ")})`);
