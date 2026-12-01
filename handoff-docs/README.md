@@ -1,6 +1,6 @@
 # Coldstream Exteriors: website handoff for Rambow SEO
 
-**Package date:** October 2, 2026 · **From:** Craig Brown (craig@coldstreamsolar.com)
+**Package date:** October 26, 2026 · **From:** Craig Brown (craig@coldstreamsolar.com)
 **Preview (the reference build):** https://coldstream-exteriors-staging.netlify.app
 
 This package has everything needed to rebuild coldstreamexteriors.com in **WordPress + Bricks**
@@ -13,8 +13,9 @@ extracted from those exact pages, so the kit and the preview cannot disagree. Th
 static build is in `website/` as well. That is where the photos, logos and badges come from, and
 it could still be served as-is if the plan ever changes back.
 
-This package replaces the September 25 one, which was built for serving the static files.
-Please discard it.
+This package replaces the October 23 one. Please discard it. The changes are the rest of the
+answers to your 58 launch questions; see "What changed since the October 23 package" below. The
+preview link was last deployed October 22, so it does NOT show this round. `website/` in this zip is current.
 
 ---
 
@@ -149,11 +150,94 @@ Google" link to that office's profile.
 The site shows James Hardie **Elite Preferred**, GAF **GoldElite Commercial**, Owens Corning
 **Preferred Contractor** and BBB **A+**, each from supplied artwork. One open question: James
 Hardie's current program names its top tier "Alliance Elite", and "Elite Preferred" is the
-retired program's name. Craig is confirming with the Hardie rep, and the badge may be swapped.
+retired program's name. Ben Davis (COO) confirmed on October 20 that Cincinnati and Columbus are
+Elite Preferred, so the badge stays for those two. St. Louis does not show it.
 
 ---
 
-## What changed since the September 25 package
+## What changed since the October 23 package
+
+- **Wording settled with the owner:** the warranty is the **Premier warranty** (no term given).
+  Licensing stays "Ohio, Kentucky and Missouri". Elite Preferred stays on Cincinnati and Columbus. The
+  social profiles are Facebook and Instagram.
+- **D3:** the long dashes are rewritten site-wide (about 500 sentences). The only ones left are
+  inside verbatim Google reviews. Every sentence is in `bricks-kit/` as it should read.
+- **E17:** each city's About page has its own "how a job runs" steps and its own FAQ.
+- **E18:** town headlines read "Roofing and Exteriors in [town]".
+- **B3 / B4:** the "Photo pending" team block is hidden on the Columbus and St. Louis home pages.
+- **C2 / C3:** financing says financing is available, with no lender, rate or apply link, and
+  "being finalized" is gone.
+- **C4:** the About page says more than 11,000 homeowners. Founding year and crew size are still out.
+- **D2:** the second roofing button reads "Get an instant roof quote" and opens `/instant-roof-quote/`.
+  Please connect it to our existing Roofle account (D1).
+- **D5:** the "talk to a past customer" FAQ is gone.
+- **Duplicate-content check:** we compared every page with every other. The four area pages
+  (`/cincinnati/locations/east/` and `/west/`, `/st-louis/locations/north/` and `/south/`) were
+  about 90% identical, so they are now **noindex** and out of the sitemap until they have job
+  photos. Please set them noindex in WordPress too. The 81 town pages and everything else
+  measure 46% or less.
+
+- **E6:** the wind damage maintenance FAQ ("Do you offer maintenance for high-wind areas?") is
+  rewritten on all three wind damage pages.
+
+**Still open:** the Roofle embed (D1), team photos for Galloway and St. Louis.
+
+## What changed since the October 2 package: your 58 questions
+
+Every change below is in `website/` and `bricks-kit/`. Codes match your question list.
+
+**Photos**
+- **B2:** the home page placeholder video and the "watch the tour" button are gone. The hero is a
+  still photo of a finished roof on a brick colonial in Wildwood, MO
+  (`/photos/gallery/st-louis/wildwood-roofing-01-1600x1200.jpg`, cropped to the house with
+  `object-position: center 88%`). A photo hero gets a lighter wash than the plain navy hero:
+  dark under the copy, thinning past the form (`--cs-web-hero-scrim-photo`, still AA).
+- **B5:** both "Project photo pending" cards are off the James Hardie pages.
+- **B6:** "Recent work" shows only where a town has real job photos (10 town pages). It is gone
+  from the other 71 town pages and all 4 area pages.
+- **B7–B9:** a photo's city prints only on its own city's pages and the national pages. Cincinnati
+  and St. Louis pages show the Columbus Hardie photos with no city. Columbus pages no longer show
+  "Cincinnati" under the live-site siding photo.
+- **B1:** all three "Our Work" galleries now carry 26 real jobs (39 photos), laid out as a catalog.
+- **B11:** Jon's founder photo stays as is.
+
+**Facts and claims**
+- **C1:** calculators and the "Calculator pending rates" box are hidden until rates are supplied.
+- **C7 / D6:** St. Louis About now has "Who runs St. Louis" with Greg Morse.
+- **C8:** from Ben Davis (COO). Cincinnati and Columbus are James Hardie Elite Preferred; St.
+  Louis has no Hardie accreditation. The Hardie badge and every Elite Preferred mention are off
+  all St. Louis pages, and the national siding card names the two offices that hold it.
+
+- **D16:** each office's BBB badge links to its own BBB profile: Milford on Cincinnati pages,
+  Galloway on Columbus pages, St. Louis on St. Louis pages. All three are in the schema `sameAs`.
+
+**Legal (A1 / A2)**
+- `/privacy-policy/` and `/terms/` now carry the current site's own text word for word: the SMS
+  Privacy Policy (effective 5/27/25) and the SMS Terms & Conditions. Both were published at
+  `/sms-privacy-policy/` and `/sms-terms-conditions/` and now return 404 on the live site, so the
+  text was recovered from the Wayback Machine. They cover the SMS program only.
+
+**Links, layout, wording**
+- **D8 / D9:** the reviews FAQs about reviews "not being here yet" and the "why isn't there a page
+  for my neighborhood" FAQ are gone.
+- **D10 / D11:** thank-you and financing links go to `/roofing/repair/`, `/storm-damage/` and
+  `/siding/james-hardie-siding/`.
+- **D12:** breadcrumbs use the short name ("About us", "Thank you", also "Financing" and the 404).
+- **D13 / D14:** the sibling cards run 3 + 2, and three local-conditions blocks run as three columns.
+- **E1, E5, E7, E8, E9, E10, E12, E13, E15:** fixed as answered. E7: St. Louis reads "Storm Damage
+  Repair in St. Louis, from Inspection to Insurance Claim". E9: "Why property owners choose us"
+  and "Feedback from customers" (no headings were supplied, so please adjust if you had some).
+- **E14:** "cheap" is on our banned-word list, so the card reads "the step rushed quotes skip".
+- **E2, E3, E4, E11:** drafted for you to review or replace. The siding pages have their own
+  housing and weather text, and windows has a line under the headline.
+
+**Still open on our side:** Roofle access (D1, we will send it separately), team photos for
+Galloway and St. Louis (B3/B4), and Jon's answers on financing,
+founding year and crew size, the warranty wording, social profiles, the gutters "same day" line,
+the second roofing button, and the reference lists (C2–C5, C10, C11, D2, D5). We will send those as
+they land.
+
+## What changed between September 25 and October 2
 
 - **The plan is WordPress + Bricks again**, so the build kit, the Bricks guide, the design
   system and the Redirection-plugin CSV are back in the zip. The three launch items above are

@@ -4570,3 +4570,481 @@ Result: 99 of the CSV's rows land on a live page, 2 return 410, 3 left on WordPr
   source per office rather than pasting the snapshot text from the content sheets, so the
   reviews stay live on WordPress. The checklist and Bricks guide carry the same per-market
   rule.
+
+## 108. Round 99 — the galleries become project catalogs, on the first real job pull (owner, 2026-10-20)
+
+- **The first Contractors Cloud job pull is in.** 26 closed-complete jobs and 39 photographs,
+  picked per market for finished exteriors only: no tear-off, damage or before shots, and at
+  most three frames per house. They live in `src/data/jobs.js` and are filed to each market's
+  POOL, not to areas. So they reach the gallery and the locations index, and no area page.
+  Filing the ones whose town sits in an area is the next step and a GM's call.
+- **Consent:** Craig confirmed on 2026-10-20 that every Contractors Cloud job photo is taken
+  with the homeowner's permission. That one statement is recorded on each record.
+- **Images:** `npm run gallery:images` (scripts/build-gallery-images.mjs) reads the originals
+  from `_assets-source/gallery/` (gitignored) and writes 800w and 1600w jpg and webp files, plus
+  `src/data/generated/gallery-photos.json` with their real sizes. House numbers are blurred in
+  five photos, using boxes measured on a gridded preview. EXIF, including phone GPS, is stripped.
+  The Galloway photo was flagged at pull time but shows no legible number, so it has no box.
+- **Contract change, stated out loud:** `validateJob` now accepts a town equal to the market's
+  own name (the city of Columbus is not a typo), and a job marked `beyondServedAreas: true`.
+  Eight jobs sit outside the listed coverage: Franklin, Norwood, Florence KY, Blacklick,
+  Wildwood, Hillsboro, Cedar Hill and St. Charles. They are gallery-only, and those towns
+  were NOT added to servedAreas, because each entry there spawns a town page.
+- **No materials or scope on these records.** The photos do not say which product went on, so
+  these jobs clear the gallery bar and not service-page proof, which is correct. Captions
+  describe what is in the frame. Two jobs were small tickets (OH2706, OH2858), and "roof
+  replacement" would have overstated them.
+- **Redesign (owner: "really important that this resembles more of a catalog experience").**
+  The page now follows the structure of the printed 2026 Home Services Catalog: a cover, a
+  contents page, a chapter opener per trade with an "in this section" index, project spreads
+  with spec tables, single-photo jobs set three to a sheet as cards, folios and page numbers,
+  a side tab naming the chapter, and a contact back cover. The type is NOT taken from the
+  print catalog. That book is set in Saira Condensed, the social/print system, and the
+  two-systems rule holds, so the catalog is Montserrat and Inter on the same tokens.
+- Covers use the transparent primary logo (`public/logo-coldstream-primary.png`, made from
+  `brand/logos/coldstream-primary.png`). Openers and the back cover use the reversed logo.
+- The lightbox CLAUDE.md listed as missing now exists. It is a `<dialog>`, every photo is a
+  plain link to its largest file, and it works without JavaScript.
+- The contents page carries one Google review: the shortest five-star review on file with no
+  never-use word, shown verbatim with avatar, profile link and review link (§106).
+- The galleries are now indexable (`noindex` follows `empty`, unchanged), and the og:image is
+  the cover photograph. `test-gates.mjs` now counts FIXTURE records via `data-job`, and in the
+  no-fixture build it checks that each gallery renders the catalog from real jobs only. The
+  empty-state branch is still in the template.
+
+## 109. Round 100 — Bryan's launch questions, the answered ones applied to the spec (2026-10-22)
+
+Source: the 58 questions in the Focus room ("Website launch · notes for Bryan"), answered by the
+owner on 2026-10-20. Only answers marked as decided were applied. Anything still waiting on Craig
+or Jon was left alone. The Bricks build is checked against this repo, so the spec changes first.
+
+- **B2 home hero:** the placeholder video and its "watch the tour" modal are gone. The hero ground
+  is now a still: a completed Columbus roof from the 2026-10-20 job pull (consent on record in
+  jobs.js). verify measures the scrim contrast over it.
+- **B5 Hardie pages:** the two "Project photo pending" cards are gone (`pending={0}`).
+- **B6 town and area pages:** "Recent work" renders only when the town or area has a job. 10
+  town pages keep it with real photos; 71 town pages and 4 area pages drop it. **This reverses
+  the "placeholders over absence" default for this one section, by the owner's answer.**
+- **B7–B9 caption towns:** a showcase photo's town is now a `place` field and prints only on that
+  market's pages and on national pages. A Columbus house no longer says "Columbus area" under a St.
+  Louis headline. The rejected option was relabelling it with the page's city.
+- **C1 calculators:** a calculator with null rates now renders nothing, heading included, and
+  the "What it costs" jump link on the Cincinnati siding page is dropped while there are no rates.
+  `showPending` brings the labelled card back for a caller that wants it.
+- **C7/D6:** Greg Morse is on the St. Louis About page ("Who runs St. Louis").
+- **D8:** the reviews-page FAQs about reviews "not being on the page yet" are gone. Reviews are live.
+- **D9:** "Why isn't there a page for my neighborhood?" is gone from every locations index.
+  Its answer stopped being true when the town pages went in.
+- **D10/D11:** the thank-you and financing links point at the national pages.
+- **D12:** PageShell takes a `crumb` (the short page name). About us, Thank you, Financing and 404 set one.
+- **D13/D14 balanced rows:** sibling cards run 3 + 2 instead of 4 + 1, and three depth blocks
+  run as three columns.
+- **Copy:** E1 duplicate sentence, E5 trimmed flat-roof FAQ, E7 St. Louis storm headline, E8
+  duplicate tenants FAQ (dropped from every market), E9/E10 commercial page wording, E12 "James
+  Hardie" capitalised, E13 "usually cost" for plural services, E14 garbled windows card, E15
+  duplicate inspection FAQ. **E14's suggested "cheap quotes" fails the banned-word gate**, so it
+  reads "rushed quotes". E2–E4 and E11 are drafted here for review: the siding pages get their own
+  `sidingStock`/`sidingWeather`, and windows gets a hero line.
+
+**Not changed, deliberately:**
+- C5 (drop the 25-year warranty) is waiting on Jon, and it reverses a non-negotiable in CLAUDE.md.
+- C2/C3 financing, C8 Elite Preferred, C10/C11 and D5 reference lists are all waiting on Jon.
+- D3 (about 1,200 em dashes) needs a review pass of its own. E17 waits on C5/C6.
+
+### 109b. Same day: Ben's Hardie answer, the legal pages, and the October 22 package
+
+- **C8 settled by Ben Davis (COO), 2026-10-20 email.** Cincinnati and Columbus are James Hardie
+  Elite Preferred. St. Louis has no Hardie accreditation: "leave it off — it's extremely easy for a
+  homeowner to verify." `james-hardie` comes out of St. Louis's `credentials`. The national
+  siding card now names the two offices instead of saying "we are". No St. Louis page mentions
+  Elite Preferred.
+- **A1/A2: the owner chose the current site's text.** /privacy-policy/ and /terms/ now carry the
+  live site's SMS Privacy Policy (effective 5/27/25) and SMS Terms & Conditions, verbatim. Both
+  now 404 at /sms-privacy-policy/ and /sms-terms-conditions/, so the text came from the Wayback
+  capture of 2025-10-09. **Known gap, on record:** they cover SMS only, not the estimate form,
+  analytics or call tracking. Both stay noindex.
+- **B11:** Jon's founder photo stays.
+- **D1 is still open.** No Roofle credentials were found in the owner's mailbox. Greg manages the
+  account. Credentials never go in this repo or the package.
+- The handoff package (coldstream-handoff-2026-10-22.zip) is 50 MB, mostly the gallery photos,
+  so it goes to Bryan by link, not as an attachment.
+- **D16, BBB per office (owner-supplied URLs, 2026-10-22).** `CLAIMS.bbb.offices` maps each
+  market to its own BBB record. The badge links there, national pages keep Milford, and all three
+  join `sameAs`. `profileUrl` moves to the Milford form, which settles the two-URL note. Only
+  Milford's A+ was ever read; Galloway's and St. Louis's grades are unchecked because BBB returns
+  403 to automated requests.
+- **Home hero, second pick (owner: "the current hero photo is terrible", 2026-10-22).** The
+  Columbus aerial is replaced by the Wildwood brick colonial, cropped down to the house. The real
+  problem was the wash: `hero_scrim` is tuned for an empty navy plate and reaches 90% opacity, so
+  it buried any photo. A new token, `hero_scrim_photo`, applies when a hero has media
+  (`.hero:has(.hero-media)`). It is dark under the copy and thins to 10% past the form.
+  `measureHero` now measures that token, so the gate checks the wash that actually paints. The
+  first try failed the gate (accent 2.78:1), and the shipped stops measure white 7.6:1 and accent
+  3.9:1. The plain-navy heroes are unchanged.
+
+## 110. Round 101 — the October 26 answer list, a site-wide duplicate check, and D3 (2026-10-26)
+
+Source: "Coldstream Exteriors · answers to Bryan's launch questions", updated 2026-10-26. Where it
+disagreed with what the owner decided on 2026-10-20/23, the owner was asked and chose the
+**current site**: C5 stays the Premier warranty (not "5-year"), C6 keeps OH/KY/MO licensing, C8
+keeps Elite Preferred for Cincinnati and Columbus (Ben, 2026-10-20), C10 keeps Facebook and
+Instagram only.
+
+- **Near-duplicate audit, every indexable page against every other** (5-word shingles, main
+  content only, with and without the per-market review carousel). `npm run similarity` only
+  checks fixed sets, and it never looked at the area pages. **The area pages failed:** Cincinnati
+  East vs West measured 91%, St. Louis North vs South 89%. B6 removed their one unique section,
+  leaving a blurb and a town list inside shared sections. They are now **noindex and out of the
+  sitemap while an area has no showable job** (`hasJobProof`), and still build as the town pages'
+  breadcrumb parents. No redirect targets them. Indexable count 149 → 145.
+  Everything else indexable now measures ≤ 46%. The closest are the three market free-estimate
+  pages, at 65–68% if the reviews are stripped and under 45% with them. They are left alone,
+  because they are conversion pages with per-market office, permits and towns.
+- **E17:** each market About page has its own steps and FAQ (`ABOUT` in `[market]/about.astro`),
+  built from facts the site already states per market. Cincinnati vs Columbus overlap fell from 52% to 30%.
+- **B3/B4:** a market with no team photo hides the TeamPhoto block (Columbus, St. Louis).
+- **C2:** financing says it is available, names no lender, and drops "being finalized".
+- **C4:** /about-us/ prints the 11,000+ homeowners figure from `CLAIMS.satisfiedCustomers`.
+- **E18:** town headlines read "Roofing and Exteriors in {town}".
+- **D3:** 496 em-dash passages rewritten across 48 source files. Comments, verbatim Google
+  reviews, team bios, the legal text and internal tools are untouched. The built copy now has
+  no em dash outside the reviews. The schema business names (`Coldstream Exteriors — {market}`)
+  were deliberately left unchanged, so the names Google sees stay the same.
+
+- **E6:** the wind damage maintenance FAQ is rewritten as three short sentences. It keeps the
+  per-market `stormLine`, so the three pages still differ. The page lead was also reworded.
+
+**Not changed:** D1 (the Roofle embed is still not in the repo) and E14 (still "rushed quotes",
+because "cheap" is banned).
+
+## 111. Round 102 — a mobile layer for the live Bricks site (2026-11-04)
+
+Rambow's WordPress + Bricks build is live, and on phones it read as a squeezed desktop page. Measured
+at a true 390×844 viewport over CDP (headless Chrome's `--window-size` will not go below 500px,
+and an earlier quick check misread that as overflow), the home page was 13,931px tall, the
+estimate form started about two screens down, and the child theme's mobile rules were spread
+across ~20 breakpoints that partly cancelled each other.
+
+**The fix lives outside this repo's build:** `rambow-handoff-kit/design/mobile.css`, one
+`@media (max-width:820px)` layer pasted after Rambow's `bricks-child/style.css`, plus
+`rambow-handoff-kit/MOBILE-BRIEF.md` for the four changes that need Bricks markup (a short
+mobile hero intro, a shorter market-page form, `<details>` around the depth blocks and the town
+lists). Before and after screenshots are in `rambow-handoff-kit/screens/mobile/`. Tested by
+injecting the layer into the live HTML and re-rendering it. Home 13,931 → 11,277px, /cincinnati/
+13,653 → 11,010px, /cincinnati/roofing/ 15,947 → 14,571px, no horizontal overflow.
+
+**Deliberately not changed:** the operator's 2026-10-05/06 choices logged in the theme CSS.
+Card rows stay one per row (not swipe carousels), and the hero keeps its three buttons,
+including the outlined call button. A first draft swiped the service cards and hid the
+duplicate hero buttons. Both were reverted on finding those notes. Nothing is removed from
+the DOM, so the indexed copy does not change. The Astro build here is untouched.
+
+**Round 102b (2026-11-04), owner review of the preview.**
+- The hero photo is hidden below 820px.
+- Section padding is 36px, down from 44.
+- The `.wwd-card`, `.drv` and `.svc` cards are hover-proofed at phone width. The theme's hover
+  overlays showed as empty space in a narrow window on a device that can hover.
+- Fixed a bug of my own: a footer `inline-block` rule ran the links together.
+- No text is removed. The only element hidden is the `.lrb-tile` overlay paragraph, which repeats
+  the face text word for word, as the theme already does on touch screens.
+
+**Round 102c (2026-11-04), owner requests.**
+- Mobile body text is 17px; reading text is never under 16px.
+- The home page service cards are restyled after swordroof.com's at every width, replacing the
+  desktop hover-reveal cards. On phones the photo is larger and the `.wwd-body` paragraph is hidden.
+  It is still in the HTML and shows on desktop.
+- New `sections/process-scroll/section.html` replaces the home process section:
+  - It pins the visual and the steps light up as you scroll.
+  - The hook is the same project manager at every step.
+  - It uses the existing approved step copy and real job photos only.
+  - Higgsfield was deliberately not used: generated job photos would depict work Coldstream did not do.
+  - GSAP was not used either: native sticky and about 60 lines of JavaScript, with no-JS and
+    reduced-motion fallbacks.
+
+**Round 102d (2026-11-04): a drone hero video for the home page (Bricks).**
+- **Source.** Contractors Cloud holds drone stills but no drone video. The video is built from four
+  real DJI stills of job OH2907 (Mason), flown 2026-10-27: slow push, pull and pan moves with
+  crossfades, 17 seconds, made with ffmpeg.
+- **No AI.** Generated footage would depict work Coldstream did not do.
+- **Privacy.** GPS and EXIF metadata are stripped from every output file.
+- **Where it plays.** Desktop only, never on phones, and skipped for reduced motion or data saver.
+- **Blocked on homeowner consent** before it goes live.
+- **Location.** `rambow-handoff-kit/sections/drone-hero/`.
+
+## Round 102e — Northern Kentucky named in the service area (2026-11-04)
+
+Owner: "for service areas… make sure NKY is referenced as well." Cincinnati's `region` in
+`markets.js` went from "Southwest Ohio" to "Southwest Ohio and Northern Kentucky", and the national
+one from "Ohio and Missouri" to "Ohio, Northern Kentucky and Missouri". `region` is used on the
+/service-areas/ eyebrow, the market "We work across…" lines, the about pages and the service-page
+body copy, so all of them now name NKY.
+
+Meta descriptions use a new `metaRegion` ("Greater Cincinnati") instead. The longer region pushed
+seven Cincinnati descriptions past the 160-character gate. Greater Cincinnati conventionally
+includes NKY. The gate was not relaxed.
+
+Not changed: the served-towns list. Cold Spring is still the only Kentucky town in it. Adding
+Covington, Newport, Fort Thomas, Florence and others is the GM's call, and each town needs its own
+`towns/` entry.
+
+## Round 102f — Hardie photo strip, live-site check, and the change request to Rambow (2026-11-04)
+
+**The site is live on Bricks (Rambow, 2026-11-03/04).** Bryan's instruction (email "Re: Site
+Updates", 2026-11-04 1:43 PM): edits go to bots@rambowseo.com as a detailed request with the URL
+and files attached, and the live site is changed in place. No rebuild: a rebuild risks dropped pages
+and broken schema. From here on, this repo writes change requests against the live site. It does
+not produce a new site package.
+
+**James Hardie strip.** All four live Hardie pages showed the same three photos of one job
+(COL2641, Pickerington), duplicated to make the loop. The owner flagged it: "Only showing pictures
+of a cbus install on loop". Every siding job in jobs.js was checked against its quote or material
+order in Contractors Cloud:
+
+- **Vinyl, not Hardie:** OH2697 Milford, COL2613 Grove City, COL2636 Dublin, COL2599 Lewis
+  Center and MO21557 St. Louis. jobs.js never claimed Hardie for these, which is correct.
+- **Hardie:** COL2643 Dublin (Hardie Select Cedarmill plus board-and-batten) and MO21767 Cedar
+  Hill (Hardie board-and-batten, vinyl lap on the other sides).
+- **Not determinable from the paperwork:** COL2654 Franklin (blank form) and MO21701 St. Charles.
+
+A project-name search found OH2570 Loveland, a full Hardie re-side with excellent finished photos.
+Six photos were exported to `rambow-handoff-kit/sections/hardie-gallery/`:
+
+- four from Loveland
+- one from Cedar Hill
+- one from Dublin
+
+They are 1400×1050 with all metadata stripped. The Loveland door monogram is blurred.
+
+St. Louis has one usable Hardie job, so its page leads with Cedar Hill and the other cards name
+their own towns. MO21488, the other STL Hardie job, has damage photos only.
+
+**Live check.** Every URL in the live sitemap (159) was fetched:
+
+- None of today's mobile CSS, card restyle, process section or drone hero is live.
+- "Southwest Ohio" is on 50 Cincinnati-area pages. The request changes visible text to "Southwest
+  Ohio and Northern Kentucky" and meta descriptions to "Greater Cincinnati", matching 102e.
+
+**The request** is `rambow-handoff-kit/CHANGE-REQUEST-2026-11-04.md`. It covers:
+
+1. the Hardie strip
+2. NKY
+3. mobile.css
+4. home cards, which ship inside mobile.css
+5. the process section
+
+**Held back:**
+
+- **Drone hero:** waiting for homeowner consent for OH2907.
+- **Why-trust redesign:** the owner hasn't picked an option.
+- **"11,000+" and "workmanship warranty":** both are still on the live home page and About page,
+  and both are still unsigned. They were flagged and not changed.
+
+### Everything done on 2026-11-04 (one list)
+
+| Round | Change | Where it lives | On the live site? |
+|---|---|---|---|
+| 102b | Mobile pass: hero photo off on phones, form on first screen, one type scale, 36px sections, hover-proof cards, footer links | `design/mobile.css`, `MOBILE-BRIEF.md` | Not yet (request item 3) |
+| 102c | Body text 17px on phones, nothing needed under 16px | `design/mobile.css` §15 | Not yet (item 3) |
+| 102c | Home service cards restyled after swordroof.com, desktop and phone; long paragraph hidden | `design/mobile.css` block 0 | Not yet (item 4) |
+| 102c | Scroll-driven process section (4 scenes, sticky stage, reduced-motion/no-JS fallback); quote card straightened | `sections/process-scroll/section.html` | Not yet (item 5) |
+| 102d | Drone hero video from OH2907 stills, desktop only | `sections/drone-hero/` | Held: needs homeowner consent |
+| — | Three "Why homeowners trust" options (spotlight, scroll stage, fade list) | `sections/why-trust/` | Held: owner to pick |
+| 102e | NKY named in the Cincinnati region; `metaRegion` for descriptions | `src/data/markets.js` (static build) | Not yet (item 2) |
+| 102f | Hardie photo strip rebuilt per market from verified Hardie jobs | `sections/hardie-gallery/` | Not yet (item 1) |
+| — | Staging (Netlify) redeployed with the mobile previews and drone hero | staging only | n/a |
+
+## Round 102g (2026-11-04): Greg Morse's St. Louis changes
+
+Source: Greg Morse (owner, St. Louis), email "Re: Website is live", 2026-11-04 7:15 PM ET.
+
+- **Owners.** Jon and Greg are both "Owner · Founder" (`team.js`). Jon now also renders on
+  `/st-louis/about/`. Greg's bio is his own new text, which differs from the old one only in
+  "co-owns" → "owns". Tyler is unchanged; Greg's email didn't mention him.
+- **`/st-louis/` area section.** "South County, West County and one town north" was replaced
+  with Greg's "Proudly serving St. Louis — city and county" copy, verbatim (`pages/st-louis.js`).
+- **Towns.**
+  - Removed Berkeley, Concord, Green Park and Murphy. Each retired town page 301s to
+    `/st-louis/` (EXACT). Their root forms moved into UNSERVED_TOWN_ROOTS. They don't go to
+    the area pages, because those are noindex here and the gate refuses a 301 to them.
+  - Added Ballwin, Eureka, St. Charles, O'Fallon, Wentzville and Wildwood. Each has new
+    per-town copy and `confirmed: false`. Their old root URLs left UNSERVED_TOWN_ROOTS, and
+    `saint-charles` and `o-fallon` became aliases.
+  - St. Louis now has 29 towns and the site 162 pages.
+  - The north area page was renamed "West County and St. Charles" (the "… County" form was 65
+    characters as a title). Its slug stays `/north/`.
+  - Two Berkeley mentions were rewritten: the windows FAQ and the roofing storm line.
+- **Badges.** St. Louis `credentials` drops `gaf` and `owens-corning` and adds
+  `malarkey-certified-pro` and `certainteed-master-craftsman`. Both use official artwork.
+  - Malarkey Certified Pro is confirmed: Malarkey's contractor finder shows the badge on
+    "Coldstream Exteriors LLC, Certified Since 2020".
+  - **CertainTeed rests on the owner's word.** No public CertainTeed profile was found.
+  - Cincinnati and Columbus are unchanged.
+- **Held back: Greg's Maps question** (add the Chesterfield office as a second pin?). It isn't a
+  change yet. It needs Chesterfield's address and whether it has its own Google Business
+  Profile. See the reply to Greg.
+- **Live site:** none of this is live. The bot request is
+  `rambow-handoff-kit/CHANGE-REQUEST-2026-11-04-STL.md`, drafted in Outlook (unsent). The zip
+  is `~/Desktop/coldstream-stl-change-request-2026-11-04.zip`.
+- **Gates:** `npm run verify` passes on all 162 pages, and `similarity` is under 80% in every
+  set (St. Louis towns max 49.4%).
+
+## Round 102h (2026-11-06): staging catches up with the Bricks kit, and the instant quote gets equal billing
+
+Owner: staging "doesn't match my updates… expecting to see the matching of Sword on some elements…
+the hero video". Cause: rounds 102c/102d built those only into `rambow-handoff-kit/` for the live
+Bricks site; 102 said "the Astro build here is untouched". Ported now:
+- **Service cards** (`WhatWeDo.astro`): the swordroof.com-style white cards from `mobile.css` §0,
+  replacing the hover-reveal photo cards. Phones are one per row (removed from the swipe-carousel rule).
+- **Process section** (`ProcessScroll.astro`): the home page renders the kit's
+  `sections/process-scroll/section.html` itself, read at build time, image URLs mapped to this
+  build's copies. One source, so the Bricks paste and staging cannot drift. `ProvenProcess` stays
+  for any other page.
+- **Not ported: the drone hero video.** Still waiting on the homeowner's consent (OH2907, Mason).
+  Staging is public even if noindexed.
+
+**Instant quote vs free estimate** (owner: Roofle must not be "overshadowed by get free estimate…
+spread evenly and obvious to click"). Orange now always means the instant quote:
+- **Header:** two equal buttons, "Free Estimate" (blue) and "Instant Quote" (orange).
+- **Hero:** the button pair moved up under the sub, above the fold, at equal width. The estimate
+  button is white, because the form beside it is already all estimate.
+- **Hero form:** a two-tab strip at the top. "Free estimate" is the form; "Instant roof quote →" goes
+  to Roofle.
+- **Phone bar:** three cells, Call / Free Estimate / Instant Quote. Previously it had two.
+
+**Gate fix, stated:** `verify` 9a failed on the six `/…/instant-roof-quote/ → /instant-roof-quote/?market=x`
+301s that appeared when Roofle went live this morning. The check now strips the query string before
+looking the target up. The page exists; the query only preselects the market. Not relaxed otherwise.
+
+**Round 102h, continued (same day).**
+- **Drone hero video on the staging home page** (owner: "yes, staging only"). It is the Mason
+  (OH2907) loop from round 102d, built with ffmpeg from real stills. There is no Higgsfield hero clip
+  for this site: the Higgsfield history's roofing clips are award and social pieces. The files in
+  `public/video/` have no metadata or GPS. Contrast was re-derived on all 17 frames as Hero.astro
+  requires. The worst frame is 7.7:1 for white and 4.0:1 for the accent word (large text, which
+  needs 3:1). The poster passes the gate at 11.2:1. **⚠ Before launch:** it still needs the
+  homeowner's consent through Dominick Bennett. The live Bricks request does not include it.
+- **"Why homeowners trust Coldstream" is option B, the scroll stage** (owner's pick).
+  `WhyTrustStage.astro` inlines `rambow-handoff-kit/sections/why-trust/option-b-scroll-stage.html`,
+  one source as with ProcessScroll. The copy is unchanged from the card grid it replaces, so
+  "11,000+" and "workmanship warranty" are still unconfirmed in claims.js.
+
+## Round 102i (2026-11-09): compact hero, lighter wash, drone video on the market homes
+
+Owner: "make the hero height shorter… a long scroll on the hero alone… the overlay is washing [the
+video] out… I'm missing the house… make sure this hero is on the St. Louis and Columbus homepage."
+- **Height.** The hero was ~1,100px at 1440 wide, so `object-fit:cover` zoomed the 16:9 clip to one
+  roof plane. Cause, mostly: the generic `section{padding:62px 0}` stacked on `.hero .wrap`'s own
+  52/58px. Desktop (≥921px) now zeroes the section padding, trims the wrap to 36/40, sets the H1 to
+  `clamp(2.05rem,3.1vw,2.7rem)` and the sub to 1.12rem, and lays the trust bullets out in a row.
+  Result: 640px, and hero and form fit in one 900px viewport. Mobile is unchanged.
+- **Form.** Name and email share a row. Padding and field heights are tighter, and the textarea
+  starts one line tall. All six fields, all labels and the fine print stay.
+- **Wash.** `hero_scrim_photo` keeps its darkness under the copy (.8 / .7 / .6 to 52%) and falls to
+  0 by 76%, where the old one held .22 to .1 across the house. Measured on all 17 one-second frames
+  plus the poster, worst pixel: white 6.1:1, accent 3.16:1. The gate on the poster alone reads
+  8.1 / 4.2. A soft text-shadow is added on media heroes; it adds no color.
+- **Market homes.** `[market]/index.astro` passes the same drone media, so it renders on all three
+  market homes. The owner named St. Louis and Columbus; Cincinnati is included because it is the
+  same template, and the footage is a Cincinnati-market house.
+  **⚠ The consent caveat from 102h still applies:** staging only until the homeowner (OH2907, Mason)
+  signs off, and it now runs on two out-of-state market pages showing an Ohio house.
+- **Gates:** `npm run verify` passes on all 162 pages.
+
+**Round 102i, continued (same day).**
+- **Hero height, second pass.** The owner found 640px "too short". On desktop, `.hero .wrap` now
+  has `min-height:clamp(680px, 100vh - 150px, 820px)`, with 48/52 padding and the copy centered.
+  The hero fills one laptop screen below the header and stops at 820 on tall monitors. The H1 max
+  goes back up to 2.95rem and the sub to 1.18rem.
+- **"Why homeowners choose us" is the scroll stage on every market home.** `WhyTrustStage` takes
+  `eyebrow`/`heading`/`cards` and rebuilds the kit's slides, counter, dots and scroll length from
+  that market's `page.why` (three cards each, the market's own wording). Icons come from the kit's
+  set, chosen by theme. The home page is unchanged, with no props and the kit's six slides.
+  `WhyTrust`'s per-card review quotes rendered nothing on any market, so nothing visible was lost.
+  The real reviews stay in the Reviews section.
+- **Hero video confirmed playing** on /cincinnati/, /columbus/ and /st-louis/ (CDP check: `.ready`,
+  currentTime advancing).
+- **Gates:** `npm run verify` passes on all 162 pages.
+
+## Round 102j (2026-11-09): hero video fixed, cinematic hero with a form bar
+
+**The video "doesn't play" on staging: a real bug.** Chrome failed the WebM with
+`PIPELINE_ERROR_DECODE` in 5 of 5 trials, and the hero tries WebM first. Netlify served it
+byte-identical with correct ranges, so the fault was the file. Both encodes came from JPEG stills
+and kept JPEG's full range (`yuvj420p`, `color_range=pc`), which hardware VP9 decode rejects.
+Re-encoded from the MP4 to `yuv420p`, TV range, BT.709, with MP4 `+faststart`, as
+`hero-drone-v2-1080.{mp4,webm}` (6.8 MB / 5.4 MB) and a new poster. The new names bust caches.
+Both decoded in 5 of 5 trials. The old files are left in place, unreferenced.
+
+**Cinematic hero (owner's pick of four options).** The house was "mostly missing behind all of the
+text". Any hero with video now renders `hero hero--cine`, desktop ≥921px:
+- The copy sits low-left, and the upper ~40% of the frame has nothing over it.
+- The lead form is a one-line bar: Name · Phone · Email · City/ZIP, with Free Estimate and Instant
+  Quote as equal buttons, the owner's 2026-11-06 equal-billing rule. It has the same endpoint,
+  hidden market field and /thank-you/ fallback as the card. Service and notes stay on the card,
+  and the dispatcher asks on the callback. The bar wraps to two rows below 1200px.
+- The SEO line moves below the bar.
+- Below 921px nothing changes: phones never load the video, and they keep the card form. Both form
+  renderings are in the DOM, and the hidden one is `display:none`.
+
+**Gate, extended (stated, not relaxed).** The old photo measure samples a left-to-right wash over
+the middle-left box, which doesn't describe a bottom-up wash under copy that sits low.
+`measureHeroCine` samples `hero_scrim_cine` by y over the cinematic copy box (x 4–56%,
+y 40–84%), and verify-build uses it for heroes marked `hero--cine`. Results: the poster clears at
+7.0 / 3.6, and all 17 frames clear at a worst of 6.46 / 3.35. A near-transparent wash fails it
+(1.19 / 1.08). The left vignette layered on top only darkens, so it is left out of the model.
+
+**Not yet in the Rambow kit.** `rambow-handoff-kit/sections/drone-hero/` still holds the
+full-range files and the old layout. Update it before any of this goes to Bryan.
+
+## Round 102k — crew footage replaces the drone orbit (2026-11-11)
+
+- Owner's Premiere export (`~/Desktop/hero-roof_1.mp4`, 4K 23.976, 43.7 s, with audio) is now the hero on `/` and all three market homes. Encoded to `public/video/hero-crew-1080.mp4` (x264 crf 25, maxrate 3M, 12.2 MB) and `hero-crew-1080.webm` (vp9 crf 38, 10.4 MB): audio stripped, 1080p, tv-range bt709 yuv420p, faststart. Poster `hero-crew-poster.jpg` is the 0.5 s frame, so there is no jump when playback starts. The `hero-drone-v2-*` files stay in `public/video/`, unreferenced.
+- The footage is brighter than the orbit (lawn, pale shingles, sky in the low shots). Under the 102j wash it measured 4.11:1 white and 2.13:1 accent at its worst second, which fails AA. `hero_scrim_cine` is darkened from .06/.70/.86/.93 to .08/.80/.90/.95, and the 0% stop at the top is unchanged. Worst of the 44 per-second frames is now 7.00:1 white and 3.63:1 accent; the poster measures 8.5 / 4.4. verify and test:gates pass.
+- Chrome plays the WebM source on `/` and `/st-louis/`, with currentTime advancing and no media error.
+- Still open: the Rambow kit `sections/drone-hero/` carries neither clip. Crew faces are on screen, so check release or consent before this goes live.
+
+## Round 102l — the hero form goes back to a card, in the corner (2026-11-11)
+
+- Owner, after seeing 102k on staging: "not loving the form being horizontal. however, i do like how much of the video is showing." The cinematic layout stays: copy low-left over the bottom-up wash, and the upper two-thirds of the footage clear. The one-line bar is now a compact card (four fields in two rows, Free Estimate and Instant Quote side by side at equal weight) in the bottom-right corner, `clamp(330px,30vw,380px)` wide and about 300px tall.
+- The card is dark glass (rgba(11,20,30,.78) plus a 16px backdrop blur), so the footage moves behind it instead of stopping at a white box. Worst case is a pure-white frame under the card: the composite is about L .064, which gives white text 9.2:1 and the #c9d9ea sub-labels 6.3:1. Inputs are white with dark text, so their contrast doesn't depend on the video. The SEO line is back inside the copy column (no more `display:contents`).
+- 1440, 1280 and 1024 checked; no horizontal overflow. Phones are unchanged (still image and the full stacked card).
+
+## Round 102m — live site's form card back, smaller; slimmer hero copy (2026-11-11)
+
+- Owner, after the glass card: "maybe switch back to the original, the one that's on the live site, but make it smaller… also optimize the text on the hero to show more of the video on the left." The bar variant is removed from EstimateForm and Hero; every hero renders the one white card again.
+- In the cinematic hero (desktop, video) the card is `clamp(310px,26vw,340px)` wide, low-right, with tighter padding and type. It keeps the estimate/quote tabs (equal billing), name/email, phone/location, service and the big button. The optional notes box is hidden here only (it stays on phones). Height is ~420px against the live site's ~520px.
+- Copy is capped at 640px wide: h1 `clamp(2rem,2.9vw,2.65rem)`, sub 1rem, SEO line .74rem. The left vignette is lighter (.18 to 0 at 40%, was .34 to 0 at 55%); it is not part of the measured wash, so the gate numbers stand.
+- Checked at 1440 (home and St. Louis), 1280 (Columbus) and 1024 (St. Louis); no horizontal overflow, and the quote tab stays on one line.
+
+## Round 102n — "match live for now": standard layout, crew video kept (2026-11-11)
+
+- Owner: "let's match live for now", then "just the form and other text". The crew video stays behind the hero; the copy and the form go back to the standard layout the live Bricks hero was built from: text left with both CTA buttons, call line and bullets, and the full form card right. Done by parking cinematic mode (`const cine = false` in Hero.astro). The 102j–102m CSS stays in base.css, so setting `cine = hasVideo` brings it back.
+- In this layout the crew clip failed AA at its brightest seconds under the old left wash (worst 4.12 / 2.14). `hero_scrim_photo` is darkened behind the copy only (.80/.70/.60 → .88/.84/.74 at 0/40/52%; the right-hand stops are unchanged). Worst of the 44 frames is now 6.37 white and 3.30 accent. Only the video pages pass media, so no other hero changes.
+- Still different from live, by build rather than by design choice here: live's form is Rambow's Gravity Forms embed (First/Last name, ZIP, "What do you need?", no estimate/quote tabs, no notes box). This repo's card keeps its Contractors Cloud fields.
+
+## Round 103 — hero options A / B / C for the team (2026-11-12)
+
+Owner: "let's do an A/B and push live for the team. Look at the simplicity of Sword's roof hero. I want the video to show better… adjust the current one, overlay in background, keep form in its place… B shows with a clear form to reveal more of the background video… and C, more minimalistic like Sword." Reference: swordroof.com, a big headline, one sentence and two buttons over a lightly washed drone loop, no form. The principle is borrowed; their type and colors are not.
+
+- **Picked at runtime:** `?hero=a|b|c` on any video hero (/, /cincinnati/, /columbus/, /st-louis/). The choice is remembered for the session, and a review switcher pill (bottom-right, desktop only) appears once a param has been used. With no param a visitor gets A. Inline script, so there is no flash. Phones (<921px) are the same in all three.
+- **A, the default.** Live layout with the form in place. Video-hero wash `hero_scrim_photo` drops from .88/.84/.74 to .75/.73/.69 and clears by 70% (was 76%).
+- **B.** A with a glass form card: `hero_glass` rgba(11,20,30,.62) plus an 18px backdrop blur, with near-white labels and white inputs.
+- **C, minimal.** The cinematic base (bottom-up `hero_scrim_cine`, top of the frame clear) with no form: a large headline, the sub's own first sentence (`.sub-short`, so no new claim), the two equal buttons, the call line, small bullets and the SEO line.
+- **The contrast gap this exposed, now closed.** The gate measured pure white, but the sub paints #c8d8e7 and the eyebrow #d6e6f5. On the crew clip's brightest seconds the sub was below AA even under the old .88 wash. Video heroes now paint the small copy `hero_text_media` #eef4fa and the headline's last phrase `hero_accent_media` #a8d4f5. Those colors are what let A's wash come down while still passing. `measureHero` and `measureHeroCine` now report `bodyRatio`, and the gate fails on it.
+- **Phones:** the 105° wash cleared at 70% while the phone copy runs full width. Below 921px a media hero now gets an even rgba(11,20,30,.8) wash; on the poster that measures 10.1 white, 9.1 body and 6.4 accent.
+- **Gate:** verify-build now measures every video hero's poster three ways: A (photo wash), B (`measureGlass`, labels over the form column without blur, which errs light) and C (`measureHeroCine` over the wider `COPY_MIN` box). Worst of all 44 one-second frames: A white 5.34, body 4.82, accent 3.41; B labels 4.70; C white 7.00, body 6.32, accent 4.47.
+
+## Round 104 — one even hero overlay, at the minimum (2026-11-12)
+
+Owner: "remove the overlay or expand it across the entire screen. do not split. if you use overlay make sure it is minimum."
+- The dark-left / clear-right split is gone on every option (A, B, C) and every width. `hero_scrim_photo` and `hero_scrim_cine` are both a flat rgba(11,20,30,.58); C's left vignette is removed; phones use the same token (was .8).
+- Removing it entirely is not possible with white text on this footage. .58 is the lowest that holds white at AA (4.54:1) on the brightest pixel of the brightest of 44 one-second frames. To reach it, all copy on footage is pure white (`hero_text_media` #ffffff, now incl. the call-link small line) and the headline's blue phrase is #b4daf8 (3.10:1, large text).
+- B's glass card now adds only .2 over the overlay (it sat on .62 alone); measureGlass composites overlay then glass. Labels 6.08:1 worst frame.
+
+## Round 105 — mobile QC (2026-11-12)
+
+Owner: "make sure we are optimized for mobile still… run a qc check and make any adjustments needed." Checked 360/390/768/900 on /, /columbus/, ?hero=b|c.
+- BUG: the "Where are you visiting from?" prompt's `display:flex` beat its `hidden` attribute, so it showed on page load for every visitor (over the hero copy on phones) instead of at 45% scroll, and ✕ could not close it. Added `.mprompt[hidden]{display:none}`. On phones it is now one compact card (question + ✕ on one row, three equal 44px buttons).
+- Phones (≤640) with a video hero show the sub's first sentence instead of all six lines, so both CTAs sit above the fold at 390×844 and the form comes ~140px sooner.
+- Tap targets ≤920px: form inputs/select and the hero call link are 44px min (were 40 / 28).
+- No horizontal page scroll at any width; form fields 16px (no iOS zoom); options A/B/C are desktop-only, phones get poster + the even .58 overlay (white 4.57:1 on the poster).

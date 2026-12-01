@@ -56,7 +56,8 @@ These are enforced by `npm run verify`, which fails the build. Do not work aroun
    render at all. The live site prints "$11,000–$14,000", "BBB A+", "400+ five-star reviews" and
    "25+ years"; none of it has been signed off, so none of it is here.
 2. **Only three claims are always true:** licensed and insured · free, no-obligation inspections ·
-   **25-year** workmanship warranty. Not "lifetime" — that is a materially bigger promise.
+   the **Premier warranty** (owner, 2026-10-23; it replaced "25-year workmanship" and states no
+   term). Not "lifetime" — that is a materially bigger promise.
 3. **Banned words** come from `brand/voice-spec.json` and include "guarantee" as an absolute
    promise, "cheapest", superlatives. The check greps the built HTML.
 4. **Three addresses and four phone numbers exist.** They live in `src/data/markets.js`. A
