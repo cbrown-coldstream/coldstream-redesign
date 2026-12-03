@@ -5066,8 +5066,8 @@ names Fieldcrest Drive. The BBB URL still contains `/oh/galloway/`; that is BBB'
 
 ## Round 107 — lead source on the estimate form (2026-12-03)
 
-The estimate form now carries six hidden fields: utm_source, utm_medium, utm_campaign,
-utm_content, referrer and landing_page. They are the same six names as the Coldstream Power quote
+The estimate form now carries eight hidden fields: utm_source, utm_medium, utm_campaign,
+utm_content, source_referrer, landing_page, gclid and fbclid. They are the same names as the Coldstream Power quote
 form, so the two sites report lead sources the same way. A small inline script in BaseLayout fills
 them. It runs on every page, not just form pages, because a visitor usually lands on one page
 and fills the form on another: the first page of the visit is kept for the rest of the tab, and new

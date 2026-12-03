@@ -182,8 +182,9 @@ const quietChrome = isQuoteTool || String(canonical ?? "").includes("free-estima
     })();
   </script>
   {/* LEAD SOURCE (2026-12-03). Stamps the estimate form with where the visitor came from:
-      utm_source, utm_medium, utm_campaign, utm_content, referrer and landing_page, the same six
-      fields as the Coldstream Power quote form. It runs on EVERY page, not just form pages,
+      utm_source, utm_medium, utm_campaign, utm_content, source_referrer, landing_page, gclid and
+      fbclid, the same fields as the Coldstream Power quote form ("source_referrer", not "referrer":
+      Netlify records its own referrer field and the two would collide). It runs on EVERY page, not just form pages,
       because the page a visitor lands on is usually not the page they fill the form on: the
       first page of the visit is remembered for the rest of that tab (sessionStorage), and new
       UTM tags later in the visit replace the old ones. Fills every form copy on the page. If
@@ -192,13 +193,13 @@ const quietChrome = isQuoteTool || String(canonical ?? "").includes("free-estima
     (function () {
       var KEY = "cs_attribution";
       var p = new URLSearchParams(location.search);
-      var fields = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+      var fields = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "gclid", "fbclid"];
       var saved = {};
       try { saved = JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) {}
       if (fields.some(function (f) { return p.get(f); })) {
         fields.forEach(function (f) { saved[f] = p.get(f) || saved[f] || ""; });
       }
-      saved.referrer = saved.referrer || document.referrer || "direct";
+      saved.source_referrer = saved.source_referrer || document.referrer || "direct";
       saved.landing_page = saved.landing_page || (location.pathname + location.search);
       try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
       function fill() {
