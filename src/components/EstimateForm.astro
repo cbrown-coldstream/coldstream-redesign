@@ -36,6 +36,14 @@ const endpoint = market?.slug ? CC_ENDPOINTS[market.slug] ?? null : null;
   </div>
   <form method="post" action="/thank-you/" data-lead data-endpoint={endpoint}>
     <input type="hidden" name="market" value={market?.slug ?? ""} />
+    {/* Lead source, filled by the attribution script in BaseLayout. Same six names as the
+        Coldstream Power quote form, so both sites report sources the same way. */}
+    <input type="hidden" name="utm_source" />
+    <input type="hidden" name="utm_medium" />
+    <input type="hidden" name="utm_campaign" />
+    <input type="hidden" name="utm_content" />
+    <input type="hidden" name="referrer" />
+    <input type="hidden" name="landing_page" />
     {/* Name and email share a row (owner, 2026-11-09: the hero was "a long scroll on the hero
         alone"). Same six fields, same order for a screen reader; one row less of height. */}
     <div class="row2">

@@ -5063,3 +5063,18 @@ Deliberately NOT changed: Galloway stays in the served-areas list and keeps its 
 it is still a place we work. On that page the lines that only made sense with the office in town
 ("describe from the window", "Being in Galloway ourselves") were cut, and the stop-by FAQ no longer
 names Fieldcrest Drive. The BBB URL still contains `/oh/galloway/`; that is BBB's record, not ours.
+
+## Round 107 — lead source on the estimate form (2026-12-03)
+
+The estimate form now carries six hidden fields: utm_source, utm_medium, utm_campaign,
+utm_content, referrer and landing_page. They are the same six names as the Coldstream Power quote
+form, so the two sites report lead sources the same way. A small inline script in BaseLayout fills
+them. It runs on every page, not just form pages, because a visitor usually lands on one page
+and fills the form on another: the first page of the visit is kept for the rest of the tab, and new
+UTM tags later in the visit replace the old ones.
+
+Deliberately NOT done here: the form still has no destination. The Contractors Cloud endpoints
+are null and the lead handler (migration step 5) is not built, so a submission still ends at the
+static /thank-you/ page. The fields ride along with whatever destination is added. The live
+WordPress site's Gravity Form is not touched; it is Rambow's until the cutover. Roofle instant
+quotes are a separate widget and do not carry these fields.
