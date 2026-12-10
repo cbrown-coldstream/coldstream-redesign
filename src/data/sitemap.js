@@ -7,7 +7,7 @@
 // thing it was missing.
 import { MARKETS, MARKET_LIST, NATIONAL, servicesFor, offers } from "./markets.js";
 import { SERVICE_CONTENT } from "./services.js";
-import { publishedLocations, hasJobProof, marketsWithGallery, marketsWithPhotos, metroLocations } from "./locations.js";
+import { publishedLocations, hasJobProof, marketsWithGallery, marketsWithPhotos, metroLocations, indexLocations } from "./locations.js";
 import { allTowns } from "./towns/index.js";
 import { roofrLive } from "./roofr.js";
 import { marketsWithReviews, marketsWithSourcedReviews } from "./claims.js";
@@ -82,7 +82,7 @@ export const urls = () => {
   for (const { market, key, area } of publishedLocations()) {
     out.push({ path: `/${market}/locations/${key}/`, index: hasJobProof(area), priority: "0.7" });
   }
-  for (const { market } of metroLocations()) {
+  for (const { market } of indexLocations()) {
     out.push({ path: `/${market}/locations/`, index: true, priority: "0.7" });
   }
   // TOWN PAGES ARE INDEXABLE BY DECISION (owner, 2026-09-09, DECISIONS §81) — written per-town

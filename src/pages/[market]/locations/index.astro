@@ -1,6 +1,11 @@
 ---
 // TEMPLATE 8 — METRO LOCATIONS. One page covering a whole market, where an area split would lie.
 //
+// 2026-12-09: the same template now also builds /cincinnati/locations/ and /st-louis/locations/,
+// which live has and the build lacked (they would have 404'd at cutover). In those two markets the
+// page is the INDEX ABOVE the area split (`split`), so its "how we cover" section introduces the
+// areas and links to them instead of Columbus's ring-city copy.
+//
 // Columbus is the only market with one of these, and it is not a shortcut. It is a ring city
 // around I-270 with served towns at every compass point: any two-way cut puts Westerville and
 // Grove City in the same bucket, which no local would recognise. The Page System asks for a single
@@ -31,13 +36,16 @@ import { servedPlaces } from "../../../data/seo.js";
 import { townHref } from "../../../data/towns/index.js";
 
 export async function getStaticPaths() {
-  const { metroLocations } = await import("../../../data/locations.js");
-  return metroLocations().map(({ market }) => ({ params: { market } }));
+  const { indexLocations } = await import("../../../data/locations.js");
+  return indexLocations().map(({ market }) => ({ params: { market } }));
 }
 
 const { market: mSlug } = Astro.params;
 const market = MARKETS[mSlug];
-const metro = LOCATIONS[mSlug].metro;
+const loc = LOCATIONS[mSlug];
+const metro = loc.metro ?? loc.hub;
+const split = !loc.metro;   // Cincinnati and St. Louis: this page indexes the areas below it
+const areas = Object.entries(loc.areas ?? {});
 const ctx = MARKET_CONTEXT[mSlug];
 const office = market.office;
 const jobs = marketJobs(mSlug);
@@ -92,6 +100,24 @@ const offeringsList = offerings.length > 1
 
   <BadgeRow market={market} aboveTheFold={true} />
 
+  {split ? (
+  <section>
+    <div class="wrap">
+      <div class="shead"><span class="eyebrow">{areas.length} areas, one crew standard</span><h2>How we cover {market.name}</h2>
+        <p>{ctx.stock}</p></div>
+      <div class="area-cards">
+        {areas.map(([key, a]) => (
+          <a class="area-card" href={`/${mSlug}/locations/${key}/`}>
+            <h3>{a.name}</h3>
+            <p>{a.blurb}</p>
+            <span class="area-count">{a.towns.length} towns <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+      <p style="color:var(--cs-text-muted);font-size:1.04rem;line-height:1.7;max-width:780px;margin-top:26px">{ctx.permits} {ctx.trees}</p>
+    </div>
+  </section>
+  ) : (
   <section>
     <div class="wrap" style="max-width:780px">
       <div class="shead"><span class="eyebrow">One metro, not four quadrants</span><h2>How we cover {market.name}</h2></div>
@@ -104,6 +130,7 @@ const offeringsList = offerings.length > 1
       </p>
     </div>
   </section>
+  )}
 
   <section class="mist">
     <div class="wrap">
@@ -159,6 +186,12 @@ const offeringsList = offerings.length > 1
   </Fragment>
 </BaseLayout>
 <style>
+  .area-cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .area-card{display:flex;flex-direction:column;gap:8px;padding:22px 24px;border:1px solid var(--cs-line);border-top:4px solid var(--cs-web-hero-accent);border-radius:14px;background:var(--cs-paper);color:inherit;text-decoration:none}
+  .area-card:hover{border-color:var(--cs-web-hero-accent)}
+  .area-card h3{margin:0;font-size:1.15rem}
+  .area-card p{margin:0;color:var(--cs-text-muted);line-height:1.6}
+  .area-count{margin-top:auto;font-weight:600;font-size:.92rem}
   .area-text{background:var(--cs-paper);border:1px solid var(--cs-line);border-radius:999px;padding:7px 15px;font-size:.9rem;font-weight:600;color:var(--cs-text-muted)}
   .jobs{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
   .job{margin:0}

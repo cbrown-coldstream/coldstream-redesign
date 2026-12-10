@@ -125,14 +125,19 @@ const schema = town ? {
   areaServed: loc.towns.map(placeNode),
 };
 
+// In a market with an area split, the trail runs through its "Areas We Serve" index
+// (/{market}/locations/, 2026-12-09) so the index sits where a reader expects it, above the areas.
+const indexCrumb = LOCATIONS[mSlug]?.hub ? [{ name: "Areas We Serve", href: `/${mSlug}/locations/` }] : [];
 const breadcrumbs = town ? [
   { name: "Home", href: "/" },
   { name: market.name, href: `/${mSlug}/` },
+  ...(parentHref !== `/${mSlug}/locations/` ? indexCrumb : []),
   ...(parentHref && parentName ? [{ name: parentName, href: parentHref }] : []),
   { name: town.name, href: canonical },
 ] : [
   { name: "Home", href: "/" },
   { name: market.name, href: `/${mSlug}/` },
+  ...indexCrumb,
   { name: loc.name, href: canonical },
 ];
 

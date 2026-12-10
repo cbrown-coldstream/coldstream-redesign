@@ -5078,3 +5078,48 @@ are null and the lead handler (migration step 5) is not built, so a submission s
 static /thank-you/ page. The fields ride along with whatever destination is added. The live
 WordPress site's Gravity Form is not touched; it is Rambow's until the cutover. Roofle instant
 quotes are a separate widget and do not carry these fields.
+
+## Round 108 — our own Tag Manager container, and a real lead conversion (2026-12-07)
+
+The live site's tracking all runs through Rambow's container, GTM-NWP5JCD5. It was read out of the
+public gtm.js rather than requested, and it holds: GA4 (G-Q8XD1B7HKZ), Microsoft Clarity
+(wfixujqvrk), Ads remarketing for three accounts, and the lead conversion, which picks its account
+by URL path (Cincinnati 10806392556, Columbus 17775263369, St. Louis 332306286). A second set of
+conversions fires on "form-micro" submits and would send a conversion to all three accounts at
+once, but no live page carries a form-micro form, so in practice it fires on nothing.
+
+Why not reuse it: the lead conversion fires on Gravity Forms' `gform_confirmation_loaded`, which
+does not exist here, so it would load and count nothing. One bug in it was found and is not carried
+over: the default-account regex excluded "stlouis" while the URLs say "st-louis", so St. Louis form
+conversions were credited to the Cincinnati Ads account. Rambow fixed it in version 14 the same day
+(row now `st-?louis`, confirmed by reading the public gtm.js); conversions already recorded under
+Cincinnati stay there.
+
+What replaces it:
+- `src/data/tracking.js` holds GTM_ID (null until the owner creates the container: nothing renders)
+  and the hosts it loads on. Production only; staging and previews never send a conversion.
+- The estimate form leaves market, service, email and phone in sessionStorage on submit; the
+  thank-you page pushes ONE `generate_lead` event with them and deletes the note. A refresh or a
+  direct visit to /thank-you/ counts nothing. Email and phone feed Ads enhanced conversions.
+- `tracking/gtm-container.json` is the container to import: GA4, Conversion Linker, the Ads lead
+  conversion with account and label looked up from lead_market (Cincinnati as the fallback, as
+  before), Clarity, and the two GA4 events under the OLD container's names, form_conversion_main
+  and click_to_call, so Analytics reports and any key events built on them carry straight over.
+  The site's dataLayer event is generate_lead; the GA4 tag renames it on the way out.
+
+Deliberately NOT carried over: the form-micro conversions (no form on the site uses them) and the three
+accounts' remarketing tags (audiences, not conversions; add them if the ads use remarketing lists).
+No Facebook pixel was found in the old container.
+
+## Round 109 — /cincinnati/locations/ and /st-louis/locations/ (2026-12-09)
+
+Live serves both (they are where /{market}/service-area/ landed) and this build had no page at
+either, so both would have 404'd at cutover. The metro template now builds them too: in a market
+with an area split the page is the index above the areas (`hub` in locations.js, read through
+`indexLocations()`), with a card per area linking to it, then the town list, jobs, services,
+reviews and FAQ as on /columbus/locations/. Area and town breadcrumbs now run through it, and
+/service-areas/ links every market's index rather than only Columbus's. Inventory now expects
+three index pages. Gates green, 164 pages.
+
+Not changed: the area pages stay noindex until they have job proof (§ sitemap note); Columbus's
+page and copy are as they were.

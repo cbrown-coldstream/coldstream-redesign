@@ -49,6 +49,14 @@ export const LOCATIONS = {
     // what the market gallery draws on together with the area jobs — so a gallery does not
     // require an area split to exist first. Same gate as everything else: empty means no page.
     jobs: [...JOBS.cincinnati],
+    // THE MARKET'S /cincinnati/locations/ INDEX (2026-12-09). Live has this URL (it is where
+    // /cincinnati/service-area/ landed) and the build had no page at it, so it would have 404'd at
+    // cutover. Unlike Columbus's metro page it does not replace the area split; it is the index
+    // above East and West. See indexLocations().
+    hub: {
+      name: "Greater Cincinnati",
+      blurb: "Both sides of the city, Clermont and Butler counties, and across the river into Northern Kentucky.",
+    },
     // The core metro splits east/west cleanly. Butler County and Northern Kentucky do not —
     // see `review` below. Two buckets is the current shape, not a settled one.
     townsConfirmed: false,
@@ -122,6 +130,11 @@ export const LOCATIONS = {
       "Slugs are north/south to match the Page System; the towns are really South County and " +
       "West County plus St. Charles County. GM confirmation still outstanding on the split itself.",
     unassigned: {},
+    // The /st-louis/locations/ index above the two areas (2026-12-09), same reason as Cincinnati's.
+    hub: {
+      name: "Greater St. Louis",
+      blurb: "South County and the southern city, West County, and out into St. Charles County.",
+    },
     // SLUGS ARE north/south TO MATCH THE PAGE SYSTEM. The geography is not: the served-area list
     // is overwhelmingly South County plus West County, and exactly one town is genuinely north.
     // Build order round 6 is explicit — keep the plan's slugs, describe the real geography
@@ -214,6 +227,14 @@ export const hasJobProof = (area) => showableJobs(area?.jobs).length > 0;
 export const publishedLocations = () =>
   Object.entries(LOCATIONS).flatMap(([market, m]) =>
     Object.entries(m.areas ?? {}).map(([key, area]) => ({ market, key, area })));
+
+/**
+ * Every market's /{market}/locations/ page: Columbus's metro page (no split), and the index above
+ * the area split in Cincinnati and St. Louis (`hub`). One template renders both.
+ */
+export const indexLocations = () =>
+  Object.entries(LOCATIONS).filter(([, m]) => m.metro || m.hub)
+    .map(([market, m]) => ({ market, metro: m.metro ?? m.hub, split: !m.metro }));
 
 /** Markets carrying a single metro locations page instead of an area split. */
 export const metroLocations = () =>

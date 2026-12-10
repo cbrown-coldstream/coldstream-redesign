@@ -37,9 +37,9 @@ const NOT_IN_MARKET = { "st-louis": new Set(["commercial-roofing/"]), columbus: 
 
 /** Locations differ by market: two areas each in Cincinnati and St. Louis, one metro in Columbus. */
 const LOCATIONS = {
-  cincinnati: ["locations/east/", "locations/west/"],
+  cincinnati: ["locations/", "locations/east/", "locations/west/"],
   columbus: ["locations/"],
-  "st-louis": ["locations/north/", "locations/south/"],
+  "st-louis": ["locations/", "locations/north/", "locations/south/"],
 };
 
 const want = new Set(SITEWIDE);

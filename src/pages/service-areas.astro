@@ -30,7 +30,7 @@ import CTABand from "../components/CTABand.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { NATIONAL, MARKET_LIST, homeownerServicesFor, estimateHref } from "../data/markets.js";
 import { areaForTown } from "../data/locations.js";
-import { metroLocations, publishedLocations } from "../data/locations.js";
+import { indexLocations, publishedLocations } from "../data/locations.js";
 import { townHref as townPage } from "../data/towns/index.js";
 import { placeNode } from "../data/seo.js";
 
@@ -39,7 +39,8 @@ const totalTowns = MARKET_LIST.reduce((n, m) => n + m.servedAreas.length, 0);
 
 // A market's towns link to a location page only where one actually exists. Location pages are
 // gated on real job proof, so most markets have none yet and a link would 404.
-const metros = new Set(metroLocations().map((l) => l.market));
+// Every market has a /{market}/locations/ page since 2026-12-09, so every market gets the link.
+const metros = new Set(indexLocations().map((l) => l.market));
 
 // TOWNS LINK THE SAME WAY THEY DO ON A MARKET PAGE (2026-08-21). This list was 77 plain <li>
 // items while the identical towns on /{market}/ were links — the same names behaving differently

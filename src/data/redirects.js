@@ -266,7 +266,7 @@ export const validTargets = (markets, servicesFor, subservices = {}, locations =
       for (const sub of Object.keys(subservices[s.key] ?? {})) t.add(`/${slug}/${s.key}/${sub}/`);
     }
     const loc = locations[slug] ?? {};
-    if (loc.metro) t.add(`/${slug}/locations/`);
+    if (loc.metro || loc.hub) t.add(`/${slug}/locations/`);
     for (const key of Object.keys(loc.areas ?? {})) t.add(`/${slug}/locations/${key}/`);
     // Town pages (2026-09-09, DECISIONS §81) — a page per served town.
     for (const town of towns[slug] ?? []) t.add(`/${slug}/locations/${town.slug}/`);
