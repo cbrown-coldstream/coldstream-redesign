@@ -93,6 +93,20 @@ const endpoint = market?.slug ? CC_ENDPOINTS[market.slug] ?? null : null;
     // Contractors Cloud: only when this market's endpoint is configured. Errors fall back to
     // the normal form navigation so a lead is never dropped on a failed fetch.
     document.querySelectorAll("[data-lead]").forEach(function (f) {
+      // CONVERSION HANDOFF (round 108). The thank-you page reports the lead to Tag Manager, not
+      // this submit handler: a native post leaves the page before a tag can finish sending. So
+      // the market (which Ads account gets the conversion), the service, and the email and phone
+      // that Google Ads enhanced conversions match on ride across in this tab's sessionStorage.
+      // The thank-you page reads them once and deletes them. Blocked storage costs a conversion,
+      // never the lead.
+      f.addEventListener("submit", function () {
+        var v = function (n) { var el = f.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ""; };
+        try {
+          sessionStorage.setItem("cs_lead", JSON.stringify({
+            market: v("market"), service: v("service"), email: v("email"), phone: v("phone"), page: location.pathname
+          }));
+        } catch (e) {}
+      });
       var ep = f.dataset.endpoint;
       if (ep) f.addEventListener("submit", function (e) {
         e.preventDefault();

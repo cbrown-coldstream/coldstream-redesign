@@ -98,4 +98,27 @@ import { MARKET_LIST, NATIONAL } from "../data/markets.js";
       </ul>
     </div>
   </section>
+  <script is:inline>
+    // CONVERSION (round 108). Pushes one generate_lead event to Tag Manager, and only when the
+    // estimate form actually sent the visitor here: the form leaves a cs_lead note in sessionStorage
+    // and this reads it once and deletes it. A refresh, a back-button return or someone opening
+    // /thank-you/ directly finds no note and counts nothing, which a "page viewed" trigger could not
+    // tell apart. lead_market picks the Google Ads account in the container; a form on a national
+    // page sends no market and the container falls back to Cincinnati, as Rambow's did.
+    (function () {
+      var d;
+      try { d = JSON.parse(sessionStorage.getItem("cs_lead") || "null"); sessionStorage.removeItem("cs_lead"); } catch (e) {}
+      if (!d) return;
+      var digits = (d.phone || "").replace(/\D/g, "");
+      if (digits.length === 10) digits = "1" + digits;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "generate_lead",
+        lead_market: d.market || "cincinnati",
+        lead_service: d.service || "",
+        lead_page: d.page || "",
+        user_data: { email: d.email || undefined, phone_number: digits.length === 11 ? "+" + digits : undefined }
+      });
+    })();
+  </script>
 </PageShell>

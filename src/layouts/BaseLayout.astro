@@ -81,12 +81,27 @@ const graph = {
 };
 const isQuoteTool = String(canonical ?? "").includes("instant-roof-quote");
 const quietChrome = isQuoteTool || String(canonical ?? "").includes("free-estimate");
+import { GTM_ID, TRACKED_HOSTS } from "../data/tracking.js";
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {/* TAG MANAGER, production host only (src/data/tracking.js). Right after charset and viewport,
+      as high as Google asks: the later it loads, the more fast bounces it never sees. The
+      host check keeps staging and previews out of the ad accounts. */}
+  {GTM_ID && (
+    <script is:inline define:vars={{ id: GTM_ID, hosts: TRACKED_HOSTS }}>
+      if (hosts.indexOf(location.hostname) !== -1) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+        var s = document.createElement("script"); s.async = true;
+        s.src = "https://www.googletagmanager.com/gtm.js?id=" + id;
+        document.head.appendChild(s);
+      }
+    </script>
+  )}
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
