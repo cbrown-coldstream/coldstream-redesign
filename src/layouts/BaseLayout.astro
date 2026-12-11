@@ -81,7 +81,9 @@ const graph = {
 };
 const isQuoteTool = String(canonical ?? "").includes("instant-roof-quote");
 const quietChrome = isQuoteTool || String(canonical ?? "").includes("free-estimate");
-import { GTM_ID, TRACKED_HOSTS } from "../data/tracking.js";
+import { GTM_ID, TRACKED_HOSTS, CALL_TRACKING } from "../data/tracking.js";
+// The Hub number pool for this page's market (national pages use the national pool).
+const poolScript = CALL_TRACKING[market?.slug ?? "national"]?.poolScript ?? null;
 ---
 <!doctype html>
 <html lang="en">
@@ -99,6 +101,17 @@ import { GTM_ID, TRACKED_HOSTS } from "../data/tracking.js";
         var s = document.createElement("script"); s.async = true;
         s.src = "https://www.googletagmanager.com/gtm.js?id=" + id;
         document.head.appendChild(s);
+      }
+    </script>
+  )}
+  {/* CALL TRACKING, production host only (src/data/tracking.js, round 110). The JobNimbus Hub
+      number pool swaps the visible phone number by traffic source. The printed number, the schema
+      and the Business Profiles keep the real office line; null pool = nothing loads. */}
+  {poolScript && (
+    <script is:inline define:vars={{ src: poolScript, hosts: TRACKED_HOSTS }}>
+      if (hosts.indexOf(location.hostname) !== -1) {
+        var c = document.createElement("script"); c.async = true; c.src = src;
+        document.head.appendChild(c);
       }
     </script>
   )}

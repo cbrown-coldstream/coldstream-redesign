@@ -5123,3 +5123,43 @@ three index pages. Gates green, 164 pages.
 
 Not changed: the area pages stay noindex until they have job proof (§ sitemap note); Columbus's
 page and copy are as they were.
+
+## Round 110 — call tracking moves from Rambow's WhatConverts to the JobNimbus Hub (2026-12-10)
+
+Found on the live site: Rambow's call and form tracking is **WhatConverts** (profile 171511,
+script host s.ksrndkehqnwntyxlhgto.com), pasted into Bricks → Settings → Custom code → Header
+scripts. Its lead emails arrive branded "Rambow SEO" from leads.rambowseo.com. It swaps the phone
+number by traffic source; a direct visit shows the office line. The account and its numbers are
+Rambow's, so tracking and any of its numbers stop when his service ends.
+
+Owner's decision: replace it with the JobNimbus Marketing Hub, not WhatConverts. The Hub is
+HighLevel underneath (growth.jobnimbus.com/v2/location/…), and its Phone System has Number Pools
+(the same swap-by-source), Hosted Numbers and per-number forwarding. Checked in the St. Louis
+account 2026-12-10: no numbers or pools set up yet.
+
+What changed here: `CALL_TRACKING` in `src/data/tracking.js`, one pool script per market plus
+national, all null, and a loader in BaseLayout that injects the page's pool on the production
+hosts only. Null renders nothing.
+
+Deliberately NOT changed: the phone numbers in markets.js. They are the real office lines and stay
+in the HTML, the schema and the Business Profiles; the pool swaps them for visitors only.
+Rambow's WhatConverts numbers are not carried over. Any that are printed elsewhere (profiles,
+ads, mailers) have to be found and replaced, or moved into the Hub, before his account closes.
+
+## Round 111 — the Tag Manager container exists (2026-12-11)
+
+Created Coldstream's own container, **GTM-PMR68W2F**, in a new Tag Manager account "Coldstream
+Exteriors" under craigbrown313@gmail.com (the Google account that already holds GA4, the Business
+Profiles and Search Console; the coldstreamsolar address is not a Google account). Imported
+`tracking/gtm-container.json` by **merge**, not overwrite: 18 items added, none deleted.
+"Share data anonymously" left off; the optional GDPR data-processing terms not accepted (US-only site).
+
+`GTM_ID` in `src/data/tracking.js` is now set. Nothing changes on staging: the container loads on
+`TRACKED_HOSTS` (the production domain) only, so it switches on at cutover. Build and verify green.
+
+Deliberately NOT done:
+- **The container is not published.** Publish on cutover morning, while Rambow's GTM-NWP5JCD5 keeps
+  running on WordPress until the DNS moves.
+- **One admin only.** Jon should be added before cutover so the account is not a one-person key.
+- **The Google Ads destinations (AW-10806392556, AW-17775263369) were carried from Rambow's
+  container unverified.** Confirm both are Coldstream's own Ads accounts before publishing.
