@@ -50,7 +50,7 @@ export const national = {
     eyebrow: "Storm damage or an aging roof? Either way, start here",
     // OFFER, NOT SLOGAN (owner 2026-09-01, superseding the 08-24/08-28 H1): "experts" was the
     // slogan half; what remains is the offer, plus the one-team point that is a fact, not hype.
-    headline: "Roofing, siding, windows, and gutters: one local team for the whole exterior",
+    headline: "Roofing, siding, windows, and gutters: one local company for the whole exterior",
   },
 
   // 2 — TRUST BAND. Live: "Locally Owned & Operated | BBB A+ Accredited | Fully Insured".

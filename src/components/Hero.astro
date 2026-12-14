@@ -101,7 +101,6 @@ const bbb = CLAIMS.bbb;
 const words = headline.trim().split(/\s+/);
 const head = words.slice(0, -1).join(" ");
 // Option C's one-line lede: the sub's own first sentence, so it carries no new claim.
-const HERO_OPT_JS = `(function(){var s=document.currentScript.parentElement,v=null;try{var q=new URLSearchParams(location.search).get("hero");if(q&&/^[abc]$/i.test(q)){v=q.toLowerCase();sessionStorage.setItem("csHero",v)}else{v=sessionStorage.getItem("csHero")}}catch(e){}if(v==="b")s.classList.add("hero--glass");if(v==="c")s.classList.add("hero--cine","hero--min");if(v){s.setAttribute("data-hero-opt",v);document.documentElement.setAttribute("data-hero-review","")}})();`;
 const subShort = (sub.match(/^[\s\S]*?[.!?](?=\s|$)/)?.[0] ?? sub).trim();
 const last = words[words.length - 1];
 ---
@@ -111,17 +110,9 @@ const last = words[words.length - 1];
     one-line bar and then a glass card: "switch back to the original, the one on the live site, but
     make it smaller"). Phones never load the video, so below 921px nothing changes. */}
 <section class={cine ? "hero hero--cine" : "hero"} id="quote">
-  {/* HERO OPTIONS A / B / C (owner, 2026-11-12: "let's do an A B… give me both options… and C,
-      more minimalistic"). Video heroes only, desktop only (phones never load the video).
-        A  the default: live layout, form in place, lighter wash.
-        B  A with a clear glass form, so the footage shows through the form column.
-        C  minimal: big headline low-left, one line, the two equal buttons, no form.
-      Picked with ?hero=a|b|c and remembered for the session, so a reviewer can walk from / to a
-      market page on the same option. Runs inline, before the hero's children parse: no flash.
-      All three are contrast-gated in verify-build on the same poster. */}
-  {hasVideo && (
-    <script is:inline set:html={HERO_OPT_JS} />
-  )}
+  {/* LAUNCH HERO: option A, the live layout (owner, 2026-12-11). The ?hero=a|b|c review switcher
+      (2026-11-12) is gone: B (glass form) and C (minimal, no form) were not picked. Their CSS went
+      with it; the A-on-footage colors in base.css stay, because A uses them. */}
   {/* ⚠ PLACEHOLDER ASSET — data-needs="hero-video" makes it greppable with the rest of the punch
       list. The clip currently at /video/hero-placeholder.mp4 is NOT footage: it is a faint
       Coldstream wordmark on near-black, the same watermark this component's header records as
@@ -205,13 +196,6 @@ const last = words[words.length - 1];
     </div>
     <EstimateForm offer={offer} market={market} quoteSwitch={quoteCta} />
   </div>
-  {/* Review switcher: rendered for video heroes, shown only once someone has opened ?hero=… */}
-  {hasVideo && (
-    <nav class="hero-opts" aria-label="Hero design option (review)">
-      <span>Hero option</span>
-      <a href="?hero=a" data-o="a">A</a><a href="?hero=b" data-o="b">B</a><a href="?hero=c" data-o="c">C</a>
-    </nav>
-  )}
 </section>
 
 {videoModal && video && (

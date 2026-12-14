@@ -116,7 +116,8 @@ export const localFor = (key, marketSlug, market) => {
 const where = (m) => { const r = m.metaRegion ?? m.region; return r.includes(m.name) ? `across ${r}` : `in ${m.name} and across ${r}`; };
 
 export const SERVICE_META = {
-  roofing: (m) => `Roof replacement, repair and storm work ${where(m)}. No payments until completion. Free inspection first: ${m.phone}.`,
+  // Cincinnati: the live Rank Math edit names the city as well as the region (ported 2026-12-11).
+  roofing: (m) => `Roof replacement, repair and storm work ${m.slug === "cincinnati" ? "in Cincinnati and across Greater Cincinnati" : where(m)}. No payments until completion. Free inspection first: ${m.phone}.`,
   siding: (m) => `Fiber cement and vinyl siding ${where(m)}, installed to the manufacturer's specification. Free inspection and a written quote first.`,
   windows: (m) => `Replacement windows ${where(m)}, measured opening by opening and fitted by trained installers. Free, no-obligation quote.`,
   gutters: (m) => `Seamless gutters, guards and downspouts ${where(m)}, sized to the roof draining into them. Free inspection.`,

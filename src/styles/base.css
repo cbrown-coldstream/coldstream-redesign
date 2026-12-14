@@ -396,6 +396,7 @@ body.cs-nav-locked{overflow:hidden}
 
 /* lead form in hero */
 .lead{background:var(--cs-paper);border-radius:var(--cs-radius);box-shadow:0 26px 64px color-mix(in srgb, var(--cs-deep-dark) 50%, transparent);overflow:hidden}
+.lead .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .lead .ohead{background:var(--cs-accent);color:var(--cs-paper);text-align:center;padding:9px 14px;font-family:var(--cs-web-display);font-weight:var(--cs-web-display-weight-strong);font-size:.98rem;letter-spacing:.01em}
 .lead .top{padding:16px 22px 4px}
 .lead .top h2{font-size:1.4rem}
@@ -1543,7 +1544,6 @@ a.rbm-name:hover{color:var(--cs-primary-deep);text-decoration:underline}
    fact below AA on the clip's brightest seconds under the old wash. The lighter colors are what
    let A's wash drop from .88 to .75 while every line still clears AA. */
 .hero .sub-short{display:none}
-.hero-opts{display:none}
 .hero:has(.hero-media) h1 .last{color:var(--cs-web-hero-accent-media)}
 .hero:has(.hero-media) .eyebrow,.hero:has(.hero-media) .sub,.hero:has(.hero-media) .sub-short,
 .hero:has(.hero-media) .hbul li,.hero:has(.hero-media) .hseo{color:var(--cs-web-hero-text-media)}
@@ -1557,50 +1557,8 @@ a.rbm-name:hover{color:var(--cs-primary-deep);text-decoration:underline}
 .hero:has(.hero-media) .callnow small{color:var(--cs-web-hero-text-media)}
 @media(max-width:920px){.hero:has(.hero-media)::after{background:var(--cs-web-hero-scrim-photo)}}
 
-/* The review switcher. Only appears once someone has opened ?hero=… */
-html[data-hero-review] .hero-opts{display:flex;position:fixed;right:16px;z-index:60;align-items:center;gap:4px;
-  background:rgba(11,20,30,.92);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 6px 5px 14px;
-  bottom:16px;
-  box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:var(--cs-web-display);font-size:.78rem;color:#dbe7f3}
-.hero-opts span{margin-right:6px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
-.hero-opts a{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;text-decoration:none;font-weight:800}
-.hero-opts a:hover{background:rgba(255,255,255,.12)}
-.hero[data-hero-opt="a"] .hero-opts a[data-o="a"],.hero[data-hero-opt="b"] .hero-opts a[data-o="b"],
-.hero[data-hero-opt="c"] .hero-opts a[data-o="c"]{background:var(--cs-accent);color:#fff}
 
-@media(min-width:921px){
-  /* ── B: the glass form. Same place, same fields; the card is translucent navy with a blur, so
-     the footage keeps moving behind it. Since the even .58 overlay already sits under the card,
-     `hero_glass` adds only .2 for definition: labels clear AA with no help from the blur. */
-  .hero--glass .lead{background:var(--cs-web-hero-glass);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);
-    border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.28)}
-  .hero--glass .lead .top h2{color:#fff}
-  .hero--glass .lead .top p,.hero--glass .lead .fine,.hero--glass .lead .opt{color:var(--cs-web-hero-text-media)}
-  .hero--glass .lead label{color:var(--cs-web-hero-text-media)}
-  .hero--glass .lead input,.hero--glass .lead select,.hero--glass .lead textarea{background:rgba(255,255,255,.96);border-color:transparent}
-  .hero--glass .lead-switch{border-bottom-color:rgba(255,255,255,.18)}
-  .hero--glass .lead-switch .ls-on{background:transparent;color:#fff}
-
-  /* ── C: minimal. Built on the cinematic layout (copy low-left over the bottom-up wash, top of
-     the frame clear) with the form removed: the headline, one sentence, the two equal buttons
-     and the call line. The sub is swapped for its own first sentence (`.sub-short`, rendered from
-     the same prop), so nothing new is claimed. Trust bullets and the SEO line stay, small. */
-  .hero--min .wrap{grid-template-columns:minmax(0,1fr)}
-  .hero--min .lead{display:none}
-  .hero--min .hcopy{max-width:none}
-  .hero--min .hcopy > *{max-width:940px}
-  .hero--min h1{font-size:clamp(2.6rem,4.4vw,4rem);line-height:1.02;letter-spacing:-.02em;margin-bottom:14px}
-  .hero--min .sub{display:none}
-  .hero--min .sub-short{display:block;font-size:1.18rem;line-height:1.5;max-width:56ch;margin:0 0 22px}
-  /* Back to the standard two equal columns (equal billing), a touch larger than in A. */
-  .hero--min .cta-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:0 0 16px}
-  .hero--min .cta-pair > :not(.callnow){display:flex}
-  .hero--min .cta-pair .btn{min-height:56px;font-size:1.02rem}
-  .hero--min .hbul{font-size:.9rem}
-  .hero--min .hseo{opacity:1;font-size:.76rem;max-width:90ch}
-}
-/* The options are desktop-only (phones never load the video), so the switcher is too. */
-@media(max-width:920px){html[data-hero-review] .hero-opts{display:none}}
+/* Options B (glass form) and C (minimal) were removed 2026-12-11: A ships. */
 
 /* ── MOBILE QC (owner, 2026-11-12: "make sure we are optimized for mobile still") ─────────────
    · Tap targets: form fields and the hero call link reach 44px on phones and tablets.

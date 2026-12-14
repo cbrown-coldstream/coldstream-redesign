@@ -19,6 +19,17 @@ const { offer, market = null, quoteSwitch = false } = Astro.props;
 import { quoteHref } from "../data/roofr.js";
 const id = "f" + Math.random().toString(36).slice(2, 7);
 const endpoint = market?.slug ? CC_ENDPOINTS[market.slug] ?? null : null;
+// EMAIL NOTIFICATIONS FIRST (round 113, 2026-12-11, owner: "build email notifications first").
+// Netlify Forms catches the post. It reads the form out of the built HTML at deploy time, stores
+// every submission, and emails it to whoever is listed in the site's Forms → notifications. No
+// function, no API key, nothing to break at cutover. The JobNimbus Hub webhook comes after,
+// per location, and this stays on as the backup inbox.
+// ONE FORM NAME PER OFFICE, because Netlify notifications are set per form, not per field. That
+// lets Columbus leads email Columbus without anyone filtering on the market field. Pages with no
+// market (the national pages) post as "estimate" and route by the Location field.
+// The recipients live in Netlify, not here: an address in a template is the bug markets.js exists
+// to prevent, and the office can change who gets leads without a deploy.
+const formName = market?.slug ? `estimate-${market.slug}` : "estimate";
 ---
 <div class="lead">
   {offer && <div class="ohead">{offer}</div>}
@@ -34,7 +45,13 @@ const endpoint = market?.slug ? CC_ENDPOINTS[market.slug] ?? null : null;
     <h2>Get Your Free Estimate</h2>
     <p>60 seconds · no obligation · same-day callback</p>
   </div>
-  <form method="post" action="/thank-you/" data-lead data-endpoint={endpoint}>
+  <form method="post" action="/thank-you/" name={formName} data-netlify="true"
+        netlify-honeypot="bot-field" data-lead data-endpoint={endpoint}>
+    {/* Netlify needs form-name in the post body to match the submission to the form. */}
+    <input type="hidden" name="form-name" value={formName} />
+    {/* Honeypot: hidden from people and screen readers, filled by most bots. Netlify drops any
+        submission with it set. Akismet runs on top of it by default. */}
+    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
     <input type="hidden" name="market" value={market?.slug ?? ""} />
     {/* Lead source, filled by the attribution script in BaseLayout. Same six names as the
         Coldstream Power quote form, so both sites report sources the same way. Coldstream OS's

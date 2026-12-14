@@ -55,7 +55,7 @@ const ABOUT = {
       ["A walk-through before anything is due.", "Magnet over the drive, debris hauled away, and we look over the finished work with you."],
     ],
     faq: [
-      { q: `Is the Cincinnati office really local?`, a: `Yes. It is in ${o.city}, on the east side, and the number on this page rings there. Our crews work across ${market.region} and Northern Kentucky from it.` },
+      { q: `Is the Cincinnati office really local?`, a: `Yes. It is in ${o.city}, on the east side, and the number on this page rings there. Our crews work across ${market.region} from it.` },
       { q: "Do you work on the Kentucky side of the river?", a: "Yes. Kentucky permits differently from Ohio, and we pull the permit on whichever side you are." },
       { q: "Who will I deal with while the job is running?", a: "One project manager, from the inspection to the walk-through at the end. The person who quotes your job is the person who runs it." },
       { q: "What if there is a problem after the job is finished?", a: `Call the ${o.city} office. Our Premier warranty covers the work, and we would rather come back and fix it than argue about it.` },
@@ -70,7 +70,7 @@ const ABOUT = {
       ["Clean-up and a last look together.", "Nails swept, debris gone, and a walk around the house with you before anything is due."],
     ],
     faq: [
-      { q: "Is the Columbus team local?", a: `Yes. The office is in ${o.city}, on the west side of the metro, and the number on this page rings there.` },
+      { q: "Is the Columbus team local?", a: `Yes. The office is at ${o.street}, on the west side of ${o.city}, and the number on this page rings there.` },
       { q: "How quickly can you inspect after a storm?", a: "We aim to book within a day. After a big front, every roofer in the metro gets busy at once, and we will tell you plainly when our earliest slot is." },
       { q: "Are you licensed and insured in Ohio?", a: "Yes. We are licensed and insured for the work we do here, and we will send the certificates before you sign anything." },
       { q: "Who do I call once the job is done?", a: `The same ${o.city} office. Our Premier warranty covers the work, and a call is all it takes to have us back out.` },
@@ -138,7 +138,7 @@ const schema = {
       <div class="shead"><span class="eyebrow">This office</span><h2>Local, and local in the way that matters</h2></div>
       <p style="color:var(--cs-text-muted);font-size:1.04rem;line-height:1.7">
         Plenty of contractors call themselves local. What it means here is that the {market.name} work is run
-        from {o.city}, the number you call is answered by people who work in this market, and the
+        from {mSlug === "columbus" ? `our office on ${o.street.replace(/^\d+\s+/, "")}` : o.city}, the number you call is answered by people who work in this market, and the
         person who quotes your job runs it, start to finish.
       </p>
       <p style="color:var(--cs-text-muted);font-size:1.04rem;line-height:1.7">

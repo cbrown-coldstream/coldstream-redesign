@@ -99,11 +99,13 @@ const townTitle = town && fit([
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // The hook is a phrase, capitalised here because it opens a sentence — many begin with a proper
 // noun already, and a dash-joined lowercase/uppercase mix read as a typo in the first build.
-const townDescription = town && fit([
+// `town.description` is a per-town override for a description edited by hand on the live site
+// (Rank Math), ported so cutover does not undo it. Rare by design; the hook formula is the default.
+const townDescription = town && (town.description ?? fit([
   `Roofing, siding, windows and gutters in ${town.name}, ${town.state}. ${cap(town.hook)}. Free inspection: ${market.phone}.`,
   `Roofing and exteriors in ${town.name}, ${town.state}. ${cap(town.hook)}. Free inspection: ${market.phone}.`,
   `${town.name}, ${town.state}. ${cap(town.hook)}. Free inspection from Coldstream Exteriors: ${market.phone}.`,
-], 160);
+], 160));
 
 // Service, not LocalBusiness. areaServed carries the towns; the provider is a reference to the
 // market's business node by @id. Nothing on this page asserts a place of business.

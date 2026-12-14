@@ -64,6 +64,24 @@ const schema = {
 // as though the reader's town were covered from somewhere else.
 const servedFrom = `Local ${market.name} crews.`;
 // The services grid heading names every homeowner service from data — see [area].astro for why.
+// LIVE COPY (ported 2026-12-11). WordPress already had these two index pages before the build did,
+// with its own hero line and "how we cover" paragraph. Cutover must not change what is ranking, so
+// the split markets carry the live wording; `see` names the area pages the paragraph links to.
+const LIVE_INDEX = {
+  cincinnati: {
+    sub: "From the east side and Clermont County to the west side and Butler County: Blue Ash, Mason, Milford, Loveland, Hyde Park, Fairfield, Hamilton and the rest of Southwest Ohio and Northern Kentucky.",
+    eyebrow: "East side, west side, one crew",
+    intro: "Cincinnati splits naturally into an east side and a west side, and we work both from our Milford office. The east side runs to post-war ranches and split-levels through Blue Ash, Kenwood and Madeira, with a lot of 1920s and 1930s brick further in around Pleasant Ridge and Silverton. Mason, Landen and West Chester are mostly newer two-stories on bigger footprints, and the west side carries on through Colerain, Cleves and Ross into Fairfield and Hamilton.",
+    tail: "for the towns on each side.",
+  },
+  "st-louis": {
+    sub: "South County, the city neighborhoods, West County and St. Charles County: Kirkwood, Webster Groves, Affton, Oakville, Chesterfield, Clayton, Creve Coeur and the rest of Greater St. Louis.",
+    eyebrow: "Three kinds of house, one crew",
+    intro: "St. Louis is really three different housing stocks, and we work all of them from our St. Louis office. South County is mid-century ranches through Affton, Mehlville and Oakville, with simple pitches and long runs. The city neighborhoods around Tower Grove and The Hill are brick with parapet walls and low-slope rear additions, which is a different roof entirely. West County runs to larger, newer homes with complex rooflines.",
+    tail: "for the towns in each.",
+  },
+};
+const live = LIVE_INDEX[mSlug];
 const offerings = homeownerServicesFor(market).map((s) => s.label.toLowerCase());
 const offeringsList = offerings.length > 1
   ? `${offerings.slice(0, -1).map((o, i) => (i === 0 ? o.charAt(0).toUpperCase() + o.slice(1) : o)).join(", ")} and ${offerings.at(-1)}`
@@ -71,7 +89,7 @@ const offeringsList = offerings.length > 1
 ---
 <BaseLayout
   title={`Areas We Serve in ${market.name} | Coldstream Exteriors`}
-  description={`The towns and neighborhoods Coldstream Exteriors covers across ${market.region}. Free, no-obligation inspections.`}
+  description={`The towns and neighborhoods Coldstream Exteriors covers across ${market.metaRegion ?? market.region}. Free, no-obligation inspections.`}
   canonical={`/${mSlug}/locations/`}
   market={market}
   breadcrumbs={[
@@ -94,7 +112,7 @@ const offeringsList = offerings.length > 1
         carried neither the search term nor the city, on a page whose entire job is the city.
         `metro.name` still carries the region, in the sub line directly underneath. */}
     headline={`Areas We Serve in ${market.name}`}
-    sub={metro.blurb}
+    sub={live?.sub ?? metro.blurb}
     bullets={["Free, no-obligation inspection", servedFrom, "Licensed and insured"]}
   />
 
@@ -103,8 +121,12 @@ const offeringsList = offerings.length > 1
   {split ? (
   <section>
     <div class="wrap">
-      <div class="shead"><span class="eyebrow">{areas.length} areas, one crew standard</span><h2>How we cover {market.name}</h2>
-        <p>{ctx.stock}</p></div>
+      <div class="shead"><span class="eyebrow">{live?.eyebrow ?? `${areas.length} areas, one crew standard`}</span><h2>How we cover {market.name}</h2>
+        {live ? (
+          <p>{live.intro} See {areas.map(([key, a], i) => (
+            <>{i > 0 && " and "}<a href={`/${mSlug}/locations/${key}/`}>{a.name}</a></>
+          ))} {live.tail}</p>
+        ) : <p>{ctx.stock}</p>}</div>
       <div class="area-cards">
         {areas.map(([key, a]) => (
           <a class="area-card" href={`/${mSlug}/locations/${key}/`}>

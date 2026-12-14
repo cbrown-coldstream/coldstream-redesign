@@ -5163,3 +5163,57 @@ Deliberately NOT done:
 - **One admin only.** Jon should be added before cutover so the account is not a one-person key.
 - **The Google Ads destinations (AW-10806392556, AW-17775263369) were carried from Rambow's
   container unverified.** Confirm both are Coldstream's own Ads accounts before publishing.
+
+## Round 112 — level with the live site, and one hero (2026-12-11)
+
+`scripts/compare-live.mjs` (new, rerunnable, read-only) reads every URL in the live Rank Math
+sitemap and compares it with the same path in `dist/`: title, description, H1, headings, schema
+types, robots, and live sentences missing here (sentence-level, because Bricks and Astro wrap the
+same copy in different elements). Writes `reports/live-compare.{json,md}`; `reports/` is not
+committed. Result: all 161 live 200 pages exist here, titles and schema types match on every page.
+
+Ported from WordPress (edits made there since the Nov 4 launch; none had ever been in this repo):
+- Home H1: "one local company", not "one local team".
+- Galloway: hook "served by our Columbus office", the office FAQ question, and the hand-edited
+  Rank Math description (new per-town `description` override in `[area].astro`, rare by design).
+  The FAQ answer keeps no street address: town pages emit none (§81), whatever live does.
+- Columbus About: names the office street (from markets.js, not typed). Columbus estimate step:
+  "from our Columbus office".
+- Cincinnati: roofing description "in Cincinnati and across Greater Cincinnati"; landing eyebrow
+  "Working on Southwest Ohio and Northern Kentucky homes".
+- /cincinnati/ and /st-louis/locations/: the live hero line and "how we cover" paragraph
+  (`LIVE_INDEX` in the template), with the area pages linked inline; description uses metaRegion.
+
+Fixed here, live never had it: Cincinnati About read "Northern Kentucky and Northern Kentucky".
+
+Kept OURS, deliberately (the live text is stale or was removed here on purpose):
+"27 communities" / "81 communities" (both sites have 29 St. Louis towns; ours counts right),
+"Call Galloway" and "the gutters we see from the office window" (the office left Galloway),
+"A free inspection confirms the written number" and "See storm and insurance claims" (removed in
+earlier rounds), Hardie photo captions naming towns (projects.js records "Columbus area"; a town
+in a caption is a location claim with no source).
+
+St. Louis town list: SETTLED, no change. Both sites have the same 29 towns; Berkeley, Concord,
+Green Park and Murphy already 301 to /st-louis/ live, and `_redirects` carries the same rules.
+
+Hero: option A ships (owner). The ?hero=a|b|c switcher, its script and the B (glass) and C
+(minimal) CSS are removed. The verify-build contrast checks for B and C still run and pass; they
+now measure options that do not ship and can be retired in a later round.
+
+NOT decided, for the owner: /instant-roof-quote/ (live is the older Roofle page with its estimate
+disclaimer; ours is the rewritten one), and 11 pages live indexes that this build holds noindex
+(three reviews pages, four area pages, terms, privacy, financing, thank-you).
+
+## Round 113 — lead emails through Netlify Forms (2026-12-11)
+
+Owner: "build email notifications first", cutover set for Tuesday 2026-12-15. The estimate form
+now posts to Netlify Forms: `data-netlify`, a `form-name` field and a `bot-field` honeypot, still
+`action="/thank-you/"` so it works with JS off and the thank-you conversion is unchanged.
+
+ONE FORM NAME PER OFFICE (`estimate-cincinnati`, `estimate-columbus`, `estimate-st-louis`, and
+`estimate` for pages with no market), because Netlify sets notifications per form, not per field.
+Recipients are configured in Netlify, never in a template.
+
+NOT done here: the production Netlify site, form detection switched on there, and the recipient
+list (owner to supply). The Contractors Cloud endpoint path is untouched and still null. The Hub
+webhook per location comes after cutover; this stays on as the backup inbox.

@@ -93,7 +93,7 @@ export const cincinnati = {
   // Written from Cincinnati's own conditions: the Ohio River valley, hillside drainage, and a
   // pre-war housing stock. None of it would be true if you swapped the city name in.
   depth: {
-    eyebrow: "Working on Southwest Ohio homes",
+    eyebrow: "Working on Southwest Ohio and Northern Kentucky homes",
     heading: "What the river valley does to a roof",
     intro: "Cincinnati sits in a river valley, and that shapes almost everything about how houses here fail. Here is what we actually find when we get on a roof in this market.",
     blocks: [
