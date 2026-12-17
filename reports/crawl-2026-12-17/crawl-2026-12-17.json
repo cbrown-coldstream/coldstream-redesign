@@ -1,0 +1,4465 @@
+{
+ "sitemap": [
+  {
+   "url": "/",
+   "status": 200,
+   "title": "Roofing, Siding, Windows &amp; Gutters | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters by local crews in three metros. Free inspections, no payments until completion, industry-leading warranties.",
+   "canonical": "https://coldstreamexteriors.com/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 3320
+  },
+  {
+   "url": "/free-estimate/",
+   "status": 200,
+   "title": "Free Roof &amp; Exterior Estimate | Coldstream Exteriors",
+   "desc": "Free, no-obligation estimates for roofing, siding, windows and gutters in Cincinnati, Columbus and St. Louis. Tell us what you need and we'll take a look.",
+   "canonical": "https://coldstreamexteriors.com/free-estimate/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2174
+  },
+  {
+   "url": "/roofing/replacement/",
+   "status": 200,
+   "title": "Roof Replacement | Coldstream Exteriors",
+   "desc": "Full tear-off roof replacement. Decking inspected, ventilation balanced, new flashing throughout, and industry-leading warranties.",
+   "canonical": "https://coldstreamexteriors.com/roofing/replacement/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1323
+  },
+  {
+   "url": "/service-areas/",
+   "status": 200,
+   "title": "Roofing &amp; Exterior Service Areas | Coldstream Exteriors",
+   "desc": "The 83 communities we work in across greater Cincinnati, Columbus and St. Louis, with the office, the crew and the phone number for each.",
+   "canonical": "https://coldstreamexteriors.com/service-areas/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 703
+  },
+  {
+   "url": "/windows/",
+   "status": 200,
+   "title": "Replacement Windows | Coldstream Exteriors",
+   "desc": "Energy-efficient replacement windows, insert and full-frame, measured opening by opening rather than averaged from a plan. Free, no-obligation quote.",
+   "canonical": "https://coldstreamexteriors.com/windows/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1151
+  },
+  {
+   "url": "/about-us/",
+   "status": 200,
+   "title": "About Coldstream Exteriors | Ohio &amp; Missouri Roofers",
+   "desc": "Coldstream Exteriors runs three offices (Milford and Columbus in Ohio, and Geyer Road in St. Louis) with a local team in each. Licensed and insured.",
+   "canonical": "https://coldstreamexteriors.com/about-us/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 1,
+   "words": 3166
+  },
+  {
+   "url": "/gutters/",
+   "status": 200,
+   "title": "Seamless Gutters, Guards &amp; Downspouts | Coldstream Exteriors",
+   "desc": "Seamless gutters, gutter guards and downspouts, sized to the roof actually draining into them. Rolled on site and fitted the same day. Free inspection.",
+   "canonical": "https://coldstreamexteriors.com/gutters/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1065
+  },
+  {
+   "url": "/siding/",
+   "status": 200,
+   "title": "Siding Installation &amp; Replacement | Coldstream Exteriors",
+   "desc": "James Hardie fiber cement and vinyl siding, installed to the manufacturer's own specification. Old cladding off, wall inspected first. Free written quote.",
+   "canonical": "https://coldstreamexteriors.com/siding/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1246
+  },
+  {
+   "url": "/roofing/",
+   "status": 200,
+   "title": "Roofing Contractors | Coldstream Exteriors",
+   "desc": "Roof replacement, repair and storm damage work. Free inspections, a written quote first, and industry-leading warranties on every job.",
+   "canonical": "https://coldstreamexteriors.com/roofing/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1918
+  },
+  {
+   "url": "/cincinnati/",
+   "status": 200,
+   "title": "Roofing &amp; Exteriors in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Cincinnati roofing and exteriors with no payments until completion. Local Milford crews, free inspections, industry-leading warranties. (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2178
+  },
+  {
+   "url": "/roofing/repair/",
+   "status": 200,
+   "title": "Roof Repair &amp; Leak Repair | Coldstream Exteriors",
+   "desc": "Leak tracing, flashing and storm repairs by trained crews. We find where the water is actually getting in, and say so when a repair is not the honest answer.",
+   "canonical": "https://coldstreamexteriors.com/roofing/repair/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1367
+  },
+  {
+   "url": "/siding/stone-veneer/",
+   "status": 200,
+   "title": "Stone Veneer Installation | Coldstream Exteriors",
+   "desc": "Manufactured stone veneer installed over a proper drainage plane, with the clearances and weep detail that keep water moving out of the wall.",
+   "canonical": "https://coldstreamexteriors.com/siding/stone-veneer/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1503
+  },
+  {
+   "url": "/siding/vinyl-siding/",
+   "status": 200,
+   "title": "Vinyl Siding Installation | Coldstream Exteriors",
+   "desc": "Beautiful, low-maintenance vinyl siding, professionally installed from the wall out so it stays straight through every season. Free quote.",
+   "canonical": "https://coldstreamexteriors.com/siding/vinyl-siding/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1197
+  },
+  {
+   "url": "/siding/james-hardie-siding/",
+   "status": 200,
+   "title": "James Hardie Fiber Cement Siding | Coldstream Exteriors",
+   "desc": "James Hardie fiber cement siding installed to the clearances the warranty depends on. Holds color, takes a knock, and does not soften in heat.",
+   "canonical": "https://coldstreamexteriors.com/siding/james-hardie-siding/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1415
+  },
+  {
+   "url": "/storm-damage/",
+   "status": 200,
+   "title": "Storm Damage &amp; Insurance Claims | Coldstream Exteriors",
+   "desc": "Hail and wind damage inspected and documented the way an adjuster needs it, then repaired across roofing, siding and gutters. Free inspection.",
+   "canonical": "https://coldstreamexteriors.com/storm-damage/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1381
+  },
+  {
+   "url": "/cincinnati/about/",
+   "status": 200,
+   "title": "About Our Cincinnati Team | Coldstream Exteriors",
+   "desc": "Meet the Coldstream Exteriors team serving Greater Cincinnati: local crews, one project manager per job. Call (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/about/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2032
+  },
+  {
+   "url": "/cincinnati/free-estimate/",
+   "status": 200,
+   "title": "Free Roof Estimate in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Book a free, no-obligation inspection and written quote across Greater Cincinnati. Call (513) 258-0450 or send the form; our local team answers it.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/free-estimate/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1597
+  },
+  {
+   "url": "/cincinnati/roofing/",
+   "status": 200,
+   "title": "Roofing Contractors in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Roof replacement, repair and storm work in Cincinnati and across Greater Cincinnati. No payments until completion. Free inspection first: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/roofing/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 3036
+  },
+  {
+   "url": "/cincinnati/roofing/insurance-storm-damage/",
+   "status": 200,
+   "title": "Storm Damage Repair in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Hail and wind damage across Greater Cincinnati, documented the way an adjuster needs it and repaired start to finish. Free inspection. Call (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/roofing/insurance-storm-damage/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2238
+  },
+  {
+   "url": "/cincinnati/roofing/roof-repair/",
+   "status": 200,
+   "title": "Roof Repair in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Leak tracing, flashing and storm repairs across Greater Cincinnati. We find where the water is actually getting in. Free inspection. Call (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/roofing/roof-repair/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2337
+  },
+  {
+   "url": "/cincinnati/roofing/roof-replacement/",
+   "status": 200,
+   "title": "Roof Replacement in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Full tear-off roof replacement across Greater Cincinnati. Decking checked, ventilation balanced, and industry-leading warranties. Free inspection.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/roofing/roof-replacement/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2345
+  },
+  {
+   "url": "/cincinnati/roofing/wind-damage/",
+   "status": 200,
+   "title": "Wind Damage Roof Repair in Cincinnati | Coldstream Exteriors",
+   "desc": "Wind damage roof repair across Greater Cincinnati: lifted shingles, creased tabs and blow-offs fixed fast. Free inspection and documentation. (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/roofing/wind-damage/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2141
+  },
+  {
+   "url": "/cincinnati/roofing/flat-roofing/",
+   "status": 200,
+   "title": "Flat Roofing in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Flat roof installation and repair across Greater Cincinnati: TPO, EPDM and modified bitumen, quoted after a free on-roof inspection. Call (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/roofing/flat-roofing/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2134
+  },
+  {
+   "url": "/cincinnati/siding/",
+   "status": 200,
+   "title": "Siding Contractors in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Cincinnati siding contractors for James Hardie and vinyl: tear-off, sheathing repair and spec installation. Free inspection.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/siding/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2737
+  },
+  {
+   "url": "/columbus/",
+   "status": 200,
+   "title": "Roofing &amp; Exteriors in Columbus, OH | Coldstream Exteriors",
+   "desc": "Columbus roofing and exteriors, Dublin to Gahanna. No payments until completion, free inspections, local Columbus crews. Call (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2649
+  },
+  {
+   "url": "/cincinnati/siding/siding-replacement/",
+   "status": 200,
+   "title": "Siding Replacement in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Full re-siding across Greater Cincinnati: old siding off, sheathing checked, flashing done properly. Free inspection and a written quote.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/siding/siding-replacement/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2210
+  },
+  {
+   "url": "/cincinnati/commercial-roofing/",
+   "status": 200,
+   "title": "Commercial Roofing in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Flat and low-slope roofing for commercial, HOA and multi-family properties across Greater Cincinnati. Surveyed and scoped in writing.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/commercial-roofing/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1871
+  },
+  {
+   "url": "/cincinnati/siding/vinyl-siding/",
+   "status": 200,
+   "title": "Vinyl Siding in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Vinyl siding hung right on Cincinnati homes: movement room, taped wrap, honest gauge advice. The install decides everything. Free quote: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/siding/vinyl-siding/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2333
+  },
+  {
+   "url": "/cincinnati/gutters/",
+   "status": 200,
+   "title": "Gutter Installation in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Seamless gutters for Cincinnati's hills and canopy: sized to the roof, guards where trees demand them, discharge planned for the slope. Free inspection.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/gutters/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2432
+  },
+  {
+   "url": "/cincinnati/siding/james-hardie-siding/",
+   "status": 200,
+   "title": "James Hardie Siding in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Hardie fiber cement for Cincinnati's older streets: Elite Preferred installation, profiles that suit pre-war facades. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/siding/james-hardie-siding/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2391
+  },
+  {
+   "url": "/cincinnati/windows/",
+   "status": 200,
+   "title": "Replacement Windows in Cincinnati, OH | Coldstream Exteriors",
+   "desc": "Replacement windows measured to Cincinnati's century-old openings and its newest ones. Insert or full-frame, quoted per window. Free assessment.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/windows/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2443
+  },
+  {
+   "url": "/columbus/about/",
+   "status": 200,
+   "title": "About Our Columbus Team | Coldstream Exteriors",
+   "desc": "Meet the Coldstream Exteriors team serving Central Ohio: local crews, one project manager per job. Call (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/about/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2631
+  },
+  {
+   "url": "/columbus/free-estimate/",
+   "status": 200,
+   "title": "Free Roof Estimate in Columbus, OH | Coldstream Exteriors",
+   "desc": "Book a free, no-obligation inspection and written quote across Central Ohio. Call (614) 812-0811 or send the form; our local team answers it.",
+   "canonical": "https://coldstreamexteriors.com/columbus/free-estimate/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2047
+  },
+  {
+   "url": "/columbus/roofing/",
+   "status": 200,
+   "title": "Roofing Contractors in Columbus, OH | Coldstream Exteriors",
+   "desc": "Roof replacement, repair and storm work in Columbus and across Central Ohio. No payments until completion. Free inspection first: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/roofing/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 3426
+  },
+  {
+   "url": "/columbus/roofing/roof-repair/",
+   "status": 200,
+   "title": "Roof Repair in Columbus, OH | Coldstream Exteriors",
+   "desc": "Leak tracing, flashing and storm repairs across Central Ohio. We find where the water is actually getting in. Free inspection. Call (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/roofing/roof-repair/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2734
+  },
+  {
+   "url": "/columbus/roofing/roof-replacement/",
+   "status": 200,
+   "title": "Roof Replacement in Columbus, OH | Coldstream Exteriors",
+   "desc": "Full tear-off roof replacement across Central Ohio. Decking checked, ventilation balanced, and industry-leading warranties. Free inspection.",
+   "canonical": "https://coldstreamexteriors.com/columbus/roofing/roof-replacement/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2743
+  },
+  {
+   "url": "/columbus/roofing/wind-damage/",
+   "status": 200,
+   "title": "Wind Damage Roof Repair in Columbus | Coldstream Exteriors",
+   "desc": "Wind damage roof repair across Central Ohio: lifted shingles, creased tabs and blow-offs fixed fast. Free inspection and documentation. (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/roofing/wind-damage/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2574
+  },
+  {
+   "url": "/columbus/roofing/flat-roofing/",
+   "status": 200,
+   "title": "Flat Roofing in Columbus, OH | Coldstream Exteriors",
+   "desc": "Flat roof installation and repair across Central Ohio: TPO, EPDM and modified bitumen, quoted after a free on-roof inspection. Call (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/roofing/flat-roofing/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2544
+  },
+  {
+   "url": "/columbus/siding/",
+   "status": 200,
+   "title": "Siding Contractors in Columbus, OH | Coldstream Exteriors",
+   "desc": "Columbus siding replacement for both sides of town: subdivision vinyl aging out and historic streets with rules. Written quote after a free inspection.",
+   "canonical": "https://coldstreamexteriors.com/columbus/siding/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2934
+  },
+  {
+   "url": "/columbus/siding/james-hardie-siding/",
+   "status": 200,
+   "title": "James Hardie Siding in Columbus, OH | Coldstream Exteriors",
+   "desc": "James Hardie siding installed to spec in Columbus. ColorPlus for open-sun subdivisions, board-approved profiles for historic blocks. Free quote.",
+   "canonical": "https://coldstreamexteriors.com/columbus/siding/james-hardie-siding/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2858
+  },
+  {
+   "url": "/st-louis/",
+   "status": 200,
+   "title": "Roofing &amp; Exteriors in St. Louis, MO | Coldstream Exteriors",
+   "desc": "St. Louis roofing and exteriors from a real local office: storm documentation that holds up, free inspections, no payments until completion. (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2631
+  },
+  {
+   "url": "/columbus/siding/siding-replacement/",
+   "status": 200,
+   "title": "Siding Replacement in Columbus, OH | Coldstream Exteriors",
+   "desc": "Full re-siding across Central Ohio: old siding off, sheathing checked, flashing done properly. Free inspection and a written quote.",
+   "canonical": "https://coldstreamexteriors.com/columbus/siding/siding-replacement/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2646
+  },
+  {
+   "url": "/columbus/roofing/insurance-storm-damage/",
+   "status": 200,
+   "title": "Storm Damage Repair in Columbus, OH | Coldstream Exteriors",
+   "desc": "Hail and wind damage across Central Ohio, documented the way an adjuster needs it and repaired start to finish. Free inspection. Call (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/roofing/insurance-storm-damage/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2683
+  },
+  {
+   "url": "/columbus/siding/vinyl-siding/",
+   "status": 200,
+   "title": "Vinyl Siding in Columbus, OH | Coldstream Exteriors",
+   "desc": "Replacing tired builder vinyl across Columbus subdivisions. Heavier gauge, wind-rated fastening, a wall fixed before the panels. Free inspection.",
+   "canonical": "https://coldstreamexteriors.com/columbus/siding/vinyl-siding/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2799
+  },
+  {
+   "url": "/st-louis/about/",
+   "status": 200,
+   "title": "About Our St. Louis Team | Coldstream Exteriors",
+   "desc": "Meet the Coldstream Exteriors team serving Greater St. Louis: local crews, one project manager per job. Call (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/about/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2533
+  },
+  {
+   "url": "/columbus/gutters/",
+   "status": 200,
+   "title": "Gutter Installation in Columbus, OH | Coldstream Exteriors",
+   "desc": "Columbus gutter installation sized for spring downpours, not the builder default. Seamless runs rolled on site. Free inspection and a written quote.",
+   "canonical": "https://coldstreamexteriors.com/columbus/gutters/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2889
+  },
+  {
+   "url": "/columbus/windows/",
+   "status": 200,
+   "title": "Replacement Windows in Columbus, OH | Coldstream Exteriors",
+   "desc": "Foggy glass in a 1990s Columbus subdivision? Seal failure is epidemic in that era's windows. We replace them properly. Free, per-opening assessment.",
+   "canonical": "https://coldstreamexteriors.com/columbus/windows/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2933
+  },
+  {
+   "url": "/st-louis/free-estimate/",
+   "status": 200,
+   "title": "Free Roof Estimate in St. Louis, MO | Coldstream Exteriors",
+   "desc": "Book a free, no-obligation inspection and written quote across Greater St. Louis. Call (314) 380-8111 or send the form; our local team answers it.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/free-estimate/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1966
+  },
+  {
+   "url": "/st-louis/roofing/roof-replacement/",
+   "status": 200,
+   "title": "Roof Replacement in St. Louis, MO | Coldstream Exteriors",
+   "desc": "Full tear-off roof replacement across Greater St. Louis. Decking checked, ventilation balanced, and industry-leading warranties. Free inspection.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/roofing/roof-replacement/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2675
+  },
+  {
+   "url": "/st-louis/roofing/",
+   "status": 200,
+   "title": "Roofing Contractors in St. Louis, MO | Coldstream Exteriors",
+   "desc": "Roof replacement, repair and storm work across Greater St. Louis. No payments until completion. Free inspection first: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/roofing/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 3315
+  },
+  {
+   "url": "/st-louis/roofing/roof-repair/",
+   "status": 200,
+   "title": "Roof Repair in St. Louis, MO | Coldstream Exteriors",
+   "desc": "Leak tracing, flashing and storm repairs across Greater St. Louis. We find where the water is actually getting in. Free inspection. Call (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/roofing/roof-repair/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2641
+  },
+  {
+   "url": "/st-louis/siding/vinyl-siding/",
+   "status": 200,
+   "title": "Vinyl Siding in St. Louis, MO | Coldstream Exteriors",
+   "desc": "Vinyl siding that survives St. Louis summers: hung loose to move, gauge chosen for heat, wrap inspected first. Free quote: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/siding/vinyl-siding/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2715
+  },
+  {
+   "url": "/st-louis/roofing/wind-damage/",
+   "status": 200,
+   "title": "Wind Damage Roof Repair in St. Louis | Coldstream Exteriors",
+   "desc": "Wind damage roof repair across Greater St. Louis: lifted shingles, creased tabs and blow-offs fixed fast. Free inspection and documentation. (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/roofing/wind-damage/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2512
+  },
+  {
+   "url": "/st-louis/siding/james-hardie-siding/",
+   "status": 200,
+   "title": "James Hardie Siding in St. Louis, MO | Coldstream Exteriors",
+   "desc": "Fiber cement built for St. Louis heat swings. James Hardie installed with the clearances the warranty demands. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/siding/james-hardie-siding/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2719
+  },
+  {
+   "url": "/st-louis/roofing/insurance-storm-damage/",
+   "status": 200,
+   "title": "Storm Damage Repair in St. Louis, MO | Coldstream Exteriors",
+   "desc": "Hail and wind damage across Greater St. Louis, documented the way an adjuster needs it and repaired start to finish. Free inspection. Call (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/roofing/insurance-storm-damage/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2595
+  },
+  {
+   "url": "/st-louis/roofing/flat-roofing/",
+   "status": 200,
+   "title": "Flat Roofing in St. Louis, MO | Coldstream Exteriors",
+   "desc": "Flat roof installation and repair across Greater St. Louis: TPO, EPDM and modified bitumen, quoted after a free on-roof inspection. Call (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/roofing/flat-roofing/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2475
+  },
+  {
+   "url": "/st-louis/siding/siding-replacement/",
+   "status": 200,
+   "title": "Siding Replacement in St. Louis, MO | Coldstream Exteriors",
+   "desc": "Full re-siding across Greater St. Louis: old siding off, sheathing checked, flashing done properly. Free inspection and a written quote.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/siding/siding-replacement/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2581
+  },
+  {
+   "url": "/st-louis/siding/",
+   "status": 200,
+   "title": "Siding Contractors in St. Louis, MO | Coldstream Exteriors",
+   "desc": "St. Louis siding for frame gables, additions and full ranches, built for the summer-to-winter swing. Free inspection.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/siding/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2783
+  },
+  {
+   "url": "/st-louis/windows/",
+   "status": 200,
+   "title": "Replacement Windows in St. Louis, MO | Coldstream Exteriors",
+   "desc": "Heat-rejecting glass for St. Louis summers, fitted to brick and frame openings alike. Free per-window assessment. No payments until completion.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/windows/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2800
+  },
+  {
+   "url": "/st-louis/gutters/",
+   "status": 200,
+   "title": "Gutter Installation in St. Louis, MO | Coldstream Exteriors",
+   "desc": "St. Louis gutters built for oak drop and cloudburst rain: oversized where the math demands it, guards where the canopy does. Free on-site quote.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/gutters/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2771
+  },
+  {
+   "url": "/cincinnati/locations/",
+   "status": 200,
+   "title": "Areas We Serve in Cincinnati | Coldstream Exteriors",
+   "desc": "The towns and neighborhoods Coldstream Exteriors covers across Greater Cincinnati. Free, no-obligation inspections.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1773
+  },
+  {
+   "url": "/cincinnati/locations/amberley-village/",
+   "status": 200,
+   "title": "Roofers in Amberley Village, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Amberley Village, OH. Mid-century homes on wooded acre lots north of Pleasant Ridge. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/amberley-village/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1852
+  },
+  {
+   "url": "/cincinnati/locations/anderson-township/",
+   "status": 200,
+   "title": "Roofers in Anderson Township, OH | Coldstream Exteriors",
+   "desc": "Roofing and exteriors in Anderson Township, OH. Hillside subdivisions between the Little Miami and the Ohio River. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/anderson-township/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1909
+  },
+  {
+   "url": "/columbus/locations/",
+   "status": 200,
+   "title": "Areas We Serve in Columbus | Coldstream Exteriors",
+   "desc": "The towns and neighborhoods Coldstream Exteriors covers across Central Ohio. Free, no-obligation inspections.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2146
+  },
+  {
+   "url": "/cincinnati/locations/amelia/",
+   "status": 200,
+   "title": "Roofers in Amelia, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Amelia, OH. The former village on the Ohio Pike, now split between two townships. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/amelia/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1862
+  },
+  {
+   "url": "/st-louis/locations/",
+   "status": 200,
+   "title": "Areas We Serve in St. Louis | Coldstream Exteriors",
+   "desc": "The towns and neighborhoods Coldstream Exteriors covers across Greater St. Louis. Free, no-obligation inspections.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2134
+  },
+  {
+   "url": "/cincinnati/locations/batavia/",
+   "status": 200,
+   "title": "Roofers in Batavia, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Batavia, OH. The county seat, climbing from the East Fork of the Little Miami. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/batavia/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1852
+  },
+  {
+   "url": "/cincinnati/locations/blue-ash/",
+   "status": 200,
+   "title": "Roofers in Blue Ash, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Blue Ash, OH. Post-war ranches and split-levels on the plateau around Summit Park. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/blue-ash/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1893
+  },
+  {
+   "url": "/cincinnati/locations/bethel/",
+   "status": 200,
+   "title": "Roofers in Bethel, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Bethel, OH. Farmhouses and village frame homes on open Clermont County ground. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/bethel/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1838
+  },
+  {
+   "url": "/cincinnati/locations/cold-spring/",
+   "status": 200,
+   "title": "Roofers in Cold Spring, KY | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Cold Spring, KY. Campbell County hillside subdivisions along the Alexandria Pike. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/cold-spring/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1876
+  },
+  {
+   "url": "/cincinnati/locations/cleves/",
+   "status": 200,
+   "title": "Roofers in Cleves, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Cleves, OH. Great Miami river-bottom village on the far west side of the county. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/cleves/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1874
+  },
+  {
+   "url": "/cincinnati/locations/colerain/",
+   "status": 200,
+   "title": "Roofers in Colerain, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Colerain, OH. Colerain Avenue subdivisions from the 1960s through the 1990s. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/colerain/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1858
+  },
+  {
+   "url": "/cincinnati/locations/goshen/",
+   "status": 200,
+   "title": "Roofers in Goshen, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Goshen, OH. Rural Clermont County acreage along State Route 28. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/goshen/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1869
+  },
+  {
+   "url": "/cincinnati/locations/fairfield/",
+   "status": 200,
+   "title": "Roofers in Fairfield, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Fairfield, OH. Post-war ranches and bi-levels on the Great Miami flats along Route 4. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/fairfield/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1818
+  },
+  {
+   "url": "/cincinnati/locations/indian-hill/",
+   "status": 200,
+   "title": "Roofers in Indian Hill, OH | Coldstream Exteriors",
+   "desc": "Roofing and exteriors in Indian Hill, OH. Estate homes on wooded acreage with slate, cedar and copper in the mix. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/indian-hill/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1879
+  },
+  {
+   "url": "/cincinnati/locations/hyde-park/",
+   "status": 200,
+   "title": "Roofers in Hyde Park, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Hyde Park, OH. 1910s and 1920s brick and stucco homes on the hill above the river. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/hyde-park/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1893
+  },
+  {
+   "url": "/cincinnati/locations/landen/",
+   "status": 200,
+   "title": "Roofers in Landen, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Landen, OH. A 1970s planned community around Landen Lake in Deerfield Township. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/landen/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1841
+  },
+  {
+   "url": "/cincinnati/locations/kenwood/",
+   "status": 200,
+   "title": "Roofers in Kenwood, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Kenwood, OH. 1950s and 1960s ranches in Sycamore Township, behind the mall. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/kenwood/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1806
+  },
+  {
+   "url": "/cincinnati/locations/hamilton/",
+   "status": 200,
+   "title": "Roofers in Hamilton, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Hamilton, OH. Older brick homes near the river and post-war ranches on the east side. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/hamilton/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1838
+  },
+  {
+   "url": "/cincinnati/locations/loveland/",
+   "status": 200,
+   "title": "Roofers in Loveland, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Loveland, OH. River-flat downtown and ridge-line subdivisions across three counties. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/loveland/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1915
+  },
+  {
+   "url": "/cincinnati/locations/madeira/",
+   "status": 200,
+   "title": "Roofers in Madeira, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Madeira, OH. Cape Cods and post-war ranches on small wooded lots off Miami Avenue. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/madeira/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1858
+  },
+  {
+   "url": "/cincinnati/locations/maineville/",
+   "status": 200,
+   "title": "Roofers in Maineville, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Maineville, OH. A small village core ringed by newer Hamilton Township subdivisions. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/maineville/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1892
+  },
+  {
+   "url": "/cincinnati/locations/milford/",
+   "status": 200,
+   "title": "Roofers in Milford, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Milford, OH. The river town our office is in, from Main Street to the hills above. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/milford/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1855
+  },
+  {
+   "url": "/cincinnati/locations/mason/",
+   "status": 200,
+   "title": "Roofers in Mason, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Mason, OH. 1990s and 2000s subdivisions on open ground near Kings Island. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/mason/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1822
+  },
+  {
+   "url": "/cincinnati/locations/montgomery/",
+   "status": 200,
+   "title": "Roofers in Montgomery, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Montgomery, OH. A 19th-century Heritage District ringed by 1960s wooded colonials. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/montgomery/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1865
+  },
+  {
+   "url": "/cincinnati/locations/pleasant-ridge/",
+   "status": 200,
+   "title": "Roofers in Pleasant Ridge, OH | Coldstream Exteriors",
+   "desc": "Roofing and exteriors in Pleasant Ridge, OH. 1920s brick Tudors and foursquares on the ridge along Montgomery Road. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/pleasant-ridge/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1885
+  },
+  {
+   "url": "/cincinnati/locations/mt-lookout/",
+   "status": 200,
+   "title": "Roofers in Mt. Lookout, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Mt. Lookout, OH. Steep 1920s hillside homes around Ault Park and the Observatory. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/mt-lookout/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1874
+  },
+  {
+   "url": "/cincinnati/locations/oakley/",
+   "status": 200,
+   "title": "Roofers in Oakley, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Oakley, OH. Early-1900s bungalows and foursquares on tight lots beside new infill. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/oakley/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1887
+  },
+  {
+   "url": "/cincinnati/locations/silverton/",
+   "status": 200,
+   "title": "Roofers in Silverton, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Silverton, OH. Compact 1920s-to-1950s brick and frame homes off Montgomery Road. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/silverton/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1863
+  },
+  {
+   "url": "/cincinnati/locations/ross/",
+   "status": 200,
+   "title": "Roofers in Ross, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Ross, OH. Farm acreage on both banks of the Great Miami, west of Hamilton. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/ross/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1826
+  },
+  {
+   "url": "/cincinnati/locations/west-chester/",
+   "status": 200,
+   "title": "Roofers in West Chester, OH | Coldstream Exteriors",
+   "desc": "Roofing and exteriors in West Chester, OH. 1980s-to-2010s subdivisions on flat open ground, Beckett Ridge to VOA. Free inspection: (513) 258-0450.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/locations/west-chester/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 1893
+  },
+  {
+   "url": "/columbus/locations/blacklick-estates/",
+   "status": 200,
+   "title": "Roofers in Blacklick Estates, OH | Coldstream Exteriors",
+   "desc": "Roofing and exteriors in Blacklick Estates, OH. Sixties and seventies ranches on flat ground off Blacklick Creek. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/blacklick-estates/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2282
+  },
+  {
+   "url": "/columbus/locations/bexley/",
+   "status": 200,
+   "title": "Roofers in Bexley, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Bexley, OH. Slate and tile on 1920s streets under a heavy old canopy. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/bexley/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2340
+  },
+  {
+   "url": "/columbus/locations/clintonville/",
+   "status": 200,
+   "title": "Roofers in Clintonville, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Clintonville, OH. Bungalows and foursquares along the Olentangy ravines. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/clintonville/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2298
+  },
+  {
+   "url": "/columbus/locations/galena/",
+   "status": 200,
+   "title": "Roofers in Galena, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Galena, OH. Historic village blocks and big-lot builds at the head of Hoover. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/galena/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2255
+  },
+  {
+   "url": "/columbus/locations/dublin/",
+   "status": 200,
+   "title": "Roofers in Dublin, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Dublin, OH. Muirfield-era shake roofs and 1990s subdivisions along the Scioto. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/dublin/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2360
+  },
+  {
+   "url": "/columbus/locations/eastmoor/",
+   "status": 200,
+   "title": "Roofers in Eastmoor, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Eastmoor, OH. Brick Tudors and Cape Cods between Bexley and Whitehall. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/eastmoor/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2321
+  },
+  {
+   "url": "/columbus/locations/gahanna/",
+   "status": 200,
+   "title": "Roofers in Gahanna, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Gahanna, OH. Olde Gahanna frame houses and Big Walnut Creek tree lots. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/gahanna/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2272
+  },
+  {
+   "url": "/columbus/locations/easton/",
+   "status": 200,
+   "title": "Roofers in Easton, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Easton, OH. Newer townhomes and older tracts around the Town Center. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/easton/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2299
+  },
+  {
+   "url": "/columbus/locations/galloway/",
+   "status": 200,
+   "title": "Roofers in Galloway, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Galloway, OH, on the flat farm ground by the Darby, from our Columbus crews. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/galloway/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2260
+  },
+  {
+   "url": "/columbus/locations/grandview-heights/",
+   "status": 200,
+   "title": "Roofers in Grandview Heights, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Grandview Heights, OH. Bungalows on small lots between the river and the railway. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/grandview-heights/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2243
+  },
+  {
+   "url": "/columbus/locations/grove-city/",
+   "status": 200,
+   "title": "Roofers in Grove City, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Grove City, OH. Sixties ranches near Broadway and open-field subdivisions beyond. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/grove-city/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2294
+  },
+  {
+   "url": "/columbus/locations/german-village/",
+   "status": 200,
+   "title": "Roofers in German Village, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in German Village, OH. 1840s brick cottages, slate roofs and commission review. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/german-village/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2285
+  },
+  {
+   "url": "/columbus/locations/groveport/",
+   "status": 200,
+   "title": "Roofers in Groveport, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Groveport, OH. Canal-era Main Street and 2000s subdivisions by Rickenbacker. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/groveport/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2274
+  },
+  {
+   "url": "/columbus/locations/lewis-center/",
+   "status": 200,
+   "title": "Roofers in Lewis Center, OH | Coldstream Exteriors",
+   "desc": "Roofing and exteriors in Lewis Center, OH. Orange Township's 2000s subdivisions between the river and Alum Creek. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/lewis-center/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2329
+  },
+  {
+   "url": "/columbus/locations/hilliard/",
+   "status": 200,
+   "title": "Roofers in Hilliard, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Hilliard, OH. 1980s to 2000s subdivisions on flat ground west of the Scioto. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/hilliard/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2304
+  },
+  {
+   "url": "/columbus/locations/lockbourne/",
+   "status": 200,
+   "title": "Roofers in Lockbourne, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Lockbourne, OH. A canal-lock village on the Scioto floodplain south of the city. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/lockbourne/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2247
+  },
+  {
+   "url": "/columbus/locations/marysville/",
+   "status": 200,
+   "title": "Roofers in Marysville, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Marysville, OH. Uptown brick around the courthouse and subdivisions on open farmland. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/marysville/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2266
+  },
+  {
+   "url": "/columbus/locations/new-albany/",
+   "status": 200,
+   "title": "Roofers in New Albany, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in New Albany, OH. Planned Georgian brick with an architectural review board. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/new-albany/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2335
+  },
+  {
+   "url": "/columbus/locations/obetz/",
+   "status": 200,
+   "title": "Roofers in Obetz, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Obetz, OH. South-side village between Alum Creek and the Rickenbacker warehouses. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/obetz/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2257
+  },
+  {
+   "url": "/columbus/locations/polaris/",
+   "status": 200,
+   "title": "Roofers in Polaris, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Polaris, OH. Newer builds on either side of the county line at Polaris Parkway. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/polaris/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2274
+  },
+  {
+   "url": "/columbus/locations/short-north-arts-district/",
+   "status": 200,
+   "title": "Roofing in Short North Arts District | Coldstream Exteriors",
+   "desc": "Roofing and exteriors in Short North Arts District, OH. Victorian and Italian Village brick under commission review. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/short-north-arts-district/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2340
+  },
+  {
+   "url": "/columbus/locations/upper-arlington/",
+   "status": 200,
+   "title": "Roofers in Upper Arlington, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Upper Arlington, OH. 1920s slate south of Lane Avenue, 1950s ranches north of it. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/upper-arlington/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2286
+  },
+  {
+   "url": "/columbus/locations/valleyview/",
+   "status": 200,
+   "title": "Roofers in Valleyview, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Valleyview, OH. A small west-side village of 1920s to 1950s homes inside the city. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/valleyview/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2214
+  },
+  {
+   "url": "/columbus/locations/westerville/",
+   "status": 200,
+   "title": "Roofers in Westerville, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Westerville, OH. Uptown's review board, Alum Creek shade and 1990s builds to the north. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/westerville/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2269
+  },
+  {
+   "url": "/columbus/locations/whitehall/",
+   "status": 200,
+   "title": "Roofers in Whitehall, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Whitehall, OH. Post-war Cape Cods and ranches built around the supply center. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/whitehall/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2244
+  },
+  {
+   "url": "/columbus/locations/worthington/",
+   "status": 200,
+   "title": "Roofers in Worthington, OH | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Worthington, OH. New England village green, a review board and ravine lots. Free inspection: (614) 812-0811.",
+   "canonical": "https://coldstreamexteriors.com/columbus/locations/worthington/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2262
+  },
+  {
+   "url": "/st-louis/locations/affton/",
+   "status": 200,
+   "title": "Roofers in Affton, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Affton, MO. Post-war brick ranches under Gravois Road's grown-up oaks. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/affton/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2261
+  },
+  {
+   "url": "/st-louis/locations/arnold/",
+   "status": 200,
+   "title": "Roofers in Arnold, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Arnold, MO. Frame homes on Jefferson County hills above two rivers. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/arnold/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2228
+  },
+  {
+   "url": "/st-louis/locations/ballwin/",
+   "status": 200,
+   "title": "Roofers in Ballwin, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Ballwin, MO. Split-levels and ranches under a full West County canopy. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/ballwin/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2228
+  },
+  {
+   "url": "/st-louis/locations/crestwood/",
+   "status": 200,
+   "title": "Roofers in Crestwood, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Crestwood, MO. Route 66 ranches along Watson Road. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/crestwood/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2135
+  },
+  {
+   "url": "/st-louis/locations/clayton/",
+   "status": 200,
+   "title": "Roofers in Clayton, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Clayton, MO. Century-old brick and steep slate-era rooflines in the county seat. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/clayton/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2168
+  },
+  {
+   "url": "/st-louis/locations/chesterfield/",
+   "status": 200,
+   "title": "Roofers in Chesterfield, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Chesterfield, MO. Big rooflines on the bluffs above Chesterfield Valley. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/chesterfield/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2291
+  },
+  {
+   "url": "/st-louis/locations/creve-coeur/",
+   "status": 200,
+   "title": "Roofers in Creve Coeur, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Creve Coeur, MO. Mid-century homes on big wooded lots along Olive. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/creve-coeur/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2258
+  },
+  {
+   "url": "/st-louis/locations/des-peres/",
+   "status": 200,
+   "title": "Roofers in Des Peres, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Des Peres, MO. Hip-roofed two-stories on Manchester Road's rolling hills. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/des-peres/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2198
+  },
+  {
+   "url": "/st-louis/locations/ellisville/",
+   "status": 200,
+   "title": "Roofers in Ellisville, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Ellisville, MO. 1980s two-stories on the far end of Manchester Road. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/ellisville/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2127
+  },
+  {
+   "url": "/st-louis/locations/eureka/",
+   "status": 200,
+   "title": "Roofers in Eureka, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Eureka, MO. An old river town and new hillside streets along I-44. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/eureka/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2217
+  },
+  {
+   "url": "/st-louis/locations/house-springs/",
+   "status": 200,
+   "title": "Roofers in House Springs, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in House Springs, MO. Wooded Jefferson County acreage along Highway 30. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/house-springs/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2183
+  },
+  {
+   "url": "/st-louis/locations/fenton/",
+   "status": 200,
+   "title": "Roofers in Fenton, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Fenton, MO. Meramec bluffs and river bottoms along I-44. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/fenton/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2139
+  },
+  {
+   "url": "/st-louis/locations/lemay/",
+   "status": 200,
+   "title": "Roofers in Lemay, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Lemay, MO. Tight-lot bungalows between Jefferson Barracks and the river. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/lemay/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2161
+  },
+  {
+   "url": "/st-louis/locations/kirkwood/",
+   "status": 200,
+   "title": "Roofers in Kirkwood, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Kirkwood, MO. Railroad-town Victorians, ranches and teardown rebuilds. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/kirkwood/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2173
+  },
+  {
+   "url": "/st-louis/locations/maplewood/",
+   "status": 200,
+   "title": "Roofers in Maplewood, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Maplewood, MO. Streetcar-era brick and frame on small lots off Manchester. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/maplewood/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2168
+  },
+  {
+   "url": "/st-louis/locations/oakville/",
+   "status": 200,
+   "title": "Roofers in Oakville, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Oakville, MO. 1970s to 1990s subdivisions on the bluffs above the Mississippi. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/oakville/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2177
+  },
+  {
+   "url": "/st-louis/locations/maryland-heights/",
+   "status": 200,
+   "title": "Roofers in Maryland Heights, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Maryland Heights, MO. Split-levels between Creve Coeur Lake and the Missouri bottoms. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/maryland-heights/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2148
+  },
+  {
+   "url": "/st-louis/locations/ofallon/",
+   "status": 200,
+   "title": "Roofers in O&#39;Fallon, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in O'Fallon, MO. Thirty years of fast-built subdivisions off I-70. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/ofallon/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2193
+  },
+  {
+   "url": "/st-louis/locations/mehlville/",
+   "status": 200,
+   "title": "Roofers in Mehlville, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Mehlville, MO. South County's biggest run of brick-front ranches. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/mehlville/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2134
+  },
+  {
+   "url": "/st-louis/locations/st-charles/",
+   "status": 200,
+   "title": "Roofers in St. Charles, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in St. Charles, MO. Missouri's first capital, from brick Main Street to new suburbs. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/st-charles/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2243
+  },
+  {
+   "url": "/st-louis/locations/sunset-hills/",
+   "status": 200,
+   "title": "Roofers in Sunset Hills, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Sunset Hills, MO. Our home base, on the wooded hills where I-44 meets I-270. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/sunset-hills/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2196
+  },
+  {
+   "url": "/st-louis/locations/richmond-heights/",
+   "status": 200,
+   "title": "Roofers in Richmond Heights, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Richmond Heights, MO. 1920s brick blocks between the Galleria and Clayton Road. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/richmond-heights/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2171
+  },
+  {
+   "url": "/st-louis/locations/the-hill/",
+   "status": 200,
+   "title": "Roofers in The Hill, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in The Hill, MO. Narrow brick shotguns and flat backs in the Italian neighborhood. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/the-hill/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2187
+  },
+  {
+   "url": "/st-louis/locations/tower-grove/",
+   "status": 200,
+   "title": "Roofers in Tower Grove, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Tower Grove, MO. Brick two-families, parapets and mansards around the park. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/tower-grove/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2200
+  },
+  {
+   "url": "/st-louis/locations/town-and-country/",
+   "status": 200,
+   "title": "Roofers in Town and Country, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Town and Country, MO. Large homes on wooded acre lots along Clayton Road. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/town-and-country/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2165
+  },
+  {
+   "url": "/st-louis/locations/webster-groves/",
+   "status": 200,
+   "title": "Roofers in Webster Groves, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Webster Groves, MO. Queen Annes, Craftsman bungalows and deep canopy on the inner ring. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/webster-groves/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2146
+  },
+  {
+   "url": "/st-louis/locations/valley-park/",
+   "status": 200,
+   "title": "Roofers in Valley Park, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Valley Park, MO. An old Meramec river town behind its levee. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/valley-park/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2143
+  },
+  {
+   "url": "/st-louis/locations/wildwood/",
+   "status": 200,
+   "title": "Roofers in Wildwood, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Wildwood, MO. Large wooded lots in the far western hills of the county. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/wildwood/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2191
+  },
+  {
+   "url": "/cincinnati/gallery/",
+   "status": 200,
+   "title": "Our Work in Cincinnati | Coldstream Exteriors",
+   "desc": "A catalog of finished roofing, siding and gutter jobs across Greater Cincinnati, photographed on site. Local Cincinnati crews.",
+   "canonical": "https://coldstreamexteriors.com/cincinnati/gallery/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 1,
+   "words": 1006
+  },
+  {
+   "url": "/st-louis/locations/wentzville/",
+   "status": 200,
+   "title": "Roofers in Wentzville, MO | Coldstream Exteriors",
+   "desc": "Roofing, siding, windows and gutters in Wentzville, MO. New subdivisions on open farmland at the metro's western edge. Free inspection: (314) 380-8111.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/locations/wentzville/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 2,
+   "words": 2220
+  },
+  {
+   "url": "/instant-roof-quote/",
+   "status": 200,
+   "title": "Instant Roof Quote | Coldstream Exteriors",
+   "desc": "Get an instant good, better and best roof quote from Coldstream Exteriors in about a minute. A free inspection then confirms the number.",
+   "canonical": "https://coldstreamexteriors.com/instant-roof-quote/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 1,
+   "words": 127
+  },
+  {
+   "url": "/columbus/gallery/",
+   "status": 200,
+   "title": "Our Work in Columbus | Coldstream Exteriors",
+   "desc": "A catalog of finished roofing, siding and gutter jobs across Central Ohio, photographed on site. Local Columbus crews.",
+   "canonical": "https://coldstreamexteriors.com/columbus/gallery/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 1,
+   "words": 1070
+  },
+  {
+   "url": "/st-louis/gallery/",
+   "status": 200,
+   "title": "Our Work in St. Louis | Coldstream Exteriors",
+   "desc": "A catalog of finished roofing, siding and gutter jobs across Greater St. Louis, photographed on site. Local St. Louis crews.",
+   "canonical": "https://coldstreamexteriors.com/st-louis/gallery/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "h1": 1,
+   "imgNoAlt": 0,
+   "jsonld": 1,
+   "words": 1028
+  }
+ ],
+ "old": [
+  {
+   "url": "/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/about-us/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/blog/can-vinyl-house-siding-be-painted-in-cincinnati-ohio/",
+   "status": 301,
+   "location": "/cincinnati/siding/vinyl-siding/",
+   "final": 200
+  },
+  {
+   "url": "/blog/asphalt-shingle-roofing-advantages-and-disadvantages/",
+   "status": 301,
+   "location": "/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/blog/10-steps-for-conducting-a-roof-hail-damage-inspection-in-cincinnati-ohio/",
+   "status": 301,
+   "location": "/cincinnati/roofing/insurance-storm-damage/",
+   "final": 200
+  },
+  {
+   "url": "/blog/best-types-of-roof-materials-for-cincinnati-ohio/",
+   "status": 301,
+   "location": "/cincinnati/roofing/roof-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/blog/diy-window-installation-dangers/",
+   "status": 301,
+   "location": "/windows/",
+   "final": 200
+  },
+  {
+   "url": "/blog/10-benefits-of-replacing-your-windows-in-st-louis-missouri/",
+   "status": 301,
+   "location": "/st-louis/windows/",
+   "final": 200
+  },
+  {
+   "url": "/blog/cincinnati-asphalt-roof-cost-calculator/",
+   "status": 301,
+   "location": "/cincinnati/roofing/roof-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/blog/concrete-history/",
+   "status": 301,
+   "location": "/",
+   "final": 200
+  },
+  {
+   "url": "/blog/cost-to-replace-asphalt-shingle-roof-columbus-oh/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/blog/concrete-walkway-designs-and-ideas-that-will-inspire-you/",
+   "status": 301,
+   "location": "/",
+   "final": 200
+  },
+  {
+   "url": "/blog/exploring-the-importance-of-drip-edges-on-roofs/",
+   "status": 301,
+   "location": "/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/blog/house-color-bigger/",
+   "status": 301,
+   "location": "/siding/",
+   "final": 200
+  },
+  {
+   "url": "/blog/how-long-does-it-take-a-concrete-driveway-to-cure/",
+   "status": 301,
+   "location": "/",
+   "final": 200
+  },
+  {
+   "url": "/blog/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/blog/how-much-does-a-new-roof-cost-in-ohio/",
+   "status": 301,
+   "location": "/cincinnati/roofing/roof-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/blog/how-much-do-gutters-cost-in-cincinnati/",
+   "status": 301,
+   "location": "/cincinnati/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/blog/how-much-do-seamless-gutters-cost-in-cincinnati-ohio/",
+   "status": 301,
+   "location": "/cincinnati/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/blog/how-much-does-a-new-roof-cost-in-st-louis-missouri/",
+   "status": 301,
+   "location": "/st-louis/roofing/roof-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/blog/how-often-to-replace-roofs/",
+   "status": 301,
+   "location": "/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/blog/how-often-to-replace-windows/",
+   "status": 301,
+   "location": "/windows/",
+   "final": 200
+  },
+  {
+   "url": "/blog/how-to-choose-a-professional-roofing-contractor/",
+   "status": 301,
+   "location": "/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/blog/how-does-heat-affect-your-roof/",
+   "status": 301,
+   "location": "/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/blog/how-to-choose-from-vinyl-house-siding-colors-in-st-louis-missouri/",
+   "status": 301,
+   "location": "/st-louis/siding/vinyl-siding/",
+   "final": 200
+  },
+  {
+   "url": "/blog/how-to-find-a-good-concrete-contractor-9-insider-tips/",
+   "status": 301,
+   "location": "/",
+   "final": 200
+  },
+  {
+   "url": "/blog/how-to-make-a-temporary-emergency-roof-repair/",
+   "status": 301,
+   "location": "/storm-damage/",
+   "final": 200
+  },
+  {
+   "url": "/blog/preparing-for-the-installation-of-new-windows/",
+   "status": 301,
+   "location": "/windows/",
+   "final": 200
+  },
+  {
+   "url": "/blog/identifying-and-addressing-hail-damage-to-roof-shingles-in-columbus-ohio-a-homeowners-guide/",
+   "status": 301,
+   "location": "/columbus/roofing/insurance-storm-damage/",
+   "final": 200
+  },
+  {
+   "url": "/blog/roof-leak-repair-in-st-louis-essential-information-for-homeowners/",
+   "status": 301,
+   "location": "/st-louis/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/blog/steps-to-finding-roof-leaks/",
+   "status": 301,
+   "location": "/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/blog/roof-repair-vs-replacement/",
+   "status": 301,
+   "location": "/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/blog/storm-damage-repair-checklist/",
+   "status": 301,
+   "location": "/storm-damage/",
+   "final": 200
+  },
+  {
+   "url": "/blog/the-pros-and-cons-of-metal-roofing/",
+   "status": 301,
+   "location": "/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/blog/roofing-company-things-to-know/",
+   "status": 301,
+   "location": "/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/blog/signs-of-roof-damage/",
+   "status": 301,
+   "location": "/storm-damage/",
+   "final": 200
+  },
+  {
+   "url": "/blog/selecting-your-cincinnati-roofing-contractor/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/blog/tips-for-cleaning-your-gutters-in-cincinnati-ohio/",
+   "status": 301,
+   "location": "/cincinnati/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/blog/what-are-the-main-types-of-windows/",
+   "status": 301,
+   "location": "/windows/",
+   "final": 200
+  },
+  {
+   "url": "/blog/what-are-asphalt-shingles/",
+   "status": 301,
+   "location": "/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/blog/the-role-of-water-and-ice-barriers-in-roofing/",
+   "status": 301,
+   "location": "/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/blog/what-is-stamped-concrete/",
+   "status": 301,
+   "location": "/",
+   "final": 200
+  },
+  {
+   "url": "/blog/what-do-you-do-if-your-roof-is-leaking/",
+   "status": 301,
+   "location": "/storm-damage/",
+   "final": 200
+  },
+  {
+   "url": "/blog/what-is-the-average-cost-for-new-gutters-in-st-louis-missouri/",
+   "status": 301,
+   "location": "/st-louis/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/blog/what-type-of-gutter-is-best-for-your-home/",
+   "status": 301,
+   "location": "/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/blog/which-roof-color-makes-a-house-look-bigger/",
+   "status": 301,
+   "location": "/siding/",
+   "final": 200
+  },
+  {
+   "url": "/blog/which-type-of-roof-is-best-for-st-louis-missouri-weather/",
+   "status": 301,
+   "location": "/st-louis/roofing/roof-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/blog/will-your-insurance-cover-your-roof-repair-or-replacement/",
+   "status": 301,
+   "location": "/storm-damage/",
+   "final": 200
+  },
+  {
+   "url": "/blog/window-parts/",
+   "status": 301,
+   "location": "/windows/",
+   "final": 200
+  },
+  {
+   "url": "/blog/wind-damage-roof-repair-tips-for-homes-in-cincinnati-oh/",
+   "status": 301,
+   "location": "/cincinnati/roofing/wind-damage/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/cincinnati/about/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/cincinnati/commercial-roofing/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/cincinnati/commercial-roofing/hoa-community-roofing/",
+   "status": 301,
+   "location": "/cincinnati/commercial-roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/commercial-roofing/commercial-roof-inspections/",
+   "status": 301,
+   "location": "/cincinnati/commercial-roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/commercial-roofing/roof-installation/",
+   "status": 301,
+   "location": "/cincinnati/commercial-roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/commercial-roofing/flat-roof-systems/",
+   "status": 301,
+   "location": "/cincinnati/commercial-roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/commercial-roofing/industrial-roofing/",
+   "status": 301,
+   "location": "/cincinnati/commercial-roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/commercial-roofing/multi-family-roofing/",
+   "status": 301,
+   "location": "/cincinnati/commercial-roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/commercial-roofing/roof-coatings/",
+   "status": 301,
+   "location": "/cincinnati/commercial-roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/commercial-roofing/roof-maintenance/",
+   "status": 301,
+   "location": "/cincinnati/commercial-roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/commercial-roofing/roof-repair/",
+   "status": 301,
+   "location": "/cincinnati/commercial-roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/gutters/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/cincinnati/commercial-roofing/roof-replacement/",
+   "status": 301,
+   "location": "/cincinnati/commercial-roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/free-estimate/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/cincinnati/gallery/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/cincinnati/gutters/gutter-guards/",
+   "status": 301,
+   "location": "/cincinnati/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/gutters/downspouts/",
+   "status": 301,
+   "location": "/cincinnati/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/gutters/seamless-gutters/",
+   "status": 301,
+   "location": "/cincinnati/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/gutters/gutter-installation/",
+   "status": 301,
+   "location": "/cincinnati/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/gutters/gutter-replacement/",
+   "status": 301,
+   "location": "/cincinnati/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/instant-roof-quote/",
+   "status": 301,
+   "location": "/instant-roof-quote/?market=cincinnati",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/residential-roofing/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/residential-roofing/insurance-claim-assistance/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/residential-roofing/hail-damage-roof-repair/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/residential-roofing/roof-installation/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/residential-roofing/roof-leak-repair/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/residential-roofing/emergency-roof-repair/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/residential-roofing/roof-maintenance/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/residential-roofing/roof-repair/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/residential-roofing/roof-replacement/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/residential-roofing/storm-damage-repair/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/residential-roofing/wind-damage-roof-repair/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/roof-types/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/residential-roofing/roof-inspections/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/roof-types/asphalt-shingle-roofing/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/roof-types/pvc-roofing/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/roof-types/tpo-roofing/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/roof-types/flat-roofing/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/alexandria/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/roof-types/impact-resistant-shingles/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/roof-types/epdm-roofing/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/reviews/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/cincinnati/service-area/alexandria/gutter-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/alexandria/siding-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/siding/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/alexandria/roof-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/alexandria/window-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/alexandria/roof-repair-maintenance/",
+   "status": 301,
+   "location": "/cincinnati/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/amberley-village/",
+   "status": 301,
+   "location": "/cincinnati/locations/amberley-village/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/amberley-village/gutter-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/amberley-village/roofing-services/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/amberley-village/siding-services/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/amberley-village/storm-damage-restoration/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/amberley-village/garage-door-service/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/amelia/garage-door-service/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/amberley-village/window-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/amelia/gutter-services/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/amelia/window-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/amelia/siding-installation/",
+   "status": 301,
+   "location": "/cincinnati/siding/siding-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/amelia/",
+   "status": 301,
+   "location": "/cincinnati/locations/amelia/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/amelia/roofing-services/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/batavia/",
+   "status": 301,
+   "location": "/cincinnati/locations/batavia/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/batavia/garage-door-service/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/batavia/gutter-installation/",
+   "status": 301,
+   "location": "/cincinnati/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/batavia/window-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/bellevue/gutter-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/bellevue/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/batavia/roofing-services/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/batavia/siding-installation/",
+   "status": 301,
+   "location": "/cincinnati/siding/siding-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/bellevue/window-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/bethel/gutter-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/bethel/roof-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/bellevue/roof-repair-maintenance/",
+   "status": 301,
+   "location": "/cincinnati/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/bellevue/siding-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/siding/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/bellevue/roof-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/bethel/",
+   "status": 301,
+   "location": "/cincinnati/locations/bethel/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/bethel/roof-repair-maintenance/",
+   "status": 301,
+   "location": "/cincinnati/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/bethel/siding-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/siding/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/bethel/window-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/camp-springs/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/carthage/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/cleves/garage-door-services/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/cleves/gutter-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/cleves/roofing-services/",
+   "status": 301,
+   "location": "/cincinnati/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/cleves/siding-services/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/blue-ash/",
+   "status": 301,
+   "location": "/cincinnati/locations/blue-ash/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/cleves/",
+   "status": 301,
+   "location": "/cincinnati/locations/cleves/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/cleves/storm-damage-restoration/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/cleves/window-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/covington/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/crescent-springs/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/crestview/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/cold-spring/",
+   "status": 301,
+   "location": "/cincinnati/locations/cold-spring/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/dayton/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/dent/siding-services/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/dent/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/colerain/",
+   "status": 301,
+   "location": "/cincinnati/locations/colerain/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/dent/window-installation-replacement/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/dry-run/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/erlanger/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/florence/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/fort-thomas/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/fort-mitchell/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/fairfield/",
+   "status": 301,
+   "location": "/cincinnati/locations/fairfield/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/fort-wright/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/hebron/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/highland-heights/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/independence/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/goshen/",
+   "status": 301,
+   "location": "/cincinnati/locations/goshen/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/hamilton/",
+   "status": 301,
+   "location": "/cincinnati/locations/hamilton/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/kenwood/",
+   "status": 301,
+   "location": "/cincinnati/locations/kenwood/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/landen/",
+   "status": 301,
+   "location": "/cincinnati/locations/landen/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/latonia/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/indian-hill/",
+   "status": 301,
+   "location": "/cincinnati/locations/indian-hill/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/loveland/",
+   "status": 301,
+   "location": "/cincinnati/locations/loveland/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/melbourne/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/madeira/",
+   "status": 301,
+   "location": "/cincinnati/locations/madeira/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/montgomery/",
+   "status": 301,
+   "location": "/cincinnati/locations/montgomery/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/maineville/",
+   "status": 301,
+   "location": "/cincinnati/locations/maineville/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/mason-township/",
+   "status": 301,
+   "location": "/cincinnati/locations/mason/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/mason/",
+   "status": 301,
+   "location": "/cincinnati/locations/mason/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/milford/",
+   "status": 301,
+   "location": "/cincinnati/locations/milford/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/mt-carmel/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/mt-repose/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/peaselburg/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/park-hills/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/silver-grove/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/sharonville/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/pleasant-ridge/",
+   "status": 301,
+   "location": "/cincinnati/locations/pleasant-ridge/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/ross/",
+   "status": 301,
+   "location": "/cincinnati/locations/ross/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/taylor-mill/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/southgate/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/villa-hills/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/walton/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/siding/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/cincinnati/service-area/silverton/",
+   "status": 301,
+   "location": "/cincinnati/locations/silverton/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/withamsville/",
+   "status": 301,
+   "location": "/cincinnati/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/service-area/west-chester-township/",
+   "status": 301,
+   "location": "/cincinnati/locations/west-chester/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/siding/siding-replacement/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/cincinnati/siding/james-hardie-siding/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/cincinnati/service-area/west-chester/",
+   "status": 301,
+   "location": "/cincinnati/locations/west-chester/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/siding/fiber-cement-siding/",
+   "status": 301,
+   "location": "/cincinnati/siding/james-hardie-siding/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/siding/siding-installation/",
+   "status": 301,
+   "location": "/cincinnati/siding/siding-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/siding/vinyl-siding/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/cincinnati/siding/siding-repair/",
+   "status": 301,
+   "location": "/cincinnati/siding/siding-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/windows/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/cincinnati/siding/soffit-fascia-services/",
+   "status": 301,
+   "location": "/cincinnati/siding/siding-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/windows/bay-bow-windows/",
+   "status": 301,
+   "location": "/cincinnati/windows/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/windows/double-hung-windows/",
+   "status": 301,
+   "location": "/cincinnati/windows/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/windows/energy-efficient-window/",
+   "status": 301,
+   "location": "/cincinnati/windows/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/windows/picture-windows/",
+   "status": 301,
+   "location": "/cincinnati/windows/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/windows/vinyl-windows/",
+   "status": 301,
+   "location": "/cincinnati/windows/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/windows/window-replacement/",
+   "status": 301,
+   "location": "/cincinnati/windows/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/windows/slider-windows/",
+   "status": 301,
+   "location": "/cincinnati/windows/",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/windows/window-installations/",
+   "status": 301,
+   "location": "/cincinnati/windows/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/columbus/gallery/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/columbus/about/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/columbus/free-estimate/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/columbus/commercial-roofing/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/commercial-roofing/hoa-community-roofing/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/commercial-roofing/multi-family-roofing/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/gutters/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/columbus/gutters/gutter-replacement/",
+   "status": 301,
+   "location": "/columbus/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/gutters/downspouts/",
+   "status": 301,
+   "location": "/columbus/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/gutters/gutter-guards/",
+   "status": 301,
+   "location": "/columbus/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/gutters/seamless-gutters/",
+   "status": 301,
+   "location": "/columbus/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/gutters/gutter-installation/",
+   "status": 301,
+   "location": "/columbus/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/instant-roof-quote/",
+   "status": 301,
+   "location": "/instant-roof-quote/?market=columbus",
+   "final": 200
+  },
+  {
+   "url": "/cincinnati/thank-you/",
+   "status": 301,
+   "location": "/thank-you/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/residential-roofing/hail-damage-roof-repair/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/residential-roofing/emergency-roof-repair/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/residential-roofing/insurance-claim-assistance/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/residential-roofing/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/residential-roofing/roof-inspections/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/residential-roofing/roof-leak-repair/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/residential-roofing/roof-installation/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/residential-roofing/storm-damage-repair/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/residential-roofing/wind-damage-roof-repair/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/residential-roofing/roof-maintenance/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/residential-roofing/roof-repair/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/residential-roofing/roof-replacement/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/roof-types/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/roof-types/asphalt-shingle-roofing/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/roof-types/impact-resistant-shingles/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/roof-types/metal-roofing/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/bexley/commercial-roofing/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/bexley/gutter-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/bexley/siding-services/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/bexley/",
+   "status": 301,
+   "location": "/columbus/locations/bexley/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/bexley/window-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/bexley/roof-repair/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/bexley/roof-replacement/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/blacklick-estates/commercial-roofing/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/blacklick-estates/",
+   "status": 301,
+   "location": "/columbus/locations/blacklick-estates/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/reviews/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/columbus/service-area/blacklick-estates/roof-repair/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/blacklick-estates/siding-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/siding/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/blacklick-estates/roof-replacement/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/blacklick-estates/gutter-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/blacklick-estates/window-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/clintonville/",
+   "status": 301,
+   "location": "/columbus/locations/clintonville/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/clintonville/commercial-roofing/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/clintonville/roof-replacement/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/clintonville/roof-repair/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/clintonville/window-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/clintonville/gutter-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/dublin-concrete-services/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/clintonville/siding-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/siding/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/dublin/commercial-roofing/",
+   "status": 301,
+   "location": "/columbus/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/dublin/",
+   "status": 301,
+   "location": "/columbus/locations/dublin/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/dublin/gutter-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/dublin/window-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/dublin/roof-repair/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/dublin/roof-replacement/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/eastmoor/roof-repair/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/eastmoor/roof-replacement/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/dublin/siding-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/siding/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/eastmoor/siding-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/siding/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/eastmoor/",
+   "status": 301,
+   "location": "/columbus/locations/eastmoor/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/easton/",
+   "status": 301,
+   "location": "/columbus/locations/easton/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galena/gutter-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galena/roof-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/gahanna/",
+   "status": 301,
+   "location": "/columbus/locations/gahanna/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galena/",
+   "status": 301,
+   "location": "/columbus/locations/galena/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galena/roof-repair-maintenance/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galena/siding-repair-maintenance/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galena/siding-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/siding/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galena/window-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galloway/concrete-services/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galloway/roof-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galena/storm-damage-restoration/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galloway/",
+   "status": 301,
+   "location": "/columbus/locations/galloway/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galloway/gutter-installation/",
+   "status": 301,
+   "location": "/columbus/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galloway/roof-repair-maintenance/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/german-village/",
+   "status": 301,
+   "location": "/columbus/locations/german-village/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galloway/siding-installation/",
+   "status": 301,
+   "location": "/columbus/siding/siding-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galloway/siding-repair/",
+   "status": 301,
+   "location": "/columbus/siding/siding-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galloway/storm-damage-restoration/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galloway/window-replacement/",
+   "status": 301,
+   "location": "/columbus/windows/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/galloway/window-installation/",
+   "status": 301,
+   "location": "/columbus/windows/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/grandview-heights/",
+   "status": 301,
+   "location": "/columbus/locations/grandview-heights/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/lancaster/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/grove-city/",
+   "status": 301,
+   "location": "/columbus/locations/grove-city/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/hilliard/",
+   "status": 301,
+   "location": "/columbus/locations/hilliard/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/groveport/",
+   "status": 301,
+   "location": "/columbus/locations/groveport/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/lewis-center/",
+   "status": 301,
+   "location": "/columbus/locations/lewis-center/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/lockbourne/",
+   "status": 301,
+   "location": "/columbus/locations/lockbourne/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/new-albany/",
+   "status": 301,
+   "location": "/columbus/locations/new-albany/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/powell/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/pickerington/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/obetz/",
+   "status": 301,
+   "location": "/columbus/locations/obetz/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/marysville/",
+   "status": 301,
+   "location": "/columbus/locations/marysville/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/polaris/",
+   "status": 301,
+   "location": "/columbus/locations/polaris/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/reynoldsburg/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/upper-arlington/",
+   "status": 301,
+   "location": "/columbus/locations/upper-arlington/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/short-north-arts-district/",
+   "status": 301,
+   "location": "/columbus/locations/short-north-arts-district/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/valleyview/",
+   "status": 301,
+   "location": "/columbus/locations/valleyview/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/worthington/roof-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/whitehall/",
+   "status": 301,
+   "location": "/columbus/locations/whitehall/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/worthington/",
+   "status": 301,
+   "location": "/columbus/locations/worthington/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/worthington/gutter-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/worthington/roof-repair-maintenance/",
+   "status": 301,
+   "location": "/columbus/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/westerville/",
+   "status": 301,
+   "location": "/columbus/locations/westerville/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/worthington/siding-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/siding/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/worthington/siding-repair-maintenance/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/siding/james-hardie-siding/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/columbus/service-area/worthington/storm-damage-restoration/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/service-area/worthington/window-installation-replacement/",
+   "status": 301,
+   "location": "/columbus/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/siding/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/columbus/siding/siding-replacement/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/columbus/siding/fiber-cement-siding/",
+   "status": 301,
+   "location": "/columbus/siding/james-hardie-siding/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/siding/vinyl-siding/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/columbus/windows/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/columbus/siding/soffit-fascia-services/",
+   "status": 301,
+   "location": "/columbus/siding/siding-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/windows/double-hung-windows/",
+   "status": 301,
+   "location": "/columbus/windows/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/thank-you/",
+   "status": 301,
+   "location": "/thank-you/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/siding/siding-installation/",
+   "status": 301,
+   "location": "/columbus/siding/siding-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/windows/energy-efficient-window/",
+   "status": 301,
+   "location": "/columbus/windows/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/windows/picture-windows/",
+   "status": 301,
+   "location": "/columbus/windows/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/windows/bay-bow-windows/",
+   "status": 301,
+   "location": "/columbus/windows/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/windows/vinyl-windows/",
+   "status": 301,
+   "location": "/columbus/windows/",
+   "final": 200
+  },
+  {
+   "url": "/columbus/windows/window-installations/",
+   "status": 301,
+   "location": "/columbus/windows/",
+   "final": 200
+  },
+  {
+   "url": "/free-estimate/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/instant-roof-quote/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/columbus/windows/slider-windows/",
+   "status": 301,
+   "location": "/columbus/windows/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/sample-page/",
+   "status": 410,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/columbus/windows/window-replacement/",
+   "status": 301,
+   "location": "/columbus/windows/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/free-estimate/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/st-louis/about/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/st-louis/commercial-roofing/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/gallery/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/st-louis/commercial-roofing/hoa-community-roofing/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/garage-doors/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/garage-doors/garage-doors-installation/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/commercial-roofing/multi-family-roofing/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/gutters/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/st-louis/garage-doors/garage-doors-replacement/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/gutters/downspouts/",
+   "status": 301,
+   "location": "/st-louis/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/gutters/gutter-installation/",
+   "status": 301,
+   "location": "/st-louis/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/gutters/gutter-replacement/",
+   "status": 301,
+   "location": "/st-louis/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/gutters/gutter-guards/",
+   "status": 301,
+   "location": "/st-louis/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/gutters/seamless-gutters/",
+   "status": 301,
+   "location": "/st-louis/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/residential-roofing/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/instant-roof-quote/",
+   "status": 301,
+   "location": "/instant-roof-quote/?market=st-louis",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/residential-roofing/emergency-roof-repair/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/residential-roofing/roof-inspections/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/residential-roofing/hail-damage-roof-repair/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/residential-roofing/roof-leak-repair/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/sitemap/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/st-louis/residential-roofing/roof-installation/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/residential-roofing/insurance-claim-assistance/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/residential-roofing/roof-repair/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/residential-roofing/roof-maintenance/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/residential-roofing/storm-damage-repair/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/residential-roofing/wind-damage-roof-repair/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/residential-roofing/roof-replacement/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/roof-types/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/roof-types/asphalt-shingle-roofing/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/roof-types/flat-roofing/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/roof-types/impact-resistant-shingles/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/roof-types/tpo-roofing/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/affton/window-installation-replacement/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/affton/siding-installation-replacement/",
+   "status": 301,
+   "location": "/st-louis/siding/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/affton/",
+   "status": 301,
+   "location": "/st-louis/locations/affton/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/arnold/commercial-roofing/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/affton/roof-replacement/",
+   "status": 301,
+   "location": "/st-louis/roofing/roof-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/affton/roof-repair/",
+   "status": 301,
+   "location": "/st-louis/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/arnold/",
+   "status": 301,
+   "location": "/st-louis/locations/arnold/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/arnold/roof-repair/",
+   "status": 301,
+   "location": "/st-louis/roofing/roof-repair/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/arnold/roof-replacement/",
+   "status": 301,
+   "location": "/st-louis/roofing/roof-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/arnold/window-installation-replacement/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/reviews/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/st-louis/service-area/arnold/gutter-installation-replacement/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/chesterfield/garage-door-installation/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/arnold/siding-installation-replacement/",
+   "status": 301,
+   "location": "/st-louis/siding/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/chesterfield/",
+   "status": 301,
+   "location": "/st-louis/locations/chesterfield/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/chesterfield/roofing-services/",
+   "status": 301,
+   "location": "/st-louis/roofing/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/chesterfield/gutter-installation/",
+   "status": 301,
+   "location": "/st-louis/gutters/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/chesterfield/siding-services/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/chesterfield/storm-damage-restoration/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/chesterfield/window-installation-replacement/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/des-peres/",
+   "status": 301,
+   "location": "/st-louis/locations/des-peres/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/creve-coeur/",
+   "status": 301,
+   "location": "/st-louis/locations/creve-coeur/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/crestwood/",
+   "status": 301,
+   "location": "/st-louis/locations/crestwood/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/clayton/",
+   "status": 301,
+   "location": "/st-louis/locations/clayton/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/ellisville/",
+   "status": 301,
+   "location": "/st-louis/locations/ellisville/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/florissant/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/eureka/",
+   "status": 301,
+   "location": "/st-louis/locations/eureka/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/fenton/",
+   "status": 301,
+   "location": "/st-louis/locations/fenton/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/murphy/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/kirkwood/",
+   "status": 301,
+   "location": "/st-louis/locations/kirkwood/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/maplewood/",
+   "status": 301,
+   "location": "/st-louis/locations/maplewood/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/lemay/",
+   "status": 301,
+   "location": "/st-louis/locations/lemay/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/maryland-heights/",
+   "status": 301,
+   "location": "/st-louis/locations/maryland-heights/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/house-springs/",
+   "status": 301,
+   "location": "/st-louis/locations/house-springs/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/oakville/",
+   "status": 301,
+   "location": "/st-louis/locations/oakville/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/ofallon/",
+   "status": 301,
+   "location": "/st-louis/locations/ofallon/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/richmond-heights/",
+   "status": 301,
+   "location": "/st-louis/locations/richmond-heights/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/valley-park/",
+   "status": 301,
+   "location": "/st-louis/locations/valley-park/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/sunset-hills/",
+   "status": 301,
+   "location": "/st-louis/locations/sunset-hills/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/tower-grove/",
+   "status": 301,
+   "location": "/st-louis/locations/tower-grove/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/the-hill/",
+   "status": 301,
+   "location": "/st-louis/locations/the-hill/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/sappington/",
+   "status": 301,
+   "location": "/st-louis/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/st-charles/",
+   "status": 301,
+   "location": "/st-louis/locations/st-charles/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/siding/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/st-louis/service-area/webster-groves/",
+   "status": 301,
+   "location": "/st-louis/locations/webster-groves/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/town-and-country/",
+   "status": 301,
+   "location": "/st-louis/locations/town-and-country/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/siding/james-hardie-siding/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/st-louis/service-area/wildwood/",
+   "status": 301,
+   "location": "/st-louis/locations/wildwood/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/service-area/wentzville/",
+   "status": 301,
+   "location": "/st-louis/locations/wentzville/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/siding/fiber-cement-siding/",
+   "status": 301,
+   "location": "/st-louis/siding/james-hardie-siding/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/siding/siding-replacement/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/st-louis/siding/vinyl-siding/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/st-louis/siding/siding-repair/",
+   "status": 301,
+   "location": "/st-louis/siding/siding-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/siding/soffit-fascia-services/",
+   "status": 301,
+   "location": "/st-louis/siding/siding-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/siding/siding-installation/",
+   "status": 301,
+   "location": "/st-louis/siding/siding-replacement/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/windows/",
+   "status": 200,
+   "location": null,
+   "final": null
+  },
+  {
+   "url": "/st-louis/windows/double-hung-windows/",
+   "status": 301,
+   "location": "/st-louis/windows/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/thank-you/",
+   "status": 301,
+   "location": "/thank-you/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/windows/bay-bow-windows/",
+   "status": 301,
+   "location": "/st-louis/windows/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/windows/slider-windows/",
+   "status": 301,
+   "location": "/st-louis/windows/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/windows/vinyl-windows/",
+   "status": 301,
+   "location": "/st-louis/windows/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/windows/provia-windows/",
+   "status": 301,
+   "location": "/st-louis/windows/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/windows/energy-efficient-window/",
+   "status": 301,
+   "location": "/st-louis/windows/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/windows/picture-windows/",
+   "status": 301,
+   "location": "/st-louis/windows/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/windows/window-replacement/",
+   "status": 301,
+   "location": "/st-louis/windows/",
+   "final": 200
+  },
+  {
+   "url": "/st-louis/windows/window-installations/",
+   "status": 301,
+   "location": "/st-louis/windows/",
+   "final": 200
+  },
+  {
+   "url": "/thank-you/",
+   "status": 200,
+   "location": null,
+   "final": null
+  }
+ ],
+ "brokenLinks": []
+}
