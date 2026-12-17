@@ -94,7 +94,7 @@ const activeKey = (() => {
                 </svg>
               </a>
               <ul class="subnav">
-                {item.children.filter((c) => !(c.marketOnly && !market.slug)).map((c) => (
+                {item.children.filter((c) => !(c.marketOnly && !market.slug) && !c.hideIn?.(market)).map((c) => (
                   <li><a href={childHref(item, c, market)} data-mhref={MARKET_VARIANTS[childHref(item, c, market)]}>{c.label}</a></li>
                 ))}
               </ul>

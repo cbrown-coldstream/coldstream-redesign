@@ -19,7 +19,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { MARKETS, servicesFor } from "../src/data/markets.js";
-import { SLUG_MAP, UNDECIDED, UTILITY, EXACT, KILL, TOWN_ALIASES, validTargets, ROOT_TOWN_HUBS, MARKET_FORMS, UNSERVED_TOWN_ROOTS } from "../src/data/redirects.js";
+import { SLUG_MAP, UNDECIDED, UTILITY, EXACT, KILL, BLOG, TOWN_ALIASES, validTargets, ROOT_TOWN_HUBS, MARKET_FORMS, UNSERVED_TOWN_ROOTS } from "../src/data/redirects.js";
 import { SUBSERVICES } from "../src/data/subservices.js";
 import { LOCATIONS } from "../src/data/locations.js";
 import { TOWNS_BY_MARKET } from "../src/data/towns/index.js";
@@ -59,6 +59,13 @@ const add = (from, to, status = 301) => {
 
 // 1. Junk — 410 Gone, before anything else could match it.
 for (const p of KILL) add(p, "/404.html", 410);
+
+// 1b. Old blog posts (round 114). Only rows with a decision emit anything; PENDING stays silent
+//     and is reported below. Before the hand-mapped one-offs so a post's own row always wins.
+for (const r of BLOG.rows) {
+  if (r.decision === "fold") add(r.path, r.target);
+  else if (r.decision === "kill") add(r.path, "/404.html", 410);
+}
 
 // 2. Hand-mapped one-offs.
 for (const [from, to] of Object.entries(EXACT)) add(from, to);

@@ -213,5 +213,5 @@ Company-wide number: (844) 426-8222
 - The gallery and review pages are intentionally empty pending verified photographs and
   reviews. An empty page here means no data, not a failed fetch.
 
-Last content change: 2026-12-01T16:52:56-05:00
+Last content change: 2026-12-14T13:14:14-05:00
 Sitemap: https://coldstreamexteriors.com/sitemap.xml

@@ -201,33 +201,103 @@ export const EXACT = {
 };
 
 /**
- * THE BLOG. Every live blog URL gets a row here, and every row stays PENDING until it has a
- * decision behind it.
+ * THE BLOG — DECIDED 2026-12-15 (round 114). Every row folds into the closest live page.
  *
- * /blog/ is in the plan's page system and is not built: there is no content, no owner and no
- * publishing cadence. That makes the posts under it the one part of the migration where a wrong
- * call is expensive in both directions — folding a post that carries backlinks throws away the
- * only off-site authority this domain has earned, and keeping a post nobody reads carries a thin
- * page into the new site that the whole consolidation exists to remove.
+ * This block used to say the posts would stay on WordPress and no rule would be guessed. That
+ * plan did not survive contact with the live site: the WordPress + Bricks rebuild that went live
+ * in early November 2026 carried the pages over and not the posts. On 2026-12-15 every /blog/
+ * URL on coldstreamexteriors.com answered 404 and the REST API reported 0 published posts. There
+ * is nothing left on WordPress for the old disposition to keep, so leaving these PENDING would
+ * ship 404s at cutover.
  *
- * So no blog URL gets a rule from a guess. Each one needs its own traffic and backlink numbers,
- * and until those arrive the honest state is a named row with no rule, which is what PENDING is.
- * A row's `decision` becomes "keep", "fold" (with a target) or "kill", and only then does the
- * generator emit anything for it.
+ * Targets were chosen by topic and market: a market-specific post folds into that market's
+ * service page, a general post into the national hub, a storm or insurance post into
+ * /storm-damage/. The concrete posts have no service to land on (Coldstream does not do concrete),
+ * so they are the only rows that go to the homepage. The list covers every /blog/ URL in
+ * data/live-urls.txt plus every /blog/ URL Search Console reported in its 16 months, old slugs
+ * and category archives included. The note on each row is that URL's own Search Console total.
  *
- * THE LIST IS EMPTY BECAUSE THE LIVE URL EXPORT DOES NOT EXIST IN THIS REPO. That is a gap, not a
- * finding that there are no blog posts — verify-build.mjs fails on it deliberately rather than
- * letting an empty list read as "handled". Drop the export at site/data/live-urls.txt and every
- * /blog/ path in it that has no row here will be named.
+ * /blog/ itself has no row: this build serves a real page there (the index, noindex until posts
+ * exist), and a rule may not start from a real page. On WordPress, where /blog/ is a 404, it
+ * gets its own rule to the homepage in the Redirection plugin.
+ *
+ * Folding is not the end state for the best of them. A post that earned real search demand
+ * comes back as a page when someone owns the content; DECISIONS §114 lists which.
  */
 export const BLOG = {
-  status: "PENDING",
-  /** Live post count, per the build order. The URLs themselves need the live export. */
-  count: 48,
-  reason: "Needs per-post traffic and backlink data before any post is folded, kept or killed.",
-  disposition: "Posts stay on WordPress for now. /blog/ is built as an index with nothing in it.",
+  status: "DECIDED",
+  count: 66,
+  reason: "The posts no longer exist on WordPress; each URL folds into the closest live page.",
+  disposition: "Every old blog URL 301s to the closest service, market or storm page.",
   /** [{ path, decision: "PENDING" | "keep" | "fold" | "kill", target?, note? }] */
-  rows: [],
+  rows: [
+    { path: "/blog/10-benefits-of-replacing-your-windows-in-st-louis-missouri/", decision: "fold", target: "/st-louis/windows/", note: "116 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/10-steps-for-conducting-a-roof-hail-damage-inspection-in-cincinnati-ohio/", decision: "fold", target: "/cincinnati/roofing/insurance-storm-damage/", note: "3533 impressions, 1 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/asphalt-shingle-roofing-advantages-and-disadvantages/", decision: "fold", target: "/roofing/", note: "5022 impressions, 1 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/best-types-of-roof-materials-for-cincinnati-ohio/", decision: "fold", target: "/cincinnati/roofing/roof-replacement/", note: "5223 impressions, 5 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/can-vinyl-house-siding-be-painted-in-cincinnati-ohio/", decision: "fold", target: "/cincinnati/siding/vinyl-siding/", note: "430 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/category/blog/", decision: "fold", target: "/", note: "15 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/category/cincinnati/", decision: "fold", target: "/cincinnati/", note: "2 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/category/gutters/", decision: "fold", target: "/gutters/", note: "21 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/category/roofing/", decision: "fold", target: "/roofing/", note: "40 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/category/siding/", decision: "fold", target: "/siding/", note: "80 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/category/st-louis/", decision: "fold", target: "/st-louis/", note: "10 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/category/windows/", decision: "fold", target: "/windows/", note: "4 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/cincinnati-asphalt-roof-cost-calculator/", decision: "fold", target: "/cincinnati/roofing/roof-replacement/", note: "104 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/concrete-history/", decision: "fold", target: "/", note: "12796 impressions, 11 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/concrete-walkway-designs-and-ideas-that-will-inspire-you/", decision: "fold", target: "/", note: "13147 impressions, 35 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/concrete-walkway-designs-and-ilyen-your-home-2026/", decision: "fold", target: "/", note: "1 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/cost-to-replace-asphalt-shingle-roof-columbus-oh/", decision: "fold", target: "/columbus/roofing/roof-replacement/", note: "73 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/diy-window-installation-dangers/", decision: "fold", target: "/windows/", note: "297 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/drip-edge-on-a-roof/", decision: "fold", target: "/roofing/", note: "1557 impressions, 1 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/exploring-the-importance-of-drip-edges-on-roofs/", decision: "fold", target: "/roofing/", note: "449 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/hail-damage-to-roof-shingles-in-columbus-ohio/", decision: "fold", target: "/columbus/roofing/insurance-storm-damage/", note: "4421 impressions, 1 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/house-color-bigger/", decision: "fold", target: "/siding/", note: "12823 impressions, 62 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/how-does-heat-affect-your-roof/", decision: "fold", target: "/roofing/", note: "334 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/how-long-does-it-take-a-concrete-driveway-to-cure/", decision: "fold", target: "/", note: "10115 impressions, 11 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/how-much-do-gutters-cost-in-cincinnati/", decision: "fold", target: "/cincinnati/gutters/", note: "17131 impressions, 22 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/how-much-do-seamless-gutters-cost-in-cincinnati-ohio/", decision: "fold", target: "/cincinnati/gutters/", note: "116 impressions, 1 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/how-much-does-a-new-roof-cost-in-ohio/", decision: "fold", target: "/cincinnati/roofing/roof-replacement/", note: "791 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/how-much-does-a-new-roof-cost-in-st-louis-missouri/", decision: "fold", target: "/st-louis/roofing/roof-replacement/", note: "1212 impressions, 2 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/how-often-to-replace-roofs/", decision: "fold", target: "/roofing/", note: "9060 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/how-often-to-replace-windows/", decision: "fold", target: "/windows/", note: "1217 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/how-to-choose-a-professional-roofing-contractor/", decision: "fold", target: "/roofing/", note: "252 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/how-to-choose-from-vinyl-house-siding-colors-in-st-louis-missouri/", decision: "fold", target: "/st-louis/siding/vinyl-siding/", note: "1241 impressions, 6 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/how-to-find-a-good-concrete-contractor-9-insider-tips/", decision: "fold", target: "/", note: "76 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/how-to-make-a-temporary-emergency-roof-repair/", decision: "fold", target: "/storm-damage/", note: "13380 impressions, 3 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/identifying-and-addressing-hail-damage-to-roof-shingles-in-columbus-ohio-a-homeowners-guide/", decision: "fold", target: "/columbus/roofing/insurance-storm-damage/", note: "261 impressions, 1 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/new-roof-cost-ohio/", decision: "fold", target: "/cincinnati/roofing/roof-replacement/", note: "23391 impressions, 4 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/new-roof-cost-st-louis/", decision: "fold", target: "/st-louis/roofing/roof-replacement/", note: "30449 impressions, 17 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/preparing-for-the-installation-of-new-windows/", decision: "fold", target: "/windows/", note: "106 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/roof-leak-repair-in-st-louis-county-essential-information-for-homeowners/", decision: "fold", target: "/st-louis/roofing/roof-repair/", note: "446 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/roof-leak-repair-in-st-louis-essential-information-for-homeowners/", decision: "fold", target: "/st-louis/roofing/roof-repair/", note: "199 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/roof-leaking-what-to-do/", decision: "fold", target: "/storm-damage/", note: "2762 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/roof-repair-vs-replacement/", decision: "fold", target: "/roofing/", note: "7751 impressions, 1 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/roofing-company-things-to-know/", decision: "fold", target: "/roofing/", note: "587 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/selecting-your-cincinnati-roofing-contractor/", decision: "fold", target: "/cincinnati/roofing/", note: "8204 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/signs-of-roof-damage/", decision: "fold", target: "/storm-damage/", note: "7442 impressions, 2 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/steps-to-finding-roof-leaks/", decision: "fold", target: "/roofing/", note: "28746 impressions, 1 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/storm-damage-repair-checklist/", decision: "fold", target: "/storm-damage/", note: "2280 impressions, 4 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/the-pros-and-cons-of-metal-roofing/", decision: "fold", target: "/roofing/", note: "23867 impressions, 3 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/the-role-of-water-and-ice-barriers-in-roofing/", decision: "fold", target: "/roofing/", note: "274 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/tips-for-cleaning-your-gutters-in-cincinati-ohio/", decision: "fold", target: "/cincinnati/gutters/", note: "1119 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/tips-for-cleaning-your-gutters-in-cincinnati-ohio/", decision: "fold", target: "/cincinnati/gutters/", note: "55 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/what-are-asphalt-shingles/", decision: "fold", target: "/roofing/", note: "9657 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/what-are-the-main-types-of-windows/", decision: "fold", target: "/windows/", note: "23451 impressions, 2 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/what-do-you-do-if-your-roof-is-leaking/", decision: "fold", target: "/storm-damage/", note: "0 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/what-is-ice-and-water-shield/", decision: "fold", target: "/roofing/", note: "8933 impressions, 14 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/what-is-stamped-concrete/", decision: "fold", target: "/", note: "1424 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/what-is-the-average-cost-for-gutters-in-st-louis/", decision: "fold", target: "/st-louis/gutters/", note: "7410 impressions, 7 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/what-is-the-average-cost-for-new-gutters-in-st-louis-missouri/", decision: "fold", target: "/st-louis/gutters/", note: "917 impressions, 1 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/what-type-of-gutter-is-best-for-your-home/", decision: "fold", target: "/gutters/", note: "6159 impressions, 1 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/which-roof-color-makes-a-house-look-bigger/", decision: "fold", target: "/siding/", note: "656 impressions, 18 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/which-type-of-roof-is-best-for-st-louis-missouri-weather/", decision: "fold", target: "/st-louis/roofing/roof-replacement/", note: "2405 impressions, 4 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/will-insurance-replace-my-roof/", decision: "fold", target: "/storm-damage/", note: "14867 impressions, 4 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/will-your-insurance-cover-your-roof-repair-or-replacement/", decision: "fold", target: "/storm-damage/", note: "4456 impressions, 2 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/wind-damage-roof-repair-tips-for-cincinnati-oh/", decision: "fold", target: "/cincinnati/roofing/wind-damage/", note: "8748 impressions, 1 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/wind-damage-roof-repair-tips-for-homes-in-cincinnati-oh/", decision: "fold", target: "/cincinnati/roofing/wind-damage/", note: "293 impressions, 0 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+    { path: "/blog/window-parts/", decision: "fold", target: "/windows/", note: "8027 impressions, 2 clicks (Search Console, 2025-08-15 to 2026-12-13)" },
+  ],
 };
 
 /**
@@ -254,7 +324,10 @@ export const validTargets = (markets, servicesFor, subservices = {}, locations =
                      "/blog/", "/privacy-policy/", "/terms/", "/instant-roof-quote/",
                      // The national service hubs are real indexable pages; a root-level old post
                      // about one service lands on its hub (Rambow CSV, 2026-09-24).
-                     "/roofing/", "/siding/", "/windows/", "/gutters/", "/service-areas/"]);
+                     "/roofing/", "/siding/", "/windows/", "/gutters/", "/service-areas/",
+                     // The national storm page (template 3D), a real page; the blog storm and
+                     // insurance posts fold into it (round 114).
+                     "/storm-damage/"]);
   for (const [slug, m] of Object.entries(markets)) {
     t.add(`/${slug}/`);
     t.add(`/${slug}/about/`);

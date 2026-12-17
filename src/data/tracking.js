@@ -30,9 +30,14 @@ export const TRACKED_HOSTS = ["coldstreamexteriors.com", "www.coldstreamexterior
 //
 // Loads on the production hosts only (TRACKED_HOSTS), so staging visits never burn pool numbers
 // or log fake calls against a lead source.
+// INTERIM, cutover day 2026-12-15: every market loads Rambow's WhatConverts script (profile
+// 171511, the same file the WordPress site loads) until the Hub pools are live. Bryan, 12-14: the
+// tracking numbers keep ringing "as long as the script for call tracking is on site". When a
+// market's Hub pool goes live, replace that market's line with the pool's script URL.
+const WHATCONVERTS = "https://s.ksrndkehqnwntyxlhgto.com/171511.js";
 export const CALL_TRACKING = {
-  cincinnati: { poolScript: null },
-  columbus: { poolScript: null },
-  "st-louis": { poolScript: null },
-  national: { poolScript: null },
+  cincinnati: { poolScript: WHATCONVERTS },
+  columbus: { poolScript: WHATCONVERTS },
+  "st-louis": { poolScript: WHATCONVERTS },
+  national: { poolScript: WHATCONVERTS },
 };

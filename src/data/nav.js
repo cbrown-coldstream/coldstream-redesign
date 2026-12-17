@@ -57,7 +57,11 @@ export const NAV = [
       // Every context that is not Cincinnati therefore links into Cincinnati's page, which is
       // exactly what the owner asked: "when clicked from national page… should be redirected to
       // Cincinnati". Same rule serviceHref applies in the footer.
+      // HIDDEN ON COLUMBUS AND ST. LOUIS PAGES SINCE 2026-12-17 (SEO Plan 27, owner + Jon, Dec 10:
+      // "the Columbus/St. Louis menus still link to commercial roofing"). A market menu only lists
+      // what that office does; the national menu still sends Commercial to Cincinnati.
       { key: "commercial-roofing", label: "Commercial Roofing",
+        hideIn: (m) => !!m?.slug && !(m.services ?? []).includes("commercial-roofing"),
         href: (m) => (m?.slug && (m.services ?? []).includes("commercial-roofing")
           ? `/${m.slug}/commercial-roofing/` : "/cincinnati/commercial-roofing/") },
     ],
